@@ -1,7 +1,7 @@
 // Gates G11 (frame budget) and G12 (visual baseline) — Spec v9 §7A.3–7A.4.
 // The app marks each moment's root with data-moment="<id>" and sets data-moment-done="<id>" on <html> when it ends.
 import { test, expect, type Page } from "@playwright/test";
-import moments from "../policy/moments.json";
+import moments from "../policy/moments.json" with { type: "json" };
 
 type M = { id: string; route: string; trigger: string; ms: number };
 const locale = () => (test.info().project.metadata.locale as string) ?? "en";

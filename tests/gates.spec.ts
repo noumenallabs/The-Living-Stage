@@ -1,7 +1,7 @@
 // Gate G9 (Spec v9 §7, §8.1). Projects: mobile-390 / desktop-1440 × en / te × reduced-motion (see playwright.config.ts).
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import routes from "../policy/routes.json";
+import routes from "../policy/routes.json" with { type: "json" };
 
 const locale = () => (test.info().project.metadata.locale as "en" | "te") ?? "en";
 const isMobile = () => (test.info().project.use.viewport?.width ?? 1440) < 960;
