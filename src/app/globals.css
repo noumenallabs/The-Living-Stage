@@ -17,10 +17,11 @@
   --color-line-stage: rgb(243 239 231 / 0.14);
   --color-line-stage-strong: rgb(196 155 99 / 0.42);
   --color-line-paper: rgb(37 34 29 / 0.16);
-  --font-serif: "Cormorant Garamond", "Iowan Old Style", georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-telugu: "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
+  /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
+  --font-sans: var(--font-inter), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", var(--font-noto-telugu), ui-monospace, monospace;
+  --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
 
 @layer base {
