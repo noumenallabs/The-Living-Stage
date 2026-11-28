@@ -1,0 +1,67 @@
+[
+  {
+    "id": "coomaraswamy-1917",
+    "tier": "T1",
+    "title": "The Mirror of Gesture (Abhinaya Darpana of Nandikeshvara)",
+    "author": "Ananda Coomaraswamy & Gopala Kristnayya Duggirala",
+    "publisher": "Harvard University Press",
+    "year": 1917,
+    "url": "https://archive.org/details/mirrorofgesture00nand",
+    "archivedAt": "https://web.archive.org/web/2026/https://archive.org/details/mirrorofgesture00nand"
+  },
+  {
+    "id": "sna-kuchipudi",
+    "tier": "T2",
+    "title": "Kuchipudi",
+    "publisher": "Sangeet Natak Akademi",
+    "url": "https://sangeetnatak.gov.in/sections/dance",
+    "archivedAt": "https://web.archive.org/web/2026/https://sangeetnatak.gov.in/sections/dance"
+  },
+  {
+    "id": "britannica-kuchipudi",
+    "tier": "T4",
+    "title": "Kuchipudi",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/art/kuchipudi"
+  },
+  {
+    "id": "natya-shastra-ghosh",
+    "tier": "T1",
+    "title": "The Natyashastra (Ascribed to Bharata-Muni)",
+    "author": "Manomohan Ghosh (trans.)",
+    "publisher": "Royal Asiatic Society of Bengal",
+    "year": 1951
+  },
+  {
+    "id": "abhinavabharati",
+    "tier": "T1",
+    "title": "Abhinavabharati (Commentary on Natyashastra)",
+    "author": "Abhinavagupta",
+    "publisher": "Gaekwad Oriental Series",
+    "year": 1926
+  },
+  {
+    "id": "vatsyayan-1974",
+    "tier": "T2",
+    "title": "Indian Classical Dance",
+    "author": "Kapila Vatsyayan",
+    "publisher": "Publications Division, Ministry of Information and Broadcasting",
+    "year": 1974
+  },
+  {
+    "id": "sambamoorthy-1959",
+    "tier": "T2",
+    "title": "South Indian Music (Books I–VI)",
+    "author": "P. Sambamoorthy",
+    "publisher": "Indian Music Publishing House",
+    "year": 1959
+  },
+  {
+    "id": "kothari-2001",
+    "tier": "T2",
+    "title": "Kuchipudi: Indian Classical Dance Art",
+    "author": "Sunil Kothari & Avinash Pasricha",
+    "publisher": "Abhinav Publications",
+    "year": 2001
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "manipuri-texts",
+  "text": {
+    "en": "Govinda Sangita Lila Vilasa and Natya Shastra inform Manipuri rasalila choreography and tala.",
+    "te": "గోవింద సంగీత లీలా విలాసం, నాట్యశాస్త్రం మణిపురి రాసలీలా రచనకు ఆధారం."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 4, pp. 67–77"
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tala-misra-chapu-structure",
+  "text": {
+    "en": "Misra Chapu groups 7 asymmetric pulses into 3 + 4, prized in emotive abhinaya and temple repertoire.",
+    "te": "మిశ్ర చాపు 7 మాత్రలను 3 + 4 విభాగాలుగా విభజించి అభినయ ప్రదర్శనలకు ప్రత్యేక లయనిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sambamoorthy-1959",
+      "locator": "Book II, Ch. 4"
+    }
+  ],
+  "status": "draft"
+}

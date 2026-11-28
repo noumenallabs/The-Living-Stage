@@ -1,0 +1,15 @@
+{
+  "id": "tala-teentaal-structure",
+  "text": {
+    "en": "Teentaal spans 16 matras in four equal vibhags (4+4+4+4), with Tali claps on beats 1, 5, 13 and Khali wave on beat 9.",
+    "te": "తీన్‌తాల్ 16 మాత్రలను నాలుగు విభాగాలుగా (4+4+4+4) విభజిస్తుంది; 1, 5, 13 తాలి మరియు 9 ఖాలీ."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 5, p. 84"
+    }
+  ],
+  "status": "draft"
+}

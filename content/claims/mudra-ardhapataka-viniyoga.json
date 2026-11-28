@@ -1,0 +1,15 @@
+{
+  "id": "mudra-ardhapataka-viniyoga",
+  "text": {
+    "en": "Ardhapataka bends both ring and little fingers to indicate leaves, a river bank, or a knife.",
+    "te": "ఉంగరపు, చిటికెన వేళ్ళను వంచిన అర్ధపతాక ఆకులు, నదీ తీరం, కత్తిని సూచిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 99–101"
+    }
+  ],
+  "status": "draft"
+}

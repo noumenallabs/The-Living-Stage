@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-overview",
+  "text": {
+    "en": "Kathakali is Kerala nocturnal classical dance-drama uniting elaborate aharya makeup, martial footwork, and detailed mudra language.",
+    "te": "కథాకళి ఆహార్య అలంకరణ, ముద్రా భాష, యుద్ధ కళా పాదవిన్యాసాలతో కూడిన కేరళ శాస్త్రీయ నృత్య నాటకం."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 37–58"
+    }
+  ],
+  "status": "draft"
+}

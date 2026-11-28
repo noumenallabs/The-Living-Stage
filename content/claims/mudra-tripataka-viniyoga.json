@@ -1,0 +1,15 @@
+{
+  "id": "mudra-tripataka-viniyoga",
+  "text": {
+    "en": "Tripataka bends the ring finger from Pataka to denote a crown, tree, lamp flame, or thunderbolt.",
+    "te": "పతాక హస్తంలో ఉంగరపు వేలును వంచితే త్రిపతాక; కిరీటం, వృక్షం, దీపజ్వాలను సూచిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 96–98"
+    }
+  ],
+  "status": "draft"
+}

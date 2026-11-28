@@ -1,0 +1,15 @@
+# Spec v9 §8.2 — these paths need the owner's approval. Replace @OWNER with your GitHub handle.
+*                         @OWNER
+/content/reviewers.json   @OWNER
+/content/licences.json    @OWNER
+/policy/                  @OWNER
+/SPEC.md                  @OWNER
+/docs/amendments/         @OWNER
+/.github/                 @OWNER
+/CLAUDE.md                @OWNER
+/AGENTS.md                @OWNER
+/tests/__screenshots__/   @OWNER
+/tests/motion.spec.ts.snapshots/ @OWNER
+/src/styles/motion.css    @OWNER
+/src/styles/motion.ts     @OWNER
+/policy/moments.json      @OWNER

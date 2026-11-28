@@ -1,0 +1,15 @@
+{
+  "id": "odissi-texts",
+  "text": {
+    "en": "Abhinaya Chandrika of Maheshvara Mahapatra and Natya Shastra codify Odissi postures and footwork.",
+    "te": "మహేశ్వర మహాపాత్రుని అభినయ చంద్రిక, నాట్యశాస్త్రం ఒడిస్సీ భంగిమలను నిర్వచిస్తాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 6, pp. 96–112"
+    }
+  ],
+  "status": "draft"
+}

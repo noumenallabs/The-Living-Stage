@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-instruments",
+  "text": {
+    "en": "Carnatic accompaniment features mridangam, violin, flute, tambura, and nattuvangam brass cymbals.",
+    "te": "కర్ణాటక సంగీతంలో మృదంగం, వయొలిన్, వేణువు, తంబురా, నట్టువాంగం తాళాలు ప్రధాన వాద్యాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kothari-2001",
+      "locator": "Ch. 1–3"
+    }
+  ],
+  "status": "draft"
+}

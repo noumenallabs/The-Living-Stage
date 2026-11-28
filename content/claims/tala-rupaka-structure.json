@@ -1,0 +1,15 @@
+{
+  "id": "tala-rupaka-structure",
+  "text": {
+    "en": "Rupaka Tala in concert practice cycles across 3 beats (1 + 2), lending buoyant forward motion to padams and kritis.",
+    "te": "రూపక తాళం కచేరీ సంప్రదాయంలో 3 అక్షరాల (1 + 2) గమనంతో పదాలకు, కృతులకు ఊపునిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sambamoorthy-1959",
+      "locator": "Book II, Ch. 3"
+    }
+  ],
+  "status": "draft"
+}

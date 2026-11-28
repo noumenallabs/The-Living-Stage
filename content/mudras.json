@@ -1,0 +1,245 @@
+[
+  {
+    "id": "pataka",
+    "name": {
+      "en": "Pataka",
+      "te": "పతాక"
+    },
+    "iast": "patāka",
+    "class": "asamyuta",
+    "adRef": "AD vv. 94–95",
+    "viniyoga": [
+      "pataka-flag"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "published",
+    "reviewedBy": "guru-example",
+    "reviewedOn": "2026-11-01",
+    "teReviewedBy": "te-reviewer"
+  },
+  {
+    "id": "tripataka",
+    "name": {
+      "en": "Tripataka",
+      "te": "త్రిపతాక"
+    },
+    "iast": "tripatāka",
+    "class": "asamyuta",
+    "adRef": "AD vv. 96–98",
+    "viniyoga": [
+      "mudra-tripataka-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "ardhapataka",
+    "name": {
+      "en": "Ardhapataka",
+      "te": "అర్ధపతాక"
+    },
+    "iast": "ardhapatāka",
+    "class": "asamyuta",
+    "adRef": "AD vv. 99–101",
+    "viniyoga": [
+      "mudra-ardhapataka-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "kartarimukha",
+    "name": {
+      "en": "Kartarimukha",
+      "te": "కర్తరీముఖ"
+    },
+    "iast": "kartarīmukha",
+    "class": "asamyuta",
+    "adRef": "AD vv. 102–104",
+    "viniyoga": [
+      "mudra-kartarimukha-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "mayura",
+    "name": {
+      "en": "Mayura",
+      "te": "మయూర"
+    },
+    "iast": "mayūra",
+    "class": "asamyuta",
+    "adRef": "AD vv. 105–107",
+    "viniyoga": [
+      "mudra-mayura-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "ardhachandra",
+    "name": {
+      "en": "Ardhachandra",
+      "te": "అర్ధచంద్ర"
+    },
+    "iast": "ardhacandra",
+    "class": "asamyuta",
+    "adRef": "AD vv. 108–110",
+    "viniyoga": [
+      "mudra-ardhachandra-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "arala",
+    "name": {
+      "en": "Arala",
+      "te": "అరాళ"
+    },
+    "iast": "arāla",
+    "class": "asamyuta",
+    "adRef": "AD vv. 111–113",
+    "viniyoga": [
+      "mudra-arala-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "mushti",
+    "name": {
+      "en": "Mushti",
+      "te": "ముష్టి"
+    },
+    "iast": "muṣṭi",
+    "class": "asamyuta",
+    "adRef": "AD vv. 117–119",
+    "viniyoga": [
+      "mudra-mushti-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "shikhara",
+    "name": {
+      "en": "Shikhara",
+      "te": "శిఖర"
+    },
+    "iast": "śikhara",
+    "class": "asamyuta",
+    "adRef": "AD vv. 120–122",
+    "viniyoga": [
+      "mudra-shikhara-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "kapittha",
+    "name": {
+      "en": "Kapittha",
+      "te": "కపిత్థ"
+    },
+    "iast": "kapittha",
+    "class": "asamyuta",
+    "adRef": "AD vv. 123–125",
+    "viniyoga": [
+      "mudra-kapittha-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "katakamukha",
+    "name": {
+      "en": "Katakamukha",
+      "te": "కటకాముఖ"
+    },
+    "iast": "kaṭakāmukha",
+    "class": "asamyuta",
+    "adRef": "AD vv. 126–128",
+    "viniyoga": [
+      "mudra-katakamukha-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "suchi",
+    "name": {
+      "en": "Suchi",
+      "te": "సూచి"
+    },
+    "iast": "sūcī",
+    "class": "asamyuta",
+    "adRef": "AD vv. 129–131",
+    "viniyoga": [
+      "mudra-suchi-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "alapadma",
+    "name": {
+      "en": "Alapadma",
+      "te": "అలపద్మ"
+    },
+    "iast": "alapadma",
+    "class": "asamyuta",
+    "adRef": "AD vv. 141–143",
+    "viniyoga": [
+      "mudra-alapadma-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "hamsasya",
+    "name": {
+      "en": "Hamsasya",
+      "te": "హంసాస్య"
+    },
+    "iast": "haṃsāsya",
+    "class": "asamyuta",
+    "adRef": "AD vv. 147–149",
+    "viniyoga": [
+      "mudra-hamsasya-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "anjali",
+    "name": {
+      "en": "Anjali",
+      "te": "అంజలి"
+    },
+    "iast": "añjali",
+    "class": "samyuta",
+    "adRef": "AD vv. 173–175",
+    "viniyoga": [
+      "mudra-anjali-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  },
+  {
+    "id": "pushpaputa",
+    "name": {
+      "en": "Pushpaputa",
+      "te": "పుష్పపుట"
+    },
+    "iast": "puṣpapuṭa",
+    "class": "samyuta",
+    "adRef": "AD vv. 180–182",
+    "viniyoga": [
+      "mudra-pushpaputa-viniyoga"
+    ],
+    "mediaId": "pataka-photo",
+    "status": "draft"
+  }
+]

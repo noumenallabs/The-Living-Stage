@@ -1,0 +1,21 @@
+/* Spec v9 §7A.2 — the only place durations and easings may be written. 1 matra = 100ms. */
+:root {
+  --matra: 100ms;
+  --dur-2: calc(var(--matra) * 2);
+  --dur-3: calc(var(--matra) * 3);
+  --dur-4: calc(var(--matra) * 4);
+  --dur-6: calc(var(--matra) * 6);
+  --dur-8: calc(var(--matra) * 8);
+  --dur-16: calc(var(--matra) * 16);
+  --stagger: calc(var(--dur-2) / 2);
+  --ease-abhinaya: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-nritta: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-sthayi: linear;
+  --travel-max: 24px;
+}
+
+/* Reduced motion: system setting or the in-app toggle. Durations collapse; nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --matra: 0.01ms; --travel-max: 0px; }
+}
+html[data-reduced-motion="true"] { --matra: 0.01ms; --travel-max: 0px; }

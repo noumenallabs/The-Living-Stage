@@ -1,0 +1,27 @@
+{
+  "id": "kuchipudi",
+  "name": {
+    "en": "Kuchipudi",
+    "te": "కూచిపూడి"
+  },
+  "region": {
+    "en": "Andhra Pradesh",
+    "te": "ఆంధ్రప్రదేశ్"
+  },
+  "overview": [
+    "kuchipudi-overview"
+  ],
+  "texts": [
+    "kuchipudi-texts"
+  ],
+  "instruments": [
+    "kuchipudi-instruments"
+  ],
+  "repertoire": [
+    "kuchipudi-repertoire"
+  ],
+  "lineage": [
+    "kuchipudi-lineage"
+  ],
+  "status": "draft"
+}

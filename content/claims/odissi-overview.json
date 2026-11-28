@@ -1,0 +1,15 @@
+{
+  "id": "odissi-overview",
+  "text": {
+    "en": "Odissi is a lyrical eastern Indian classical form sculpted around the tribhangi S-curve and chauka square stance.",
+    "te": "ఒడిస్సీ త్రిభంగి వంపు, చౌక భంగిమలతో రూపుదిద్దుకున్న ఒడిశా శాస్త్రీయ నృత్యం."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 6, pp. 96–112"
+    }
+  ],
+  "status": "draft"
+}

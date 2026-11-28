@@ -1,0 +1,664 @@
+@import "tailwindcss";
+@import "../styles/motion.css";
+
+@theme {
+  --color-stage: #11100E;
+  --color-stage-deep: #0D0C0A;
+  --color-stage-elevated: #1A1815;
+  --color-ink: #191713;
+  --color-paper: #F3EFE7;
+  --color-paper-soft: #EAE4D8;
+  --color-paper-warm: #F7F3EC;
+  --color-body: #25221D;
+  --color-gold: #C49B63;
+  --color-gold-bright: #E8C794;
+  --color-vermilion: #A14835;
+  --color-indigo: #39435E;
+  --color-line-stage: rgb(243 239 231 / 0.14);
+  --color-line-stage-strong: rgb(196 155 99 / 0.42);
+  --color-line-paper: rgb(37 34 29 / 0.16);
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-telugu: "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-stage-deep);
+    color: var(--color-paper);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    text-rendering: optimizelegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-stage-deep);
+    color: var(--color-paper);
+    min-height: 100svh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 76% 60% at 50% 30%, rgb(196 155 99 / 0.06), transparent 72%),
+      radial-gradient(ellipse 110% 98% at 50% 50%, transparent 58%, rgb(8 7 6 / 0.56) 100%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes marquee-glide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes constellation-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.surface-stage {
+  background-color: var(--color-stage);
+  color: var(--color-paper);
+}
+
+.surface-stage-deep {
+  background-color: var(--color-stage-deep);
+  color: var(--color-paper);
+}
+
+.surface-paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(255 253 249 / 0.55), transparent 70%),
+    linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-warm) 50%, var(--color-paper) 100%);
+  color: var(--color-ink);
+}
+
+.surface-paper :focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 2px;
+}
+
+.display-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Telugu Unicode ottulu conjunct protection — Spec v9 */
+[lang="te"],
+.te {
+  font-family: var(--font-telugu);
+  line-height: 1.85;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-block: 0.08em;
+}
+
+h1[lang="te"],
+h1.te,
+.hero-title[lang="te"],
+.hero-title.te {
+  line-height: 1.38;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-block: 0.12em;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Scroll-triggered museum reveal choreography */
+html[data-motion-ready="true"] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--travel-max), 0);
+  transition:
+    opacity var(--dur-6) var(--ease-abhinaya),
+    transform var(--dur-8) var(--ease-abhinaya);
+}
+
+html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Museum Hairline Stage Triggers (zero boxy chrome) */
+.stage-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-paper);
+  border-bottom: 1px solid var(--color-line-stage-strong);
+  transition:
+    color var(--dur-2) var(--ease-abhinaya),
+    transform var(--dur-2) var(--ease-abhinaya),
+    border-color var(--dur-2) var(--ease-abhinaya);
+}
+
+.stage-trigger:hover {
+  color: var(--color-gold-bright);
+  border-bottom-color: var(--color-gold-bright);
+  transform: translateX(4px);
+}
+
+.stage-trigger-paper {
+  color: var(--color-ink);
+  border-bottom-color: rgb(161 72 53 / 0.45);
+}
+
+.stage-trigger-paper:hover {
+  color: var(--color-vermilion);
+  border-bottom-color: var(--color-vermilion);
+}
+
+.hairline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid var(--color-line-stage-strong);
+  background-color: transparent;
+  color: var(--color-paper);
+  transition:
+    opacity var(--dur-2) var(--ease-abhinaya),
+    transform var(--dur-2) var(--ease-abhinaya),
+    border-color var(--dur-2) var(--ease-abhinaya),
+    background-color var(--dur-2) var(--ease-abhinaya);
+}
+
+.hairline-btn:hover {
+  border-bottom-color: var(--color-gold-bright);
+  color: var(--color-gold-bright);
+  background-color: rgb(196 155 99 / 0.1);
+}
+
+.hairline-btn-paper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid var(--color-line-paper);
+  background-color: transparent;
+  color: var(--color-ink);
+  transition:
+    opacity var(--dur-2) var(--ease-abhinaya),
+    transform var(--dur-2) var(--ease-abhinaya),
+    border-color var(--dur-2) var(--ease-abhinaya),
+    background-color var(--dur-2) var(--ease-abhinaya);
+}
+
+.hairline-btn-paper:hover {
+  border-bottom-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+  background-color: rgb(161 72 53 / 0.06);
+}
+
+/* Act I — Full-Bleed Scroll-Choreographed Proscenium */
+.hero-runway {
+  position: relative;
+  background-color: var(--color-stage-deep);
+}
+
+.hero-proscenium {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background-color: var(--color-stage-deep);
+}
+
+.hero-backdrop-figure {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transform: scale(calc(1 + var(--hero-p, 0) * 0.12));
+  will-change: transform;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 50% at 52% 28%, rgb(196 155 99 / 0.1), transparent 64%),
+    linear-gradient(to top, #11100E 0%, rgb(17 16 14 / 0.88) 25%, rgb(17 16 14 / 0.2) 58%, rgb(17 16 14 / 0.42) 100%);
+}
+
+.hero-monumental {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 8.4vw, 7.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.032em;
+}
+
+.hero-split-1 {
+  display: block;
+  transform: translate3d(calc(var(--hero-p, 0) * -22px), 0, 0);
+  will-change: transform;
+}
+
+.hero-monumental-italic {
+  display: block;
+  font-style: italic;
+  color: var(--color-gold-bright);
+  transform: translate3d(calc(var(--hero-p, 0) * 22px), 0, 0);
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .hero-runway {
+    min-height: 132svh;
+  }
+
+  .hero-proscenium {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .hero-backdrop-img {
+    object-position: 76% center;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(90deg, #11100E 0%, rgb(17 16 14 / 0.86) 35%, rgb(17 16 14 / 0.18) 65%, rgb(17 16 14 / 0.3) 100%),
+      linear-gradient(180deg, rgb(17 16 14 / 0.45) 0%, transparent 22%, transparent 74%, #11100E 100%);
+  }
+
+  .hero-monumental-italic {
+    padding-left: clamp(1.5rem, 5vw, 4.5rem);
+  }
+}
+
+/* Kinetic Bilingual Frieze (Marquee) */
+.jati-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--color-line-stage);
+  border-bottom: 1px solid var(--color-line-stage);
+  background-color: var(--color-ink);
+  padding-block: 1rem;
+}
+
+.jati-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3vw, 2.2rem);
+  color: rgb(243 239 231 / 0.72);
+  animation: marquee-glide calc(var(--dur-16) * 20) var(--ease-sthayi) infinite;
+  will-change: transform;
+}
+
+.jati-marquee:hover .jati-marquee-track {
+  animation-play-state: paused;
+}
+
+.jati-marquee-accent {
+  font-style: italic;
+  color: var(--color-gold-bright);
+}
+
+/* Act II — 100svh Split-Stage Eight Worlds Exhibition */
+.ew-desktop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ew-row {
+  border-bottom: 1px solid var(--color-line-stage);
+  transition: opacity var(--dur-4) var(--ease-abhinaya);
+}
+
+.ew-list[data-has-hover="true"] .ew-row {
+  opacity: 0.32;
+}
+
+.ew-list .ew-row[data-active="true"],
+.ew-list .ew-row:hover {
+  opacity: 1;
+}
+
+.ew-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  transition: transform var(--dur-4) var(--ease-abhinaya), color var(--dur-2) var(--ease-abhinaya);
+}
+
+.ew-row[data-active="true"] .ew-name,
+.ew-row:hover .ew-name {
+  transform: translateX(0.65rem);
+  color: var(--color-gold-bright);
+}
+
+.ew-stage {
+  position: relative;
+  min-height: 68svh;
+  overflow: hidden;
+  background-color: var(--color-stage-deep);
+}
+
+.ew-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  pointer-events: none;
+}
+
+.ew-layer[data-under="true"] {
+  z-index: 1;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.ew-layer[data-active="true"] {
+  z-index: 2;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+  transition:
+    clip-path var(--dur-8) var(--ease-nritta),
+    opacity var(--dur-3) var(--ease-abhinaya);
+}
+
+.ew-layer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transform: scale(1.08);
+  transition: transform var(--dur-8) var(--ease-abhinaya);
+}
+
+.ew-layer[data-under="true"] .ew-layer-img,
+.ew-layer[data-active="true"] .ew-layer-img {
+  transform: scale(1);
+}
+
+.ew-stage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(13 12 10 / 0.94) 0%, rgb(13 12 10 / 0.45) 36%, transparent 72%);
+}
+
+@media (min-width: 1024px) {
+  .ew-desktop-grid {
+    grid-template-columns: 50fr 50fr;
+    min-height: 100svh;
+  }
+
+  .ew-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+/* Act III — Mudra Constellation Hotspots */
+.constellation-node {
+  position: absolute;
+  left: var(--node-x, 50%);
+  top: var(--node-y, 50%);
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.55rem;
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgb(13 12 10 / 0.95);
+  transition: transform var(--dur-2) var(--ease-abhinaya);
+}
+
+.constellation-node:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.constellation-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--color-gold-bright);
+  box-shadow: 0 0 0 5px rgb(196 155 99 / 0.34);
+  animation: constellation-pulse var(--dur-16) var(--ease-abhinaya) infinite;
+}
+
+.specimen-row {
+  border-bottom: 1px solid var(--color-line-paper);
+  transition:
+    transform var(--dur-2) var(--ease-abhinaya),
+    border-color var(--dur-2) var(--ease-abhinaya);
+}
+
+.specimen-row:hover {
+  border-bottom-color: var(--color-vermilion);
+  transform: translateX(6px);
+}
+
+/* Act IV — Full-Bleed Cinema Proscenium */
+.cinema-proscenium {
+  position: relative;
+  min-height: 76svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: var(--color-stage-deep);
+}
+
+.cinema-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(17 16 14 / 0.2) 0%, rgb(17 16 14 / 0.55) 52%, #11100E 96%);
+}
+
+/* Opening Curtain */
+.opening-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, #1A1713 0%, #0D0C0A 75%);
+  color: var(--color-paper);
+  transition:
+    opacity var(--dur-6) var(--ease-abhinaya),
+    transform var(--dur-6) var(--ease-abhinaya);
+}
+
+.opening-curtain-exit {
+  opacity: 0;
+  transform: translateY(calc(var(--travel-max) * -1));
+  pointer-events: none;
+}
+
+.tala-slider {
+  min-height: 44px;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tala-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background-color: rgb(196 155 99 / 0.58);
+}
+
+.tala-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  background-color: var(--color-gold-bright);
+  border: 2px solid var(--color-stage-deep);
+}
+
+.tala-slider::-moz-range-track {
+  height: 2px;
+  background-color: rgb(196 155 99 / 0.58);
+}
+
+.tala-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--color-gold-bright);
+  border: 2px solid var(--color-stage-deep);
+}
+
+.aura-panel {
+  background-image: radial-gradient(
+    circle at 50% 28%,
+    rgb(var(--rasa-rgb, 196 155 99) / 0.34),
+    rgb(13 12 10 / 0.96) 72%
+  );
+  transition: opacity var(--dur-8) var(--ease-abhinaya);
+}
+
+/* Volumetric temple-lamp canvas ABOVE stage content (z-30, pointer-events: none, screen blend) */
+.shader-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.44;
+  mix-blend-mode: screen;
+}
+
+.mobile-dock-spacer {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 960px) {
+  .mobile-dock-spacer {
+    padding-bottom: 0;
+  }
+}
+
+.concept-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  background-color: rgb(13 12 10 / 0.78);
+  color: var(--color-gold-bright);
+  border-bottom: 1px solid var(--color-line-stage-strong);
+}
+
+.pin-active {
+  fill: var(--color-gold-bright);
+}
+
+.pin-idle {
+  fill: var(--color-gold);
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jati-marquee-track,
+  .constellation-dot {
+    animation: none;
+  }
+}
+
+html[data-reduced-motion="true"] .jati-marquee-track,
+html[data-reduced-motion="true"] .constellation-dot {
+  animation: none;
+}

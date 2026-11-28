@@ -1,0 +1,15 @@
+{
+  "id": "mohiniyattam-texts",
+  "text": {
+    "en": "Hastalakshana Deepika, Balarama Bharatam, and Natya Shastra shape its lasya aesthetics.",
+    "te": "హస్తలక్షణ దీపిక, బలరామ భరతం, నాట్యశాస్త్రం దీని లాస్య సౌందర్యాన్ని నిర్వచిస్తాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 59–66"
+    }
+  ],
+  "status": "draft"
+}

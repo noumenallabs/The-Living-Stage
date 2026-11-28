@@ -1,0 +1,27 @@
+import Link from "next/link";
+import type { Locale, UiStrings } from "@/lib/i18n/strings";
+
+interface SiteFooterProps {
+  locale: Locale;
+  strings: UiStrings;
+}
+
+export function SiteFooter({ locale, strings }: SiteFooterProps) {
+  return (
+    <footer className="surface-stage-deep border-t border-[var(--color-line-stage)] px-4 py-10 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-[var(--color-paper)]/80" lang={locale}>
+          {strings.footerColophon}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/${locale}/archive/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.navArchive}
+          </Link>
+          <Link href={`/${locale}/study/fixture-revoked/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.studyRevokedTitle}
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

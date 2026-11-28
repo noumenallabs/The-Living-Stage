@@ -1,0 +1,27 @@
+{
+  "id": "bharatanatyam",
+  "name": {
+    "en": "Bharatanatyam",
+    "te": "భరతనాట్యం"
+  },
+  "region": {
+    "en": "Tamil Nadu",
+    "te": "తమిళనాడు"
+  },
+  "overview": [
+    "bharatanatyam-overview"
+  ],
+  "texts": [
+    "bharatanatyam-texts"
+  ],
+  "instruments": [
+    "bharatanatyam-instruments"
+  ],
+  "repertoire": [
+    "bharatanatyam-repertoire"
+  ],
+  "lineage": [
+    "bharatanatyam-lineage"
+  ],
+  "status": "draft"
+}

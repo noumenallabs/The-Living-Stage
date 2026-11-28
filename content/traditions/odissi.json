@@ -1,0 +1,27 @@
+{
+  "id": "odissi",
+  "name": {
+    "en": "Odissi",
+    "te": "ఒడిస్సీ"
+  },
+  "region": {
+    "en": "Odisha",
+    "te": "ఒడిశా"
+  },
+  "overview": [
+    "odissi-overview"
+  ],
+  "texts": [
+    "odissi-texts"
+  ],
+  "instruments": [
+    "odissi-instruments"
+  ],
+  "repertoire": [
+    "odissi-repertoire"
+  ],
+  "lineage": [
+    "odissi-lineage"
+  ],
+  "status": "draft"
+}

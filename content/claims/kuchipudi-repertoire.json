@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-repertoire",
+  "text": {
+    "en": "Tarangam danced on the rim of a brass plate, Bhama Kalapam, and Shabdams anchor the Kuchipudi repertoire.",
+    "te": "ఇత్తడి పళ్ళెం అంచుపై నాట్యం చేసే తరంగం, భామాకలాపం, శబ్దాలు కూచిపూడి ప్రధాన అంశాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kothari-2001",
+      "locator": "Ch. 1–3"
+    }
+  ],
+  "status": "draft"
+}

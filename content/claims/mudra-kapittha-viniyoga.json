@@ -1,0 +1,15 @@
+{
+  "id": "mudra-kapittha-viniyoga",
+  "text": {
+    "en": "Kapittha arches the index finger over the thumb tip to depict Lakshmi, Saraswati, or holding cymbals.",
+    "te": "బొటనవేలుపై చూపుడు వేలును వంచే కపిత్థ లక్ష్మి, సరస్వతి, తాళాలు పట్టడాన్ని సూచిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 123–125"
+    }
+  ],
+  "status": "draft"
+}

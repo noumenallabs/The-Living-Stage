@@ -1,0 +1,15 @@
+{
+  "id": "sattriya-texts",
+  "text": {
+    "en": "Srihasta Muktavali of Subhankara and Sankardev Ankiya Nat dramas anchor Sattriya pedagogy.",
+    "te": "శుభంకరుని శ్రీహస్త ముక్తావళి, శంకరదేవుని అంకియా నాట్ నాటకాలు సత్రియా మూలాధారాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sna-kuchipudi",
+      "locator": "Dance Traditions Overview"
+    }
+  ],
+  "status": "draft"
+}

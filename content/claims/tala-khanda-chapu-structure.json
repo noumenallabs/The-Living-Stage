@@ -1,0 +1,15 @@
+{
+  "id": "tala-khanda-chapu-structure",
+  "text": {
+    "en": "Khanda Chapu organizes 5 crisp pulses as 2 + 3, giving brisk kinetic momentum to brisk jatis and tillanas.",
+    "te": "ఖండ చాపు 5 మాత్రలను 2 + 3 గా విభజించి జతులకు, తిల్లానాలకు చురుకైన గతిని ఇస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sambamoorthy-1959",
+      "locator": "Book II, Ch. 4"
+    }
+  ],
+  "status": "draft"
+}

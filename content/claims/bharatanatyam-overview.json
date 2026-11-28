@@ -1,0 +1,15 @@
+{
+  "id": "bharatanatyam-overview",
+  "text": {
+    "en": "Bharatanatyam evolved from Tamil Nadu temple sadir into a geometric classical margam structured around aramandi.",
+    "te": "భరతనాట్యం తమిళనాడు ఆలయ సదిర్ నుండి అరమండి భంగిమతో శాస్త్రీయ మార్గంగా వికసించింది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 2, pp. 18–36"
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "adi",
+    "name": {
+      "en": "Adi Tala",
+      "te": "ఆది తాళం"
+    },
+    "system": "carnatic",
+    "beats": 8,
+    "angas": [
+      4,
+      2,
+      2
+    ],
+    "claims": [
+      "tala-adi-structure"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "rupaka",
+    "name": {
+      "en": "Rupaka Tala",
+      "te": "రూపక తాళం"
+    },
+    "system": "carnatic",
+    "beats": 3,
+    "angas": [
+      1,
+      2
+    ],
+    "claims": [
+      "tala-rupaka-structure"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "misra-chapu",
+    "name": {
+      "en": "Misra Chapu",
+      "te": "మిశ్ర చాపు"
+    },
+    "system": "carnatic",
+    "beats": 7,
+    "angas": [
+      3,
+      4
+    ],
+    "claims": [
+      "tala-misra-chapu-structure"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "khanda-chapu",
+    "name": {
+      "en": "Khanda Chapu",
+      "te": "ఖండ చాపు"
+    },
+    "system": "carnatic",
+    "beats": 5,
+    "angas": [
+      2,
+      3
+    ],
+    "claims": [
+      "tala-khanda-chapu-structure"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "teentaal",
+    "name": {
+      "en": "Teentaal",
+      "te": "తీన్‌తాల్"
+    },
+    "system": "hindustani",
+    "beats": 16,
+    "angas": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "claims": [
+      "tala-teentaal-structure"
+    ],
+    "status": "draft"
+  }
+]

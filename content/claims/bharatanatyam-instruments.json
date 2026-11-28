@@ -1,0 +1,15 @@
+{
+  "id": "bharatanatyam-instruments",
+  "text": {
+    "en": "Accompaniment centers on Carnatic vocal, mridangam, nattuvangam, violin, veena, and bansuri flute.",
+    "te": "కర్ణాటక గాత్రం, మృదంగం, నట్టువాంగం, వయొలిన్, వీణ, వేణువు దీని సంగీత వాద్యాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 2, pp. 18–36"
+    }
+  ],
+  "status": "draft"
+}

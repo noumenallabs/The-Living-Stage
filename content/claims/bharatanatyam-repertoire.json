@@ -1,0 +1,15 @@
+{
+  "id": "bharatanatyam-repertoire",
+  "text": {
+    "en": "The Tanjore Quartet margam progresses from Alarippu and Jatiswaram through Varnam and Padam to Tillana.",
+    "te": "తంజావూరు చతుష్టయం మార్గం అలారిప్పు, జతిస్వరం, వర్ణం, పదం, తిల్లానా క్రమంలో సాగుతుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 2, pp. 18–36"
+    }
+  ],
+  "status": "draft"
+}

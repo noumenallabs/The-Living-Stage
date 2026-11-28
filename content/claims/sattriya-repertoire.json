@@ -1,0 +1,15 @@
+{
+  "id": "sattriya-repertoire",
+  "text": {
+    "en": "Mati Akhora exercises, Ojapali, Ankiya Bhaona, Chali, and Jhumura constitute the monastic repertoire.",
+    "te": "మతి అఖోరా సాధనలు, ఓజాపాలి, అంకియా భావోనా, చాలి, ఝుమురా సత్రియా ప్రధాన అంశాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sna-kuchipudi",
+      "locator": "Dance Traditions Overview"
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-texts",
+  "text": {
+    "en": "Natya Shastra, Abhinaya Darpana, and Siddhendra Yogi Bhama Kalapam form the textual core of Kuchipudi.",
+    "te": "నాట్యశాస్త్రం, అభినయ దర్పణం, సిద్ధేంద్ర యోగి భామాకలాపం కూచిపూడికి మూల గ్రంథాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kothari-2001",
+      "locator": "Ch. 1–3"
+    }
+  ],
+  "status": "draft"
+}

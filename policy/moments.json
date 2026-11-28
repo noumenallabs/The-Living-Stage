@@ -1,0 +1,8 @@
+[
+  { "id": "opening-curtain",     "route": "",                "trigger": "load",                              "ms": 1600 },
+  { "id": "shutter-wipe",        "route": "",                "trigger": "hover:[data-tradition='kathakali']", "ms": 600 },
+  { "id": "mudra-constellation", "route": "",                "trigger": "scroll:#act-3",                     "ms": 800 },
+  { "id": "theatre-cue",         "route": "/study/fixture-active", "trigger": "key:ArrowRight",              "ms": 300 },
+  { "id": "tala-strike",         "route": "",                "trigger": "click:[data-tala-ring]",            "ms": 600 },
+  { "id": "navarasa-aura",       "route": "/navarasa",       "trigger": "key:3",                             "ms": 800 }
+]

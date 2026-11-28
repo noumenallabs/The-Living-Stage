@@ -1,0 +1,26 @@
+[
+  {
+    "id": "siddhendra-yogi",
+    "name": {
+      "en": "Siddhendra Yogi",
+      "te": "సిద్ధేంద్ర యోగి"
+    },
+    "role": "Founding poet-choreographer of Kuchipudi Bhama Kalapam",
+    "lineage": []
+  },
+  {
+    "id": "vempati-chinna-satyam",
+    "name": {
+      "en": "Vempati Chinna Satyam",
+      "te": "వెంపటి చిన్న సత్యం"
+    },
+    "role": "Modern codifier of Kuchipudi pedagogy",
+    "lineage": [
+      {
+        "teacherId": "siddhendra-yogi",
+        "confidence": "traditional-account",
+        "claimId": "kuchipudi-lineage"
+      }
+    ]
+  }
+]

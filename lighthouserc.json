@@ -1,0 +1,12 @@
+{
+  "ci": {
+    "collect": { "staticDistDir": "out", "url": ["/en/", "/en/kuchipudi/", "/en/mudras/", "/te/"], "settings": { "preset": "mobile" } },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2000 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0 }],
+        "categories:accessibility": ["error", { "minScore": 1 }]
+      }
+    }
+  }
+}

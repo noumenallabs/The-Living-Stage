@@ -1,0 +1,15 @@
+{
+  "id": "sattriya-overview",
+  "text": {
+    "en": "Sattriya emerged in fifteenth-century Assamese Vaishnava monasteries (sattras) founded by Srimanta Sankardev.",
+    "te": "సత్రియా పదిహేనవ శతాబ్దంలో శ్రీమంత శంకరదేవుడు స్థాపించిన అస్సాం వైష్ణవ సత్రాలలో ఆవిర్భవించింది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sna-kuchipudi",
+      "locator": "Dance Traditions Overview"
+    }
+  ],
+  "status": "draft"
+}

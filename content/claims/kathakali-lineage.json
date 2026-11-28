@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-lineage",
+  "text": {
+    "en": "Vallathol Narayana Menon founded Kerala Kalamandalam to preserve Kathakali gurukula training.",
+    "te": "వళ్ళతోళ్ నారాయణ మీనన్ కేరళ కళామండలం స్థాపించి కథాకళి గురుకుల శిక్షణను పరిరక్షించారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 37–58"
+    }
+  ],
+  "status": "draft"
+}

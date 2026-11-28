@@ -1,0 +1,172 @@
+[
+  {
+    "id": "pataka-photo",
+    "path": "media/pataka.jpg",
+    "kind": "image",
+    "origin": "commissioned",
+    "licenceId": "lic-001",
+    "alt": {
+      "en": "Pataka hasta",
+      "te": "పతాక హస్తం"
+    },
+    "credit": "(placeholder)",
+    "width": 1200,
+    "height": 800
+  },
+  {
+    "id": "hero-desktop",
+    "path": "media/hero-desktop.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Classical stage proscenium atmosphere",
+      "te": "శాస్త్రీయ రంగస్థల వాతావరణం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 1600,
+    "height": 900
+  },
+  {
+    "id": "hero-mobile",
+    "path": "media/hero-mobile.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Vertical temple stage atmosphere",
+      "te": "ఆలయ రంగస్థల దృశ్యం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1600
+  },
+  {
+    "id": "stage-theatre",
+    "path": "media/theatre.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Evening temple theatre atmosphere",
+      "te": "సాయంసంధ్య నాట్య రంగం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 1400,
+    "height": 900
+  },
+  {
+    "id": "stage-footwork",
+    "path": "media/footwork.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Ghungroo ankle bells concept atmosphere",
+      "te": "గజ్జెల లయ దృశ్యం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "id": "plate-kuchipudi",
+    "path": "media/tradition-kuchipudi.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Kuchipudi exhibition plate",
+      "te": "కూచిపూడి ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-bharatanatyam",
+    "path": "media/tradition-bharatanatyam.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Bharatanatyam exhibition plate",
+      "te": "భరతనాట్యం ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-kathak",
+    "path": "media/tradition-kathak.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Kathak exhibition plate",
+      "te": "కథక్ ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-odissi",
+    "path": "media/tradition-odissi.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Odissi exhibition plate",
+      "te": "ఒడిస్సీ ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-kathakali",
+    "path": "media/tradition-kathakali.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Kathakali exhibition plate",
+      "te": "కథాకళి ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-mohiniyattam",
+    "path": "media/tradition-mohiniyattam.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Mohiniyattam exhibition plate",
+      "te": "మోహినియాట్టం ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-manipuri",
+    "path": "media/tradition-manipuri.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Manipuri exhibition plate",
+      "te": "మణిపురి ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "plate-sattriya",
+    "path": "media/tradition-sattriya.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Sattriya exhibition plate",
+      "te": "సత్రియా ప్రదర్శన చిత్రం"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 900,
+    "height": 1200
+  }
+]

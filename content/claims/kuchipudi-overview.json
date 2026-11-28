@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-overview",
+  "text": {
+    "en": "Kuchipudi is a classical dance-drama tradition rooted in Kuchelapuram, Andhra Pradesh, uniting nritta, nritya, and natya.",
+    "te": "కూచిపూడి ఆంధ్రప్రదేశ్‌లోని కూచేలపురంలో పుట్టిన శాస్త్రీయ నృత్య నాటక సంప్రదాయం."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kothari-2001",
+      "locator": "Ch. 1–3"
+    }
+  ],
+  "status": "draft"
+}

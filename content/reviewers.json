@@ -1,0 +1,4 @@
+[
+  {"id":"guru-example","name":"(placeholder) Senior Kuchipudi guru","role":"subject","credential":"Faculty, (institution)","scope":["kuchipudi"]},
+  {"id":"te-reviewer","name":"(placeholder) Telugu editor","role":"language","credential":"Telugu literature, (institution)","scope":["te"]}
+]

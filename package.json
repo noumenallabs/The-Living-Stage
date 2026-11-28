@@ -1,0 +1,49 @@
+{
+  "name": "the-living-stage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "serve out -l 4173",
+    "lint": "eslint . --max-warnings 0",
+    "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test tests/unit/*.test.ts",
+    "gate:content": "node scripts/validate-content.ts",
+    "gate:policy": "node scripts/policy-check.ts",
+    "gate:publish": "node scripts/publish-guard.ts",
+    "gate:budget": "node scripts/budget-check.ts out",
+    "gate:links": "node scripts/link-check.ts",
+    "gate:browser": "playwright test tests/gates.spec.ts",
+    "gate:motion": "playwright test tests/motion.spec.ts",
+    "gate": "npm run gate:content && npm run gate:policy && npm run test:unit && npm run typecheck && npm run build && npm run gate:budget && npm run gate:browser"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "axe-core": "^4.10.3",
+    "eslint": "^9.26.0",
+    "eslint-config-next": "^16.0.0",
+    "serve": "^14.2.4",
+    "stylelint": "^16.19.1",
+    "stylelint-config-standard": "^38.0.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@11.10.0+sha512.0b7f8b98060031904c017e3a41eb187a16d40eeb829b95c4f8cb03681761fc4ab53dd219115b9b447f4dce1a05a214764461e7d3703392a9f32f9511ce8c86c8"
+}

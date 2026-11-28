@@ -1,0 +1,100 @@
+export type TalaId = "adi" | "rupaka" | "misra-chapu" | "khanda-chapu" | "teentaal";
+export type BeatRole = "sam" | "tali" | "khali" | "beat";
+
+export interface TalaRuntimeSpec {
+  id: TalaId;
+  name: { en: string; te: string };
+  system: "carnatic" | "hindustani";
+  beats: number;
+  angas: readonly number[];
+  khaliIndices: readonly number[];
+  bols: readonly string[];
+  defaultBpm: number;
+}
+
+export const MIN_BPM = 36;
+export const MAX_BPM = 220;
+
+export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
+  adi: {
+    id: "adi",
+    name: { en: "Adi (8)", te: "ఆది (8)" },
+    system: "carnatic",
+    beats: 8,
+    angas: [4, 2, 2],
+    khaliIndices: [],
+    bols: ["Tha", "Ki", "Ta", "Thom", "Dhi", "Mi", "Nam", "Jhom"],
+    defaultBpm: 92,
+  },
+  rupaka: {
+    id: "rupaka",
+    name: { en: "Rupaka (3)", te: "రూపక (3)" },
+    system: "carnatic",
+    beats: 3,
+    angas: [1, 2],
+    khaliIndices: [],
+    bols: ["Tha", "Dhi", "Nam"],
+    defaultBpm: 88,
+  },
+  "misra-chapu": {
+    id: "misra-chapu",
+    name: { en: "Misra Chapu (7)", te: "మిశ్ర చాపు (7)" },
+    system: "carnatic",
+    beats: 7,
+    angas: [3, 4],
+    khaliIndices: [],
+    bols: ["Tha", "Ki", "Ta", "Tha", "Ka", "Dhi", "Mi"],
+    defaultBpm: 108,
+  },
+  "khanda-chapu": {
+    id: "khanda-chapu",
+    name: { en: "Khanda Chapu (5)", te: "ఖండ చాపు (5)" },
+    system: "carnatic",
+    beats: 5,
+    angas: [2, 3],
+    khaliIndices: [],
+    bols: ["Tha", "Ka", "Tha", "Ki", "Ta"],
+    defaultBpm: 112,
+  },
+  teentaal: {
+    id: "teentaal",
+    name: { en: "Teentaal (16)", te: "తీన్‌తాల్ (16)" },
+    system: "hindustani",
+    beats: 16,
+    angas: [4, 4, 4, 4],
+    khaliIndices: [8],
+    bols: [
+      "Dha", "Dhin", "Dhin", "Dha",
+      "Dha", "Dhin", "Dhin", "Dha",
+      "Dha", "Tin", "Tin", "Ta",
+      "Ta", "Dhin", "Dhin", "Dha",
+    ],
+    defaultBpm: 104,
+  },
+};
+
+export function clampBpm(bpm: number): number {
+  if (!Number.isFinite(bpm)) return 92;
+  return Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(bpm)));
+}
+
+export function beatIntervalMs(bpm: number): number {
+  return Math.round(60000 / clampBpm(bpm));
+}
+
+export function advanceBeat(current: number, totalBeats: number): number {
+  if (totalBeats <= 0) return 0;
+  return (current + 1) % totalBeats;
+}
+
+export function classifyBeat(spec: TalaRuntimeSpec, beatIndex: number): BeatRole {
+  const idx = ((beatIndex % spec.beats) + spec.beats) % spec.beats;
+  if (idx === 0) return "sam";
+  if (spec.khaliIndices.includes(idx)) return "khali";
+  let acc = 0;
+  for (const anga of spec.angas) {
+    if (idx === acc) return "tali";
+    acc += anga;
+  }
+  return "beat";
+}

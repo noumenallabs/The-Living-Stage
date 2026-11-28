@@ -1,0 +1,15 @@
+{
+  "id": "study-tarangam-context",
+  "text": {
+    "en": "Narayana Tirtha composed Krishna Lila Tarangini in Sanskrit; Kuchipudi dancers perform its tarangam on a brass plate rim.",
+    "te": "నారాయణ తీర్థులు సంస్కృతంలో కృష్ణ లీలా తరంగిణిని రచించారు; కూచిపూడి నర్తకులు ఇత్తడి పళ్ళెం అంచుపై తరంగం ప్రదర్శిస్తారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kothari-2001",
+      "locator": "Ch. 4, pp. 62–70"
+    }
+  ],
+  "status": "draft"
+}

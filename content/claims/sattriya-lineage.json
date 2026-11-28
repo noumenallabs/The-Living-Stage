@@ -1,0 +1,15 @@
+{
+  "id": "sattriya-lineage",
+  "text": {
+    "en": "Srimanta Sankardev and Madhavdev established the sattra lineages recognized by Sangeet Natak Akademi in 2000.",
+    "te": "శ్రీమంత శంకరదేవ్, మాధవదేవ్ స్థాపించిన సత్ర సంప్రదాయాన్ని 2000లో సంగీత నాటక అకాడమీ గుర్తించింది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sna-kuchipudi",
+      "locator": "Dance Traditions Overview"
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "sattriya",
+  "name": {
+    "en": "Sattriya",
+    "te": "సత్రియా"
+  },
+  "region": {
+    "en": "Assam",
+    "te": "అస్సాం"
+  },
+  "overview": [
+    "sattriya-overview"
+  ],
+  "texts": [
+    "sattriya-texts"
+  ],
+  "instruments": [
+    "sattriya-instruments"
+  ],
+  "repertoire": [
+    "sattriya-repertoire"
+  ],
+  "lineage": [
+    "sattriya-lineage"
+  ],
+  "status": "draft"
+}

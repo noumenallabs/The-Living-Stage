@@ -1,0 +1,15 @@
+{
+  "id": "kathak-instruments",
+  "text": {
+    "en": "Hindustani accompaniment uses tabla, pakhawaj, sarangi, harmonium, sitar, and ghungroo ankle bells.",
+    "te": "హిందుస్థానీ సంగీతంలో తబలా, పఖావజ్, సారంగి, హార్మోనియం, సితార్, గజ్జెలు ప్రధాన వాద్యాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 5, pp. 78–95"
+    }
+  ],
+  "status": "draft"
+}

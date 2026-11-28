@@ -1,0 +1,15 @@
+{
+  "id": "mudra-mushti-viniyoga",
+  "text": {
+    "en": "Mushti closes all fingers tightly over the palm to signify steadiness, grasping hair, or combat.",
+    "te": "వేళ్ళన్నీ అరచేతిలో గట్టిగా మూసే ముష్టి స్థిరత్వం, పట్టుదల, యుద్ధాన్ని సూచిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 117–119"
+    }
+  ],
+  "status": "draft"
+}

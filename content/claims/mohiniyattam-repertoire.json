@@ -1,0 +1,15 @@
+{
+  "id": "mohiniyattam-repertoire",
+  "text": {
+    "en": "Cholkettu, Jatiswaram, Varnam, Padam, Tillana, and Saptam compose the Mohiniyattam concert order.",
+    "te": "చొల్కెట్టు, జతిస్వరం, వర్ణం, పదం, తిల్లానా, సప్తం మోహినియాట్టం ప్రదర్శన అంశాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 59–66"
+    }
+  ],
+  "status": "draft"
+}

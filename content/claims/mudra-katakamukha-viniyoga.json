@@ -1,0 +1,15 @@
+{
+  "id": "mudra-katakamukha-viniyoga",
+  "text": {
+    "en": "Katakamukha joins index, middle, and thumb to represent plucking flowers, stringing garlands, or drawing a bowstring.",
+    "te": "చూపుడు, మధ్య, బొటనవేళ్ళను కలిపే కటకాముఖ పుష్పాలను కోయడం, మాల కట్టడం సూచిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 126–128"
+    }
+  ],
+  "status": "draft"
+}

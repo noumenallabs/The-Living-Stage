@@ -1,0 +1,4 @@
+{
+  "dependencies": ["next", "react", "react-dom", "zod", "lucide-react", "hls.js"],
+  "devDependencies": ["typescript", "@types/node", "@types/react", "@types/react-dom", "tailwindcss", "@tailwindcss/postcss", "eslint", "eslint-config-next", "stylelint", "stylelint-config-standard", "@playwright/test", "@axe-core/playwright", "axe-core", "@lhci/cli", "tsx", "serve"]
+}

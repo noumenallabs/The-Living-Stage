@@ -1,0 +1,15 @@
+{
+  "id": "manipuri-instruments",
+  "text": {
+    "en": "Pung barrel drum, kartal cymbals, pena fiddle, bansuri, and sankirtana chorus drive the music.",
+    "te": "పుంగ్ మద్దెల, కర్తాళ్ తాళాలు, పెనా వాయిద్యం, వేణువు, సంకీర్తన బృందం దీని సంగీతం."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 4, pp. 67–77"
+    }
+  ],
+  "status": "draft"
+}

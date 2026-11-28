@@ -1,0 +1,15 @@
+{
+  "id": "odissi-lineage",
+  "text": {
+    "en": "Kelucharan Mohapatra, Pankaj Charan Das, and Deba Prasad Das reconstructed Odissi from mahari and gotipua lineages.",
+    "te": "కేలుచరణ్ మహాపాత్ర, పంకజ్ చరణ్ దాస్, దేబ ప్రసాద్ దాస్ మహారీ, గోటిపువా సంప్రదాయాల నుండి ఒడిస్సీని పునర్నిర్మించారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 6, pp. 96–112"
+    }
+  ],
+  "status": "draft"
+}

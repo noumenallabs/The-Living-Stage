@@ -1,0 +1,15 @@
+{
+  "id": "kathak-texts",
+  "text": {
+    "en": "Natya Shastra, Abhinaya Darpana, and Sangita Ratnakara inform Kathak rhythmic cycles and abhinaya.",
+    "te": "నాట్యశాస్త్రం, అభినయ దర్పణం, సంగీత రత్నాకరం కథక్ తాళ, అభినయ సూత్రాలకు ఆధారం."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 5, pp. 78–95"
+    }
+  ],
+  "status": "draft"
+}

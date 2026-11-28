@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-repertoire",
+  "text": {
+    "en": "Attakatha plays drawn from Mahabharata and Ramayana unfold through todayam, purappadu, and padam scenes.",
+    "te": "మహాభారత, రామాయణ ఆట్టకథలు తోడయం, పురప్పాడు, పదం ఘట్టాలుగా ప్రదర్శింపబడతాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 37–58"
+    }
+  ],
+  "status": "draft"
+}

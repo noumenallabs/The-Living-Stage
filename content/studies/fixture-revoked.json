@@ -1,0 +1,107 @@
+{
+  "id": "fixture-revoked",
+  "tradition": "kuchipudi",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Revoked Rights Archival Study",
+      "te": "హక్కులు ఉపసంహరించబడిన అధ్యయనం"
+    },
+    "composer": "Narayana Tirtha",
+    "raga": "Mohanam",
+    "talaId": "adi"
+  },
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "బాల గోపాల కృష్ణ పాహి పాహి",
+      "te": "బాల గోపాల కృష్ణ పాహి పాహి",
+      "iast": "Bāla Gopāla Kṛṣṇa pāhi pāhi",
+      "en": "O young cowherd Krishna, protect and shelter us.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "నీలమేఘశ్యామ శరణం మమ",
+      "te": "నీలమేఘశ్యామ శరణం మమ",
+      "iast": "Nīlameghaśyāma śaraṇaṁ mama",
+      "en": "Dark as a monsoon cloud, you are my refuge.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "pataka",
+      "hand": "right",
+      "meaningClaimId": "pataka-flag"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "alapadma",
+      "hand": "left",
+      "meaningClaimId": "mudra-alapadma-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "shringara",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "adi",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "study-tarangam-context"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "study-tarangam-plate"
+      ]
+    }
+  ],
+  "status": "draft"
+}

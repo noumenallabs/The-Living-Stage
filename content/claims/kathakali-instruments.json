@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-instruments",
+  "text": {
+    "en": "Sopana vocalists sing with chenda, maddalam, chengila gong, and ilathalam cymbals.",
+    "te": "సోపాన గాయకులతో చెండ, మద్దళం, చెంగిల, ఇలతాళం వాద్యాలు తోడుగా నిలుస్తాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 37–58"
+    }
+  ],
+  "status": "draft"
+}

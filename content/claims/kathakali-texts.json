@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-texts",
+  "text": {
+    "en": "Hastalakshana Deepika and Natya Shastra govern Kathakali mudra vocabulary and eye-movement grammar.",
+    "te": "హస్తలక్షణ దీపిక, నాట్యశాస్త్రం కథాకళి ముద్రా వ్యాకరణాన్ని, నేత్ర చలనాలను నిర్దేశిస్తాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 37–58"
+    }
+  ],
+  "status": "draft"
+}

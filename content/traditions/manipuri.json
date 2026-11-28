@@ -1,0 +1,27 @@
+{
+  "id": "manipuri",
+  "name": {
+    "en": "Manipuri",
+    "te": "మణిపురి"
+  },
+  "region": {
+    "en": "Manipur",
+    "te": "మణిపూర్"
+  },
+  "overview": [
+    "manipuri-overview"
+  ],
+  "texts": [
+    "manipuri-texts"
+  ],
+  "instruments": [
+    "manipuri-instruments"
+  ],
+  "repertoire": [
+    "manipuri-repertoire"
+  ],
+  "lineage": [
+    "manipuri-lineage"
+  ],
+  "status": "draft"
+}

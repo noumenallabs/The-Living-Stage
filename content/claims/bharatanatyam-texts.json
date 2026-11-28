@@ -1,0 +1,15 @@
+{
+  "id": "bharatanatyam-texts",
+  "text": {
+    "en": "Bharata Natya Shastra and Nandikeshvara Abhinaya Darpana codify its adavus, hastas, and rasa grammar.",
+    "te": "భరతుని నాట్యశాస్త్రం, నందికేశ్వరుని అభినయ దర్పణం దీని అడవులు, హస్తాలు, రస వ్యాకరణాన్ని నిర్దేశిస్తాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 2, pp. 18–36"
+    }
+  ],
+  "status": "draft"
+}

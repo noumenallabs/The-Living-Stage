@@ -1,0 +1,15 @@
+{
+  "id": "odissi-instruments",
+  "text": {
+    "en": "Odissi music combines mardala percussion, gini cymbals, bansuri flute, sitar, and violin.",
+    "te": "ఒడిస్సీ సంగీతంలో మర్దళం, గిని తాళాలు, వేణువు, సితార్, వయొలిన్ ప్రధాన వాద్యాలు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 6, pp. 96–112"
+    }
+  ],
+  "status": "draft"
+}

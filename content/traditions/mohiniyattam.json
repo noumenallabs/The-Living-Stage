@@ -1,0 +1,27 @@
+{
+  "id": "mohiniyattam",
+  "name": {
+    "en": "Mohiniyattam",
+    "te": "మోహినియాట్టం"
+  },
+  "region": {
+    "en": "Kerala",
+    "te": "కేరళ"
+  },
+  "overview": [
+    "mohiniyattam-overview"
+  ],
+  "texts": [
+    "mohiniyattam-texts"
+  ],
+  "instruments": [
+    "mohiniyattam-instruments"
+  ],
+  "repertoire": [
+    "mohiniyattam-repertoire"
+  ],
+  "lineage": [
+    "mohiniyattam-lineage"
+  ],
+  "status": "draft"
+}

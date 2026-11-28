@@ -1,0 +1,27 @@
+{
+  "id": "kathak",
+  "name": {
+    "en": "Kathak",
+    "te": "కథక్"
+  },
+  "region": {
+    "en": "Uttar Pradesh & Rajasthan",
+    "te": "ఉత్తర ప్రదేశ్ & రాజస్థాన్"
+  },
+  "overview": [
+    "kathak-overview"
+  ],
+  "texts": [
+    "kathak-texts"
+  ],
+  "instruments": [
+    "kathak-instruments"
+  ],
+  "repertoire": [
+    "kathak-repertoire"
+  ],
+  "lineage": [
+    "kathak-lineage"
+  ],
+  "status": "draft"
+}

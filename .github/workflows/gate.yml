@@ -1,0 +1,80 @@
+# Spec v9 §8 — the only road to main. Every job is a required status check.
+name: gate
+on:
+  pull_request:
+  push: { branches: [main] }
+  schedule: [{ cron: "17 21 * * *" }] # nightly link rot check (G8)
+
+permissions: { contents: read }
+concurrency: { group: gate-${{ github.ref }}, cancel-in-progress: true }
+
+jobs:
+  content:
+    name: G1-G5 content
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run gate:content
+      - name: G3 publish-guard (signed publisher commits only)
+        if: github.event_name == 'pull_request'
+        env: { GATE_BASE_REF: "origin/${{ github.base_ref }}" }
+        run: |
+          echo "$PUBLISHER_KEYS" | gpg --import 2>/dev/null || true
+          npm run gate:publish
+        # Store publisher public keys as the repo secret PUBLISHER_PUBKEYS.
+        shell: bash
+    env: { PUBLISHER_KEYS: "${{ secrets.PUBLISHER_PUBKEYS }}" }
+
+  code:
+    name: G6 code policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint . --max-warnings 0
+      - run: npx stylelint "src/**/*.css" --max-warnings 0
+      - run: npm run gate:policy
+        env: { GATE_BASE_REF: "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}" }
+
+  build:
+    name: G7-G10 build + browser
+    needs: [content, code]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build          # next build with output: "export" → out/
+      - run: npm run gate:budget    # G7
+      - run: npm run gate:links     # G8
+      - run: npx playwright install --with-deps chromium
+      - run: npm run gate:browser   # G9
+      - run: npx lhci autorun       # G10
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: playwright-report }
+
+  linkrot:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { issues: write, contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: links
+        run: npm run gate:links 2>&1 | tee links.log
+        continue-on-error: true
+      - if: steps.links.outcome == 'failure'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh issue create --title "Link rot $(date +%F)" --label content --body-file links.log

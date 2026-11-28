@@ -1,0 +1,15 @@
+{
+  "id": "mohiniyattam-lineage",
+  "text": {
+    "en": "Maharaja Swathi Thirunal and Kalamandalam Kalyanikutty Amma codified the modern Mohiniyattam repertoire.",
+    "te": "మహారాజా స్వాతి తిరునాళ్, కళామండలం కళ్యాణికుట్టి అమ్మ ఆధునిక మోహినియాట్టం రూపాన్ని తీర్చిదిద్దారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 59–66"
+    }
+  ],
+  "status": "draft"
+}

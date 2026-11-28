@@ -1,0 +1,15 @@
+{
+  "id": "mohiniyattam-instruments",
+  "text": {
+    "en": "Sopana-inflected Carnatic vocal is paired with edakka hourglass drum, maddalam, veena, flute, and kuzhitalam.",
+    "te": "సోపాన కర్ణాటక గాత్రంతో ఎడక్క, మద్దళం, వీణ, వేణువు, కుళితాళం వాద్యాలు ఉపయోగిస్తారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "vatsyayan-1974",
+      "locator": "Ch. 3, pp. 59–66"
+    }
+  ],
+  "status": "draft"
+}

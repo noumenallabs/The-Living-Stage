@@ -1,0 +1,15 @@
+{
+  "id": "mudra-shikhara-viniyoga",
+  "text": {
+    "en": "Shikhara raises the thumb from a closed fist to show a bow, pillar, temple spire, or heroic resolve.",
+    "te": "ముష్టి నుండి బొటనవేలును పైకెత్తే శిఖర ధనస్సు, స్తంభం, గోపురం, వీరభావాన్ని తెలుపుతుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 120–122"
+    }
+  ],
+  "status": "draft"
+}

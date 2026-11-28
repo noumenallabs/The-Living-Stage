@@ -1,0 +1,27 @@
+{
+  "id": "kathakali",
+  "name": {
+    "en": "Kathakali",
+    "te": "కథాకళి"
+  },
+  "region": {
+    "en": "Kerala",
+    "te": "కేరళ"
+  },
+  "overview": [
+    "kathakali-overview"
+  ],
+  "texts": [
+    "kathakali-texts"
+  ],
+  "instruments": [
+    "kathakali-instruments"
+  ],
+  "repertoire": [
+    "kathakali-repertoire"
+  ],
+  "lineage": [
+    "kathakali-lineage"
+  ],
+  "status": "draft"
+}

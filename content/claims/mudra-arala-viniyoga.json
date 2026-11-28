@@ -1,0 +1,15 @@
+{
+  "id": "mudra-arala-viniyoga",
+  "text": {
+    "en": "Arala curves the index finger to denote drinking nectar or poison and the force of a strong wind.",
+    "te": "చూపుడు వేలును వంచే అరాళ అమృతం లేదా విషం త్రాగడం, ప్రచండ గాలిని సూచిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "AD vv. 111–113"
+    }
+  ],
+  "status": "draft"
+}
