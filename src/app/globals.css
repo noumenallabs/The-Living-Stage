@@ -691,3 +691,55 @@ h1.hero-title:lang(te),
 h1:lang(te).hero-title {
   line-height: 1.38;
 }
+
+/* E1 WP-C dossier */
+:root {
+  /* Height of the fixed top bar, used to clear it for sticky asides and anchor jumps. */
+  --top-h: 4.5rem;
+}
+
+@media (min-width: 960px) {
+  .dossier-aside {
+    position: sticky;
+    top: calc(var(--top-h) + 24px);
+    align-self: start;
+  }
+}
+
+.dossier-chapter,
+[id^="src-"] {
+  scroll-margin-top: calc(var(--top-h) + 1.5rem);
+}
+
+/* Citation mark: 44 x 44 px hit box, negative margins keep the visual glyph tight to the text. */
+.cite-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-indigo);
+  text-decoration: none;
+  transition: color var(--dur-2) var(--ease-abhinaya);
+}
+
+.cite-mark > span {
+  transform: translateY(-0.45em);
+}
+
+.cite-mark:hover {
+  color: var(--color-vermilion);
+}
+
+/* Origin map pins on paper (tone="paper"). Same roles as the stage pins, tuned for a light surface. */
+.pin-paper-active {
+  fill: var(--color-vermilion);
+}
+
+.pin-paper-idle {
+  fill: var(--color-indigo);
+  opacity: 0.5;
+}

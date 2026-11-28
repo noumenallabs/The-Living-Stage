@@ -6,9 +6,10 @@ interface IndiaOriginMapProps {
   locale: Locale;
   activeTraditionId?: string;
   compact?: boolean;
+  tone?: "stage" | "paper";
 }
 
-export function IndiaOriginMap({ locale, activeTraditionId, compact }: IndiaOriginMapProps) {
+export function IndiaOriginMap({ locale, activeTraditionId, compact, tone = "stage" }: IndiaOriginMapProps) {
   const strings = getStrings(locale);
   const geo = getIndiaMapGeometry();
   const pins = getTraditionPins();
@@ -48,6 +49,8 @@ export function IndiaOriginMap({ locale, activeTraditionId, compact }: IndiaOrig
         ))}
         {pins.map((pin) => {
           const isActive = pin.id === activeTraditionId;
+          const activeClass = tone === "paper" ? "pin-paper-active" : "pin-active";
+          const idleClass = tone === "paper" ? "pin-paper-idle" : "pin-idle";
           return (
             <g key={pin.id}>
               <circle
@@ -55,7 +58,7 @@ export function IndiaOriginMap({ locale, activeTraditionId, compact }: IndiaOrig
                 cx={pin.x}
                 cy={pin.y}
                 r={isActive ? 7 : 4.5}
-                className={isActive ? "pin-active" : "pin-idle"}
+                className={isActive ? activeClass : idleClass}
               />
               <circle
                 cx={pin.x}
