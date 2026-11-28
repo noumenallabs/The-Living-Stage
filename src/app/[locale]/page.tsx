@@ -143,7 +143,8 @@ export default async function HomePage({
               data-origin={theatrePlate.origin}
               width={theatrePlate.width ?? 1400}
               height={theatrePlate.height ?? 900}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               className="h-full w-full object-cover object-top"
             />
             <figcaption

@@ -123,7 +123,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
           <button
             type="button"
             onClick={handleSkipCurtain}
-            className="hairline-btn px-5 text-sm"
+            className="hairline-btn touch-target px-5 text-sm"
             lang={locale}
           >
             {strings.curtainSkip}

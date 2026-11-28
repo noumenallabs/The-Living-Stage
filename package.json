@@ -18,7 +18,7 @@
     "gate:links": "node scripts/link-check.ts",
     "gate:browser": "playwright test tests/gates.spec.ts",
     "gate:motion": "playwright test tests/motion.spec.ts",
-    "gate": "npm run gate:content && npm run gate:policy && npm run test:unit && npm run typecheck && npm run build && npm run gate:budget && npm run gate:browser"
+    "gate": "npm run gate:content && npm run gate:policy && npm run typecheck && npm run build && npm run test:unit && npm run gate:budget && npm run gate:browser"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

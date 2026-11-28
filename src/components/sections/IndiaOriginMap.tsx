@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Locale } from "@/lib/i18n/strings";
 import { getIndiaMapGeometry, getTraditionPins } from "@/lib/geo/indiaProjection";
+import { getStrings } from "@/lib/i18n/strings";
 
 interface IndiaOriginMapProps {
   locale: Locale;
@@ -9,17 +9,22 @@ interface IndiaOriginMapProps {
 }
 
 export function IndiaOriginMap({ locale, activeTraditionId, compact }: IndiaOriginMapProps) {
+  const strings = getStrings(locale);
   const geo = getIndiaMapGeometry();
   const pins = getTraditionPins();
+  // Pins are a picture, not navigation: at this map scale, 44 px touch targets for
+  // pins 24 viewBox units apart would overlap and send taps to the wrong tradition.
+  // Each page that shows the map provides a list of tradition links beside it instead.
 
   return (
     <div className="flex flex-col items-center">
       <svg
         viewBox={geo.viewBox}
         role="img"
-        aria-label={locale === "te" ? "భారత నాట్య క్షేత్రాల పటం" : "Survey-of-India Classical Dance Origins Map"}
+        aria-label={strings.indiaMapLabel}
         className={compact ? "h-44 w-auto" : "max-h-[460px] w-full max-w-[360px]"}
       >
+        <title>{strings.indiaMapLabel}</title>
         <path
           d={geo.mainlandPath}
           fill="currentColor"
@@ -45,24 +50,22 @@ export function IndiaOriginMap({ locale, activeTraditionId, compact }: IndiaOrig
           const isActive = pin.id === activeTraditionId;
           return (
             <g key={pin.id}>
-              <Link href={`/${locale}/traditions/${pin.id}/`} aria-label={`${pin.city}, ${pin.state}`}>
-                <circle
-                  data-map-pin={pin.id}
-                  cx={pin.x}
-                  cy={pin.y}
-                  r={isActive ? 7 : 4.5}
-                  className={isActive ? "pin-active" : "pin-idle"}
-                />
-                <circle
-                  cx={pin.x}
-                  cy={pin.y}
-                  r={isActive ? 13 : 8}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeOpacity={isActive ? "0.7" : "0.24"}
-                  strokeWidth="1"
-                />
-              </Link>
+              <circle
+                data-map-pin={pin.id}
+                cx={pin.x}
+                cy={pin.y}
+                r={isActive ? 7 : 4.5}
+                className={isActive ? "pin-active" : "pin-idle"}
+              />
+              <circle
+                cx={pin.x}
+                cy={pin.y}
+                r={isActive ? 13 : 8}
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity={isActive ? "0.7" : "0.24"}
+                strokeWidth="1"
+              />
             </g>
           );
         })}

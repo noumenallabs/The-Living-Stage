@@ -114,6 +114,8 @@ export function StudyPlayer({
               alt={media.alt[locale]}
               width={media.width ?? 1200}
               height={media.height ?? 800}
+              loading="eager"
+              decoding="async"
               className="aspect-[16/10] w-full object-cover"
             />
           </div>

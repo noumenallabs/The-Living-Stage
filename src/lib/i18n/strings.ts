@@ -18,6 +18,7 @@ export interface UiStrings {
   motionActive: string;
   curtainSkip: string;
   curtainTitle: string;
+  indiaMapLabel: string;
   heroEyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
@@ -93,6 +94,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     motionActive: "Motion: Full",
     curtainSkip: "Enter Stage",
     curtainTitle: "Yavanika",
+    indiaMapLabel: "Survey-of-India Classical Dance Origins Map",
     heroEyebrow: "ACT I · PROSCENIUM",
     heroTitle: "Eight Living Classical Traditions",
     heroSubtitle: "A bilingual digital museum of gesture, rhythm, emotion, and verified lineage.",
@@ -166,6 +168,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     motionActive: "చలనం: పూర్తి",
     curtainSkip: "వేదికపైకి రండి",
     curtainTitle: "యవనిక",
+    indiaMapLabel: "భారత నాట్య క్షేత్రాల పటం",
     heroEyebrow: "అంకం I · రంగస్థలం",
     heroTitle: "ఎనిమిది శాస్త్రీయ నృత్య సంప్రదాయాలు",
     heroSubtitle: "ముద్రలు, తాళం, రసం, ప్రామాణిక పరంపరల ద్విభాషా ప్రదర్శనశాల.",

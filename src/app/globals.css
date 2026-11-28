@@ -117,8 +117,10 @@
   text-transform: uppercase;
 }
 
-/* Telugu Unicode ottulu conjunct protection — Spec v9 */
-[lang="te"],
+/* Telugu Unicode ottulu conjunct protection — Spec v9.
+   :lang(te) matches by inherited language, so every descendant of a
+   Telugu locale element is covered, not only the element with the attribute. */
+:lang(te),
 .te {
   font-family: var(--font-telugu);
   line-height: 1.85;
@@ -127,9 +129,9 @@
   padding-block: 0.08em;
 }
 
-h1[lang="te"],
+h1:lang(te),
 h1.te,
-.hero-title[lang="te"],
+.hero-title:lang(te),
 .hero-title.te {
   line-height: 1.38;
   letter-spacing: 0;
@@ -661,4 +663,30 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 html[data-reduced-motion="true"] .jati-marquee-track,
 html[data-reduced-motion="true"] .constellation-dot {
   animation: none;
+}
+
+/* Telugu overrides for Latin typographic classes (E1 WP-A, F5/F6).
+   These sit at the end of the file so they win over the component classes above. */
+:lang(te) * {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mono-label:lang(te),
+.display-serif:lang(te),
+.hero-monumental:lang(te),
+.ew-name:lang(te),
+.stage-trigger:lang(te),
+.constellation-node:lang(te),
+.concept-badge:lang(te),
+figcaption:lang(te),
+nav a:lang(te) {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.85;
+}
+
+h1.hero-title:lang(te),
+h1:lang(te).hero-title {
+  line-height: 1.38;
 }
