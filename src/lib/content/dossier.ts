@@ -54,13 +54,27 @@ export function buildDossier(tradition: TTradition): DossierModel {
   }
 
   const allClaims = chapters.flatMap((c) => c.claims);
-  const sources = collectSourcesForClaimIds(allClaims.map((c) => c.id)).map(
+  return { chapters, ...buildSourceIndex(allClaims.map((c) => c.id)) };
+}
+
+export interface SourceIndex {
+  sources: readonly DossierSourceEntry[];
+  index: ReadonlyMap<string, DossierSourceEntry>;
+}
+
+// Numbered sources for an arbitrary list of claim ids (E1 WP-D reuses this for the mudra studio).
+// Numbering follows first appearance; locators are the distinct locators cited by the given claims.
+export function buildSourceIndex(claimIds: readonly string[]): SourceIndex {
+  const claims = claimIds
+    .map((id) => resolveClaim(id))
+    .filter((c): c is TClaim => c !== undefined);
+  const sources = collectSourcesForClaimIds(claims.map((c) => c.id)).map(
     (source, i): DossierSourceEntry => ({
       number: i + 1,
       source,
       locators: [
         ...new Set(
-          allClaims.flatMap((claim) =>
+          claims.flatMap((claim) =>
             claim.citations.filter((c) => c.sourceId === source.id).map((c) => c.locator)
           )
         ),
@@ -69,7 +83,6 @@ export function buildDossier(tradition: TTradition): DossierModel {
   );
 
   return {
-    chapters,
     sources,
     index: new Map(sources.map((e) => [e.source.id, e])),
   };
