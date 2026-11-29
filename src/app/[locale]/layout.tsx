@@ -15,7 +15,7 @@ import { SiteFooter } from "@/components/shell/SiteFooter";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-cormorant",
@@ -31,6 +31,7 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
   variable: "--font-jetbrains",
 });
 
@@ -38,6 +39,7 @@ const notoTelugu = Noto_Serif_Telugu({
   subsets: ["telugu"],
   weight: ["400", "500", "600"],
   display: "swap",
+  preload: false,
   variable: "--font-noto-telugu",
 });
 

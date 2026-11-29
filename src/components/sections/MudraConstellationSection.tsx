@@ -37,6 +37,7 @@ export function MudraConstellationSection({
                 height={plate.height ?? 800}
                 loading="eager"
                 decoding="async"
+                fetchPriority="low"
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="absolute inset-0 hidden sm:block">

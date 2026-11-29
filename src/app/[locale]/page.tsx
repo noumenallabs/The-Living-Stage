@@ -145,6 +145,7 @@ export default async function HomePage({
               height={theatrePlate.height ?? 900}
               loading="eager"
               decoding="async"
+              fetchPriority="low"
               className="h-full w-full object-cover object-top"
             />
             <figcaption
