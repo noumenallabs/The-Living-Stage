@@ -17,10 +17,12 @@
   --color-line-stage: rgb(243 239 231 / 0.14);
   --color-line-stage-strong: rgb(196 155 99 / 0.42);
   --color-line-paper: rgb(37 34 29 / 0.16);
-  --font-serif: "Cormorant Garamond", "Iowan Old Style", georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-telugu: "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
+
+  /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
+  --font-sans: var(--font-inter), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", var(--font-noto-telugu), ui-monospace, monospace;
+  --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
 
 @layer base {
@@ -117,8 +119,10 @@
   text-transform: uppercase;
 }
 
-/* Telugu Unicode ottulu conjunct protection — Spec v9 */
-[lang="te"],
+/* Telugu Unicode ottulu conjunct protection — Spec v9.
+   :lang(te) matches by inherited language, so every descendant of a
+   Telugu locale element is covered, not only the element with the attribute. */
+:lang(te),
 .te {
   font-family: var(--font-telugu);
   line-height: 1.85;
@@ -127,9 +131,9 @@
   padding-block: 0.08em;
 }
 
-h1[lang="te"],
+h1:lang(te),
 h1.te,
-.hero-title[lang="te"],
+.hero-title:lang(te),
 .hero-title.te {
   line-height: 1.38;
   letter-spacing: 0;
@@ -661,4 +665,257 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 html[data-reduced-motion="true"] .jati-marquee-track,
 html[data-reduced-motion="true"] .constellation-dot {
   animation: none;
+}
+
+/* Telugu overrides for Latin typographic classes (E1 WP-A, F5/F6).
+   These sit at the end of the file so they win over the component classes above. */
+:lang(te) * {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mono-label:lang(te),
+.display-serif:lang(te),
+.hero-monumental:lang(te),
+.ew-name:lang(te),
+.stage-trigger:lang(te),
+.constellation-node:lang(te),
+.concept-badge:lang(te),
+figcaption:lang(te),
+nav a:lang(te) {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.85;
+}
+
+h1.hero-title:lang(te),
+h1:lang(te).hero-title {
+  line-height: 1.38;
+}
+
+/* E1 WP-C dossier */
+:root {
+  /* Height of the fixed top bar, used to clear it for sticky asides and anchor jumps. */
+  --top-h: 4.5rem;
+}
+
+@media (min-width: 960px) {
+  .dossier-aside {
+    position: sticky;
+    top: calc(var(--top-h) + 24px);
+    align-self: start;
+  }
+}
+
+.dossier-chapter,
+[id^="src-"] {
+  scroll-margin-top: calc(var(--top-h) + 1.5rem);
+}
+
+/* Citation mark: 44 x 44 px hit box, negative margins keep the visual glyph tight to the text. */
+.cite-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-indigo);
+  text-decoration: none;
+  transition: color var(--dur-2) var(--ease-abhinaya);
+}
+
+.cite-mark > span {
+  transform: translateY(-0.45em);
+}
+
+.cite-mark:hover {
+  color: var(--color-vermilion);
+}
+
+/* Origin map pins on paper (tone="paper"). Same roles as the stage pins, tuned for a light surface. */
+.pin-paper-active {
+  fill: var(--color-vermilion);
+}
+
+.pin-paper-idle {
+  fill: var(--color-indigo);
+  opacity: 0.5;
+}
+
+/* E1 WP-D mudra studio */
+
+/* No-JS class filter. Without :has() support every group simply shows. Filter changes never animate. */
+.mudra-studio:has(#mf-samyuta:checked) [data-mudra-group="asamyuta"],
+.mudra-studio:has(#mf-asamyuta:checked) [data-mudra-group="samyuta"] {
+  display: none;
+}
+
+.mudra-filter {
+  min-width: 0;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.mudra-filter-legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  color: var(--color-indigo);
+}
+
+.mudra-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-line-paper);
+  border-bottom: 1px solid var(--color-line-paper);
+}
+
+/* The label is the touch target (44 px minimum). The radio fills the label, stays focusable and is invisible. */
+.mudra-filter-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  color: var(--color-indigo);
+  cursor: pointer;
+}
+
+.mudra-filter-option + .mudra-filter-option {
+  border-left: 1px solid var(--color-line-paper);
+}
+
+.mudra-filter-option:has(.mudra-filter-input:checked) {
+  color: var(--color-ink);
+  box-shadow: inset 0 -3px 0 var(--color-vermilion);
+}
+
+.mudra-filter-option:has(.mudra-filter-input:focus-visible) {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: -2px;
+}
+
+.mudra-filter-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mudra-group {
+  margin-top: 3.5rem;
+}
+
+.mudra-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.mudra-group-count {
+  color: var(--color-vermilion);
+}
+
+/* Catalogue grid: hairlines on the paper, no filled cards. */
+.mudra-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line-paper);
+  border-left: 1px solid var(--color-line-paper);
+}
+
+@media (min-width: 40rem) {
+  .mudra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .mudra-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.mudra-cell {
+  display: flex;
+  min-width: 0;
+  padding: 1.5rem 1.25rem 1.75rem;
+  border-right: 1px solid var(--color-line-paper);
+  border-bottom: 1px solid var(--color-line-paper);
+}
+
+.mudra-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.mudra-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.66rem;
+}
+
+.mudra-card-ref {
+  color: var(--color-vermilion);
+}
+
+.mudra-glyph {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0.5rem 0 0.25rem;
+  color: var(--color-ink);
+}
+
+.mudra-name {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.mudra-iast {
+  font-size: 0.72rem;
+  color: var(--color-indigo);
+}
+
+.mudra-claim {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-line-paper);
+}
+
+.mudra-claim p {
+  max-width: 40ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+/* Telugu needs the taller leading floor (E1 WP-A, F6). */
+.mudra-claim p:lang(te) {
+  line-height: 1.85;
 }

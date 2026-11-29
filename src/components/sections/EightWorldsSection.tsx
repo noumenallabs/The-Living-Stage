@@ -52,7 +52,7 @@ export function EightWorldsSection({
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="touch-target grid w-full grid-cols-[2.2rem_1fr_auto] items-baseline gap-3 py-4"
                   >
-                    <span className="mono-label text-xs text-[var(--color-paper)]/45">
+                    <span className="mono-label text-xs text-[var(--color-paper)]/70">
                       0{idx + 1}
                     </span>
                     <span className="ew-name text-[var(--color-paper)]" lang={locale}>
@@ -86,7 +86,9 @@ export function EightWorldsSection({
                   data-origin={plate.origin}
                   width={plate.width ?? 900}
                   height={plate.height ?? 1200}
-                  loading={isDefault ? "eager" : "lazy"}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority={isDefault ? "auto" : "low"}
                   className="ew-layer-img"
                 />
                 <div className="ew-stage-scrim" />

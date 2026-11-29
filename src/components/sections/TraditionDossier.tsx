@@ -1,11 +1,13 @@
-import Link from "next/link";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import {
-  collectSourcesForClaimIds,
-  resolveClaim,
-  type TTradition,
-} from "@/lib/content/loader";
+import { loadAllTraditions, type TTradition } from "@/lib/content/loader";
+import { buildDossier, type ChapterKey } from "@/lib/content/dossier";
+import { SourceList } from "@/components/ui/SourceList";
+import { DossierHeader } from "./DossierHeader";
+import { DossierSection } from "./DossierSection";
+import { DossierNav } from "./DossierNav";
+import { DossierPager } from "./DossierPager";
 import { IndiaOriginMap } from "./IndiaOriginMap";
+import { OriginList } from "./OriginList";
 
 interface TraditionDossierProps {
   locale: Locale;
@@ -13,107 +15,77 @@ interface TraditionDossierProps {
   tradition: TTradition;
 }
 
-export function TraditionDossier({ locale, strings, tradition }: TraditionDossierProps) {
-  const sections = [
-    { key: "overview", title: strings.dossierOverview, ids: tradition.overview },
-    { key: "texts", title: strings.dossierTexts, ids: tradition.texts },
-    { key: "instruments", title: strings.dossierInstruments, ids: tradition.instruments },
-    { key: "repertoire", title: strings.dossierRepertoire, ids: tradition.repertoire },
-    { key: "lineage", title: strings.dossierLineage, ids: tradition.lineage },
-  ];
+const NUMERALS = ["I", "II", "III", "IV", "V"] as const;
 
-  const allClaimIds = sections.flatMap((s) => s.ids);
-  const sources = collectSourcesForClaimIds(allClaimIds);
+const CHAPTER_TITLE: Record<ChapterKey, (s: UiStrings) => string> = {
+  overview: (s) => s.dossierOverview,
+  texts: (s) => s.dossierTexts,
+  instruments: (s) => s.dossierInstruments,
+  repertoire: (s) => s.dossierRepertoire,
+  lineage: (s) => s.dossierLineage,
+};
+
+export function TraditionDossier({ locale, strings, tradition }: TraditionDossierProps) {
+  const otherLocale: Locale = locale === "en" ? "te" : "en";
+  const dossier = buildDossier(tradition);
+
+  // Alphabetical by id, wrapping around, for the origin list and the previous/next pager.
+  const traditions = loadAllTraditions().sort((a, b) => a.id.localeCompare(b.id));
+  const position = traditions.findIndex((t) => t.id === tradition.id);
+  const previous = traditions[(position - 1 + traditions.length) % traditions.length] ?? tradition;
+  const next = traditions[(position + 1) % traditions.length] ?? tradition;
+
+  const chapters = dossier.chapters.map((chapter, i) => ({
+    ...chapter,
+    numeral: NUMERALS[i] ?? "",
+    title: CHAPTER_TITLE[chapter.key](strings),
+  }));
 
   return (
     <article className="surface-paper px-4 pb-16 pt-24 sm:px-6 lg:pb-20 lg:pt-28">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-10 border-b border-[var(--color-line-paper)] pb-8">
-          <p className="mono-label text-[var(--color-vermilion)]" lang={locale}>
-            {tradition.region[locale]} ·{" "}
-            {tradition.status === "published" ? strings.statusPublished : strings.statusDraft}
-          </p>
-          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-[var(--color-ink)]" lang={locale}>
-            {tradition.name[locale]}
-          </h1>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href={`/${locale}/study/fixture-active/`}
-              className="hairline-btn-paper text-sm font-medium"
-              lang={locale}
-            >
-              {strings.heroCtaSecondary}
-            </Link>
-            <Link
-              href={`/${locale}/mudras/`}
-              className="hairline-btn-paper text-sm"
-              lang={locale}
-            >
-              {strings.navMudras}
-            </Link>
-          </div>
-        </header>
+        <DossierHeader locale={locale} otherLocale={otherLocale} strings={strings} tradition={tradition} />
 
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-8 lg:col-span-8">
-            {sections.map((sec) => (
-              <section key={sec.key} className="flex flex-col gap-3">
-                <h2 className="mono-label text-[var(--color-indigo)]" lang={locale}>
-                  {sec.title}
-                </h2>
-                <ul className="flex flex-col gap-3">
-                  {sec.ids.map((cid) => {
-                    const claim = resolveClaim(cid);
-                    if (!claim) return null;
-                    return (
-                      <li
-                        key={cid}
-                        className="rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4"
-                      >
-                        <p className="text-base text-[var(--color-body)]" lang={locale}>
-                          {claim.text[locale]}
-                        </p>
-                        <p className="mono-label mt-2 text-xs text-[var(--color-indigo)]">
-                          {claim.confidence} · {claim.citations.map((c) => c.locator).join("; ")}
-                        </p>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
+        <div className="mt-10 grid gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">
+          <aside className="dossier-aside order-last flex flex-col gap-8 min-[960px]:order-none min-[960px]:col-span-4 min-[960px]:col-start-9 min-[960px]:row-start-1">
+            <div className="mx-auto w-full max-w-[240px] text-[var(--color-indigo)] min-[960px]:max-w-[280px]">
+              <IndiaOriginMap locale={locale} activeTraditionId={tradition.id} tone="paper" />
+            </div>
+            <OriginList
+              locale={locale}
+              label={strings.indiaMapLabel}
+              traditions={traditions}
+              activeId={tradition.id}
+            />
+          </aside>
+
+          <div className="flex min-w-0 flex-col gap-12 min-[960px]:col-span-8 min-[960px]:col-start-1 min-[960px]:row-start-1">
+            <DossierNav
+              items={chapters.map((c) => ({ id: c.id, numeral: c.numeral, title: c.title }))}
+              locale={locale}
+            />
+            {chapters.map((chapter) => (
+              <DossierSection
+                key={chapter.id}
+                id={chapter.id}
+                numeral={chapter.numeral}
+                title={chapter.title}
+                locale={locale}
+                claims={chapter.claims}
+                index={dossier.index}
+              />
             ))}
-
-            <section className="border-t border-[var(--color-line-paper)] pt-6">
-              <h2 className="mono-label mb-3 text-[var(--color-indigo)]" lang={locale}>
+            <section id="dossier-sources" className="dossier-chapter border-t border-[var(--color-line-paper)] pt-8">
+              <h2 lang={locale} className="mono-label mb-4 text-[var(--color-indigo)]">
                 {strings.dossierSources}
               </h2>
-              <ul className="flex flex-col gap-2 text-sm">
-                {sources.map((src) => (
-                  <li key={src.id}>
-                    {src.url ? (
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        data-source-link=""
-                        className="touch-target inline-flex items-center text-[var(--color-indigo)] underline"
-                      >
-                        {src.title} — {src.publisher} ({src.tier})
-                      </a>
-                    ) : (
-                      <span data-source-link="" className="text-[var(--color-body)]">
-                        {src.title} — {src.publisher} ({src.tier})
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <SourceList entries={dossier.sources} />
             </section>
           </div>
+        </div>
 
-          <aside className="rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 text-[var(--color-indigo)] lg:col-span-4">
-            <IndiaOriginMap locale={locale} activeTraditionId={tradition.id} />
-          </aside>
+        <div className="mt-16">
+          <DossierPager locale={locale} previous={previous} next={next} />
         </div>
       </div>
     </article>

@@ -1,12 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Volume2, VolumeX, Sparkles, PauseCircle } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { soundscape } from "@/lib/audio/soundscape";
 import { dur, prefersReducedMotion } from "@/styles/motion";
+
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCED_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const serverReducedMotion = () => false;
+const CURTAIN_KEY = "ls-curtain-seen";
+const subscribeNever = () => () => undefined;
 
 interface LocaleSwitchProps {
   locale: Locale;
@@ -16,36 +26,44 @@ interface LocaleSwitchProps {
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const pathname = usePathname() || `/${locale}/`;
   const [droneOn, setDroneOn] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [curtainOpen, setCurtainOpen] = useState(false);
+  const systemReduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, serverReducedMotion);
+  const [reducedOverride, setReducedOverride] = useState<boolean | null>(null);
+  const reduced = reducedOverride ?? systemReduced;
+  const [curtainDone, setCurtainDone] = useState(false);
   const [curtainExiting, setCurtainExiting] = useState(false);
 
   const otherLocale: Locale = locale === "en" ? "te" : "en";
   const targetPath = pathname.replace(/^\/(en|te)(?=\/|$)/, `/${otherLocale}`);
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 
-  useEffect(() => {
-    const isReduced = prefersReducedMotion();
-    setReduced(isReduced);
-    document.documentElement.dataset.motionFrozen = isReduced ? "true" : "false";
+  // Read on the client after hydration (server snapshot is false), exactly when the old mount effect ran.
+  const curtainWanted = useSyncExternalStore(
+    subscribeNever,
+    () => isHome && !prefersReducedMotion() && !sessionStorage.getItem(CURTAIN_KEY),
+    serverReducedMotion,
+  );
+  const curtainOpen = curtainWanted && !curtainDone;
 
-    if (isHome && !isReduced) {
-      const seen = sessionStorage.getItem("ls-curtain-seen");
-      if (!seen) {
-        setCurtainOpen(true);
-        const timer = window.setTimeout(() => {
-          setCurtainExiting(true);
-          window.setTimeout(() => {
-            setCurtainOpen(false);
-            sessionStorage.setItem("ls-curtain-seen", "1");
-            document.documentElement.dataset.momentDone = "opening-curtain";
-          }, dur.d6);
-        }, dur.d8);
-        return () => window.clearTimeout(timer);
-      }
-    }
-    return undefined;
-  }, [isHome]);
+  useEffect(() => {
+    document.documentElement.dataset.motionFrozen = prefersReducedMotion() ? "true" : "false";
+  }, []);
+
+  useEffect(() => {
+    if (!curtainWanted || curtainDone) return undefined;
+    let exitTimer = 0;
+    const timer = window.setTimeout(() => {
+      setCurtainExiting(true);
+      exitTimer = window.setTimeout(() => {
+        sessionStorage.setItem(CURTAIN_KEY, "1");
+        setCurtainDone(true);
+        document.documentElement.dataset.momentDone = "opening-curtain";
+      }, dur.d6);
+    }, dur.d8);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(exitTimer);
+    };
+  }, [curtainWanted, curtainDone]);
 
   const handleToggleDrone = () => {
     const next = soundscape.toggleTanpura();
@@ -54,18 +72,18 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
 
   const handleToggleMotion = () => {
     const next = !reduced;
-    setReduced(next);
+    setReducedOverride(next);
     document.documentElement.dataset.reducedMotion = next ? "true" : "false";
     document.documentElement.dataset.motionFrozen = next ? "true" : "false";
     if (next) {
-      setCurtainOpen(false);
+      setCurtainDone(true);
     }
   };
 
   const handleSkipCurtain = () => {
     setCurtainExiting(true);
-    sessionStorage.setItem("ls-curtain-seen", "1");
-    setCurtainOpen(false);
+    sessionStorage.setItem(CURTAIN_KEY, "1");
+    setCurtainDone(true);
     document.documentElement.dataset.momentDone = "opening-curtain";
   };
 
@@ -123,7 +141,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
           <button
             type="button"
             onClick={handleSkipCurtain}
-            className="hairline-btn px-5 text-sm"
+            className="hairline-btn touch-target px-5 text-sm"
             lang={locale}
           >
             {strings.curtainSkip}
