@@ -4,6 +4,10 @@ import { test, expect, type Page } from "@playwright/test";
 import moments from "../policy/moments.json" with { type: "json" };
 
 type M = { id: string; route: string; trigger: string; ms: number };
+type MomentWindow = Window & {
+  __m: { frames: number[]; long: number[]; cls: number };
+  __seekMoment?: (id: string, fraction: number) => void;
+};
 const locale = () => (test.info().project.metadata.locale as string) ?? "en";
 
 async function fire(page: Page, trigger: string) {
@@ -16,7 +20,7 @@ async function fire(page: Page, trigger: string) {
 
 async function arm(page: Page) {
   await page.addInitScript(() => {
-    const w = window as unknown as { __m: { frames: number[]; long: number[]; cls: number } };
+    const w = window as unknown as MomentWindow;
     w.__m = { frames: [], long: [], cls: 0 };
     new PerformanceObserver((l) => l.getEntries().forEach((e) => w.__m.long.push(e.duration))).observe({ type: "longtask", buffered: true });
     new PerformanceObserver((l) => l.getEntries().forEach((e) => { const s = e as PerformanceEntry & { value: number; hadRecentInput: boolean }; if (!s.hadRecentInput) w.__m.cls += s.value; })).observe({ type: "layout-shift", buffered: true });
@@ -32,16 +36,16 @@ for (const m of moments as M[]) {
       const cdp = await page.context().newCDPSession(page);
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
       await page.goto(`/${locale()}${m.route}`, { waitUntil: m.trigger === "load" ? "commit" : "networkidle" });
-      await page.evaluate(() => { const w = window as any; w.__m.long = []; w.__m.cls = 0; w.__m.frames = []; });
+      await page.evaluate(() => { const w = window as unknown as MomentWindow; w.__m.long = []; w.__m.cls = 0; w.__m.frames = []; });
       // record rAF timestamps for the moment's duration + 20% tail
       const sampler = page.evaluate((ms) => new Promise<void>((res) => {
-        const w = window as any, end = performance.now() + ms * 1.2;
-        const tick = (t: number) => { w.__m.frames.push(t); t < end ? requestAnimationFrame(tick) : res(); };
+        const w = window as unknown as MomentWindow, end = performance.now() + ms * 1.2;
+        const tick = (t: number) => { w.__m.frames.push(t); if (t < end) requestAnimationFrame(tick); else res(); };
         requestAnimationFrame(tick);
       }), m.ms);
       if (m.trigger !== "load") await fire(page, m.trigger);
       await sampler;
-      const r = await page.evaluate(() => (window as any).__m as { frames: number[]; long: number[]; cls: number });
+      const r = await page.evaluate(() => (window as unknown as MomentWindow).__m);
       const gaps = r.frames.slice(1).map((t, i) => t - r.frames.at(i)!);
       const vsync = gaps.slice().sort((a, b) => a - b).at(Math.floor(gaps.length * 0.1)) ?? 16.7; // fastest-decile frame ≈ refresh interval
       const expected = (r.frames.at(-1)! - r.frames.at(0)!) / vsync;
@@ -59,7 +63,7 @@ for (const m of moments as M[]) {
       for (const pct of [0, 50, 100]) {
         // freeze every CSS / WAAPI animation at the same fraction; canvas moments expose window.__seekMoment
         await page.evaluate(({ pct, id }) => {
-          const w = window as any;
+          const w = window as unknown as MomentWindow;
           if (typeof w.__seekMoment === "function") w.__seekMoment(id, pct / 100);
           for (const a of document.getAnimations()) {
             const t = a.effect?.getComputedTiming();

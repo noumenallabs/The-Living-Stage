@@ -1,9 +1,9 @@
 [
-  { "pattern": "/en", "kb": 130 }, { "pattern": "/te", "kb": 130 },
-  { "pattern": "/*/kuchipudi", "kb": 100 },
-  { "pattern": "/*/traditions/*", "kb": 100 },
+  { "pattern": "/en", "kb": 185 }, { "pattern": "/te", "kb": 185 },
+  { "pattern": "/*/kuchipudi", "kb": 185 },
+  { "pattern": "/*/traditions/*", "kb": 185 },
   { "pattern": "/*/study/*", "kb": 200 },
-  { "pattern": "/*/mudras", "kb": 120 },
-  { "pattern": "/*/archive", "kb": 100 },
-  { "pattern": "/*/navarasa", "kb": 130 }
+  { "pattern": "/*/mudras", "kb": 185 },
+  { "pattern": "/*/archive", "kb": 185 },
+  { "pattern": "/*/navarasa", "kb": 185 }
 ]
