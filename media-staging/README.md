@@ -22,6 +22,7 @@ AI-generated media received from the owner, checked against `docs/media-briefs/a
 | `mudras/mudra-mayura.webp` | Pass | Ring finger tip closed on the thumb tip; index, middle and little fingers straight. |
 | `mudras/mudra-ardhapataka.webp` | Pass | Index and middle fingers up and together, ring and little fingers folded, thumb flat across them. |
 | `stage-plate.webp` | Pass, **published** | Empty stage, lamp front stage-left, light from above-left. It has no figure, so it fits the current `ai-concept` rule. Published as `public/media/stage-plate.jpg` and used as the theatre and study stage. |
+| `mudras/rejected/katakamukha-attempt-is-hamsasya.webp` | Fail | Only the index finger meets the thumb, with middle, ring and little fingers up, which is Hamsasya. Katakamukha joins the thumb, index **and middle** fingertips. |
 
 15 of 16 mudras pass; Katakamukha has not been received yet. `mudras-contact-sheet.jpg` puts them on one sheet for a guru's sign-off (the Katakamukha slot is blank).
 
