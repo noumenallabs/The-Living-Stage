@@ -983,7 +983,7 @@ h1:lang(te).hero-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 62%;
   transform: scale(1);
   transition: transform calc(var(--dur-16) * 2) var(--ease-abhinaya);
 }
