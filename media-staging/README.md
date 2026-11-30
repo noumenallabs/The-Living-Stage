@@ -9,6 +9,11 @@ AI-generated media received from the owner, checked against `docs/media-briefs/a
 | `mudras/mudra-kartarimukha.webp` | Pass | Index and middle fingers in a V, ring and little fingers folded under the thumb. Sparkle mark. 1024 px. |
 | `mudras/mudra-tripataka.webp` | Pass | Ring finger bent, index, middle and little fingers straight, thumb bent. Sparkle mark. 1024 px. |
 | `mudras/rejected/unknown-wrong-finger-bent.webp` | Fail | A left hand with the little finger bent sideways, which matches no mudra in the pack (probably an Arala attempt; Arala bends the index finger). "AI" badge. |
+| `mudras/mudra-arala.webp` | Pass | Index finger hooked forward at its middle joint, the other three straight and together. The thumb stands alongside rather than folding across the palm; acceptable. |
+| `mudras/mudra-ardhachandra.webp` | Pass | Fingers together, thumb out at about 90 degrees (L shape). Alta circle motif in the palm. |
+| `mudras/mudra-alapadma.webp` | Pass | Fingers spread with the little finger curled most and the index least. Alta circle motif. |
+| `mudras/mudra-pataka.webp` | Pass | Four fingers straight and together, thumb folded along the palm. Replaces the incorrect `public/media/pataka.jpg` once approved. |
+| `mudras/rejected/mayura-attempt-index-not-ring.webp` | Fail | A left hand with the **index** finger folded under the thumb. Mayura joins the **ring** finger to the thumb. |
 
 Common notes:
 - The tools add a visible AI mark (sparkle or "AI" badge). I have not removed these marks.
