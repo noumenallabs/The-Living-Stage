@@ -55,6 +55,7 @@ export interface UiStrings {
   theatreRepertoireLabel: string;
   theatreRightsToggle: string;
   theatreRightsRestore: string;
+  theatrePercussionUnavailable: string;
   theatreSpeedLabel: string;
   theatreCaptionLabel: string;
   theatreCaptionOff: string;
@@ -172,6 +173,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     theatreRepertoireLabel: "8 Classical Dance Performance Studies",
     theatreRightsToggle: "Rights Revocation",
     theatreRightsRestore: "Restore Media",
+    theatrePercussionUnavailable:
+      "No percussion preview for this tradition yet. A Carnatic or Hindustani drum would be the wrong instrument.",
     theatreSpeedLabel: "Spd",
     theatreCaptionLabel: "Cap",
     theatreCaptionOff: "Off",
@@ -287,6 +290,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     theatreRepertoireLabel: "ఎనిమిది శాస్త్రీయ నృత్య ప్రదర్శన అధ్యయనాలు",
     theatreRightsToggle: "హక్కుల ఉపసంహరణ",
     theatreRightsRestore: "మీడియా పునరుద్ధరించు",
+    theatrePercussionUnavailable:
+      "ఈ సంప్రదాయానికి ఇంకా తాళవాద్య నమూనా లేదు. కర్ణాటక లేదా హిందుస్తానీ వాద్యం ఇక్కడ తప్పు వాద్యం అవుతుంది.",
     theatreSpeedLabel: "వేగం",
     theatreCaptionLabel: "ఉపశీర్షిక",
     theatreCaptionOff: "ఆఫ్",
