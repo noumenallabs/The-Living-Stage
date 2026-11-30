@@ -10,8 +10,8 @@
       "te": "పతాక హస్తం"
     },
     "credit": "(placeholder)",
-    "width": 1200,
-    "height": 800
+    "width": 1120,
+    "height": 836
   },
   {
     "id": "hero-desktop",
@@ -23,8 +23,8 @@
       "te": "శాస్త్రీయ రంగస్థల వాతావరణం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 1600,
-    "height": 900
+    "width": 1120,
+    "height": 625
   },
   {
     "id": "hero-mobile",
@@ -36,8 +36,8 @@
       "te": "ఆలయ రంగస్థల దృశ్యం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1600
+    "width": 625,
+    "height": 1120
   },
   {
     "id": "stage-theatre",
@@ -49,8 +49,8 @@
       "te": "సాయంసంధ్య నాట్య రంగం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 1400,
-    "height": 900
+    "width": 1120,
+    "height": 625
   },
   {
     "id": "stage-footwork",
@@ -62,8 +62,8 @@
       "te": "గజ్జెల లయ దృశ్యం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 1200,
-    "height": 900
+    "width": 1120,
+    "height": 625
   },
   {
     "id": "plate-kuchipudi",
@@ -75,8 +75,8 @@
       "te": "కూచిపూడి ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 625,
+    "height": 1120
   },
   {
     "id": "plate-bharatanatyam",
@@ -88,8 +88,8 @@
       "te": "భరతనాట్యం ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   },
   {
     "id": "plate-kathak",
@@ -101,8 +101,8 @@
       "te": "కథక్ ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   },
   {
     "id": "plate-odissi",
@@ -114,8 +114,8 @@
       "te": "ఒడిస్సీ ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   },
   {
     "id": "plate-kathakali",
@@ -127,8 +127,8 @@
       "te": "కథాకళి ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   },
   {
     "id": "plate-mohiniyattam",
@@ -140,8 +140,8 @@
       "te": "మోహినియాట్టం ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   },
   {
     "id": "plate-manipuri",
@@ -153,8 +153,8 @@
       "te": "మణిపురి ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   },
   {
     "id": "plate-sattriya",
@@ -166,7 +166,7 @@
       "te": "సత్రియా ప్రదర్శన చిత్రం"
     },
     "credit": "Exhibition atmosphere concept",
-    "width": 900,
-    "height": 1200
+    "width": 902,
+    "height": 1120
   }
 ]

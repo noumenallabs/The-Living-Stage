@@ -90,24 +90,26 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
             </p>
           </div>
 
-          <dl className="grid grid-cols-2 gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <div>
-              <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
-                {strings.sthayibhavaLabel}
-              </dt>
-              <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
-                {active.sthayibhava[locale]}
-              </dd>
-            </div>
-            <div>
-              <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
-                {strings.deityLabel}
-              </dt>
-              <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
-                {active.deity[locale]}
-              </dd>
-            </div>
-            <div className="col-span-2 flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <dl className="grid grid-cols-2 gap-4">
+              <div>
+                <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
+                  {strings.sthayibhavaLabel}
+                </dt>
+                <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
+                  {active.sthayibhava[locale]}
+                </dd>
+              </div>
+              <div>
+                <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
+                  {strings.deityLabel}
+                </dt>
+                <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
+                  {active.deity[locale]}
+                </dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap gap-3">
               <Link
                 href={`/${locale}/traditions/${active.traditionId}/`}
                 className="hairline-btn text-sm"
@@ -123,7 +125,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
                 {strings.heroCtaSecondary}
               </Link>
             </div>
-          </dl>
+          </div>
         </div>
       </article>
     </div>

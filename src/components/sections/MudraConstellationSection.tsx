@@ -25,17 +25,6 @@ export function MudraConstellationSection({
       data-moment="mudra-constellation"
       className="constellation-root surface-paper border-t border-[var(--color-line-paper)] px-6 py-20 sm:px-12 lg:py-28"
     >
-      {featured.map((m, idx) => (
-        <input
-          key={m.id}
-          type="radio"
-          name="act3-mudra"
-          id={`act3-m-${m.id}`}
-          defaultChecked={idx === 0}
-          className="sr-only"
-        />
-      ))}
-
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-7">
           {plate ? (
@@ -131,12 +120,19 @@ export function MudraConstellationSection({
           </div>
 
           <ul className="border-t border-[var(--color-line-paper)]">
-            {featured.map((m) => (
+            {featured.map((m, idx) => (
               <li key={m.id} className="specimen-row">
                 <label
                   htmlFor={`act3-m-${m.id}`}
-                  className="touch-target flex cursor-pointer items-center justify-between gap-4 py-3.5"
+                  className="act3-option touch-target relative flex cursor-pointer items-center justify-between gap-4 py-3.5"
                 >
+                  <input
+                    type="radio"
+                    name="act3-mudra"
+                    id={`act3-m-${m.id}`}
+                    defaultChecked={idx === 0}
+                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+                  />
                   <div className="flex items-center gap-3">
                     <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-[var(--color-indigo)]" aria-hidden="true">
                       <path

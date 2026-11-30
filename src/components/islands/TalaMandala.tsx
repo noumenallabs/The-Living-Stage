@@ -247,9 +247,9 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
           data-tala-ring=""
           onClick={handleRingClick}
           aria-label={strings.talaStrikeHint}
-          className="relative flex h-[340px] w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
+          className="relative flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
         >
-          <canvas ref={canvasRef} className="h-[340px] w-[340px]" aria-hidden="true" />
+          <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
           <span className="pointer-events-none absolute flex flex-col items-center text-center">
             <span className="mono-label text-[11px] text-[var(--color-gold)]">
               {activeBeat + 1} / {spec.beats}

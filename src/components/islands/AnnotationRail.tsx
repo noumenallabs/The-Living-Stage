@@ -119,7 +119,7 @@ export function AnnotationRail({
                     <Link
                       href={`/${locale}/mudras/#mudra-${cue.mudraId}`}
                       lang={noteLocale}
-                      className="font-medium text-[var(--color-gold-bright)] underline underline-offset-4"
+                      className="inline-flex min-h-11 items-center px-1 font-medium text-[var(--color-gold-bright)] underline underline-offset-4"
                     >
                       {labels?.mudras[cue.mudraId]?.[noteLocale] ?? cue.mudraId} ({handLabel(cue.hand, strings)})
                     </Link>
@@ -134,7 +134,7 @@ export function AnnotationRail({
                 <p className="mt-1 text-[var(--color-paper)]/90" lang={noteLocale}>
                   <Link
                     href={`/${locale}/navarasa/`}
-                    className="text-[var(--color-gold-bright)] underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center px-1 text-[var(--color-gold-bright)] underline underline-offset-4"
                   >
                     {labels?.rasas[cue.rasaId]?.[noteLocale] ?? cue.rasaId}
                   </Link>
