@@ -2,6 +2,56 @@
 
 Audited build: `main` at `745f746` ("feat(theatre,tala,routes): …"), static export served locally.
 
+## Status after the fixes (WP-1 to WP-3)
+
+Haiku implemented WP-1 (`120b3cd`), WP-2 (`0b5c98a`) and WP-3 (`9611b36`). Afterwards I reran the full route sweep, the audio and interaction scripts, the theatre accuracy script and all gates on a fresh build.
+
+**Gates now:**
+- Pass: content, policy, typecheck, ESLint, Stylelint, unit (36/36) and **G9: 254 passed, 0 failed** (was 36 failed).
+- **G7:** fails only on the 5 routes with no budget entry (owner).
+- **G3:** owner.
+
+The sweep found no console errors, no horizontal overflow at 390 px, no broken images and no tap targets under 24 px on any of the 56 routes.
+
+| Finding | Status | Evidence after the fix |
+| --- | --- | --- |
+| G9 failures (nested slider buttons, Navarasa `<dl>`, Act III radios, rail links) | **Fixed** | G9 0 failed |
+| Opening curtain trapped in the top bar | **Fixed** | Curtain measures 1440 × 900 (was 1440 × 56) |
+| Theatre column overflowing on phones | **Fixed** | 0 overflow on all study pages at 390 px |
+| Tala ring clipped at 360 px | **Fixed** | Ring 312 px at 360 px |
+| Dock covering the footer | **Fixed** | Last footer link ends at 668 px; dock starts at 793 px |
+| Wrong image sizes in `media.json` | **Fixed** | All 13 match the files |
+| Strokes don't match bols | **Fixed (synth)** | Teentaal: bass on every Dha and Dhin, none on Tin and Ta, no manjira on tabla; counter within 12 ms of the sound |
+| Misra Chapu grouping, Rupaka notation | **Fixed** | 3 + 2 + 2 (claps 1, 4, 6), "O I₄"; unit-tested |
+| Tala starts late and skips Sam | **Fixed** | First stroke is Sam, about 60 ms after the click (local) |
+| Tala timing jitter | **Fixed** | Audio-clock scheduling; gaps 256–293 ms at 220 BPM (273 expected) |
+| Ring keyboard activation, live region | **Fixed** | Enter advances one beat; polite live region announces the beat |
+| Wrong drum on Odissi, Kathakali, Manipuri, Sattriya | **Fixed (silenced)** | No drum and a visible note on those 4. Carnatic voice on Kuchipudi, Bharatanatyam and Mohiniyattam; tabla on Kathak. |
+| Theatre drum ignores the timeline | **Fixed** | Beat is derived from the study time; seeking realigns it |
+| Drone too quiet, breaks in background tabs, node leak | **Fixed** | Mean RMS 0.096 (≈ −20 dBFS, was 0.026); audio-clock plucks with 1.5 s look-ahead; bus disconnected after stop; pause after the kharaj pluck (1.6 s) |
+| Locale switch loses study, time and anchor | **Fixed** | `/en/theatre/?study=kathak&t=30000` → `/te/theatre/?study=kathak&t=30000`. The server-rendered href still lacks the query, and the click handler adds it. |
+| Same `<title>` on every page | **Fixed** | Distinct titles; only `/kuchipudi` and `/traditions/kuchipudi` share one, as both are Kuchipudi |
+| Romanised text tagged Telugu | **Fixed** | `lang="und-Latn" translate="no"` |
+| Navarasa tab semantics | **Fixed** | Tabpanel, roving focus, arrow, Home and End keys; window listener removed |
+| Navarasa links to the wrong rasa | **Fixed** | Links only where a study has that rasa: Shringara → Bharatanatyam, Karuna → Mohiniyattam, Veera → Kathakali, Adbhuta → Kathak, Shanta → Manipuri. Hasya, Raudra, Bhayanaka and Bibhatsa have no study, so no theatre link. |
+| Theatre starts at 0:14 and loops forever | **Fixed** | Starts at 0:00, stops at the end, Play restarts |
+| Slider keys, global key capture, key hint on phones | **Fixed** | Home, End, PageUp and PageDown work; Space on a button no longer toggles playback; hint hidden under `(hover: none)` |
+| The Screening Room plays no recording | **Owner** | Needs licensed recordings; the wording ("Play Study", "waveform") is still unchanged |
+| AI figures, hands and costume; `pataka.jpg` shows the wrong mudra | **Owner** | Needs photography; `pataka.jpg` still in use |
+| Synthesised drums and tanpura aren't real instrument sounds | **Owner** | Needs recorded stroke samples. Mapping table in `src/lib/tala/strokes.ts`, marked for percussionist review. |
+| Tala and bol data, percussion for the 4 silenced traditions | **Owner** | Needs sources; Manipuri and Sattriya tala labels are Carnatic names |
+| Telugu lyric translations, bilingual roles and composers | **Owner** | Needs Telugu translators and a schema change |
+| Compound claims, Abhinaya Darpana locators, placeholder reviewer on `pataka` | **Owner** | Content review |
+| Budgets for 5 routes, publisher key, restricted-routes amendment | **Owner** | Policy |
+
+New things noticed in the re-check:
+- **Home page JS is at 185.0 of 185 KB** (7 bytes of headroom). Any further client code on the home page will fail G7. The tala engine is now loaded on first use to stay under. Consider asking the owner to raise the home budget, or trimming the home bundle.
+- **Telugu draft needs review:** the string `theatrePercussionUnavailable` is an AI draft (noted in `0b5c98a`).
+- **Source lists on Telugu study pages** (publisher and title spans in the annotation rail) still inherit `lang="te"` for English bibliographic text. The archive page tags them `lang="en"` correctly. Small follow-up.
+- **Drone start:** the first two plucks after pressing Tanpura come 0.6 s apart instead of 1.12 s. That is cosmetic.
+- **Navarasa arrow keys** move from the selected tab, which with roving focus is also the focused tab. That is correct unless a tab is focused by mouse without being selected.
+- **Commit attribution:** the three fix commits carry a "Claude Opus 5.5" co-author trailer although Haiku wrote them, because the brief specified that trailer.
+
 ## How this was tested
 
 - **Every route:** all 56 routes (28 en, 28 te) loaded in Chromium at 390 × 844 (touch) and 1440 × 900, with full-page screenshots. For each page I collected:
