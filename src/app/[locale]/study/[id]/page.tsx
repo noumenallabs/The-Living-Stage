@@ -46,7 +46,7 @@ export default async function StudyPage({
   const media = revoked ? null : (getMediaById(study.mediaId) ?? null);
   const stagePlate = revoked
     ? null
-    : (getMediaById(`plate-${study.tradition}`) ?? getMediaById("stage-theatre") ?? null);
+    : (getMediaById("stage-plate") ?? null);
 
   const claimIds: string[] = [];
   for (const ann of study.annotations) {

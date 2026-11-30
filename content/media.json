@@ -168,5 +168,18 @@
     "credit": "Exhibition atmosphere concept",
     "width": 902,
     "height": 1120
+  },
+  {
+    "id": "stage-plate",
+    "path": "media/stage-plate.jpg",
+    "kind": "image",
+    "origin": "ai-concept",
+    "alt": {
+      "en": "Empty theatre stage with a lit brass oil lamp and a maroon curtain",
+      "te": "ఖాళీ నాట్య వేదిక, వెలుగుతున్న ఇత్తడి దీపం, ఎరుపు తెర"
+    },
+    "credit": "Exhibition atmosphere concept",
+    "width": 1376,
+    "height": 768
   }
 ]
