@@ -1108,6 +1108,13 @@ h1:lang(te).hero-title {
   text-transform: none;
 }
 
+/* Keyboard shortcuts are meaningless on touch screens. */
+@media (hover: none) {
+  .theatre-keys-hint {
+    display: none;
+  }
+}
+
 .theatre-word-active {
   color: var(--color-gold-bright);
   background-color: rgb(196 155 99 / 0.22);

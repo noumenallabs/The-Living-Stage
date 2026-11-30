@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/pageTitle";
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllTraditions, resolveClaim } from "@/lib/content/loader";
@@ -5,6 +7,17 @@ import { IndiaOriginMap } from "@/components/sections/IndiaOriginMap";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return { title: pageTitle(strings.atlasTitle, strings) };
 }
 
 export default async function AtlasPage({

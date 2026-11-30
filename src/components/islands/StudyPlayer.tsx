@@ -17,6 +17,7 @@ import {
 } from "@/lib/theatre/cueEngine";
 import { TALA_CONFIGS, type TalaId } from "@/lib/tala/rhythmEngine";
 import { soundscape } from "@/lib/audio/soundscape";
+import { isShortcutSuppressedTarget } from "@/lib/theatre/transport";
 import { playTimelineDrum } from "@/lib/theatre/percussionClock";
 import { TheatreControls, type CaptionMode } from "@/components/ui/TheatreControls";
 import { TheatreStage } from "@/components/ui/TheatreStage";
@@ -97,7 +98,7 @@ export function StudyPlayer({
   const sources = activeBundle?.sources ?? initialSources;
 
   const currentMs =
-    manualMs ?? (urlTime !== null ? clampTimeMs(urlTime, study.durationMs) : 14000);
+    manualMs ?? (urlTime !== null ? clampTimeMs(urlTime, study.durationMs) : 0);
 
   const isRevoked = baseRevoked || simulatedRevoked;
   const playbackState = resolveStudyPlaybackState(isRevoked);
@@ -148,10 +149,20 @@ export function StudyPlayer({
     setSelectedId(nextId);
     setPlaying(false);
     setSimulatedRevoked(false);
-    setManualMs(14000);
+    setManualMs(0);
     setSeekEpoch((e) => e + 1);
-    syncUrl(nextId, 14000);
+    syncUrl(nextId, 0);
   };
+
+  // At the end, Play restarts from 0 rather than resuming past the timeline.
+  const togglePlay = useCallback(() => {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (currentMs >= study.durationMs) seekTo(0);
+    setPlaying(true);
+  }, [playing, currentMs, study.durationMs, seekTo]);
 
   useEffect(() => {
     if (!playing || !playbackState.mediaAllowed) return undefined;
@@ -163,13 +174,14 @@ export function StudyPlayer({
       const next = msRef.current + (now - last) * speed;
       last = now;
       if (next >= study.durationMs) {
-        // Looping back to the start also realigns the drum.
-        msRef.current = 0;
-        setSeekEpoch((e) => e + 1);
-      } else {
-        msRef.current = next;
+        // Stop at the end and leave the playhead there.
+        msRef.current = study.durationMs;
+        setManualMs(study.durationMs);
+        setPlaying(false);
+        return;
       }
-      setManualMs(msRef.current);
+      msRef.current = next;
+      setManualMs(next);
     }, tickMs);
     return () => window.clearInterval(id);
   }, [playing, playbackState.mediaAllowed, speed, study.durationMs]);
@@ -182,7 +194,8 @@ export function StudyPlayer({
 
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
-      if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement) return;
+      // Controls that own their keys (buttons, the slider, tabs) keep them; Space on a button must activate it.
+      if (isShortcutSuppressedTarget(ev.target)) return;
       if (ev.key === "ArrowRight") {
         ev.preventDefault();
         seekTo(stepByDeltaMs(currentMs, SEEK_DELTA_MS, study.durationMs));
@@ -191,7 +204,7 @@ export function StudyPlayer({
         seekTo(stepByDeltaMs(currentMs, -SEEK_DELTA_MS, study.durationMs));
       } else if (ev.key === " " && playbackState.mediaAllowed) {
         ev.preventDefault();
-        setPlaying((p) => !p);
+        togglePlay();
       } else if (ev.key.toLowerCase() === "c") {
         ev.preventDefault();
         setCaptionMode((m) => (m === "off" ? locale : "off"));
@@ -199,7 +212,7 @@ export function StudyPlayer({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [currentMs, locale, playbackState.mediaAllowed, seekTo, study.durationMs]);
+  }, [currentMs, locale, playbackState.mediaAllowed, seekTo, study.durationMs, togglePlay]);
 
   const activeLyric = useMemo(
     () => study.annotations.find((a) => a.layer === "lyric" && currentMs >= a.startMs && currentMs < a.endMs),
@@ -325,7 +338,7 @@ export function StudyPlayer({
             waveform={waveform}
             onSeek={seekTo}
             percussionUnavailable={percussion === null}
-            onTogglePlay={() => setPlaying((p) => !p)}
+            onTogglePlay={togglePlay}
             onSpeedChange={setSpeed}
             onCaptionModeChange={setCaptionMode}
             onNoteLocaleChange={setNoteLocale}

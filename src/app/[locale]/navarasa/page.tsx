@@ -1,8 +1,21 @@
+import type { Metadata } from "next";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { getSourceById } from "@/lib/content/loader";
+import { pageTitle } from "@/lib/i18n/pageTitle";
+import { getSourceById, loadAllStudies } from "@/lib/content/loader";
+import { buildRasaTheatreLinks } from "@/lib/navarasa/theatreLinks";
 import { NavarasaChamber } from "@/components/islands/NavarasaChamber";
 
 const NAVARASA_SOURCE_IDS = ["natya-shastra-ghosh", "abhinavabharati"] as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const strings = getStrings(normalizeLocale(raw));
+  return { title: pageTitle(strings.navarasaTitle, strings) };
+}
 
 export default async function NavarasaPage({
   params,
@@ -12,6 +25,7 @@ export default async function NavarasaPage({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
+  const theatreLinks = buildRasaTheatreLinks(loadAllStudies());
   const sources = NAVARASA_SOURCE_IDS
     .map((id) => getSourceById(id))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -28,7 +42,7 @@ export default async function NavarasaPage({
           </p>
         </header>
 
-        <NavarasaChamber locale={locale} strings={strings} />
+        <NavarasaChamber locale={locale} strings={strings} theatreLinks={theatreLinks} />
 
         <section className="mt-14 border-t border-[var(--color-line-stage)] pt-8">
           <h2 className="mono-label mb-4 text-[var(--color-gold)]" lang={locale}>

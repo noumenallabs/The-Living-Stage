@@ -135,7 +135,7 @@ export function TheatreStage({
               );
             })}
           </p>
-          <p className="theatre-iast mt-0.5 text-xs text-[var(--color-gold-bright)]/85">{activeLyric.iast}</p>
+          <p lang="und-Latn" translate="no" className="theatre-iast mt-0.5 text-xs text-[var(--color-gold-bright)]/85">{activeLyric.iast}</p>
         </div>
       ) : null}
     </>

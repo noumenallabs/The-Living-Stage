@@ -142,7 +142,7 @@ function MudraCard({ mudra, locale, strings, index, cues }: MudraCardProps) {
       <h3 lang={locale} className="display-serif mudra-name">
         {name}
       </h3>
-      <p className="theatre-iast mudra-iast">{mudra.iast}</p>
+      <p lang="und-Latn" translate="no" className="theatre-iast mudra-iast">{mudra.iast}</p>
       {claims.length > 0 ? (
         <div className="mudra-claim">
           {claims.map((claim) => (

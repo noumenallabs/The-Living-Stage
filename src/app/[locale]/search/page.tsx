@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/pageTitle";
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllMudras, loadAllStudies, loadAllTraditions } from "@/lib/content/loader";
@@ -5,6 +7,17 @@ import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return { title: pageTitle(strings.searchTitle, strings) };
 }
 
 export default async function SearchPage({
