@@ -85,7 +85,7 @@ export default async function HomePage({
               <Link href={`/${locale}/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
               </Link>
-              <Link href={`/${locale}/study/fixture-active/`} className="stage-trigger" lang={locale}>
+              <Link href={`/${locale}/theatre/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaSecondary} <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -167,7 +167,7 @@ export default async function HomePage({
           <h2 className="display-serif max-w-2xl text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
             {strings.actFourTitle}
           </h2>
-          <Link href={`/${locale}/study/fixture-active/`} className="stage-trigger w-fit" lang={locale}>
+          <Link href={`/${locale}/theatre/`} className="stage-trigger w-fit" lang={locale}>
             {strings.actFourCta} <span aria-hidden="true">→</span>
           </Link>
         </div>

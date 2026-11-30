@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-origins-ramanattam",
+  "text": {
+    "en": "Traditional accounts trace Kathakali's 17th-century emergence to Kottarakkara Thampuran's eight Manipravalam Ramanattam plays, created in cultural rivalry with the Zamorin of Calicut's Sanskrit Krishnattam and synthesizing Koodiyattam, Kalarippayattu, Mudiyettu, and Theyyam.",
+    "te": "17వ శతాబ్దంలో కాలికట్ జామొరిన్ ఆస్థానంలోని సంస్కృత కృష్ణాట్టం పోటీగా కొట్టారక్కర తంపురాన్ మణిప్రవాళంలో రచించిన ఎనిమిది రామానాట్టం నాటకాల నుండి కథాకళి ఉద్భవించిందని సంప్రదాయ కథనాలు పేర్కొంటాయి; ఇది కూడియాట్టం, కలరిప్పయట్టు, ముడియెట్టు, తెయ్యం సంప్రదాయాల సమన్వయంతో రూపొందింది."
+  },
+  "confidence": "traditional-account",
+  "citations": [
+    {
+      "sourceId": "icp-kathakali",
+      "locator": "Main overview essay, paragraphs 3–5"
+    }
+  ],
+  "status": "draft"
+}

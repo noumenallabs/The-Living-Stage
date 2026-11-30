@@ -1,14 +1,18 @@
 {
   "id": "manipuri-instruments",
   "text": {
-    "en": "Pung barrel drum, kartal cymbals, pena fiddle, bansuri, and sankirtana chorus drive the music.",
-    "te": "పుంగ్ మద్దెల, కర్తాళ్ తాళాలు, పెనా వాయిద్యం, వేణువు, సంకీర్తన బృందం దీని సంగీతం."
+    "en": "Vaishnava Rasalila and Sankirtana rely on the pung barrel drum, kartal cymbals, flute, conch (moibung), and Nat vocal chorus, whereas the bowed pena fiddle accompanies pre-Vaishnava Lai Haraoba rituals.",
+    "te": "వైష్ణవ రాసలీల మరియు సంకీర్తనలో పుంగ్ మృదంగం, కర్తాళ్ తాళాలు, వేణువు, శంఖం (మోయిబుంగ్) మరియు నాట్ బృంద గానం ఉంటాయి; పెనా వాద్యం వైష్ణవ పూర్వ లై హరోబా ఆచారాలకు చెందింది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 4, pp. 67–77"
+      "sourceId": "ignca-manipur-arts",
+      "locator": "Songs and Music (Pena ishei & Nat Sankirtana)"
+    },
+    {
+      "sourceId": "unesco-sankirtana-2013",
+      "locator": "Nomination File No. 00843"
     }
   ],
   "status": "draft"

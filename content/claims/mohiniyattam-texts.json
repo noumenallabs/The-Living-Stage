@@ -1,14 +1,14 @@
 {
   "id": "mohiniyattam-texts",
   "text": {
-    "en": "Hastalakshana Deepika, Balarama Bharatam, and Natya Shastra shape its lasya aesthetics.",
-    "te": "హస్తలక్షణ దీపిక, బలరామ భరతం, నాట్యశాస్త్రం దీని లాస్య సౌందర్యాన్ని నిర్వచిస్తాయి."
+    "en": "Hastalakshana Deepika governs Mohiniyattam's 24 hand mudras, Maharaja Karthika Thirunal's 18th-century Balarama Bharatam anchors its indigenous angika theory, and Natya Shastra and Abhinaya Darpana frame its lasya aesthetics.",
+    "te": "హస్తలక్షణ దీపిక మోహినియాట్టంలోని 24 ముద్రలను నిర్దేశించగా, కార్తీక తిరునాళ్ రచించిన 18వ శతాబ్దపు బలరామ భరతం దేశీయ ఆంగిక శాస్త్రాన్ని, నాట్యశాస్త్రం మరియు అభినయ దర్పణం లాస్య సౌందర్యాన్ని రూపొందిస్తాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 59–66"
+      "sourceId": "sahapedia-mohiniyattam",
+      "locator": "Textual Sources & Kanak Rele"
     }
   ],
   "status": "draft"

@@ -1,14 +1,18 @@
 {
   "id": "bharatanatyam-texts",
   "text": {
-    "en": "Bharata Natya Shastra and Nandikeshvara Abhinaya Darpana codify its adavus, hastas, and rasa grammar.",
-    "te": "భరతుని నాట్యశాస్త్రం, నందికేశ్వరుని అభినయ దర్పణం దీని అడవులు, హస్తాలు, రస వ్యాకరణాన్ని నిర్దేశిస్తాయి."
+    "en": "Bharata's Natya Shastra and Nandikeshvara's Abhinaya Darpana provide the Sanskrit theoretical grammar of rasa, abhinaya, and hastas, while Bharatanatyam's pure-dance adavu vocabulary evolved through South Indian regional practice.",
+    "te": "భరతుని నాట్యశాస్త్రం, నందికేశ్వరుని అభినయ దర్పణం రస, అభినయ, హస్త ముద్రల సంస్కృత శాస్త్ర వ్యాకరణాన్ని అందించగా, నృత్త అడవుల పద్ధతి దక్షిణ భారత సంప్రదాయ ఆచరణ ద్వారా వికసించింది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 2, pp. 18–36"
+      "sourceId": "ignca-natyashastra-report",
+      "locator": "The Key Concepts of Natyashastra (NŚ 6.23)"
+    },
+    {
+      "sourceId": "coomaraswamy-1917",
+      "locator": "Abhinaya Darpana, Hastas"
     }
   ],
   "status": "draft"

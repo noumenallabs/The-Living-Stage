@@ -53,7 +53,8 @@ let cache: {
 } | null = null;
 
 function getStore() {
-  if (cache) return cache;
+  const isDev = process.env.NODE_ENV === "development";
+  if (!isDev && cache) return cache;
   const sourcesArr = loadArray(S.Source, "sources.json");
   const claimsArr = loadDirectory(S.Claim, "claims");
   const traditionsArr = loadDirectory(S.Tradition, "traditions");
@@ -66,7 +67,7 @@ function getStore() {
   const corrections = loadArray(S.Correction, "corrections.json");
   const reviewers = loadArray(S.Reviewer, "reviewers.json");
 
-  cache = {
+  const nextStore = {
     sources: new Map(sourcesArr.map((x) => [x.id, x])),
     claims: new Map(claimsArr.map((x) => [x.id, x])),
     traditions: new Map(traditionsArr.map((x) => [x.id, x])),
@@ -79,7 +80,10 @@ function getStore() {
     corrections,
     reviewers,
   };
-  return cache;
+  if (!isDev) {
+    cache = nextStore;
+  }
+  return nextStore;
 }
 
 export function loadAllTraditions(): TTradition[] {

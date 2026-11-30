@@ -1,14 +1,14 @@
 {
   "id": "odissi-lineage",
   "text": {
-    "en": "Kelucharan Mohapatra, Pankaj Charan Das, and Deba Prasad Das reconstructed Odissi from mahari and gotipua lineages.",
-    "te": "కేలుచరణ్ మహాపాత్ర, పంకజ్ చరణ్ దాస్, దేబ ప్రసాద్ దాస్ మహారీ, గోటిపువా సంప్రదాయాల నుండి ఒడిస్సీని పునర్నిర్మించారు."
+    "en": "Gurus Kelucharan Mohapatra, Pankaj Charan Das, Deba Prasad Das, and Mayadhar Raut reconstructed modern Odissi from mahari, gotipua, temple sculpture, and Odia theatre traditions alongside pioneer Sanjukta Panigrahi.",
+    "te": "గురువులు కేలూచరణ్ మహాపాత్ర, పంకజ్ చరణ్ దాస్, దేబప్రసాద్ దాస్ మరియు మాయాధర్ రౌత్ మహారి, గోటిపువా, ఆలయ శిల్పాలు మరియు ఒడియా రంగస్థల సంప్రదాయాల నుండి సంయుక్తా పాణిగ్రాహి వంటి కళాకారులతో ఆధునిక ఒడిస్సీని పునర్నిర్మించారు."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 6, pp. 96–112"
+      "sourceId": "sahapedia-odissi-history",
+      "locator": "Important figures and their contributions"
     }
   ],
   "status": "draft"

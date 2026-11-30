@@ -25,7 +25,7 @@ interface LocaleSwitchProps {
 
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const pathname = usePathname() || `/${locale}/`;
-  const [droneOn, setDroneOn] = useState(false);
+  const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverReducedMotion);
   const systemReduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, serverReducedMotion);
   const [reducedOverride, setReducedOverride] = useState<boolean | null>(null);
   const reduced = reducedOverride ?? systemReduced;
@@ -66,8 +66,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   }, [curtainWanted, curtainDone]);
 
   const handleToggleDrone = () => {
-    const next = soundscape.toggleTanpura();
-    setDroneOn(next);
+    soundscape.toggleTanpura();
   };
 
   const handleToggleMotion = () => {

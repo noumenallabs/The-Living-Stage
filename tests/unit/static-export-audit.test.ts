@@ -10,6 +10,7 @@ const EXPECTED_ROUTES = [
   "/kuchipudi",
   "/mudras",
   "/navarasa",
+  "/theatre",
   "/archive",
   "/study/fixture-active",
   "/study/fixture-revoked",

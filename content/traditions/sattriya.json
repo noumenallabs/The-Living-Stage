@@ -2,7 +2,7 @@
   "id": "sattriya",
   "name": {
     "en": "Sattriya",
-    "te": "సత్రియా"
+    "te": "సత్త్రీయ"
   },
   "region": {
     "en": "Assam",
@@ -12,16 +12,19 @@
     "sattriya-overview"
   ],
   "texts": [
-    "sattriya-texts"
+    "sattriya-texts",
+    "sattriya-technique-mati-akhora"
   ],
   "instruments": [
     "sattriya-instruments"
   ],
   "repertoire": [
-    "sattriya-repertoire"
+    "sattriya-repertoire",
+    "sattriya-repertoire-bhaona-prelude"
   ],
   "lineage": [
-    "sattriya-lineage"
+    "sattriya-lineage",
+    "sattriya-lineage-recognition-gurus"
   ],
   "status": "draft"
 }

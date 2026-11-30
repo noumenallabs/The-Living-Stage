@@ -1,14 +1,18 @@
 {
   "id": "sattriya-instruments",
   "text": {
-    "en": "Khol barrel drum, bhortal brass cymbals, borgeet vocal singing, and bansuri accompany the dance.",
-    "te": "ఖోల్ మద్దెల, భోర్తాళ్ తాళాలు, బోర్గీత్ గానం, వేణువు సత్రియా సంగీత వాద్యాలు."
+    "en": "Accompaniment pairs devotional Borgeet vocal singing with the asymmetrical khol barrel drum, brass cymbals (bhortal and patital), and the Assamese bamboo flute (bahi).",
+    "te": "సత్త్రీయ సంగీతంలో భక్తిపూర్వక బోర్గీత్ గానంతో పాటు ఖోల్ మృదంగం, భోర్తాళ్ మరియు పతితాళ్ కంచు తాళాలు, అస్సామీ వేణువు (బాహి) ఉంటాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "sna-kuchipudi",
-      "locator": "Dance Traditions Overview"
+      "sourceId": "ignca-ich-sattriya",
+      "locator": "Music and Instruments"
+    },
+    {
+      "sourceId": "kothari-sattriya-2013",
+      "locator": "Musical Accompaniment"
     }
   ],
   "status": "draft"

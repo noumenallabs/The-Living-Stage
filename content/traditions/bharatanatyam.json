@@ -12,7 +12,8 @@
     "bharatanatyam-overview"
   ],
   "texts": [
-    "bharatanatyam-texts"
+    "bharatanatyam-texts",
+    "bharatanatyam-fourfold-abhinaya"
   ],
   "instruments": [
     "bharatanatyam-instruments"
@@ -21,7 +22,9 @@
     "bharatanatyam-repertoire"
   ],
   "lineage": [
-    "bharatanatyam-lineage"
+    "bharatanatyam-lineage",
+    "bharatanatyam-kalakshetra-stagecraft",
+    "bharatanatyam-revival-debates"
   ],
   "status": "draft"
 }

@@ -1,14 +1,18 @@
 {
   "id": "manipuri-lineage",
   "text": {
-    "en": "Guru Bipin Singh and the Jhaveri sisters documented and brought Manipuri rasalila to national stages.",
-    "te": "గురు బిపిన్ సింగ్, ఝవేరి సోదరీమణులు మణిపురి రాసలీలను జాతీయ వేదికలకు పరిచయం చేశారు."
+    "en": "Guru Maisnam Amubi Singh, Guru Bipin Singh, the Jhaveri sisters, and the Jawaharlal Nehru Manipur Dance Academy (est. 1954; SNA constituent unit 1957) documented and brought Manipuri Rasalila to national stages.",
+    "te": "గురు మైస్నాం అముబి సింగ్, గురు బిపిన్ సింగ్, ఝవేరి సోదరీమణులు మరియు జవహర్‌లాల్ నెహ్రూ మణిపూర్ డ్యాన్స్ అకాడమీ (1954; 1957లో ఎస్‌ఎన్‌ఏ విభాగం) మణిపురి రాసలీలను జాతీయ వేదికలపై ప్రతిష్ఠించారు."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 4, pp. 67–77"
+      "sourceId": "sna-jnmda",
+      "locator": "About JNMDA, Imphal"
+    },
+    {
+      "sourceId": "epgp-manipuri-m9",
+      "locator": "Modern Institutional Revival"
     }
   ],
   "status": "draft"

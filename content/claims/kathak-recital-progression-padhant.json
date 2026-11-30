@@ -1,0 +1,15 @@
+{
+  "id": "kathak-recital-progression-padhant",
+  "text": {
+    "en": "A traditional Kathak recital builds from vilambit (slow) through madhya (medium) to drut (fast) laya—opening with vandana and poised thāt, incorporating pakhawaj-derived paran, live padhant (rhythmic recitation of bols in tala), and improvised jugalbandi with percussionists, and often concluding with a fast-paced syllabic tarana.",
+    "te": "సాంప్రదాయ కథక్ కచేరీ విలంబిత లయ నుండి మధ్య, ద్రుత లయల వైపు క్రమంగా వేగాన్ని పెంచుకుంటూ సాగుతుంది; వందన, ఠాట్‌తో ప్రారంభమై పఖావజ్ ఆధారిత పరన్, తాళబద్ధంగా బోల్స్ పఠించే పఢంత్, తబలా వాద్యకారునితో ఆశువుగా సాగే జుగల్‌బందీలను అందిస్తూ తరచుగా ద్రుతగతి తరానాతో ముగుస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "icp-kathak",
+      "locator": "The Kathak Repertoire section"
+    }
+  ],
+  "status": "draft"
+}

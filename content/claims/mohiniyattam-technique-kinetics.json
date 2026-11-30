@@ -1,0 +1,15 @@
+{
+  "id": "mohiniyattam-technique-kinetics",
+  "text": {
+    "en": "Mohiniyattam's lasya kinetics are defined by gentle pendular torso oscillation (andolika) and circular chuzhippu movements executed from a grounded aramandalam stance without abrupt leaps; its basic rhythmic units (atavukal) were classified by Kalamandalam Kalyanikutty Amma into four categories—Taganam, Jaganam, Dhaganam, and Sammisram—and theorized through Dr. Kanak Rele's spiral-revolution Theory of Body Kinetics.",
+    "te": "మోహినియాట్టం యొక్క లాస్య గమనం గంతులు లేకుండా అరమండలం భంగిమలో చేసే సున్నితమైన డోలాయమాన కదలికలు (ఆందోళిక) మరియు వృత్తాకార చుళిప్పు కదలికలతో గుర్తించబడుతుంది; దీని ప్రాథమిక నాట్య అడుగులను (అడవుకళ్) కళామండలం కళ్యాణికుట్టి అమ్మ తగణం, జగణం, ధగణం, సమ్మిశ్రం అనే నాలుగు వర్గాలుగా వర్గీకరించగా, డా. కనక్ రెలే తన శరీర గతిశాస్త్ర సిద్ధాంతం ద్వారా వీటిని శాస్త్రీయంగా విశ్లేషించారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "rele-mohiniyattam",
+      "locator": "Rounded body kinetics and andolika oscillation in Sopanam"
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,141 @@
+{
+  "id": "sattriya",
+  "tradition": "sattriya",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Borgeet & Mati Akhora Study",
+      "te": "బోర్గీత్ & మతి అఖోరా అధ్యయనం"
+    },
+    "composer": "Srimanta Sankardev",
+    "raga": "Dhanashri",
+    "talaId": "khanda-chapu"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Gayan-Bayan Prelude",
+        "te": "గాయన్-బయన్ ఆరంభం"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Bhaona Sutradhara",
+        "te": "భావోనా సూత్రధారుడు"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Borgeet Verse",
+        "te": "బోర్గీత్ పద్యం"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Mati Akhora Grammar",
+        "te": "మతి అఖోరా విన్యాసం"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "নাৰায়ণ কাহে ভকতি কৰোঁ তেৰা",
+      "te": "నారాయణ కాహే భకతి కరోం తేరా",
+      "iast": "Nārāyaṇa kāhe bhakati karoṁ terā",
+      "en": "O Narayana, how may I offer steadfast devotion unto you?",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "মেৰি পামৰ মন মাধৱ ঘনে ঘনে",
+      "te": "మేరి పామర మన మాధవ ఘనే ఘనే",
+      "iast": "Meri pāmara mana Mādhava ghane ghane",
+      "en": "Draw my restless mind back to Madhava in every breath.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "anjali",
+      "hand": "both",
+      "meaningClaimId": "mudra-anjali-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "pataka",
+      "hand": "right",
+      "meaningClaimId": "pataka-flag"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "shanta",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "khanda-chapu",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "sattriya-repertoire-bhaona-prelude"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "sattriya-technique-mati-akhora"
+      ]
+    }
+  ],
+  "status": "draft"
+}

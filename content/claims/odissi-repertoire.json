@@ -1,14 +1,14 @@
 {
   "id": "odissi-repertoire",
   "text": {
-    "en": "Mangalacharan, Batu Nritya, Pallavi, Gita Govinda Abhinaya, and Moksha form the canonical Odissi suite.",
-    "te": "మంగళాచరణం, బటు నృత్యం, పల్లవి, గీత గోవింద అభినయం, మోక్షం ఒడిస్సీ ప్రదర్శన క్రమం."
+    "en": "Standardized by the Jayantika association, the five-part Odissi concert suite progresses through Mangalacharan (with Bhumi Pranam and Trikhandi Pranam), Batu Nritya or Sthayi, Pallavi, Abhinaya (drawing on Gita Govinda and Odia Bhakti poets), and Moksha.",
+    "te": "జయంతిక సంస్థ క్రోడీకరించిన ఐదు అంశాల ఒడిస్సీ కచేరీ క్రమం మంగళాచరణం (భూమి ప్రణామం, త్రిఖండి ప్రణామంతో), బటు నృత్యం లేదా స్థాయి, పల్లవి, అభినయం (గీత గోవిందం మరియు ఒడియా భక్తి కవుల రచనలతో), మరియు మోక్షంతో ముగుస్తుంది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 6, pp. 96–112"
+      "sourceId": "sahapedia-odissi-history",
+      "locator": "Consolidation, ruptures, and a codified dance"
     }
   ],
   "status": "draft"

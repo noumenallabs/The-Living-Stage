@@ -1,14 +1,18 @@
 {
   "id": "kathak-lineage",
   "text": {
-    "en": "Lucknow, Jaipur, and Benaras gharanas preserve distinct rhythmic and expressive idioms led by masters such as Birju Maharaj.",
-    "te": "లక్నో, జైపూర్, బనారస్ ఘరానాలు బిర్జూ మహారాజ్ వంటి గురువుల ద్వారా విభిన్న శైలులను నిలిపాయి."
+    "en": "Lucknow, Jaipur, Benaras, and Raigarh gharanas preserve distinct rhythmic and expressive idioms carried by masters such as Acchan, Lachhu, Shambhu, and Birju Maharaj alongside Sitara Devi.",
+    "te": "లక్నో, జైపూర్, బనారస్ మరియు రాయ్‌గఢ్ ఘరానాలు అచ్చన్, లచ్చు, శంభు, బిర్జు మహారాజ్ మరియు సితారా దేవి వంటి గురువుల ద్వారా విభిన్న లయ, అభినయ శైలులను పరిరక్షిస్తున్నాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 5, pp. 78–95"
+      "sourceId": "icp-kathak",
+      "locator": "Gharanas"
+    },
+    {
+      "sourceId": "sna-ramlal-bareth",
+      "locator": "Fellowship citation text"
     }
   ],
   "status": "draft"

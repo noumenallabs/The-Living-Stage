@@ -52,6 +52,27 @@ export interface UiStrings {
   studyTranscriptHeading: string;
   studyCuesHeading: string;
   studySourcesHeading: string;
+  theatreRepertoireLabel: string;
+  theatreRightsToggle: string;
+  theatreRightsRestore: string;
+  theatreSpeedLabel: string;
+  theatreCaptionLabel: string;
+  theatreCaptionOff: string;
+  theatreNoteLabel: string;
+  theatreKeysHint: string;
+  theatreChaptersLabel: string;
+  theatreTimelineLabel: string;
+  layerLyric: string;
+  layerMudra: string;
+  layerRasa: string;
+  layerTala: string;
+  layerContext: string;
+  layerAdavu: string;
+  handLeft: string;
+  handRight: string;
+  handBoth: string;
+  rasaSthayi: string;
+  rasaVyabhichari: string;
   mudraAll: string;
   mudraAsamyuta: string;
   mudraSamyuta: string;
@@ -74,6 +95,26 @@ export interface UiStrings {
   statusDraft: string;
   statusPublished: string;
   footerColophon: string;
+  navAtlas: string;
+  navSongbook: string;
+  navLineage: string;
+  navSearch: string;
+  atlasTitle: string;
+  atlasSubtitle: string;
+  atlasCompareHeading: string;
+  atlasTraditionCol: string;
+  atlasRegionCol: string;
+  atlasActionsCol: string;
+  songbookTitle: string;
+  songbookSubtitle: string;
+  jumpToCue: string;
+  lineageTitle: string;
+  lineageSubtitle: string;
+  lineageMastersHeading: string;
+  searchTitle: string;
+  searchSubtitle: string;
+  licenceActive: string;
+  licenceRevoked: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -128,6 +169,27 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     studyTranscriptHeading: "Bilingual Transcript",
     studyCuesHeading: "Active Moment Cues",
     studySourcesHeading: "Audited Sources",
+    theatreRepertoireLabel: "8 Classical Dance Performance Studies",
+    theatreRightsToggle: "Rights Revocation",
+    theatreRightsRestore: "Restore Media",
+    theatreSpeedLabel: "Spd",
+    theatreCaptionLabel: "Cap",
+    theatreCaptionOff: "Off",
+    theatreNoteLabel: "Note",
+    theatreKeysHint: "Keys: Space Play/Pause · ←/→ ±5s · C Captions",
+    theatreChaptersLabel: "Performance Chapters",
+    theatreTimelineLabel: "Acoustic Performance Timeline",
+    layerLyric: "Lyric",
+    layerMudra: "Mudra",
+    layerRasa: "Rasa",
+    layerTala: "Tala",
+    layerContext: "Context",
+    layerAdavu: "Adavu",
+    handLeft: "Left Hand",
+    handRight: "Right Hand",
+    handBoth: "Both Hands",
+    rasaSthayi: "Sthayibhava",
+    rasaVyabhichari: "Vyabhichari",
     mudraAll: "All 16",
     mudraAsamyuta: "Asamyuta",
     mudraSamyuta: "Samyuta",
@@ -150,6 +212,26 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     statusDraft: "Draft",
     statusPublished: "Published",
     footerColophon: "The Living Stage · Bilingual Museum Exhibition · Claims grounded in T1–T4 registries.",
+    navAtlas: "Atlas",
+    navSongbook: "Songbook",
+    navLineage: "Lineage",
+    navSearch: "Index",
+    atlasTitle: "Survey-of-India Classical Dance Atlas",
+    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and compare their dossiers side by side.",
+    atlasCompareHeading: "Eight-Tradition Comparison Matrix",
+    atlasTraditionCol: "Tradition",
+    atlasRegionCol: "Region",
+    atlasActionsCol: "Explore",
+    songbookTitle: "Bilingual Repertoire & Songbook",
+    songbookSubtitle: "Verified verses from all eight performance studies with direct cue links into the Screening Room.",
+    jumpToCue: "Jump to Theatre Cue",
+    lineageTitle: "Documented Masters & Oral Lineage",
+    lineageSubtitle: "Recorded guru-shishya lineages with source-backed confidence badges across all eight traditions.",
+    lineageMastersHeading: "Recorded Lineage Registry",
+    searchTitle: "Bilingual Exhibition Index",
+    searchSubtitle: "Direct directory across all eight traditions, sixteen mudras, nine rasas, and eight performance studies.",
+    licenceActive: "Active Licence",
+    licenceRevoked: "Revoked Licence",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -202,6 +284,27 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     studyTranscriptHeading: "ద్విభాషా సాహిత్యం",
     studyCuesHeading: "ప్రస్తుత వ్యాఖ్యాన సూచనలు",
     studySourcesHeading: "ధృవీకరించిన ఆధారాలు",
+    theatreRepertoireLabel: "ఎనిమిది శాస్త్రీయ నృత్య ప్రదర్శన అధ్యయనాలు",
+    theatreRightsToggle: "హక్కుల ఉపసంహరణ",
+    theatreRightsRestore: "మీడియా పునరుద్ధరించు",
+    theatreSpeedLabel: "వేగం",
+    theatreCaptionLabel: "ఉపశీర్షిక",
+    theatreCaptionOff: "ఆఫ్",
+    theatreNoteLabel: "వ్యాఖ్యానం",
+    theatreKeysHint: "కీలు: Space ప్రారంభం/నిలుపు · ←/→ ±5సె · C ఉపశీర్షికలు",
+    theatreChaptersLabel: "ప్రదర్శన భాగాలు",
+    theatreTimelineLabel: "శ్రవణ కాలరేఖ",
+    layerLyric: "సాహిత్యం",
+    layerMudra: "ముద్ర",
+    layerRasa: "రసం",
+    layerTala: "తాళం",
+    layerContext: "సందర్భం",
+    layerAdavu: "అడవు",
+    handLeft: "ఎడమ చేయి",
+    handRight: "కుడి చేయి",
+    handBoth: "రెండు చేతులు",
+    rasaSthayi: "స్థాయిభావం",
+    rasaVyabhichari: "వ్యభిచారిభావం",
     mudraAll: "మొత్తం 16",
     mudraAsamyuta: "అసంయుత",
     mudraSamyuta: "సంయుత",
@@ -224,6 +327,26 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     statusDraft: "ముసాయిదా",
     statusPublished: "ప్రచురితం",
     footerColophon: "ది లివింగ్ స్టేజ్ · ద్విభాషా ప్రదర్శనశాల · T1–T4 ఆధారాలతో రూపొందించబడింది.",
+    navAtlas: "పటం",
+    navSongbook: "సాహిత్యం",
+    navLineage: "పరంపర",
+    navSearch: "సూచిక",
+    atlasTitle: "భారత శాస్త్రీయ నృత్య క్షేత్ర పటం",
+    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను, వివరాలను సరిపోల్చండి.",
+    atlasCompareHeading: "ఎనిమిది సంప్రదాయాల తులనాత్మక పట్టిక",
+    atlasTraditionCol: "సంప్రదాయం",
+    atlasRegionCol: "ప్రాంతం",
+    atlasActionsCol: "చూడండి",
+    songbookTitle: "ద్విభాషా ప్రదర్శన సాహిత్య సంకలనం",
+    songbookSubtitle: "ఎనిమిది ప్రదర్శన అధ్యయనాల పద్యాలను నేరుగా నాట్య శాల సమయ సూచనలతో పరిశీలించండి.",
+    jumpToCue: "నాట్య శాల సూచనకు వెళ్ళండి",
+    lineageTitle: "ప్రామాణిక గురు పరంపర",
+    lineageSubtitle: "ఎనిమిది సంప్రదాయాల గురు-శిష్య పరంపరలు మరియు ఆధార స్థాయి సూచికలు.",
+    lineageMastersHeading: "నమోదైన గురువుల పట్టిక",
+    searchTitle: "ద్విభాషా ప్రదర్శన సూచిక",
+    searchSubtitle: "ఎనిమిది సంప్రదాయాలు, పదహారు ముద్రలు, తొమ్మిది రసాలు, ప్రదర్శన అధ్యయనాల సమగ్ర సూచిక.",
+    licenceActive: "అనుమతి సక్రియం",
+    licenceRevoked: "అనుమతి ఉపసంహరించబడింది",
   },
 };
 

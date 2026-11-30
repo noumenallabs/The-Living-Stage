@@ -1,14 +1,18 @@
 {
   "id": "kathak-overview",
   "text": {
-    "en": "Kathak derives from northern Indian kathakaras (storytellers) and evolved across temples and Mughal-era courts.",
-    "te": "కథక్ ఉత్తర భారత కథకుల సంప్రదాయం నుండి ఆలయాలు, దర్బారులలో వికసించిన శాస్త్రీయ నృత్యం."
+    "en": "Kathak traces its name to northern Indian kathakaras (storytellers) and evolved through Vaishnava Bhakti rasalila congregations, Mughal and regional Rajput and Awadh courts, and twentieth-century institutional stages.",
+    "te": "కథక్ ఉత్తర భారత కథకుల (కథాకారులు) నుండి ఉద్భవించి, వైష్ణవ భక్తి రాసలీల సంప్రదాయాలు, మొఘల్, రాజ్‌పుత్ మరియు అవధ్ ఆస్థానాల మీదుగా ఆధునిక రంగస్థలానికి వికసించింది."
   },
   "confidence": "documented",
   "citations": [
     {
+      "sourceId": "icp-kathak",
+      "locator": "Overview & History"
+    },
+    {
       "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 5, pp. 78–95"
+      "locator": "Kathak, pp. 84–95"
     }
   ],
   "status": "draft"

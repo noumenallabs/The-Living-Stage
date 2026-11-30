@@ -1,14 +1,14 @@
 {
   "id": "tala-khanda-chapu-structure",
   "text": {
-    "en": "Khanda Chapu organizes 5 crisp pulses as 2 + 3, giving brisk kinetic momentum to brisk jatis and tillanas.",
-    "te": "ఖండ చాపు 5 మాత్రలను 2 + 3 గా విభజించి జతులకు, తిల్లానాలకు చురుకైన గతిని ఇస్తుంది."
+    "en": "Khanda Chapu is a 5-count Carnatic Chapu tala (outside the 35 Suladi talas) structured in two unequal halves of 2 + 3 (ta-ka | ta-ki-ta), with concert claps on beats 1, 3, and 4 (2 + 1 + 2).",
+    "te": "ఖండ చాపు తాళం (35 సూళాది తాళాలకు వెలుపల ఉన్న చాపు తాళం) 5 అక్షరాల చక్రం; ఇది 2 + 3 (త-క | త-కి-ట) అనే అసమాన భాగాలుగా ఉండి, కచేరీలో 1, 3, 4 అక్షరాలపై తట్టులతో (2 + 1 + 2) వేయబడుతుంది."
   },
   "confidence": "documented",
   "citations": [
     {
       "sourceId": "sambamoorthy-1959",
-      "locator": "Book II, Ch. 4"
+      "locator": "Chapu Talas — Khanda Chapu"
     }
   ],
   "status": "draft"

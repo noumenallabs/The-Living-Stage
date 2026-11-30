@@ -9,7 +9,9 @@
     "te": "కేరళ"
   },
   "overview": [
-    "kathakali-overview"
+    "kathakali-overview",
+    "kathakali-origins-ramanattam",
+    "kathakali-vesham-archetypes"
   ],
   "texts": [
     "kathakali-texts"
@@ -21,7 +23,8 @@
     "kathakali-repertoire"
   ],
   "lineage": [
-    "kathakali-lineage"
+    "kathakali-lineage",
+    "kathakali-kalamandalam-lineage"
   ],
   "status": "draft"
 }

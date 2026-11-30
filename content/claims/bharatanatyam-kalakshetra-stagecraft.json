@@ -1,0 +1,15 @@
+{
+  "id": "bharatanatyam-kalakshetra-stagecraft",
+  "text": {
+    "en": "Rukmini Devi Arundale debuted Bharatanatyam at the Theosophical Society's Diamond Jubilee in Adyar in 1935 and founded Kalakshetra in 1936, systematizing adavu pedagogy and seating accompanying musicians at the side of the stage rather than walking behind the dancer.",
+    "te": "రుక్మిణీ దేవి అరుండేల్ 1935లో అడయార్‌లోని థియోసాఫికల్ సొసైటీ వజ్రోత్సవంలో భరతనాట్య ప్రదర్శన ఇచ్చి, 1936లో కళాక్షేత్రను స్థాపించారు; అడవుల బోధనను క్రమబద్ధీకరించి, నర్తకి వెనుక నడిచే వాద్యకారులను వేదిక ప్రక్కన కూర్చునే పద్ధతిని ప్రవేశపెట్టారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kalakshetra-founder",
+      "locator": "Official biographical profile ('The Founder')"
+    }
+  ],
+  "status": "draft"
+}

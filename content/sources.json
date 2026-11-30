@@ -63,5 +63,147 @@
     "author": "Sunil Kothari & Avinash Pasricha",
     "publisher": "Abhinav Publications",
     "year": 2001
+  },
+  {
+    "id": "icp-kuchipudi",
+    "tier": "T1",
+    "title": "Kuchipudi — Classical Dances of India",
+    "publisher": "Indian Culture Portal, Ministry of Culture, Government of India"
+  },
+  {
+    "id": "ignca-kuchipudi",
+    "tier": "T1",
+    "title": "Understanding Kuchipudi",
+    "publisher": "Indira Gandhi National Centre for the Arts (IGNCA)"
+  },
+  {
+    "id": "kalakshetra-founder",
+    "tier": "T1",
+    "title": "The Founder — Rukmini Devi Arundale",
+    "publisher": "Kalakshetra Foundation, Ministry of Culture, Government of India"
+  },
+  {
+    "id": "ignca-natyashastra-report",
+    "tier": "T1",
+    "title": "Lecture Program on Natya Shastra for Bharathiya Aesthetics (Report)",
+    "publisher": "Indira Gandhi National Centre for the Arts (IGNCA)"
+  },
+  {
+    "id": "meduri-2004",
+    "tier": "T2",
+    "title": "Bharatanatyam as a Global Dance: Some Issues in Research, Teaching, and Practice",
+    "author": "Avanthi Meduri",
+    "publisher": "Dance Research Journal (Cambridge University Press)",
+    "year": 2004
+  },
+  {
+    "id": "icp-kathak",
+    "tier": "T1",
+    "title": "Kathak — Classical Dances of India",
+    "publisher": "Indian Culture Portal, Ministry of Culture, Government of India"
+  },
+  {
+    "id": "sna-ramlal-bareth",
+    "tier": "T1",
+    "title": "Sangeet Natak Akademi Fellow Citation: Ramlal Bareth",
+    "publisher": "Sangeet Natak Akademi, Ministry of Culture, Government of India"
+  },
+  {
+    "id": "sahapedia-odissi-history",
+    "tier": "T2",
+    "title": "A Brief History of Odissi Dance",
+    "author": "Supriya Nayak",
+    "publisher": "Sahapedia"
+  },
+  {
+    "id": "ignca-gita-govinda",
+    "tier": "T1",
+    "title": "Gita Govinda — Cultural Informatics Archive",
+    "publisher": "Indira Gandhi National Centre for the Arts (IGNCA)"
+  },
+  {
+    "id": "icp-kathakali",
+    "tier": "T1",
+    "title": "Kathakali — Classical Dances of India",
+    "publisher": "Indian Culture Portal, Ministry of Culture, Government of India"
+  },
+  {
+    "id": "kalamandalam-about",
+    "tier": "T1",
+    "title": "About Us — Kerala Kalamandalam",
+    "publisher": "Kerala Kalamandalam (Deemed to be University for Art & Culture)"
+  },
+  {
+    "id": "kalamandalam-kathakali",
+    "tier": "T1",
+    "title": "Department of Kathakali",
+    "publisher": "Kerala Kalamandalam (Deemed to be University for Art & Culture)"
+  },
+  {
+    "id": "sahapedia-mohiniyattam",
+    "tier": "T2",
+    "title": "Traditions in Mohiniyattam",
+    "author": "Sapna Govindan",
+    "publisher": "Sahapedia"
+  },
+  {
+    "id": "rele-mohiniyattam",
+    "tier": "T2",
+    "title": "Mohini Attam: Form and Technique",
+    "author": "Dr. Kanak Rele",
+    "publisher": "Sahapedia Library Artifacts"
+  },
+  {
+    "id": "ignca-manipur-arts",
+    "tier": "T1",
+    "title": "Miscellaneous Arts and Crafts in Manipur",
+    "publisher": "Indira Gandhi National Centre for the Arts (IGNCA), North Eastern Regional Centre"
+  },
+  {
+    "id": "epgp-manipuri-m9",
+    "tier": "T2",
+    "title": "Performing Arts: Dance Drama in Manipuri (Paper 6, Module 9)",
+    "publisher": "e-PG Pathshala, UGC / INFLIBNET (Ministry of Education, Government of India)"
+  },
+  {
+    "id": "unesco-sankirtana-2013",
+    "tier": "T1",
+    "title": "Sankirtana, ritual singing, drumming and dancing of Manipur",
+    "publisher": "UNESCO Intangible Cultural Heritage",
+    "year": 2013
+  },
+  {
+    "id": "sna-jnmda",
+    "tier": "T1",
+    "title": "Jawaharlal Nehru Manipur Dance Academy (JNMDA), Imphal",
+    "publisher": "Sangeet Natak Akademi, Ministry of Culture, Government of India"
+  },
+  {
+    "id": "ignca-ich-sattriya",
+    "tier": "T1",
+    "title": "IGNCA Inventory on the Intangible Cultural Heritage: Sattriya Music, Dance and Theatre",
+    "publisher": "Indira Gandhi National Centre for the Arts (IGNCA), Janapada Sampada Division"
+  },
+  {
+    "id": "ignca-srihastamuktavali-1991",
+    "tier": "T1",
+    "title": "Sri Hastamuktavali of Subhankara Kavi",
+    "author": "Maheswar Neog (ed. & trans.)",
+    "publisher": "Indira Gandhi National Centre for the Arts (IGNCA)",
+    "year": 1991
+  },
+  {
+    "id": "kothari-sattriya-2013",
+    "tier": "T2",
+    "title": "Sattriya: Classical Dance of Assam",
+    "author": "Sunil Kothari (ed.)",
+    "publisher": "Marg Foundation, Mumbai",
+    "year": 2013
+  },
+  {
+    "id": "sna-sattriya-kendra",
+    "tier": "T1",
+    "title": "Sattriya Kendra, Guwahati",
+    "publisher": "Sangeet Natak Akademi, Ministry of Culture, Government of India"
   }
 ]

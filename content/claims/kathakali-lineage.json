@@ -1,14 +1,18 @@
 {
   "id": "kathakali-lineage",
   "text": {
-    "en": "Vallathol Narayana Menon founded Kerala Kalamandalam to preserve Kathakali gurukula training.",
-    "te": "వళ్ళతోళ్ నారాయణ మీనన్ కేరళ కళామండలం స్థాపించి కథాకళి గురుకుల శిక్షణను పరిరక్షించారు."
+    "en": "Vallathol Narayana Menon and Manakkulam Mukunda Raja co-founded Kerala Kalamandalam in 1930 to sustain Kathakali gurukula training alongside masters such as Pattikkamthodi Ravunni Menon, Kalamandalam Ramankutty Nair, and Kalamandalam Gopi.",
+    "te": "వల్లతోళ్ నారాయణ మీనన్ మరియు మణక్కుళం ముకుంద రాజా 1930లో కేరళ కళామండలాన్ని స్థాపించి, పట్టిక్కాంతోడి రావుణ్ణి మీనన్, కళామండలం రామన్‌కుట్టి నాయర్, కళామండలం గోపి వంటి గురువులతో కథాకళి గురుకుల శిక్షణను పరిరక్షించారు."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 37–58"
+      "sourceId": "kalamandalam-about",
+      "locator": "Institutional history & founders"
+    },
+    {
+      "sourceId": "icp-kathakali",
+      "locator": "Modern Revival & Exponents"
     }
   ],
   "status": "draft"

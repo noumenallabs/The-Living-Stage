@@ -24,7 +24,69 @@ export function EightWorldsSection({
       data-moment="shutter-wipe"
       className="surface-stage border-t border-[var(--color-line-stage)]"
     >
-      <div className="ew-desktop-grid">
+      {/* Mobile horizontal snap-scroll deck (< 1024px) */}
+      <div className="flex flex-col gap-6 px-5 py-12 lg:hidden">
+        <div className="flex flex-col gap-2">
+          <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+            {strings.actTwoEyebrow}
+          </p>
+          <h2 className="display-serif text-3xl text-[var(--color-paper)]" lang={locale}>
+            {strings.actTwoTitle}
+          </h2>
+          <p className="text-sm text-[var(--color-paper)]/75" lang={locale}>
+            {strings.actTwoHint}
+          </p>
+        </div>
+
+        <div className="ew-mobile-deck">
+          {traditions.map((tr, idx) => {
+            const plate = mediaByTradition[tr.id];
+            return (
+              <article key={tr.id} className="ew-mobile-card">
+                {plate ? (
+                  <figure className="relative h-72 w-full overflow-hidden rounded border border-[var(--color-line-stage)]">
+                    <img
+                      src={`/${plate.path}`}
+                      alt={plate.alt[locale]}
+                      data-origin={plate.origin}
+                      width={plate.width ?? 900}
+                      height={plate.height ?? 1200}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <figcaption data-concept-label="" className="concept-badge absolute bottom-2 right-2 z-10" lang={locale}>
+                      {strings.conceptPlateCaption}
+                    </figcaption>
+                  </figure>
+                ) : null}
+                <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <Link
+                    href={`/${locale}/traditions/${tr.id}/`}
+                    className="touch-target display-serif inline-flex items-center text-2xl text-[var(--color-paper)]"
+                    lang={locale}
+                  >
+                    0{idx + 1} · {tr.name[locale]}
+                  </Link>
+                  <span className="mono-label text-[10px] text-[var(--color-gold)]" lang={locale}>
+                    {tr.region[locale]}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center justify-between gap-4 rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/75 p-4">
+          <IndiaOriginMap locale={locale} activeTraditionId={defaultId} compact />
+          <Link href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
+            {strings.navAtlas} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Desktop 100svh split-stage (>= 1024px) */}
+      <div className="ew-desktop-grid hidden lg:grid">
         <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-20">
           <div className="mb-8 flex flex-col gap-2">
             <p className="mono-label text-[var(--color-gold)]" lang={locale}>
@@ -103,7 +165,7 @@ export function EightWorldsSection({
             );
           })}
 
-          <aside className="absolute right-5 top-20 z-10 hidden rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/75 p-3 backdrop-blur-md lg:block">
+          <aside className="absolute right-5 top-20 z-10 rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/75 p-3 backdrop-blur-md">
             <IndiaOriginMap locale={locale} activeTraditionId={defaultId} compact />
           </aside>
         </div>

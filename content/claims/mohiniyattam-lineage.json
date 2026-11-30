@@ -1,14 +1,18 @@
 {
   "id": "mohiniyattam-lineage",
   "text": {
-    "en": "Maharaja Swathi Thirunal and Kalamandalam Kalyanikutty Amma codified the modern Mohiniyattam repertoire.",
-    "te": "మహారాజా స్వాతి తిరునాళ్, కళామండలం కళ్యాణికుట్టి అమ్మ ఆధునిక మోహినియాట్టం రూపాన్ని తీర్చిదిద్దారు."
+    "en": "Maharaja Swathi Thirunal and the Thanjavur Quartet shaped nineteenth-century court repertoire, while Vallathol Narayana Menon, Kalamandalam Kalyanikutty Amma, Kalamandalam Sathyabhama, Dr. Kanak Rele, and Bharati Shivaji defined modern Mohiniyattam banis.",
+    "te": "మహారాజా స్వాతి తిరునాళ్ మరియు తంజావూరు చతుష్టయం 19వ శతాబ్దపు ఆస్థాన ప్రదర్శన క్రమాన్ని రూపొందించగా, వల్లతోళ్ నారాయణ మీనన్, కళామండలం కళ్యాణికుట్టి అమ్మ, కళామండలం సత్యభామ, డా. కనక్ రెలే, భారతి శివాజీ ఆధునిక మోహినియాట్టం బాణీలను నిర్మించారు."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 59–66"
+      "sourceId": "sahapedia-mohiniyattam",
+      "locator": "Kalamandalam, Kalyanikutty Amma, Kanak Rele, Sopanam"
+    },
+    {
+      "sourceId": "kalamandalam-about",
+      "locator": "Institutional history"
     }
   ],
   "status": "draft"

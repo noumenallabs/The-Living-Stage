@@ -121,13 +121,18 @@
 
 /* Telugu Unicode ottulu conjunct protection — Spec v9.
    :lang(te) matches by inherited language, so every descendant of a
-   Telugu locale element is covered, not only the element with the attribute. */
+   Telugu locale element is covered, not only the element with the attribute.
+   Keep padding-block on text elements only so layout utilities (pt-24, p-4) stay intact. */
 :lang(te),
 .te {
   font-family: var(--font-telugu);
   line-height: 1.85;
   letter-spacing: 0;
   text-transform: none;
+}
+
+:is(p, span, a, h2, h3, h4, dt, dd, figcaption, label):lang(te),
+:is(p, span, a, h2, h3, h4, dt, dd, figcaption, label).te {
   padding-block: 0.08em;
 }
 
@@ -918,4 +923,266 @@ h1:lang(te).hero-title {
 /* Telugu needs the taller leading floor (E1 WP-A, F6). */
 .mudra-claim p:lang(te) {
   line-height: 1.85;
+}
+
+/* Performance Theatre Screening Room */
+@keyframes theatre-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.theatre-repertoire-bar {
+  border-bottom: 1px solid var(--color-line-stage);
+  padding-bottom: 0.45rem;
+}
+
+.theatre-repertoire-track {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.theatre-repertoire-track::-webkit-scrollbar {
+  display: none;
+}
+
+.theatre-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-gold);
+  opacity: 0.4;
+}
+
+.theatre-dot[data-active="true"] {
+  background-color: var(--color-gold-bright);
+  opacity: 1;
+}
+
+.theatre-viewport {
+  height: clamp(200px, 29vh, 285px);
+}
+
+.theatre-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1);
+  transition: transform calc(var(--dur-16) * 2) var(--ease-abhinaya);
+}
+
+.theatre-viewport[data-playing="true"] .theatre-stage-img {
+  transform: scale(1.05);
+}
+
+.theatre-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 58% at 50% 24%, rgb(232 199 148 / 0.22), transparent 70%);
+  opacity: 0.4;
+}
+
+.theatre-viewport[data-playing="true"] .theatre-spotlight {
+  animation: theatre-breathe calc(var(--dur-16) * 3) var(--ease-abhinaya) infinite;
+}
+
+.theatre-stage-badge {
+  position: absolute;
+  left: 0.85rem;
+  top: 0.85rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: rgb(13 12 10 / 0.78);
+  color: var(--color-gold-bright);
+  border-bottom: 1px solid var(--color-line-stage-strong);
+}
+
+.theatre-stage-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-gold);
+  opacity: 0.55;
+}
+
+.theatre-viewport[data-playing="true"] .theatre-stage-pulse {
+  background-color: var(--color-gold-bright);
+  animation: constellation-pulse var(--dur-16) var(--ease-abhinaya) infinite;
+}
+
+.theatre-timeline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding-top: 14px;
+  cursor: pointer;
+}
+
+.theatre-wave-canvas {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.theatre-diamond {
+  position: absolute;
+  left: var(--cue-x, 50%);
+  top: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--color-gold-bright);
+  cursor: pointer;
+}
+
+.theatre-diamond-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-bright);
+}
+
+.theatre-diamond-gem {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 1px solid var(--color-gold-bright);
+  background-color: var(--color-stage-deep);
+  transition: transform var(--dur-2) var(--ease-abhinaya), background-color var(--dur-2) var(--ease-abhinaya);
+}
+
+.theatre-diamond[data-active="true"] .theatre-diamond-gem,
+.theatre-diamond:hover .theatre-diamond-gem {
+  background-color: var(--color-gold-bright);
+  transform: rotate(45deg) scale(1.22);
+}
+
+.theatre-chapters {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+}
+
+.theatre-chapters::-webkit-scrollbar {
+  display: none;
+}
+
+.theatre-iast {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.theatre-word-active {
+  color: var(--color-gold-bright);
+  background-color: rgb(196 155 99 / 0.22);
+  border-radius: 2px;
+  padding-inline: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theatre-viewport[data-playing="true"] .theatre-spotlight,
+  .theatre-viewport[data-playing="true"] .theatre-stage-pulse {
+    animation: none;
+  }
+
+  .theatre-viewport[data-playing="true"] .theatre-stage-img {
+    transform: none;
+  }
+}
+
+html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre-spotlight,
+html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre-stage-pulse {
+  animation: none;
+}
+
+html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre-stage-img {
+  transform: none;
+}
+
+/* Act II mobile horizontal snap-deck */
+.ew-mobile-deck {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+}
+
+.ew-mobile-deck::-webkit-scrollbar {
+  display: none;
+}
+
+.ew-mobile-card {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+/* Active Mudra Visual Inset on Theatre Stage */
+.theatre-mudra-inset {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-line-stage-strong);
+  background-color: rgb(13 12 10 / 0.84);
+  backdrop-filter: blur(8px);
+}
+
+/* Act III Pure-CSS Active Mudra Specimen Switcher */
+.constellation-preview {
+  display: none;
+}
+
+.constellation-root:has(#act3-m-pataka:checked) [data-constellation-preview="pataka"],
+.constellation-root:has(#act3-m-tripataka:checked) [data-constellation-preview="tripataka"],
+.constellation-root:has(#act3-m-mayura:checked) [data-constellation-preview="mayura"],
+.constellation-root:has(#act3-m-katakamukha:checked) [data-constellation-preview="katakamukha"],
+.constellation-root:has(#act3-m-alapadma:checked) [data-constellation-preview="alapadma"],
+.constellation-root:has(#act3-m-anjali:checked) [data-constellation-preview="anjali"] {
+  display: flex;
+}
+
+.constellation-root:has(#act3-m-pataka:checked) [data-constellation-node="pataka"] .constellation-dot,
+.constellation-root:has(#act3-m-tripataka:checked) [data-constellation-node="tripataka"] .constellation-dot,
+.constellation-root:has(#act3-m-mayura:checked) [data-constellation-node="mayura"] .constellation-dot,
+.constellation-root:has(#act3-m-katakamukha:checked) [data-constellation-node="katakamukha"] .constellation-dot,
+.constellation-root:has(#act3-m-alapadma:checked) [data-constellation-node="alapadma"] .constellation-dot,
+.constellation-root:has(#act3-m-anjali:checked) [data-constellation-node="anjali"] .constellation-dot {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 8px rgb(232 199 148 / 0.55);
 }

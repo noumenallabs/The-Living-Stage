@@ -1,0 +1,141 @@
+{
+  "id": "odissi",
+  "tradition": "odissi",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Gita Govinda Abhinaya (Lalita Lavanga Lata)",
+      "te": "గీత గోవింద అభినయం (లలిత లవంగ లత)"
+    },
+    "composer": "Jayadeva",
+    "raga": "Vasanta",
+    "talaId": "rupaka"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Mangalacharan",
+        "te": "మంగళాచరణం"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Tribhanga & Chowka",
+        "te": "త్రిభంగ & చౌక"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Ashtapadi Abhinaya",
+        "te": "అష్టపది అభినయం"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Moksha Cadence",
+        "te": "మోక్ష ముగింపు"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "ललित लवङ्ग लता परिशीलन कोमल मलय समीरे",
+      "te": "లలిత లవంగ లతా పరిశీలన కోమల మలయ సమీరే",
+      "iast": "Lalita lavaṅga latā pariśīlana komala malaya samīre",
+      "en": "In the gentle southern breeze caressing tender clove vines.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "विहरति हरिरिह सरस वसन्ते",
+      "te": "విహరతి హరిరిహ సరస వసంతే",
+      "iast": "Viharati harir-iha sarasa vasante",
+      "en": "Hari dances in joyful spring amidst the fragrant groves.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "alapadma",
+      "hand": "right",
+      "meaningClaimId": "mudra-alapadma-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "anjali",
+      "hand": "both",
+      "meaningClaimId": "mudra-anjali-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "shringara",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "rupaka",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "odissi-sculptural-evidence"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "odissi-repertoire"
+      ]
+    }
+  ],
+  "status": "draft"
+}

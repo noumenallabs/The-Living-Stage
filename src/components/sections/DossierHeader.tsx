@@ -37,7 +37,7 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
         {tradition.name[otherLocale]}
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href={`/${locale}/study/fixture-active/`} className="hairline-btn-paper text-sm font-medium" lang={locale}>
+        <Link href={`/${locale}/theatre/?study=${tradition.id}`} className="hairline-btn-paper text-sm font-medium" lang={locale}>
           {strings.heroCtaSecondary}
         </Link>
         <Link href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>

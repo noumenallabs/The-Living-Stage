@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-tarangini-repertoire",
+  "text": {
+    "en": "Beyond Bhama Kalapam, Kuchipudi's repertoire draws the Tarangam from Narayana Tirtha's Sanskrit opera Sri Krishna Lila Tarangini, alongside philosophical kalapams like Golla Kalapam and expressive abhinaya pieces such as Padams and Javalis.",
+    "te": "భామాకలాపంతో పాటు, కూచిపూడి ప్రదర్శన క్రమంలోని తరంగం నారాయణ తీర్థుల సంస్కృత గేయనాటకమైన 'శ్రీ కృష్ణలీలా తరంగిణి' నుండి గ్రహించబడింది; దీనితో పాటు గొల్లకలాపం వంటి తాత్విక కలాపాలు, అభినయ ప్రధానమైన పదాలు మరియు జావళీలు ఈ సంప్రదాయానికి మూలస్తంభాలుగా నిలుస్తాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "icp-kuchipudi",
+      "locator": "The Kuchipudi Repertoire: Kalapams, Padam, Javali, Tarangam"
+    }
+  ],
+  "status": "draft"
+}

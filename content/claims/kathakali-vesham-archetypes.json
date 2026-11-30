@@ -1,0 +1,15 @@
+{
+  "id": "kathakali-vesham-archetypes",
+  "text": {
+    "en": "Kathakali encodes character morality through five primary vesham makeup archetypes—Pacha (noble heroes), Kathi (arrogant anti-heroes), Thadi (red, white, and black beards), Kari (monstrous demonesses and hunters), and Minukku (women, sages, and messengers)—alongside Pazhuppu and Teppu, framed by the white chutti border.",
+    "te": "కథాకళిలో పాత్రల స్వభావాన్ని పచ్చ (సజ్జన నాయకులు), కత్తి (అహంకార ప్రతి నాయకులు), తాడి (ఎరుపు, తెలుపు, నలుపు గడ్డాలు), కరి (రాక్షస స్త్రీలు, వేటగాళ్లు), మినుక్కు (స్త్రీలు, మునులు, దూతలు) అనే ఐదు ప్రధాన వేష రీతులతో పాటు పళుప్పు, తెప్పు వేషాల ద్వారా మరియు తెల్లని చుట్టి చట్రంతో సూచిస్తారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "icp-kathakali",
+      "locator": "Costumes and Jewellery section"
+    }
+  ],
+  "status": "draft"
+}

@@ -123,6 +123,12 @@ export const Annotation = z.discriminatedUnion("layer", [
   z.object({ layer: z.literal("context"), ...Span, claims: z.array(Id).min(1) }).strict(),
 ]);
 
+export const StudyChapter = z.object({
+  id: Id,
+  startMs: z.number().int().nonnegative(),
+  label: Bi,
+}).strict();
+
 export const Study = z.object({
   id: Id,
   tradition: TraditionId,
@@ -131,6 +137,7 @@ export const Study = z.object({
   // Spans where text is sung; the denominator for lyric and mudra coverage (§5).
   sungRanges: z.array(z.object({ startMs: z.number().int().nonnegative(), endMs: z.number().int().positive() }).strict()).min(1),
   item: z.object({ name: Bi, composer: z.string().optional(), raga: z.string().optional(), talaId: Id.optional() }).strict(),
+  chapters: z.array(StudyChapter).optional(),
   annotations: z.array(Annotation),
   ...Review,
 }).strict();

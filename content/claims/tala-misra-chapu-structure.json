@@ -1,14 +1,14 @@
 {
   "id": "tala-misra-chapu-structure",
   "text": {
-    "en": "Misra Chapu groups 7 asymmetric pulses into 3 + 4, prized in emotive abhinaya and temple repertoire.",
-    "te": "మిశ్ర చాపు 7 మాత్రలను 3 + 4 విభాగాలుగా విభజించి అభినయ ప్రదర్శనలకు ప్రత్యేక లయనిస్తుంది."
+    "en": "Misra Chapu is a 7-count Carnatic Chapu tala (outside the 35 Suladi talas) structured in two unequal halves of 3 + 4, articulated in concert hand gestures and phrasing as 3 + 2 + 2 (ta-ki-ta | ta-ka | dhi-mi).",
+    "te": "మిశ్ర చాపు తాళం (35 సూళాది తాళాలకు వెలుపల ఉన్న చాపు తాళం) 7 అక్షరాల చక్రం; ఇది సిద్ధాంతపరంగా 3 + 4 అనే అసమాన భాగాలుగా, కచేరీ క్రియలలో 3 + 2 + 2 (త-కి-ట | త-క | ధి-మి) గా ప్రదర్శించబడుతుంది."
   },
   "confidence": "documented",
   "citations": [
     {
       "sourceId": "sambamoorthy-1959",
-      "locator": "Book II, Ch. 4"
+      "locator": "Chapu Talas — Misra Chapu"
     }
   ],
   "status": "draft"

@@ -1,14 +1,18 @@
 {
   "id": "sattriya-repertoire",
   "text": {
-    "en": "Mati Akhora exercises, Ojapali, Ankiya Bhaona, Chali, and Jhumura constitute the monastic repertoire.",
-    "te": "మతి అఖోరా సాధనలు, ఓజాపాలి, అంకియా భావోనా, చాలి, ఝుమురా సత్రియా ప్రధాన అంశాలు."
+    "en": "Sattriya performance spans Bhaona-centered dramas—opening with Gayan-Bayan and Sutradhari Nach—and independent sattra numbers including Chali, Rajagharia Chali, Jhumura, and Nadu Bhangi.",
+    "te": "సత్త్రీయ ప్రదర్శన క్రమం గాయన్-బయన్ మరియు సూత్రధారి నాచ్‌తో ప్రారంభమయ్యే అంకియా భావనా నాటకాలతో పాటు చాలీ, రాజాఘరియా చాలీ, ఝుమురా, నాడు భంగి వంటి స్వతంత్ర సత్ర నృత్యాలను కలిగి ఉంటుంది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "sna-kuchipudi",
-      "locator": "Dance Traditions Overview"
+      "sourceId": "ignca-ich-sattriya",
+      "locator": "Repertoire & Ankiya Bhaona"
+    },
+    {
+      "sourceId": "kothari-sattriya-2013",
+      "locator": "Monastic Repertoire"
     }
   ],
   "status": "draft"

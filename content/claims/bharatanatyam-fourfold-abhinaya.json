@@ -1,0 +1,15 @@
+{
+  "id": "bharatanatyam-fourfold-abhinaya",
+  "text": {
+    "en": "Bharata's Natya Shastra (6.23) codifies fourfold abhinaya—angika (bodily movement), vachika (vocal expression), aharya (costume and ornament), and sattvika (involuntary emotional states)—alongside eight primary rasas, later expanded to nine with shanta.",
+    "te": "భరతుని నాట్యశాస్త్రం (6.23) ఆంగిక (శరీర కదలికలు), వాచిక (గానం/సంభాషణ), ఆహార్య (వేషభూషణాలు), సాత్విక (భావోద్వేగ వ్యక్తీకరణ) అనే చతుర్విధ అభినయాలను మరియు ఎనిమిది ప్రధాన రసాలను (తర్వాత శాంతరసంతో తొమ్మిదిగా విస్తరించబడినవి) నిరూపిస్తుంది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "ignca-natyashastra-report",
+      "locator": "The Key Concepts of Natyashastra (NŚ 6.23, 7.5)"
+    }
+  ],
+  "status": "draft"
+}

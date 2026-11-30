@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-bhagavatulu-revival",
+  "text": {
+    "en": "For centuries, Kuchipudi was performed exclusively by hereditary all-male Brahmin Bhagavatulu troupes—with men enacting female roles (stree vesham)—until early twentieth-century revivalists led by Vedantam Lakshminarayana Sastry adapted the form for solo recitals and opened training to women.",
+    "te": "శతాబ్దాల పాటు కూచిపూడిని వంశపారంపర్య బ్రాహ్మణ పురుష భాగవతుల బృందాలే ప్రదర్శించేవి; స్త్రీ పాత్రలను సైతం పురుషులే (స్త్రీ వేషం) ధరించేవారు. ఇరవయ్యవ శతాబ్దం తొలినాళ్లలో వేదాంతం లక్ష్మీనారాయణ శాస్త్రి వంటి పునరుద్ధరణకర్తలు దీనిని ఏకపాత్ర (సోలో) ప్రదర్శనలకు అనుగుణంగా తీర్చిదిద్ది, మహిళలకు కూడా శిక్షణను అందుబాటులోకి తెచ్చారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "icp-kuchipudi",
+      "locator": "History: Siddhendra Yogi, Bhagavatulu, and Modern Revival"
+    }
+  ],
+  "status": "draft"
+}

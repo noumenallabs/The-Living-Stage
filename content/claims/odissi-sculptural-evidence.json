@@ -1,0 +1,15 @@
+{
+  "id": "odissi-sculptural-evidence",
+  "text": {
+    "en": "The earliest archaeological evidence of dance in Odisha appears in the 2nd-century BCE Jain cave reliefs of Udayagiri and Khandagiri (notably Rani Gumpha) and the Hathigumpha inscription, followed by 6th–13th-century temple sculptures across Bhubaneswar, Puri's Jagannatha Temple, and the Sun Temple at Konark.",
+    "te": "ఒడిశాలో నాట్య సంప్రదాయానికి సంబంధించిన అత్యంత ప్రాచీన పురావస్తు ఆధారాలు క్రీ.పూ. 2వ శతాబ్దపు ఉదయగిరి, ఖండగిరి జైన గుహల శిల్పాలలో (ముఖ్యంగా రాణీగుంఫా), హాథీగుంఫా శాసనంలో కనిపిస్తాయి; ఆ తర్వాత 6 నుండి 13వ శతాబ్దాల మధ్య భువనేశ్వర్, పూరీ జగన్నాథ ఆలయం, కోణార్క్ సూర్య దేవాలయ శిల్పాలలో ఇవి విస్తృతంగా రూపుదిద్దుకున్నాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sahapedia-odissi-history",
+      "locator": "Historical Evidence: Textual, Architectural, Ritual and Performance Traditions"
+    }
+  ],
+  "status": "draft"
+}

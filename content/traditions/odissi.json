@@ -9,7 +9,8 @@
     "te": "ఒడిశా"
   },
   "overview": [
-    "odissi-overview"
+    "odissi-overview",
+    "odissi-sculptural-evidence"
   ],
   "texts": [
     "odissi-texts"
@@ -18,10 +19,12 @@
     "odissi-instruments"
   ],
   "repertoire": [
-    "odissi-repertoire"
+    "odissi-repertoire",
+    "odissi-jayantika-codification"
   ],
   "lineage": [
-    "odissi-lineage"
+    "odissi-lineage",
+    "odissi-mayadhar-sanjukta"
   ],
   "status": "draft"
 }

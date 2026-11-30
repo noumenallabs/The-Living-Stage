@@ -1,0 +1,15 @@
+{
+  "id": "kuchipudi-vachikabhinaya",
+  "text": {
+    "en": "Unlike most Indian classical dance forms, traditional Kuchipudi natya incorporates vachikabhinaya—spoken dialogue and performer-sung passages—alongside rhythmic daruvus such as the patra pravesha daru that introduce each character on stage.",
+    "te": "చాలా భారతీయ శాస్త్రీయ నృత్య రూపాలకు భిన్నంగా, సంప్రదాయ కూచిపూడి నాట్యంలో వాచికాభినయం (నటులే సంభాషణలు పలకడం, పాటలు పాడటం) మరియు పాత్రలను పరిచయం చేసే 'పాత్ర ప్రవేశ దరువు' వంటి లయబద్ధమైన దరువులు అంతర్భాగంగా ఉంటాయి."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "icp-kuchipudi",
+      "locator": "Overview, Kalapams and Darus, Music and Instruments"
+    }
+  ],
+  "status": "draft"
+}

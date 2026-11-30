@@ -1,14 +1,14 @@
 {
   "id": "kathak-instruments",
   "text": {
-    "en": "Hindustani accompaniment uses tabla, pakhawaj, sarangi, harmonium, sitar, and ghungroo ankle bells.",
-    "te": "హిందుస్థానీ సంగీతంలో తబలా, పఖావజ్, సారంగి, హార్మోనియం, సితార్, గజ్జెలు ప్రధాన వాద్యాలు."
+    "en": "Hindustani accompaniment pairs a vocalist and tanpura drone with tabla or pakhawaj percussion, sarangi or harmonium sustaining the lehra melodic cycle, optional sitar, and dancer-worn ghungroo ankle bells.",
+    "te": "కథక్ హిందుస్థానీ సంగీతంలో గాయకుడు, తంబురాతో పాటు తబలా లేదా పఖావజ్, లెహ్రాను కొనసాగించే సారంగి లేదా హార్మోనియం, ఐచ్ఛికంగా సితార్ మరియు నర్తకులు ధరించే ఘుంగ్రూ గజ్జెలు ఉంటాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 5, pp. 78–95"
+      "sourceId": "icp-kathak",
+      "locator": "Music and Instruments"
     }
   ],
   "status": "draft"

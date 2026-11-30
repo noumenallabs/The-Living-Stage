@@ -9,7 +9,8 @@
     "te": "ఆంధ్రప్రదేశ్"
   },
   "overview": [
-    "kuchipudi-overview"
+    "kuchipudi-overview",
+    "kuchipudi-vachikabhinaya"
   ],
   "texts": [
     "kuchipudi-texts"
@@ -18,10 +19,12 @@
     "kuchipudi-instruments"
   ],
   "repertoire": [
-    "kuchipudi-repertoire"
+    "kuchipudi-repertoire",
+    "kuchipudi-tarangini-repertoire"
   ],
   "lineage": [
-    "kuchipudi-lineage"
+    "kuchipudi-lineage",
+    "kuchipudi-bhagavatulu-revival"
   ],
   "status": "draft"
 }

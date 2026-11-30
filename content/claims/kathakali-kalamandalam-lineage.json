@@ -1,0 +1,19 @@
+{
+  "id": "kathakali-kalamandalam-lineage",
+  "text": {
+    "en": "Founded in 1930 by Vallathol Narayana Menon and Manakkulam Mukunda Raja under the patronage of Kunjunni Thamburan, Kerala Kalamandalam institutionalized the Kalluvazhi Chitta codified by Pattikkamthodi Ravunni Menon and nurtured landmark masters including Kalamandalam Ramankutty Nair and Kalamandalam Gopi.",
+    "te": "కుంజుణ్ణి తంపురాన్ పోషణలో వల్లతోళ్ నారాయణ మీనన్, మణక్కుళం ముకుంద రాజా 1930లో స్థాపించిన కేరళ కళామండలం పట్టిక్కాంతోడి రావుణ్ణి మీనన్ క్రమబద్ధీకరించిన కళ్ళువళి చిట్టాను సంస్థాగతం చేసి, కళామండలం రామన్‌కుట్టి నాయర్, కళామండలం గోపి వంటి మహానుభావులను తీర్చిదిద్దింది."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "kalamandalam-about",
+      "locator": "Institutional history & founders sections"
+    },
+    {
+      "sourceId": "icp-kathakali",
+      "locator": "Kalluvazhi Chitta & Modern Exponents"
+    }
+  ],
+  "status": "draft"
+}

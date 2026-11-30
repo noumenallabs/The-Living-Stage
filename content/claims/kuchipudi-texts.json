@@ -1,14 +1,18 @@
 {
   "id": "kuchipudi-texts",
   "text": {
-    "en": "Natya Shastra, Abhinaya Darpana, and Siddhendra Yogi Bhama Kalapam form the textual core of Kuchipudi.",
-    "te": "నాట్యశాస్త్రం, అభినయ దర్పణం, సిద్ధేంద్ర యోగి భామాకలాపం కూచిపూడికి మూల గ్రంథాలు."
+    "en": "Bharata's Natya Shastra, Nandikeshvara's Abhinaya Darpana and Bharatarnava provide Kuchipudi's theoretical framework, while Siddhendra Yogi's Bhama Kalapam and Narayana Tirtha's Sri Krishna Lila Tarangini anchor its performance literature.",
+    "te": "భరతుని నాట్యశాస్త్రం, నందికేశ్వరుని అభినయ దర్పణం మరియు భరతార్ణవం కూచిపూడి శాస్త్ర పునాదిని అందించగా, సిద్ధేంద్ర యోగి భామాకలాపం మరియు నారాయణ తీర్థుల శ్రీ కృష్ణలీలా తరంగిణి దీని ప్రదర్శన సాహిత్యానికి ఆధారంగా నిలుస్తాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "kothari-2001",
-      "locator": "Ch. 1–3"
+      "sourceId": "ignca-kuchipudi",
+      "locator": "Treatises and Hasta Bhedas"
+    },
+    {
+      "sourceId": "icp-kuchipudi",
+      "locator": "The Kuchipudi Repertoire"
     }
   ],
   "status": "draft"

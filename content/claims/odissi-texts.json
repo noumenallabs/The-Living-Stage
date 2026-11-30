@@ -1,14 +1,14 @@
 {
   "id": "odissi-texts",
   "text": {
-    "en": "Abhinaya Chandrika of Maheshvara Mahapatra and Natya Shastra codify Odissi postures and footwork.",
-    "te": "మహేశ్వర మహాపాత్రుని అభినయ చంద్రిక, నాట్యశాస్త్రం ఒడిస్సీ భంగిమలను నిర్వచిస్తాయి."
+    "en": "Maheshvara Mahapatra's palm-leaf treatise Abhinaya Chandrika codifies Odishan postures and bandha nritya, complemented by Abhinaya Darpana for mudra viniyoga and Natya Shastra's mention of the regional Odra-Magadhi pravritti.",
+    "te": "మహేశ్వర మహాపాత్ర రచించిన తాళపత్ర గ్రంథం అభినయ చంద్రిక ఒడిశా భంగిమలు, బంధ నృత్యాన్ని నిరూపించగా, అభినయ దర్పణం ముద్రా వినియోగానికి మరియు నాట్యశాస్త్రంలోని ఓడ్ర-మాగధి ప్రవృత్తి ప్రాంతీయ ప్రస్తావనకు ఆధారంగా నిలుస్తాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 6, pp. 96–112"
+      "sourceId": "sahapedia-odissi-history",
+      "locator": "Historical Evidence & Textual Sources"
     }
   ],
   "status": "draft"

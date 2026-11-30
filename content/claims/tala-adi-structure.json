@@ -1,14 +1,14 @@
 {
   "id": "tala-adi-structure",
   "text": {
-    "en": "Adi Tala (Chatusra Jati Triputa) spans 8 beats structured as Laghu (4) + Drutam (2) + Drutam (2).",
-    "te": "ఆది తాళం (చతుస్ర జాతి త్రిపుట) లఘువు (4) + దృతం (2) + దృతం (2) గా 8 అక్షరాలతో సాగుతుంది."
+    "en": "Adi Tala (formally Chatusra Jati Triputa Tala) is an 8-akshara Carnatic cycle structured as Laghu (4) + Drutam (2) + Drutam (2), or 4 + 2 + 2.",
+    "te": "ఆది తాళం (శాస్త్రీయంగా చతుస్ర జాతి త్రిపుట తాళం) 8 అక్షరాల కర్ణాటక తాళ చక్రం; దీని అంగాలు లఘువు (4) + ద్రుతం (2) + ద్రుతం (2), అనగా 4 + 2 + 2."
   },
   "confidence": "documented",
   "citations": [
     {
       "sourceId": "sambamoorthy-1959",
-      "locator": "Book II, Ch. 3"
+      "locator": "Suladi Sapta Talas — Chatusra Jati Triputa (Adi Tala)"
     }
   ],
   "status": "draft"

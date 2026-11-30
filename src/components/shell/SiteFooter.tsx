@@ -14,6 +14,18 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
           {strings.footerColophon}
         </p>
         <div className="flex flex-wrap gap-2">
+          <Link href={`/${locale}/atlas/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.navAtlas}
+          </Link>
+          <Link href={`/${locale}/songbook/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.navSongbook}
+          </Link>
+          <Link href={`/${locale}/lineage/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.navLineage}
+          </Link>
+          <Link href={`/${locale}/search/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.navSearch}
+          </Link>
           <Link href={`/${locale}/archive/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navArchive}
           </Link>

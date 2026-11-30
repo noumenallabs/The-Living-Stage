@@ -1,0 +1,141 @@
+{
+  "id": "kathakali",
+  "tradition": "kathakali",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Nalacharitham Randam Divasam (Dayite, Ni Kel)",
+      "te": "నళచరితం — దయితే నీ కేళ్"
+    },
+    "composer": "Unnayi Warrier",
+    "raga": "Maradhanasi",
+    "talaId": "adi"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Tiranokku Curtain",
+        "te": "తిరనోక్కు ప్రవేశం"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Vesham Archetype",
+        "te": "వేషం లక్షణాలు"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Netrabhinaya Gaze",
+        "te": "నేత్రాభినయం"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Kalasham Percussion",
+        "te": "కళశం వాద్య లయ"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "ദയിതേ നീ കേൾ മമ വചനം",
+      "te": "దయితే నీ కేళ్ మమ వచనం",
+      "iast": "Dayitē nī kēḷ mama vacanam",
+      "en": "Beloved, listen to my words spoken from the heart.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "കമലദളലോചനേ കാരുണ്യശീലേ",
+      "te": "కమలదళలోచనే కారుణ్యశీలే",
+      "iast": "Kamaladaḷalōcanē kāruṇyaśīlē",
+      "en": "O lotus-eyed one of deep compassion.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "mushti",
+      "hand": "right",
+      "meaningClaimId": "mudra-mushti-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "shikhara",
+      "hand": "left",
+      "meaningClaimId": "mudra-shikhara-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "veera",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "adi",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "kathakali-vesham-archetypes"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "kathakali-repertoire"
+      ]
+    }
+  ],
+  "status": "draft"
+}

@@ -13,7 +13,7 @@ export function TopBar({ locale, strings }: TopBarProps) {
     { href: `/${locale}/kuchipudi/`, label: strings.navKuchipudi },
     { href: `/${locale}/mudras/`, label: strings.navMudras },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa },
-    { href: `/${locale}/study/fixture-active/`, label: strings.navStudy },
+    { href: `/${locale}/theatre/`, label: strings.navStudy },
     { href: `/${locale}/archive/`, label: strings.navArchive },
   ];
 

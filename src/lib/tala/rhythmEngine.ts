@@ -5,6 +5,8 @@ export interface TalaRuntimeSpec {
   id: TalaId;
   name: { en: string; te: string };
   system: "carnatic" | "hindustani";
+  systemLabel: { en: string; te: string };
+  angaNotation: string;
   beats: number;
   angas: readonly number[];
   khaliIndices: readonly number[];
@@ -20,6 +22,8 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     id: "adi",
     name: { en: "Adi (8)", te: "ఆది (8)" },
     system: "carnatic",
+    systemLabel: { en: "Carnatic · Mridangam", te: "కర్ణాటక · మృదంగం" },
+    angaNotation: "I₄ O O · 4 + 2 + 2",
     beats: 8,
     angas: [4, 2, 2],
     khaliIndices: [],
@@ -30,6 +34,8 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     id: "rupaka",
     name: { en: "Rupaka (3)", te: "రూపక (3)" },
     system: "carnatic",
+    systemLabel: { en: "Carnatic · Mridangam", te: "కర్ణాటక · మృదంగం" },
+    angaNotation: "O I₂ · 1 + 2",
     beats: 3,
     angas: [1, 2],
     khaliIndices: [],
@@ -40,6 +46,8 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     id: "misra-chapu",
     name: { en: "Misra Chapu (7)", te: "మిశ్ర చాపు (7)" },
     system: "carnatic",
+    systemLabel: { en: "Carnatic · Mridangam", te: "కర్ణాటక · మృదంగం" },
+    angaNotation: "3 + 4",
     beats: 7,
     angas: [3, 4],
     khaliIndices: [],
@@ -50,6 +58,8 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     id: "khanda-chapu",
     name: { en: "Khanda Chapu (5)", te: "ఖండ చాపు (5)" },
     system: "carnatic",
+    systemLabel: { en: "Carnatic · Mridangam", te: "కర్ణాటక · మృదంగం" },
+    angaNotation: "2 + 3",
     beats: 5,
     angas: [2, 3],
     khaliIndices: [],
@@ -60,6 +70,8 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     id: "teentaal",
     name: { en: "Teentaal (16)", te: "తీన్‌తాల్ (16)" },
     system: "hindustani",
+    systemLabel: { en: "Hindustani · Tabla", te: "హిందుస్తానీ · తబలా" },
+    angaNotation: "4 + 4 + 4 + 4 · Khali 9",
     beats: 16,
     angas: [4, 4, 4, 4],
     khaliIndices: [8],

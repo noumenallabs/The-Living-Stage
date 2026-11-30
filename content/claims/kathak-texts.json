@@ -1,14 +1,18 @@
 {
   "id": "kathak-texts",
   "text": {
-    "en": "Natya Shastra, Abhinaya Darpana, and Sangita Ratnakara inform Kathak rhythmic cycles and abhinaya.",
-    "te": "నాట్యశాస్త్రం, అభినయ దర్పణం, సంగీత రత్నాకరం కథక్ తాళ, అభినయ సూత్రాలకు ఆధారం."
+    "en": "Natya Shastra, Abhinaya Darpana, and Sangita Ratnakara inform Kathak's pan-Indian aesthetic and abhinaya vocabulary, while its rhythmic cycles (teentaal, jhaptaal, ektaal) derive directly from Hindustani classical tala praxis.",
+    "te": "నాట్యశాస్త్రం, అభినయ దర్పణం, సంగీత రత్నాకరం కథక్ అభినయ సౌందర్యానికి ఆధారంగా నిలవగా, దీని తాళ చక్రాలు (తీన్‌తాల్, ఝప్‌తాల్, ఏక్‌తాల్) హిందుస్థానీ శాస్త్రీయ తాళ విధానం నుండి గ్రహించబడ్డాయి."
   },
   "confidence": "documented",
   "citations": [
     {
+      "sourceId": "icp-kathak",
+      "locator": "Technique and Rhythmic Framework"
+    },
+    {
       "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 5, pp. 78–95"
+      "locator": "Kathak, pp. 84–95"
     }
   ],
   "status": "draft"

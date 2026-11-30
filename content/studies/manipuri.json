@@ -1,0 +1,141 @@
+{
+  "id": "manipuri",
+  "tradition": "manipuri",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Basanta Ras & Pung Cholom",
+      "te": "వసంత రాస్ & పుంగ్ చోళోం"
+    },
+    "composer": "Rajarshi Bhagyachandra Tradition",
+    "raga": "Vasanta",
+    "talaId": "misra-chapu"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Sankirtana Prelude",
+        "te": "సంకీర్తన ఆరంభం"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Sankirtana Heritage",
+        "te": "సంకీర్తన వారసత్వం"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Chali & Bhangi",
+        "te": "చాలి & భంగి"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Pung Cholom Cadence",
+        "te": "పుంగ్ చోళోం లయ"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "জয় রাধে গোবিন্দ মধুবন বিহারী",
+      "te": "జయ రాధే గోవింద మధువన విహారీ",
+      "iast": "Jaya Rādhe Govinda madhuvana vihārī",
+      "en": "Victory to Radha and Govinda wandering the spring groves.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "মৃদঙ্গ করতাল বাজে রস মণ্ডলে",
+      "te": "మృదంగ కరతాళ బాజే రస మండలే",
+      "iast": "Mṛdaṅga karatāla bāje rasa maṇḍale",
+      "en": "Pung drum and cymbals resound within the sacred Ras circle.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "pushpaputa",
+      "hand": "both",
+      "meaningClaimId": "mudra-pushpaputa-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "alapadma",
+      "hand": "right",
+      "meaningClaimId": "mudra-alapadma-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "shanta",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "misra-chapu",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "manipuri-sankirtana-unesco"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "manipuri-repertoire"
+      ]
+    }
+  ],
+  "status": "draft"
+}

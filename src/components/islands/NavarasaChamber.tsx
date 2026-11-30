@@ -107,13 +107,20 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
                 {active.deity[locale]}
               </dd>
             </div>
-            <div className="col-span-2 pt-2">
+            <div className="col-span-2 flex flex-wrap gap-3 pt-2">
               <Link
                 href={`/${locale}/traditions/${active.traditionId}/`}
                 className="hairline-btn text-sm"
                 lang={locale}
               >
                 {strings.openTradition}
+              </Link>
+              <Link
+                href={`/${locale}/theatre/?study=${active.traditionId}`}
+                className="hairline-btn text-sm text-[var(--color-gold-bright)]"
+                lang={locale}
+              >
+                {strings.heroCtaSecondary}
               </Link>
             </div>
           </dl>

@@ -1,14 +1,14 @@
 {
   "id": "bharatanatyam-repertoire",
   "text": {
-    "en": "The Tanjore Quartet margam progresses from Alarippu and Jatiswaram through Varnam and Padam to Tillana.",
-    "te": "తంజావూరు చతుష్టయం మార్గం అలారిప్పు, జతిస్వరం, వర్ణం, పదం, తిల్లానా క్రమంలో సాగుతుంది."
+    "en": "Codified by the Tanjore Quartet (Chinniah, Ponnayya, Sivanandam, and Vadivelu), the classical margam progresses from Alarippu, Jatiswaram, and Shabdam through the central Varnam to Padams, Javalis, and a concluding Tillana.",
+    "te": "తంజావూరు చతుష్టయం (చిన్నయ్య, పొన్నయ్య, శివానందం, వడివేలు) క్రోడీకరించిన మార్గం అలారిప్పు, జతిస్వరం, శబ్దం నుండి ప్రధాన వర్ణం మీదుగా పదాలు, జావళీలు మరియు తిల్లానాతో ముగుస్తుంది."
   },
   "confidence": "documented",
   "citations": [
     {
       "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 2, pp. 18–36"
+      "locator": "Bharatanatyam repertoire (Margam)"
     }
   ],
   "status": "draft"

@@ -1,14 +1,14 @@
 {
   "id": "tala-rupaka-structure",
   "text": {
-    "en": "Rupaka Tala in concert practice cycles across 3 beats (1 + 2), lending buoyant forward motion to padams and kritis.",
-    "te": "రూపక తాళం కచేరీ సంప్రదాయంలో 3 అక్షరాల (1 + 2) గమనంతో పదాలకు, కృతులకు ఊపునిస్తుంది."
+    "en": "In Suladi Sapta Tala theory, Chatusra Jati Rupaka is a 6-akshara cycle structured as Drutam (2) + Laghu (4), or 2 + 4. In concert practice, it is commonly condensed into 3 beats (clap, clap, wave), with 2 aksharas per beat.",
+    "te": "సూళాది సప్త తాళ సిద్ధాంతం ప్రకారం, చతుస్ర జాతి రూపక తాళం 6 అక్షరాల చక్రం — ద్రుతం (2) + లఘువు (4), అనగా 2 + 4. కచేరీ ఆచరణలో దీనిని సాధారణంగా ఒక్కో దెబ్బకు 2 అక్షరాలుగా 3 దెబ్బలలో (తట్టు, తట్టు, వీచు) వేస్తారు."
   },
   "confidence": "documented",
   "citations": [
     {
       "sourceId": "sambamoorthy-1959",
-      "locator": "Book II, Ch. 3"
+      "locator": "Suladi Sapta Talas — Chatusra Jati Rupaka"
     }
   ],
   "status": "draft"

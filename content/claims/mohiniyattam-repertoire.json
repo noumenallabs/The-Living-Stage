@@ -1,14 +1,14 @@
 {
   "id": "mohiniyattam-repertoire",
   "text": {
-    "en": "Cholkettu, Jatiswaram, Varnam, Padam, Tillana, and Saptam compose the Mohiniyattam concert order.",
-    "te": "చొల్కెట్టు, జతిస్వరం, వర్ణం, పదం, తిల్లానా, సప్తం మోహినియాట్టం ప్రదర్శన అంశాలు."
+    "en": "Kalamandalam Kalyanikutty Amma's seven-item concert order moves through Cholkettu, Jatiswaram, Varnam, Padam, Tillana, Slokam, and Saptam, while the Kalamandalam bani uses the five-item Cholkettu-to-Tillana arc.",
+    "te": "కళామండలం కళ్యాణికుట్టి అమ్మ పునరుద్ధరించిన ఏడు అంశాల కచేరీ క్రమం చోల్కెట్టు, జతిస్వరం, వర్ణం, పదం, తిల్లానా, శ్లోకం, సప్తంగా సాగగా, కళామండలం బాణీ చోల్కెట్టు నుండి తిల్లానా వరకు ఐదు అంశాలను అనుసరిస్తుంది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 59–66"
+      "sourceId": "sahapedia-mohiniyattam",
+      "locator": "Kalamandalam and Kalyanikutty Amma"
     }
   ],
   "status": "draft"

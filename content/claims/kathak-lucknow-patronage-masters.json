@@ -1,0 +1,15 @@
+{
+  "id": "kathak-lucknow-patronage-masters",
+  "text": {
+    "en": "Under the 19th-century patronage of Nawab Wajid Ali Shah of Awadh—himself a Kathak practitioner—the Lucknow gharana refined lyrical abhinaya and thumri through Bindadin Maharaj and Kalka Prasad, carried into modern concert and institutional practice by Acchan Maharaj, Lachhu Maharaj, Shambhu Maharaj, and Birju Maharaj, alongside Banaras maestro Sitara Devi.",
+    "te": "19వ శతాబ్దంలో అవధ్ పాలకుడు మరియు స్వయంగా కథక్ కళాకారుడైన నవాబ్ వాజిద్ అలీ షా పోషణలో, బిందాదీన్ మహారాజ్ మరియు కాల్కా ప్రసాద్ ద్వారా లక్నో ఘరానా లాలిత్యమైన అభినయం, ఠుమ్రీలను మెరుగుదిద్దింది; ఈ పరంపరను అచ్చన్ మహారాజ్, లచ్చు మహారాజ్, శంభు మహారాజ్, బిర్జు మహారాజ్ ఆధునిక రంగస్థలానికి చేర్చగా, బనారస్ ఘరానా విదుషి సితారా దేవి తన విశిష్ట శైలితో కథక్‌కు విశేష ఖ్యాతిని తెచ్చారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "icp-kathak",
+      "locator": "History & Gharanas sections"
+    }
+  ],
+  "status": "draft"
+}

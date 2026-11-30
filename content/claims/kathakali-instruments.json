@@ -1,14 +1,18 @@
 {
   "id": "kathakali-instruments",
   "text": {
-    "en": "Sopana vocalists sing with chenda, maddalam, chengila gong, and ilathalam cymbals.",
-    "te": "సోపాన గాయకులతో చెండ, మద్దళం, చెంగిల, ఇలతాళం వాద్యాలు తోడుగా నిలుస్తాయి."
+    "en": "Lead (Ponnani) and assistant (Shinkidi) vocalists blending sopanam and Carnatic idioms perform with chengila gong, ilathalam cymbals, chenda, maddalam, and the hourglass edakka drum for lyrical and female passages.",
+    "te": "సోపాన, కర్ణాటక శైలులను మేళవించే పొన్నాని, శింకిడి గాయకులతో పాటు చెంగిళ, ఇళతాళం, చెండ, మద్దళం మరియు మృదువైన, స్త్రీ పాత్ర సన్నివేశాలకు ఎడక్క వాద్యం కథాకళికి సంగీతాన్ని అందిస్తాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 37–58"
+      "sourceId": "kalamandalam-kathakali",
+      "locator": "Music and Percussion Ensemble"
+    },
+    {
+      "sourceId": "icp-kathakali",
+      "locator": "Music and Instruments"
     }
   ],
   "status": "draft"

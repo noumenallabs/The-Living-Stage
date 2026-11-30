@@ -1,14 +1,18 @@
 {
   "id": "bharatanatyam-overview",
   "text": {
-    "en": "Bharatanatyam evolved from Tamil Nadu temple sadir into a geometric classical margam structured around aramandi.",
-    "te": "భరతనాట్యం తమిళనాడు ఆలయ సదిర్ నుండి అరమండి భంగిమతో శాస్త్రీయ మార్గంగా వికసించింది."
+    "en": "Bharatanatyam evolved from Tamil Nadu's temple and court sadir traditions into a geometric solo classical margam anchored in the half-seated aramandi stance.",
+    "te": "భరతనాట్యం తమిళనాడు ఆలయ మరియు ఆస్థాన సదిర్ సంప్రదాయాల నుండి అరమండి భంగిమ ఆధారంగా రూపుదిద్దుకున్న శాస్త్రీయ మార్గం."
   },
   "confidence": "documented",
   "citations": [
     {
+      "sourceId": "kalakshetra-founder",
+      "locator": "Official biographical profile"
+    },
+    {
       "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 2, pp. 18–36"
+      "locator": "Bharatanatyam, Ch. 3"
     }
   ],
   "status": "draft"

@@ -1,0 +1,141 @@
+{
+  "id": "kuchipudi",
+  "tradition": "kuchipudi",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Bala Gopala Tarangam",
+      "te": "బాల గోపాల తరంగం"
+    },
+    "composer": "Narayana Tirtha",
+    "raga": "Mohanam",
+    "talaId": "adi"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Pallavi Invocation",
+        "te": "పల్లవి ప్రార్థన"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Pataka & Tarangam Context",
+        "te": "పతాక & తరంగం సందర్భం"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Charanam Abhinaya",
+        "te": "చరణం అభినయం"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Brass Plate Finale",
+        "te": "ఇత్తడి పళ్ళెం నృత్యం"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "బాల గోపాల కృష్ణ పాహి పాహి",
+      "te": "బాల గోపాల కృష్ణ పాహి పాహి",
+      "iast": "Bāla Gopāla Kṛṣṇa pāhi pāhi",
+      "en": "O young cowherd Krishna, protect, protect us.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "నీలమేఘశరీర నిత్యానందం దేహి",
+      "te": "నీలమేఘశరీర నిత్యానందం దేహి",
+      "iast": "Nīlameghaśarīra nityānandaṁ dehi",
+      "en": "O one whose form is dark as a raincloud, grant eternal bliss.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "pataka",
+      "hand": "right",
+      "meaningClaimId": "pataka-flag"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "alapadma",
+      "hand": "left",
+      "meaningClaimId": "mudra-alapadma-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "shringara",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "adi",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "study-tarangam-context"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "study-tarangam-plate"
+      ]
+    }
+  ],
+  "status": "draft"
+}

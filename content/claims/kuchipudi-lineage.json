@@ -1,14 +1,14 @@
 {
   "id": "kuchipudi-lineage",
   "text": {
-    "en": "Siddhendra Yogi codified the Bhama Kalapam tradition, while Vempati Chinna Satyam systematized modern solo and group pedagogy.",
-    "te": "సిద్ధేంద్ర యోగి భామాకలాప సంప్రదాయాన్ని, వెంపటి చిన్న సత్యం ఆధునిక బోధనా విధానాన్ని తీర్చిదిద్దారు."
+    "en": "Traditional accounts credit Siddhendra Yogi with codifying Bhama Kalapam, while Vedantam Lakshminarayana Sastry pioneered solo recitals and Vempati Chinna Satyam systematized modern pedagogy at the Kuchipudi Art Academy (1963).",
+    "te": "సంప్రదాయం ప్రకారం సిద్ధేంద్ర యోగి భామాకలాపాన్ని క్రోడీకరించగా, వేదాంతం లక్ష్మీనారాయణ శాస్త్రి ఏకపాత్ర ప్రదర్శనలకు మార్గం వేశారు మరియు వెంపటి చిన సత్యం 1963లో కూచిపూడి ఆర్ట్ అకాడమీ ద్వారా ఆధునిక బోధనను క్రమబద్ధీకరించారు."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "kothari-2001",
-      "locator": "Ch. 1–3"
+      "sourceId": "icp-kuchipudi",
+      "locator": "History & Modern Revival"
     }
   ],
   "status": "draft"

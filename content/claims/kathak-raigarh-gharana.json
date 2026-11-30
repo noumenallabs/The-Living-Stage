@@ -1,0 +1,19 @@
+{
+  "id": "kathak-raigarh-gharana",
+  "text": {
+    "en": "In the early 20th century, Maharaja Chakradhar Singh of Raigarh (Chhattisgarh) established the fourth Kathak gharana by convening Jaipur and Lucknow masters at his durbar, synthesizing Jaipur's vigorous nritta with Lucknow's nuanced abhinaya into a distinct corpus of todas, parans, and tihais preserved by exponents such as Kartik Ram and Ramlal Bareth.",
+    "te": "20వ శతాబ్దం ప్రారంభంలో ఛత్తీస్‌గఢ్‌లోని రాయ్‌గఢ్ పాలకుడు మహారాజా చక్రధర్ సింగ్ తన ఆస్థానంలో జైపూర్, లక్నో గురువులను సమన్వయం చేసి నాలుగో కథక్ ఘరానాను స్థాపించారు; జైపూర్ శక్తివంతమైన నృత్తాన్ని, లక్నో సున్నితమైన అభినయాన్ని మేళవించి రూపొందించిన తోడా, పరన్, తిహాయీ రచనలను కార్తీక్ రామ్, రామ్‌లాల్ బరేత్ వంటి కళాకారులు పరిరక్షించారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "sna-ramlal-bareth",
+      "locator": "Fellowship citation text"
+    },
+    {
+      "sourceId": "icp-kathak",
+      "locator": "Raigarh Gharana"
+    }
+  ],
+  "status": "draft"
+}

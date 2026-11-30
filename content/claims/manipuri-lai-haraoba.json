@@ -1,0 +1,15 @@
+{
+  "id": "manipuri-lai-haraoba",
+  "text": {
+    "en": "Before Vaishnavism reached Manipur, Meitei ritual dance centered on Lai Haraoba ('merrymaking of the gods'), an annual festival led by maibas and maibis enacting cosmic creation with circular motifs like Lairen Mathek and music on the bowed pena.",
+    "te": "మణిపూర్‌లో వైష్ణవ సంప్రదాయం వ్యాపించక ముందే, మైతేయి ఆచార నృత్యం 'లై హరోబా' (దేవతల ఆనంద వేడుక) ఉత్సవం చుట్టూ కేంద్రీకృతమై ఉండేది; ఇందులో మైబాలు, మైబీలు సృష్టి క్రమాన్ని 'లైరెన్ మాథెక్' వంటి వృత్తాకార కదలికలతో, 'పెనా' వాద్య సంగీతంతో ప్రదర్శిస్తారు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "ignca-manipur-arts",
+      "locator": "Sections: Dance (Lai-Haraoba) and Songs and Music (Pena ishei)"
+    }
+  ],
+  "status": "draft"
+}

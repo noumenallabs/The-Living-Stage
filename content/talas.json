@@ -24,10 +24,10 @@
       "te": "రూపక తాళం"
     },
     "system": "carnatic",
-    "beats": 3,
+    "beats": 6,
     "angas": [
-      1,
-      2
+      2,
+      4
     ],
     "claims": [
       "tala-rupaka-structure"

@@ -1,0 +1,141 @@
+{
+  "id": "kathak",
+  "tradition": "kathak",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Thumri, Gat Nikas & Tatkar in Teentaal",
+      "te": "తుమ్రీ, గత్ నికాస్ & తత్కార్ (తీన్‌తాల్)"
+    },
+    "composer": "Bindadin Maharaj Tradition",
+    "raga": "Khamaj",
+    "talaId": "teentaal"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Thaat & Amad",
+        "te": "థాట్ & ఆమద్"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Padhant & Tihai",
+        "te": "పఢంత్ & తిహాయి"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Gat Bhav",
+        "te": "గత్ భావ్"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Drut Tatkar & Chakkars",
+        "te": "ద్రుత తత్కార్ & చక్కర్లు"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "धा धिन धिन धा · धा तिन तिन ता",
+      "te": "ధా ధిన్ ధిన్ ధా · ధా తిన్ తిన్ తా",
+      "iast": "Dhā dhin dhin dhā · dhā tin tin tā",
+      "en": "Reciting the sixteen-beat Teentaal bol before footwork resolution on Sam.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "काहे छेड़ छेड़ मोहे गरवा लगाये",
+      "te": "కాహే ఛేడ్ ఛేడ్ మోహే గరవా లగాయే",
+      "iast": "Kāhe cheṛa cheṛa mohe garavā lagāye",
+      "en": "Why do you tease me so playfully on the banks of Yamuna?",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "mayura",
+      "hand": "right",
+      "meaningClaimId": "mudra-mayura-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "hamsasya",
+      "hand": "left",
+      "meaningClaimId": "mudra-hamsasya-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "adbhuta",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "teentaal",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "kathak-recital-progression-padhant"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "kathak-repertoire"
+      ]
+    }
+  ],
+  "status": "draft"
+}

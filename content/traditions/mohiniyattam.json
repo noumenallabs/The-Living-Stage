@@ -9,10 +9,12 @@
     "te": "కేరళ"
   },
   "overview": [
-    "mohiniyattam-overview"
+    "mohiniyattam-overview",
+    "mohiniyattam-costume-aharya"
   ],
   "texts": [
-    "mohiniyattam-texts"
+    "mohiniyattam-texts",
+    "mohiniyattam-technique-kinetics"
   ],
   "instruments": [
     "mohiniyattam-instruments"
@@ -21,7 +23,8 @@
     "mohiniyattam-repertoire"
   ],
   "lineage": [
-    "mohiniyattam-lineage"
+    "mohiniyattam-lineage",
+    "mohiniyattam-revival-sopanam"
   ],
   "status": "draft"
 }

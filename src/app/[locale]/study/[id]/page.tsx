@@ -4,12 +4,15 @@ import {
   collectSourcesForClaimIds,
   getMediaById,
   isStudyRevoked,
+  loadAllMudras,
   loadAllStudies,
+  loadAllTalas,
   loadStudyById,
   resolveClaim,
 } from "@/lib/content/loader";
+import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
 import { StudyPlayer } from "@/components/islands/StudyPlayer";
-import type { ResolvedContextClaim } from "@/components/islands/AnnotationRail";
+import type { LocalizedLabels, ResolvedContextClaim } from "@/components/islands/AnnotationRail";
 
 export function generateStaticParams() {
   return loadAllStudies().map((s) => ({ id: s.id }));
@@ -28,6 +31,9 @@ export default async function StudyPage({
 
   const revoked = isStudyRevoked(study);
   const media = revoked ? null : (getMediaById(study.mediaId) ?? null);
+  const stagePlate = revoked
+    ? null
+    : (getMediaById(`plate-${study.tradition}`) ?? getMediaById("stage-theatre") ?? null);
 
   const claimIds: string[] = [];
   for (const ann of study.annotations) {
@@ -44,29 +50,27 @@ export default async function StudyPage({
   }
   const sources = collectSourcesForClaimIds(claimIds);
 
-  return (
-    <section className="surface-stage px-4 pb-16 pt-24 sm:px-6 lg:pb-20 lg:pt-28">
-      <div className="mx-auto max-w-7xl">
-        <header className="mb-8 border-b border-[var(--color-line-stage)] pb-6">
-          <p className="mono-label text-[var(--color-gold)]">
-            {study.tradition} · {study.item.raga ?? ""}
-          </p>
-          <h1 className="hero-title display-serif mt-2 text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
-            {study.item.name[locale]}
-          </h1>
-          {study.item.composer ? (
-            <p className="mt-2 text-sm text-[var(--color-paper)]/80">{study.item.composer}</p>
-          ) : null}
-        </header>
+  const labels: LocalizedLabels = {
+    mudras: Object.fromEntries(loadAllMudras().map((m) => [m.id, m.name])),
+    talas: Object.fromEntries(
+      loadAllTalas().map((t) => [t.id, { en: t.name.en, te: t.name.te, beats: t.beats }])
+    ),
+    rasas: Object.fromEntries(NAVARASA_CATALOG.map((r) => [r.id, r.name])),
+  };
 
+  return (
+    <section className="surface-stage px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
+      <div className="mx-auto max-w-7xl">
         <StudyPlayer
           locale={locale}
           strings={strings}
           study={study}
           media={media}
+          stagePlate={stagePlate}
           revoked={revoked}
           contextClaims={contextClaims}
           sources={sources}
+          labels={labels}
         />
       </div>
     </section>

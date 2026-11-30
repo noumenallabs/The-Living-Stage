@@ -1,14 +1,18 @@
 {
   "id": "manipuri-texts",
   "text": {
-    "en": "Govinda Sangita Lila Vilasa and Natya Shastra inform Manipuri rasalila choreography and tala.",
-    "te": "గోవింద సంగీత లీలా విలాసం, నాట్యశాస్త్రం మణిపురి రాసలీలా రచనకు ఆధారం."
+    "en": "Govinda Sangita Lila Vilasa (traditionally attributed to Rajarshi Bhagyachandra), Jayadeva's Gita Govinda, the Bhagavata Purana, and Natya Shastra inform Manipuri Rasalila choreography and tala.",
+    "te": "రాజర్షి భాగ్యచంద్రకు ఆపాదించబడిన గోవింద సంగీత లీలా విలాసం, జయదేవుని గీత గోవిందం, భాగవత పురాణం మరియు నాట్యశాస్త్రం మణిపురి రాసలీల నృత్య రచనకు, తాళానికి ఆధారాలు."
   },
-  "confidence": "documented",
+  "confidence": "traditional-account",
   "citations": [
     {
+      "sourceId": "ignca-manipur-arts",
+      "locator": "Dance & Literary Sources"
+    },
+    {
       "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 4, pp. 67–77"
+      "locator": "Manipuri, pp. 66–83"
     }
   ],
   "status": "draft"

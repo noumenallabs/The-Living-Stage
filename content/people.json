@@ -9,16 +9,25 @@
     "lineage": []
   },
   {
+    "id": "vedantam-lakshminarayana-sastry",
+    "name": {
+      "en": "Vedantam Lakshminarayana Sastry",
+      "te": "వేదాంతం లక్ష్మీనారాయణ శాస్త్రి"
+    },
+    "role": "Early 20th-century Kuchipudi revivalist who pioneered solo recitals and opened training to women",
+    "lineage": []
+  },
+  {
     "id": "vempati-chinna-satyam",
     "name": {
       "en": "Vempati Chinna Satyam",
-      "te": "వెంపటి చిన్న సత్యం"
+      "te": "వెంపటి చిన సత్యం"
     },
-    "role": "Modern codifier of Kuchipudi pedagogy",
+    "role": "Modern codifier of Kuchipudi pedagogy; trained under Tadepalli Perayya Sastry, Vempati Pedda Satyam, and Vedantam Lakshminarayana Sastry",
     "lineage": [
       {
-        "teacherId": "siddhendra-yogi",
-        "confidence": "traditional-account",
+        "teacherId": "vedantam-lakshminarayana-sastry",
+        "confidence": "documented",
         "claimId": "kuchipudi-lineage"
       }
     ]

@@ -1,14 +1,14 @@
 {
   "id": "tala-teentaal-structure",
   "text": {
-    "en": "Teentaal spans 16 matras in four equal vibhags (4+4+4+4), with Tali claps on beats 1, 5, 13 and Khali wave on beat 9.",
-    "te": "తీన్‌తాల్ 16 మాత్రలను నాలుగు విభాగాలుగా (4+4+4+4) విభజిస్తుంది; 1, 5, 13 తాలి మరియు 9 ఖాలీ."
+    "en": "Teentaal (Tritaal) is a 16-matra Hindustani cycle divided into four 4-matra vibhags (4 + 4 + 4 + 4), with Sam on beat 1, Tali (claps) on beats 1, 5, and 13, Khali (wave) on beat 9, and the canonical theka: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha.",
+    "te": "తీన్‌తాళ్ (త్రితాళ్) 16 మాత్రల హిందుస్తానీ తాళ చక్రం; ఇది 4 + 4 + 4 + 4 గా నాలుగు విభాగాలుగా విభజించబడింది. 1వ మాత్రపై సమం (మొదటి తాలి), 5 మరియు 13వ మాత్రలపై తాలీలు, 9వ మాత్రపై ఖాలీ ఉంటాయి. దీని ప్రామాణిక ఠేకా: ధా ధిం ధిం ధా | ధా ధిం ధిం ధా | ధా తిం తిం తా | తా ధిం ధిం ధా."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 5, p. 84"
+      "sourceId": "icp-kathak",
+      "locator": "Hindustani Tala Framework — Teentaal"
     }
   ],
   "status": "draft"

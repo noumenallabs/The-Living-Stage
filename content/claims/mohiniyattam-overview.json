@@ -1,14 +1,18 @@
 {
   "id": "mohiniyattam-overview",
   "text": {
-    "en": "Mohiniyattam is Kerala lasya classical solo tradition marked by circular pendulum-like torso sway (atavukal).",
-    "te": "మోహినియాట్టం వృత్తాకార లాస్య చలనాలతో విలసిల్లే కేరళ శాస్త్రీయ ఏకపాత్ర నృత్యం."
+    "en": "Mohiniyattam is Kerala's lasya classical solo tradition marked by gentle pendular torso oscillation (andolika), circular chuzhippu sweeps, and grounded rhythmic steps (atavukal).",
+    "te": "మోహినియాట్టం కేరళకు చెందిన లాస్య ప్రధాన శాస్త్రీయ ఏకపాత్ర నృత్యం; ఇది సున్నితమైన ఆందోళిక డోలాయమాన కదలికలు, వృత్తాకార చుళిప్పు మరియు అడవుకళ్ పాదవిన్యాసంతో గుర్తించబడుతుంది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 59–66"
+      "sourceId": "rele-mohiniyattam",
+      "locator": "Rounded body kinetics and andolika oscillation"
+    },
+    {
+      "sourceId": "sahapedia-mohiniyattam",
+      "locator": "Overview & Technique"
     }
   ],
   "status": "draft"

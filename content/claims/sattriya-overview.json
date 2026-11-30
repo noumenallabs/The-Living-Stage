@@ -1,14 +1,14 @@
 {
   "id": "sattriya-overview",
   "text": {
-    "en": "Sattriya emerged in fifteenth-century Assamese Vaishnava monasteries (sattras) founded by Srimanta Sankardev.",
-    "te": "సత్రియా పదిహేనవ శతాబ్దంలో శ్రీమంత శంకరదేవుడు స్థాపించిన అస్సాం వైష్ణవ సత్రాలలో ఆవిర్భవించింది."
+    "en": "Sattriya emerged across fifteenth- and sixteenth-century Assamese Vaishnava monasteries (sattras) founded by Srimanta Sankardev and Madhavdev, performed in monastic namghars in Paurashik Bhangi and Stri Bhangi modes.",
+    "te": "సత్త్రీయ 15–16వ శతాబ్దాలలో శ్రీమంత శంకర్‌దేవ్ మరియు మాధవ్‌దేవ్ స్థాపించిన అస్సాం వైష్ణవ సత్రాలలోని నామ్‌ఘర్‌లలో పౌరుషిక్ భంగి, స్త్రీ భంగి శైలులతో వికసించింది."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "sna-kuchipudi",
-      "locator": "Dance Traditions Overview"
+      "sourceId": "ignca-ich-sattriya",
+      "locator": "Brief Description — Sattriya Music, Dance and Theatre"
     }
   ],
   "status": "draft"

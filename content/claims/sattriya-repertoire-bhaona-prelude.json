@@ -1,0 +1,15 @@
+{
+  "id": "sattriya-repertoire-bhaona-prelude",
+  "text": {
+    "en": "Traditional Ankiya Bhaona performances in the monastic namghar open with the Gayan-Bayan—an ensemble prelude of singers with cymbals and khol drummers—followed by the Sutradhari Nach, in which the narrator-conductor introduces the sacred drama through pure dance and abhinaya.",
+    "te": "సత్రాలలోని నామ్‌ఘర్‌లో ప్రదర్శించే సంప్రదాయ 'అంకియా భావనా' నాటకాలు గాయకులు, ఖోల్ వాద్యకారుల 'గాయన్-బయన్' మంగళాచరణంతో ప్రారంభమవుతాయి; ఆ తర్వాత కథా సూత్రధారుడు నృత్తం, అభినయంతో నాటకాన్ని పరిచయం చేసే 'సూత్రధారి నాచ్' ప్రదర్శిస్తాడు."
+  },
+  "confidence": "documented",
+  "citations": [
+    {
+      "sourceId": "ignca-ich-sattriya",
+      "locator": "Brief Description — Sattriya Music, Dance and Theatre"
+    }
+  ],
+  "status": "draft"
+}

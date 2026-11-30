@@ -1,14 +1,18 @@
 {
   "id": "manipuri-repertoire",
   "text": {
-    "en": "Rasalila cycles, Pung Cholom, and Kartal Cholom anchor temple and seasonal performances.",
-    "te": "రాసలీల, పుంగ్ చోలోమ్, కర్తాళ్ చోలోమ్ ఆలయ, ఋతు ఉత్సవాలలో ప్రధానంగా ప్రదర్శిస్తారు."
+    "en": "Seasonal Rasalila cycles (Maharaas, Vasantaraas, Kunjaraas), Pung Cholom, and Kartal Cholom within Sankirtana anchor temple ceremonies alongside Lai Haraoba and Thang-Ta.",
+    "te": "రాసలీల పరంపరలు (మహారాస్, వసంతరాస్, కుంజరాస్), సంకీర్తనలోని పుంగ్ చోళం మరియు కర్తాళ్ చోళం ఆలయ ఉత్సవాలకు ఆధారంగా నిలవగా, లై హరోబా మరియు థాంగ్-టా సమాంతర సంప్రదాయాలుగా ఉన్నాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 4, pp. 67–77"
+      "sourceId": "ignca-manipur-arts",
+      "locator": "Dance & Repertoire"
+    },
+    {
+      "sourceId": "unesco-sankirtana-2013",
+      "locator": "Decision 8.COM 8.14 (2013)"
     }
   ],
   "status": "draft"

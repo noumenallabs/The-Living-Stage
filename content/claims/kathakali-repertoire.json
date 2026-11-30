@@ -1,14 +1,14 @@
 {
   "id": "kathakali-repertoire",
   "text": {
-    "en": "Attakatha plays drawn from Mahabharata and Ramayana unfold through todayam, purappadu, and padam scenes.",
-    "te": "మహాభారత, రామాయణ ఆట్టకథలు తోడయం, పురప్పాడు, పదం ఘట్టాలుగా ప్రదర్శింపబడతాయి."
+    "en": "Attakatha plays drawn from the Mahabharata, Ramayana, and Puranas unfold through Kelikottu, Todayam, Purappadu, Melappadam, Tiranokku, dramatic padam scenes, and the closing Dhanasi.",
+    "te": "మహాభారతం, రామాయణం మరియు పురాణాల నుండి తీసుకున్న ఆట్టకథ నాటకాలు కేళికొట్టు, తోడయం, పురప్పాడు, మేళప్పదం, తిరనోక్కు, పదం సన్నివేశాలు మరియు ధనాశి ముగింపుతో సాగుతాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 3, pp. 37–58"
+      "sourceId": "icp-kathakali",
+      "locator": "Performance Sequence & Attakatha Repertoire"
     }
   ],
   "status": "draft"

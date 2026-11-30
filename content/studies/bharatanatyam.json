@@ -1,0 +1,141 @@
+{
+  "id": "bharatanatyam",
+  "tradition": "bharatanatyam",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Sakhiye Inda Velaiyil — Pada Varnam",
+      "te": "సఖియే ఇంద వేళయిల్ — పద వర్ణం"
+    },
+    "composer": "Tanjore Quartet",
+    "raga": "Anandabhairavi",
+    "talaId": "adi"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Trikaala Jathi",
+        "te": "త్రికాల జతి"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Fourfold Abhinaya",
+        "te": "చతుర్విధ అభినయం"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Sanchari Bhava",
+        "te": "సంచారి భావం"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Charanam & Ettugadai",
+        "te": "చరణం & ఎత్తుగడ"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "சகியே இந்த வேளையில்",
+      "te": "సఖియే ఇంద వేళయిల్",
+      "iast": "Sakhiyē inda vēḷaiyil",
+      "en": "O dear friend, at this very hour, call upon the Lord.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "அன்புடன் அழைத்து வாடி",
+      "te": "అన్బుడన్ అళైత్తు వాడి",
+      "iast": "Anbuḍan aḻaittu vāḍi",
+      "en": "Bring him gently with devotion and grace.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "tripataka",
+      "hand": "right",
+      "meaningClaimId": "mudra-tripataka-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "katakamukha",
+      "hand": "left",
+      "meaningClaimId": "mudra-katakamukha-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "shringara",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "adi",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "bharatanatyam-fourfold-abhinaya"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "bharatanatyam-repertoire"
+      ]
+    }
+  ],
+  "status": "draft"
+}

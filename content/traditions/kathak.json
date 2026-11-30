@@ -5,8 +5,8 @@
     "te": "కథక్"
   },
   "region": {
-    "en": "Uttar Pradesh & Rajasthan",
-    "te": "ఉత్తర ప్రదేశ్ & రాజస్థాన్"
+    "en": "North India",
+    "te": "ఉత్తర భారతదేశం"
   },
   "overview": [
     "kathak-overview"
@@ -18,10 +18,13 @@
     "kathak-instruments"
   ],
   "repertoire": [
-    "kathak-repertoire"
+    "kathak-repertoire",
+    "kathak-recital-progression-padhant"
   ],
   "lineage": [
-    "kathak-lineage"
+    "kathak-lineage",
+    "kathak-lucknow-patronage-masters",
+    "kathak-raigarh-gharana"
   ],
   "status": "draft"
 }

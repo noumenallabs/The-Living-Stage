@@ -1,14 +1,14 @@
 {
   "id": "kuchipudi-instruments",
   "text": {
-    "en": "Carnatic accompaniment features mridangam, violin, flute, tambura, and nattuvangam brass cymbals.",
-    "te": "కర్ణాటక సంగీతంలో మృదంగం, వయొలిన్, వేణువు, తంబురా, నట్టువాంగం తాళాలు ప్రధాన వాద్యాలు."
+    "en": "Carnatic accompaniment pairs a lead vocalist and nattuvangam (brass talam cymbals with rhythmic sollukattu recitation) with mridangam, violin, flute, veena, and tambura drone.",
+    "te": "కూచిపూడి కర్ణాటక సంగీత బృందంలో గాయకుడు మరియు నట్టువాంగం (తాళాలు, జతుల పఠనం) తో పాటు మృదంగం, వయోలిన్, వేణువు, వీణ మరియు తంబురా ఉంటాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "kothari-2001",
-      "locator": "Ch. 1–3"
+      "sourceId": "icp-kuchipudi",
+      "locator": "Music and Instruments"
     }
   ],
   "status": "draft"

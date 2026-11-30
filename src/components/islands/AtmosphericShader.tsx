@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { prefersReducedMotion } from "@/styles/motion";
 
 declare global {
@@ -31,6 +32,32 @@ interface Ember {
 
 export function AtmosphericShader() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pathname = usePathname();
+
+  // Re-observe [data-reveal] on every client-side route transition so elements never stay hidden.
+  useEffect(() => {
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (revealEls.length === 0) return undefined;
+    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+      revealEls.forEach((el) => {
+        el.dataset.revealed = "true";
+      });
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.revealed = "true";
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -116,27 +143,7 @@ export function AtmosphericShader() {
       runway.style.setProperty("--hero-p", progress.toFixed(4));
     };
 
-    // IntersectionObserver scroll reveals
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    let observer: IntersectionObserver | null = null;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => {
-        el.dataset.revealed = "true";
-      });
-    } else {
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              (entry.target as HTMLElement).dataset.revealed = "true";
-              observer?.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-      );
-      revealEls.forEach((el) => observer?.observe(el));
-    }
+    // Scroll reveals are managed per-route by the pathname effect above.
 
     // Delegated Act II Eight Worlds bidirectional shutter-wipe + map pin sync
     const setActiveTradition = (tradId: string) => {
@@ -238,7 +245,7 @@ export function AtmosphericShader() {
     const onMotionChange = () => {
       frozen = applyMotionFlag();
       if (frozen) {
-        revealEls.forEach((el) => {
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
           el.dataset.revealed = "true";
         });
         if (rafId) {
@@ -267,7 +274,6 @@ export function AtmosphericShader() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      observer?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", updateHeroScroll);
       window.removeEventListener("pointermove", onPointerMove);

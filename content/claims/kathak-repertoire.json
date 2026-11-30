@@ -1,14 +1,14 @@
 {
   "id": "kathak-repertoire",
   "text": {
-    "en": "Amad, toda, tukda, chakkar pirouettes, tatkar footwork, and thumri gat-bhava define a Kathak recital.",
-    "te": "ఆమద్, తోడా, తుక్డా, చక్కర్ భ్రమణలు, తత్కార్ పాదవిన్యాసం, ఠుమ్రీ గత్-భావం కథక్ ప్రధాన అంశాలు."
+    "en": "A Kathak recital unites nritta forms—thāt, amad, toda, tukda, paran, chakkar spins, and tatkar footwork—with nritya storytelling through non-vocal gat-bhava mime and sung thumri or bhajan abhinaya.",
+    "te": "కథక్ ప్రదర్శనలో ఠాట్, ఆమద్, తోడా, తుక్డా, పరన్, చక్కర్ గిరకీలు, తత్కార్ పాదవిన్యాసం వంటి నృత్త అంశాలతో పాటు పాట లేని గత్-భావ అభినయం మరియు ఠుమ్రీ లేదా భజన అభినయం ఉంటాయి."
   },
   "confidence": "documented",
   "citations": [
     {
-      "sourceId": "vatsyayan-1974",
-      "locator": "Ch. 5, pp. 78–95"
+      "sourceId": "icp-kathak",
+      "locator": "The Kathak Repertoire"
     }
   ],
   "status": "draft"

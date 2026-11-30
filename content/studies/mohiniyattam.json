@@ -1,0 +1,141 @@
+{
+  "id": "mohiniyattam",
+  "tradition": "mohiniyattam",
+  "mediaId": "pataka-photo",
+  "durationMs": 60000,
+  "sungRanges": [
+    {
+      "startMs": 0,
+      "endMs": 60000
+    }
+  ],
+  "item": {
+    "name": {
+      "en": "Sopana Padam & Lasya Sway",
+      "te": "సోపాన పదం & లాస్య చలనం"
+    },
+    "composer": "Swathi Thirunal Tradition",
+    "raga": "Ahiri",
+    "talaId": "misra-chapu"
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "startMs": 0,
+      "label": {
+        "en": "Cholkettu Invocation",
+        "te": "చొల్కెట్టు ఆవాహన"
+      }
+    },
+    {
+      "id": "ch-2",
+      "startMs": 12000,
+      "label": {
+        "en": "Andolika Kinetics",
+        "te": "ఆందోళిక చలనం"
+      }
+    },
+    {
+      "id": "ch-3",
+      "startMs": 28000,
+      "label": {
+        "en": "Sopana Sangitam",
+        "te": "సోపాన సంగీతం"
+      }
+    },
+    {
+      "id": "ch-4",
+      "startMs": 50000,
+      "label": {
+        "en": "Sattvika Resolution",
+        "te": "సాత్విక సమాప్తి"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lyr-1",
+      "layer": "lyric",
+      "startMs": 0,
+      "endMs": 28000,
+      "annotatedBy": "guru-example",
+      "original": "പനിമതിമുഖി ബാലേ പദ്മനാഭൻ",
+      "te": "పనిమతిముఖి బాలే పద్మనాభన్",
+      "iast": "Panimatimukhi bālē Padmanābhan",
+      "en": "O moon-faced maiden, contemplate Lord Padmanabha.",
+      "sung": true
+    },
+    {
+      "id": "lyr-2",
+      "layer": "lyric",
+      "startMs": 28000,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "original": "മന്ദഹാസസുന്ദര മാധവൻ",
+      "te": "మందహాససుന്ദర మాధవన్",
+      "iast": "Mandahāsasundara Mādhavan",
+      "en": "Radiant Madhava with a serene, gentle smile.",
+      "sung": true
+    },
+    {
+      "id": "mud-1",
+      "layer": "mudra",
+      "startMs": 10000,
+      "endMs": 22000,
+      "annotatedBy": "guru-example",
+      "mudraId": "ardhachandra",
+      "hand": "right",
+      "meaningClaimId": "mudra-ardhachandra-viniyoga"
+    },
+    {
+      "id": "mud-2",
+      "layer": "mudra",
+      "startMs": 48000,
+      "endMs": 58000,
+      "annotatedBy": "guru-example",
+      "mudraId": "kapittha",
+      "hand": "left",
+      "meaningClaimId": "mudra-kapittha-viniyoga"
+    },
+    {
+      "id": "ras-1",
+      "layer": "rasa",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "rasaId": "karuna",
+      "kind": "sthayi"
+    },
+    {
+      "id": "tal-1",
+      "layer": "tala",
+      "startMs": 0,
+      "endMs": 60000,
+      "annotatedBy": "guru-example",
+      "talaId": "misra-chapu",
+      "angaIndex": 0,
+      "sam": true
+    },
+    {
+      "id": "ctx-1",
+      "layer": "context",
+      "startMs": 12000,
+      "endMs": 20000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "mohiniyattam-technique-kinetics"
+      ]
+    },
+    {
+      "id": "ctx-2",
+      "layer": "context",
+      "startMs": 50000,
+      "endMs": 56000,
+      "annotatedBy": "guru-example",
+      "claims": [
+        "mohiniyattam-revival-sopanam"
+      ]
+    }
+  ],
+  "status": "draft"
+}
