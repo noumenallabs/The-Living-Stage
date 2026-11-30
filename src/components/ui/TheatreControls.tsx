@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { Play, Pause, RotateCcw, RotateCw } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TStudy } from "@/lib/content/loader";
@@ -57,15 +57,30 @@ export function TheatreControls({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
+  const [timelineWidth, setTimelineWidth] = useState(0);
+
+  // Measure the timeline (not the canvas) so the canvas bitmap never feeds back into the grid track width.
+  useEffect(() => {
+    const el = timelineRef.current;
+    if (!el) return;
+    setTimelineWidth(Math.round(el.clientWidth));
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0]?.contentRect.width ?? 0);
+      setTimelineWidth((prev) => (prev === w ? prev : w));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || timelineWidth <= 0) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.max(240, canvas.clientWidth || 560);
+    const width = Math.max(120, timelineWidth);
     const height = 48;
     if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
       canvas.width = Math.round(width * dpr);
@@ -109,7 +124,7 @@ export function TheatreControls({
     ctx.fillStyle = isRevoked ? "rgba(224, 122, 104, 1)" : "rgba(243, 239, 231, 1)";
     ctx.fillRect(Math.max(0, px - 1), 2, 2, height - 4);
     ctx.restore();
-  }, [currentMs, isRevoked, playing, study.chapters, study.durationMs, waveform]);
+  }, [currentMs, isRevoked, playing, study.chapters, study.durationMs, timelineWidth, waveform]);
 
   const scrubFromClientX = (clientX: number) => {
     const el = timelineRef.current;
@@ -120,7 +135,6 @@ export function TheatreControls({
   };
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("[data-overlap-diamond]")) return;
     draggingRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     scrubFromClientX(e.clientX);
@@ -139,7 +153,7 @@ export function TheatreControls({
 
   return (
     <div className="flex flex-col gap-2 rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)] p-3">
-      <div className="relative">
+      <div className="relative min-w-0">
         <div
           ref={timelineRef}
           role="slider"
@@ -156,31 +170,31 @@ export function TheatreControls({
         >
           <canvas ref={canvasRef} className="theatre-wave-canvas" aria-hidden="true" />
         </div>
-        <div className="theatre-cues">
-          {overlaps.map((ov) => {
-            const pct = computeProgressRatio(ov.cueMs, study.durationMs) * 100;
-            const active = currentMs >= ov.startMs && currentMs <= ov.endMs;
-            const posStyle = { "--cue-x": `${pct.toFixed(2)}%` } as CSSProperties;
-            return (
-              <button
-                key={ov.id}
-                type="button"
-                style={posStyle}
-                data-overlap-diamond=""
-                data-active={active ? "true" : "false"}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSeek(ov.cueMs);
-                }}
-                aria-label={ov.label}
-                className="theatre-diamond"
-              >
-                <span className="theatre-diamond-tag">{ov.label}</span>
-                <span className="theatre-diamond-gem" aria-hidden="true" />
-              </button>
-            );
-          })}
-        </div>
+      <div role="group" aria-label={strings.theatreTimelineLabel} className="pointer-events-none absolute inset-0">
+        {overlaps.map((ov) => {
+          const pct = computeProgressRatio(ov.cueMs, study.durationMs) * 100;
+          const active = currentMs >= ov.startMs && currentMs <= ov.endMs;
+          const posStyle = { "--cue-x": `${pct.toFixed(2)}%` } as CSSProperties;
+          return (
+            <button
+              key={ov.id}
+              type="button"
+              style={posStyle}
+              data-overlap-diamond=""
+              data-active={active ? "true" : "false"}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSeek(ov.cueMs);
+              }}
+              aria-label={ov.label}
+              className="theatre-diamond pointer-events-auto"
+            >
+              <span className="theatre-diamond-tag">{ov.label}</span>
+              <span className="theatre-diamond-gem" aria-hidden="true" />
+            </button>
+          );
+        })}
+      </div>
       </div>
 
       {study.chapters && study.chapters.length > 0 ? (

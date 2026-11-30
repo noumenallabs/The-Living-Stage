@@ -287,8 +287,8 @@ export function StudyPlayer({
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-2.5 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col gap-2.5 lg:col-span-7">
           <TheatreStage
             locale={locale}
             noteLocale={noteLocale}
@@ -327,7 +327,7 @@ export function StudyPlayer({
           />
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <AnnotationRail
             locale={locale}
             noteLocale={noteLocale}

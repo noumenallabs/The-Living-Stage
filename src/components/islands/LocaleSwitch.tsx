@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Volume2, VolumeX, Sparkles, PauseCircle } from "lucide-react";
@@ -43,6 +44,8 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     serverReducedMotion,
   );
   const curtainOpen = curtainWanted && !curtainDone;
+  // The curtain is portalled to <body>: the header's backdrop-filter would otherwise trap its fixed layout box.
+  const isClient = useSyncExternalStore(subscribeNever, () => true, () => false);
 
   useEffect(() => {
     document.documentElement.dataset.motionFrozen = prefersReducedMotion() ? "true" : "false";
@@ -125,28 +128,31 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
         </Link>
       </div>
 
-      {curtainOpen && !reduced ? (
-        <div
-          data-opening-curtain=""
-          data-moment="opening-curtain"
-          className={`opening-curtain ${curtainExiting ? "opening-curtain-exit" : ""}`}
-        >
-          <p className="mono-label text-[var(--color-gold)]" lang={locale}>
-            {strings.curtainTitle}
-          </p>
-          <p className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
-            {strings.siteTitle}
-          </p>
-          <button
-            type="button"
-            onClick={handleSkipCurtain}
-            className="hairline-btn touch-target px-5 text-sm"
-            lang={locale}
-          >
-            {strings.curtainSkip}
-          </button>
-        </div>
-      ) : null}
+      {curtainOpen && !reduced && isClient
+        ? createPortal(
+            <div
+              data-opening-curtain=""
+              data-moment="opening-curtain"
+              className={`opening-curtain ${curtainExiting ? "opening-curtain-exit" : ""}`}
+            >
+              <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+                {strings.curtainTitle}
+              </p>
+              <p className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
+                {strings.siteTitle}
+              </p>
+              <button
+                type="button"
+                onClick={handleSkipCurtain}
+                className="hairline-btn touch-target px-5 text-sm"
+                lang={locale}
+              >
+                {strings.curtainSkip}
+              </button>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

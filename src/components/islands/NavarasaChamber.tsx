@@ -90,7 +90,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
             </p>
           </div>
 
-          <div className="border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
@@ -109,7 +109,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
                 </dd>
               </div>
             </dl>
-            <div className="mt-4 flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3">
               <Link
                 href={`/${locale}/traditions/${active.traditionId}/`}
                 className="hairline-btn text-sm"

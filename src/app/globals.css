@@ -532,6 +532,12 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   transform: translateX(6px);
 }
 
+/* Act III: the radio sits over its label, so the label shows keyboard focus */
+.act3-option:has(> input:focus-visible) {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 2px;
+}
+
 /* Act IV — Full-Bleed Cinema Proscenium */
 .cinema-proscenium {
   position: relative;
@@ -1041,6 +1047,7 @@ h1:lang(te).hero-title {
 .theatre-wave-canvas {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 56px;
 }
 
