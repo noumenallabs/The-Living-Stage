@@ -1,0 +1,16 @@
+# Media staging
+
+AI-generated media received from the owner, checked against `docs/media-briefs/ai-prompt-pack.md`. Nothing here is published: files move to `public/media/` with a `content/media.json` entry only after amendment 0003 is accepted and a reviewer of the tradition signs off.
+
+| File | Check | Notes |
+| --- | --- | --- |
+| `mudras/mudra-mushti.webp` | Pass | Fist, thumb folded over the curled fingers. Gemini sparkle mark bottom right. 1024 px. |
+| `mudras/mudra-kapittha.webp` | Pass | Index finger bent over onto the raised thumb tip, other fingers in a fist. 1024 px. |
+| `mudras/mudra-kartarimukha.webp` | Pass | Index and middle fingers in a V, ring and little fingers folded under the thumb. Sparkle mark. 1024 px. |
+| `mudras/mudra-tripataka.webp` | Pass | Ring finger bent, index, middle and little fingers straight, thumb bent. Sparkle mark. 1024 px. |
+| `mudras/rejected/unknown-wrong-finger-bent.webp` | Fail | A left hand with the little finger bent sideways, which matches no mudra in the pack (probably an Arala attempt; Arala bends the index finger). "AI" badge. |
+
+Common notes:
+- The tools add a visible AI mark (sparkle or "AI" badge). I have not removed these marks.
+- The images are 1024 px, below the 1600 px asked for. That is fine for the mudra grid, but sharper exports are better if the tool offers them.
+- The alta pattern varies: some images have a red line along the palm edge and some don't. For a matching set, add "red alta on the fingertips and a thin red line along the edge of the palm" to every prompt.
