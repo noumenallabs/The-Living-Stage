@@ -7,6 +7,7 @@ import type { TMedia, TSource, TStudy } from "@/lib/content/loader";
 import {
   SEEK_DELTA_MS,
   TRADITION_MOOD_RGB,
+  TRADITION_PERCUSSION,
   buildWaveformEnvelope,
   clampTimeMs,
   computeOverlapWindows,
@@ -14,8 +15,9 @@ import {
   stepByDeltaMs,
   type PlaybackSpeed,
 } from "@/lib/theatre/cueEngine";
-import { TALA_CONFIGS, advanceBeat, beatIntervalMs, classifyBeat, type TalaId } from "@/lib/tala/rhythmEngine";
+import { TALA_CONFIGS, type TalaId } from "@/lib/tala/rhythmEngine";
 import { soundscape } from "@/lib/audio/soundscape";
+import { playTimelineDrum } from "@/lib/theatre/percussionClock";
 import { TheatreControls, type CaptionMode } from "@/components/ui/TheatreControls";
 import { TheatreStage } from "@/components/ui/TheatreStage";
 import { AnnotationRail, type LocalizedLabels, type ResolvedContextClaim } from "./AnnotationRail";
@@ -74,7 +76,9 @@ export function StudyPlayer({
   const [noteLocale, setNoteLocale] = useState<Locale>(locale);
   const [simulatedRevoked, setSimulatedRevoked] = useState(false);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
-  const beatRef = useRef(0);
+  // Study time mirrored for effects; seekEpoch changes on every seek or loop, and realigns the drum.
+  const msRef = useRef(0);
+  const [seekEpoch, setSeekEpoch] = useState(0);
 
   const activeId =
     selectedId ??
@@ -104,6 +108,13 @@ export function StudyPlayer({
     [study]
   );
 
+  // Null for traditions without an accurate synthetic drum: the theatre stays silent for them.
+  const percussion = TRADITION_PERCUSSION[study.tradition] ?? null;
+
+  useEffect(() => {
+    msRef.current = currentMs;
+  });
+
   useEffect(() => {
     const rgb = TRADITION_MOOD_RGB[study.tradition];
     if (rgb) {
@@ -126,6 +137,7 @@ export function StudyPlayer({
     (ms: number) => {
       const clamped = clampTimeMs(ms, study.durationMs);
       setManualMs(clamped);
+      setSeekEpoch((e) => e + 1);
       syncUrl(study.id, clamped);
       document.documentElement.dataset.momentDone = "theatre-cue";
     },
@@ -137,44 +149,36 @@ export function StudyPlayer({
     setPlaying(false);
     setSimulatedRevoked(false);
     setManualMs(14000);
-    beatRef.current = 0;
+    setSeekEpoch((e) => e + 1);
     syncUrl(nextId, 14000);
   };
 
   useEffect(() => {
     if (!playing || !playbackState.mediaAllowed) return undefined;
     const tickMs = 200;
+    // Study time follows the wall clock, so a throttled timer cannot drift the drum off the timeline.
+    let last = performance.now();
     const id = window.setInterval(() => {
-      setManualMs((prev) => {
-        const base = prev ?? (urlTime !== null ? clampTimeMs(urlTime, study.durationMs) : 14000);
-        const next = base + tickMs * speed;
-        return next >= study.durationMs ? 0 : next;
-      });
+      const now = performance.now();
+      const next = msRef.current + (now - last) * speed;
+      last = now;
+      if (next >= study.durationMs) {
+        // Looping back to the start also realigns the drum.
+        msRef.current = 0;
+        setSeekEpoch((e) => e + 1);
+      } else {
+        msRef.current = next;
+      }
+      setManualMs(msRef.current);
     }, tickMs);
     return () => window.clearInterval(id);
-  }, [playing, playbackState.mediaAllowed, speed, study.durationMs, urlTime]);
+  }, [playing, playbackState.mediaAllowed, speed, study.durationMs]);
 
   useEffect(() => {
-    if (!playing || !playbackState.mediaAllowed) return undefined;
-    const tid = (study.item.talaId && study.item.talaId in TALA_CONFIGS
-      ? study.item.talaId
-      : "adi") as TalaId;
-    const spec = TALA_CONFIGS[tid];
-    const interval = Math.max(180, Math.round(beatIntervalMs(spec.defaultBpm) / speed));
-
-    const strike = () => {
-      const role = classifyBeat(spec, beatRef.current);
-      soundscape.strikeBeat(role, 0.48, spec.system);
-      if (role === "sam") {
-        window.dispatchEvent(new CustomEvent("ls:beat", { detail: 0.72 }));
-      }
-      beatRef.current = advanceBeat(beatRef.current, spec.beats);
-    };
-
-    strike();
-    const id = window.setInterval(strike, interval);
-    return () => window.clearInterval(id);
-  }, [playing, playbackState.mediaAllowed, speed, study.item.talaId]);
+    if (!playing || !playbackState.mediaAllowed || percussion === null) return undefined;
+    const tid = (study.item.talaId && study.item.talaId in TALA_CONFIGS ? study.item.talaId : "adi") as TalaId;
+    return playTimelineDrum({ spec: TALA_CONFIGS[tid], system: percussion, baseMs: msRef.current, speed }) ?? undefined;
+  }, [playing, playbackState.mediaAllowed, speed, study.item.talaId, percussion, seekEpoch]);
 
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
@@ -320,6 +324,7 @@ export function StudyPlayer({
             overlaps={overlaps}
             waveform={waveform}
             onSeek={seekTo}
+            percussionUnavailable={percussion === null}
             onTogglePlay={() => setPlaying((p) => !p)}
             onSpeedChange={setSpeed}
             onCaptionModeChange={setCaptionMode}

@@ -32,6 +32,22 @@ export const TRADITION_MOOD_RGB: Record<string, readonly [number, number, number
   sattriya: [210, 156, 86],
 };
 
+/**
+ * Which synthetic drum accompanies each tradition's study.
+ * null = no accurate synthetic voice for this tradition's drum (mardala, chenda/maddalam, pung, khol);
+ * stay silent rather than play the wrong instrument.
+ */
+export const TRADITION_PERCUSSION: Record<string, "carnatic" | "hindustani" | null> = {
+  kuchipudi: "carnatic",
+  bharatanatyam: "carnatic",
+  mohiniyattam: "carnatic",
+  kathak: "hindustani",
+  odissi: null,
+  kathakali: null,
+  manipuri: null,
+  sattriya: null,
+};
+
 export function clampTimeMs(ms: number, durationMs: number): number {
   if (!Number.isFinite(ms) || ms <= 0 || durationMs <= 0) return 0;
   return Math.min(Math.round(ms), durationMs);

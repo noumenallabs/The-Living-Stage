@@ -7,12 +7,15 @@ import {
   TALA_CONFIGS,
   MIN_BPM,
   MAX_BPM,
+  type BeatRole,
   type TalaId,
+  type TalaRuntimeSpec,
   beatIntervalMs,
   advanceBeat,
   classifyBeat,
 } from "@/lib/tala/rhythmEngine";
 import { soundscape } from "@/lib/audio/soundscape";
+import type { CycleHandle } from "@/lib/tala/cycleEngine";
 import { prefersReducedMotion } from "@/styles/motion";
 
 interface TalaMandalaProps {
@@ -25,6 +28,13 @@ const CANVAS_SIZE = 340;
 const BASE_R = 112;
 const serverDroneFalse = () => false;
 
+type CycleEngine = typeof import("@/lib/tala/cycleEngine");
+let cycleEngine: Promise<CycleEngine> | null = null;
+// Loaded on the first Start, so the home page does not carry the tala cycle engine.
+const loadCycleEngine = () => (cycleEngine ??= import("@/lib/tala/cycleEngine"));
+
+function markStrikeDone(): void { document.documentElement.dataset.momentDone = "tala-strike"; }
+
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const [talaId, setTalaId] = useState<TalaId>("adi");
   const [bpm, setBpm] = useState<number>(TALA_CONFIGS.adi.defaultBpm);
@@ -32,7 +42,10 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const [activeBeat, setActiveBeat] = useState(0);
   const [pulseWave, setPulseWave] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
+  const [announcement, setAnnouncement] = useState("");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const cycleRef = useRef<CycleHandle | null>(null);
+  const cycleToken = useRef(0);
 
   const spec = TALA_CONFIGS[talaId];
   const role = classifyBeat(spec, activeBeat);
@@ -166,51 +179,79 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     drawMandala(activeBeat, pulseWave);
   }, [activeBeat, pulseWave, drawMandala]);
 
-  useEffect(() => {
-    if (!playing) return undefined;
-    const id = window.setInterval(() => {
-      setActiveBeat((prev) => {
-        const next = advanceBeat(prev, spec.beats);
-        const nextRole = classifyBeat(spec, next);
-        soundscape.strikeBeat(nextRole, 0.92, spec.system);
-        if (nextRole === "sam") {
-          window.dispatchEvent(new CustomEvent("ls:beat", { detail: 0.9 }));
-        }
-        if (!prefersReducedMotion()) {
-          setPulseWave(1);
-        }
-        return next;
-      });
-    }, beatIntervalMs(bpm));
-    return () => window.clearInterval(id);
-  }, [playing, bpm, spec]);
+  const stopCycle = useCallback(() => {
+    cycleToken.current += 1;
+    cycleRef.current?.stop();
+    cycleRef.current = null;
+  }, []);
 
-  useEffect(() => {
-    if (pulseWave <= 0.02 || prefersReducedMotion()) return undefined;
-    const raf = window.requestAnimationFrame(() => {
-      setPulseWave((w) => (w > 0.05 ? w * 0.86 : 0));
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [pulseWave]);
+  useEffect(() => stopCycle, [stopCycle]);
 
-  const handleSelectTala = (nextId: TalaId) => {
-    setTalaId(nextId);
-    setBpm(TALA_CONFIGS[nextId].defaultBpm);
-    setActiveBeat(0);
+  // Visible beat, announcement and ls:beat. Called from audio-aligned timers or from clicks.
+  const landBeat = (beatIdx: number, beatRole: BeatRole, cycleSpec: TalaRuntimeSpec, manual: boolean) => {
+    setActiveBeat(beatIdx);
+    if (!prefersReducedMotion()) setPulseWave(1);
+    // While the cycle plays, only Sam is announced, to avoid chatter.
+    if (!manual && beatRole !== "sam") return;
+    const detail = manual ? (beatRole === "sam" ? 1 : 0.45) : 0.9;
+    window.dispatchEvent(new CustomEvent("ls:beat", { detail }));
+    if (manual) markStrikeDone();
+    const label = beatRole === "sam" ? strings.samLabel : beatRole === "tali" ? strings.taliLabel : beatRole === "khali" ? strings.khaliLabel : "";
+    setAnnouncement(`${beatIdx + 1} / ${cycleSpec.beats}${label ? ` · ${label}` : ""}`);
   };
 
-  const triggerBeatAt = (beatIndex: number) => {
-    const nextRole = classifyBeat(spec, beatIndex);
-    setActiveBeat(beatIndex);
-    soundscape.strikeBeat(nextRole, 0.95, spec.system);
-    window.dispatchEvent(new CustomEvent("ls:beat", { detail: nextRole === "sam" ? 1 : 0.45 }));
-    if (!prefersReducedMotion()) {
-      setPulseWave(1);
+  const startCycle = (cycleSpec: TalaRuntimeSpec, cycleBpm: number) => {
+    const ctx = soundscape.getContext(); // created inside the click, so the browser allows audio
+    if (!ctx) return;
+    stopCycle();
+    const token = cycleToken.current;
+    setPlaying(true);
+    markStrikeDone();
+    void loadCycleEngine().then((engine) => {
+      if (token !== cycleToken.current) return; // paused or re-targeted while the engine loaded
+      cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, role) => landBeat(idx, role, cycleSpec, false));
+    });
+  };
+
+  const togglePlay = () => {
+    if (playing) {
+      stopCycle();
+      setPlaying(false);
+      return;
     }
-    document.documentElement.dataset.momentDone = "tala-strike";
+    startCycle(spec, bpm);
+  };
+
+  const handleSelectTala = (nextId: TalaId) => {
+    const nextSpec = TALA_CONFIGS[nextId];
+    setTalaId(nextId);
+    setBpm(nextSpec.defaultBpm);
+    setActiveBeat(0);
+    if (playing) startCycle(nextSpec, nextSpec.defaultBpm);
+  };
+
+  // A tempo change keeps the cycle's phase; it does not restart from Sam.
+  const handleBpm = (next: number) => {
+    setBpm(next);
+    cycleRef.current?.setInterval(beatIntervalMs(next) / 1000);
+  };
+
+  const strikeManual = (beatIndex: number) => {
+    const beatRole = classifyBeat(spec, beatIndex);
+    const ctx = soundscape.getContext(); // created inside the click, so the browser allows audio
+    if (ctx) {
+      void loadCycleEngine().then((engine) => engine.strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95));
+    }
+    landBeat(beatIndex, beatRole, spec, true);
   };
 
   const handleRingClick = (ev: React.MouseEvent<HTMLButtonElement>) => {
+    // Keyboard activation (Enter or Space) has detail 0 and no pointer position.
+    if (ev.detail === 0) {
+      strikeManual(advanceBeat(activeBeat, spec.beats));
+      return;
+    }
+
     const rect = ev.currentTarget.getBoundingClientRect();
     const clickX = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * CANVAS_SIZE;
     const clickY = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * CANVAS_SIZE;
@@ -232,15 +273,26 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
           bestIdx = i;
         }
       }
-      triggerBeatAt(bestIdx);
+      strikeManual(bestIdx);
       return;
     }
 
-    triggerBeatAt(advanceBeat(activeBeat, spec.beats));
+    strikeManual(advanceBeat(activeBeat, spec.beats));
   };
+
+  useEffect(() => {
+    if (pulseWave <= 0.02 || prefersReducedMotion()) return undefined;
+    const raf = window.requestAnimationFrame(() => {
+      setPulseWave((w) => (w > 0.05 ? w * 0.86 : 0));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [pulseWave]);
 
   return (
     <div data-moment="tala-strike" className="grid gap-8 lg:grid-cols-2 lg:items-center">
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
       <div className="flex flex-col items-center gap-4">
         <button
           type="button"
@@ -307,7 +359,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() => setPlaying((p) => !p)}
+            onClick={togglePlay}
             className="hairline-btn px-5 text-sm font-medium"
             lang={locale}
           >
@@ -336,7 +388,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             min={MIN_BPM}
             max={MAX_BPM}
             value={bpm}
-            onChange={(e) => setBpm(Number(e.target.value))}
+            onChange={(e) => handleBpm(Number(e.target.value))}
             className="tala-slider"
           />
         </label>

@@ -23,6 +23,7 @@ interface TheatreControlsProps {
   playing: boolean;
   isRevoked: boolean;
   mediaAllowed: boolean;
+  percussionUnavailable: boolean;
   speed: PlaybackSpeed;
   captionMode: CaptionMode;
   noteLocale: Locale;
@@ -43,6 +44,7 @@ export function TheatreControls({
   playing,
   isRevoked,
   mediaAllowed,
+  percussionUnavailable,
   speed,
   captionMode,
   noteLocale,
@@ -249,6 +251,12 @@ export function TheatreControls({
           {formatTimecode(currentMs)} / {formatTimecode(study.durationMs)}
         </span>
       </div>
+
+      {percussionUnavailable ? (
+        <p className="mono-label text-[10px] text-[var(--color-paper)]/70" lang={locale}>
+          {strings.theatrePercussionUnavailable}
+        </p>
+      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-line-stage)] pt-2">
         <div className="flex flex-wrap items-center gap-3">

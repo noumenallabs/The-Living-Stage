@@ -1,12 +1,31 @@
-import type { BeatRole } from "../tala/rhythmEngine.ts";
+import type { PercussionSystem } from "../tala/strokes.ts";
+import { createHallImpulse, createNoiseBuffer } from "./buffers.ts";
 
-export type PercussionSystem = "carnatic" | "hindustani";
+export type { PercussionSystem };
+
+interface DronePluck {
+  f: number;
+  det: number;
+  vol: number;
+}
 
 interface DroneState {
   bus: GainNode;
   timerId: number;
   bedOscs: OscillatorNode[];
+  /** Bed chain nodes, disconnected once the fade-out has finished. */
+  nodes: AudioNode[];
+  plucks: readonly DronePluck[];
+  nextAt: number;
+  step: number;
 }
+
+// Pluck gaps after Pa, Sa, Sa and low Sa: a pause after the kharaj string before the cycle restarts.
+const DRONE_GAP_SEC = [1.12, 1.12, 1.12, 1.68] as const;
+const DRONE_LOOKAHEAD_SEC = 1.5;
+const DRONE_TICK_MS = 250;
+const DRONE_BUS_LEVEL = 0.6;
+
 
 /**
  * Expressive Indian Classical Web Audio Soundscape:
@@ -55,40 +74,29 @@ class SoundscapeEngine {
 
       const master = ctx.createGain();
       master.gain.value = 0.85;
-      master.connect(ctx.destination);
+      // Gentle limiter on the master bus so drum peaks cannot clip over the drone.
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -18;
+      limiter.ratio.value = 4;
+      limiter.knee.value = 6;
+      master.connect(limiter).connect(ctx.destination);
 
       const dry = ctx.createGain();
       dry.gain.value = 0.88;
       dry.connect(master);
       this.dryBus = dry;
 
-      // Warm temple-hall stereo impulse response (~1.4s)
       const revSend = ctx.createGain();
       revSend.gain.value = 0.34;
       const convolver = ctx.createConvolver();
-      const irLen = Math.floor(ctx.sampleRate * 1.4);
-      const ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = ir.getChannelData(ch);
-        for (let i = 0; i < irLen; i++) {
-          const decay = Math.pow(1 - i / irLen, 2.7);
-          data[i] = (Math.random() * 2 - 1) * decay * 0.45;
-        }
-      }
-      convolver.buffer = ir;
+      convolver.buffer = createHallImpulse(ctx);
       const revLP = ctx.createBiquadFilter();
       revLP.type = "lowpass";
       revLP.frequency.value = 2500;
       revSend.connect(convolver).connect(revLP).connect(master);
       this.reverbSend = revSend;
 
-      const nLen = Math.floor(ctx.sampleRate * 0.5);
-      const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
-      const nData = nBuf.getChannelData(0);
-      for (let i = 0; i < nLen; i++) {
-        nData[i] = Math.random() * 2 - 1;
-      }
-      this.noiseBuf = nBuf;
+      this.noiseBuf = createNoiseBuffer(ctx);
     }
 
     if (this.ctx.state === "suspended") {
@@ -97,10 +105,14 @@ class SoundscapeEngine {
     return this.ctx;
   }
 
-  private pluckTanpuraString(bus: GainNode, freq: number, detuneCents: number, gainAmt: number): void {
+  /** The shared audio context, created on first use. Used by the audio-clock schedulers. */
+  public getContext(): AudioContext | null {
+    return this.ensureContext();
+  }
+
+  private pluckTanpuraString(bus: GainNode, freq: number, detuneCents: number, gainAmt: number, t: number): void {
     const ctx = this.ctx;
     if (!ctx) return;
-    const t = ctx.currentTime;
     const dur = 3.9;
 
     const strGain = ctx.createGain();
@@ -164,7 +176,7 @@ class SoundscapeEngine {
 
     const bus = ctx.createGain();
     bus.gain.setValueAtTime(0.0001, t);
-    bus.gain.exponentialRampToValueAtTime(0.32, t + 0.9);
+    bus.gain.exponentialRampToValueAtTime(DRONE_BUS_LEVEL, t + 0.9);
     bus.connect(this.dryBus);
     bus.connect(this.reverbSend);
 
@@ -180,27 +192,43 @@ class SoundscapeEngine {
     bedOsc.connect(bedLP).connect(bedG).connect(bus);
     bedOsc.start(t);
 
-    // Sequential 4-string pluck cycle: Pa -> Sa1 -> Sa2 -> Low Sa
-    const sequence = [
-      { f: pa, det: -2.0, vol: 0.28 },
-      { f: saMid, det: -1.5, vol: 0.24 },
-      { f: saMid, det: 2.4, vol: 0.24 },
-      { f: saLow, det: 0.6, vol: 0.38 },
-    ];
-    let step = 0;
-    const triggerNext = () => {
-      const s = sequence[step % sequence.length]!;
-      this.pluckTanpuraString(bus, s.f, s.det, s.vol);
-      step += 1;
+    // Sequential 4-string pluck cycle: Pa -> Sa1 -> Sa2 -> Low Sa, fed on the audio clock
+    const drone: DroneState = {
+      bus,
+      timerId: 0,
+      bedOscs: [bedOsc],
+      nodes: [bedOsc, bedLP, bedG],
+      plucks: [
+        { f: pa, det: -2.0, vol: 0.28 },
+        { f: saMid, det: -1.5, vol: 0.24 },
+        { f: saMid, det: 2.4, vol: 0.24 },
+        { f: saLow, det: 0.6, vol: 0.38 },
+      ],
+      nextAt: t,
+      step: 0,
     };
+    this.feedDrone(drone);
+    drone.timerId = window.setInterval(() => this.feedDrone(drone), DRONE_TICK_MS);
 
-    triggerNext();
-    const timerId = window.setInterval(triggerNext, 1120);
-
-    this.drone = { bus, timerId, bedOscs: [bedOsc] };
+    this.drone = drone;
     this.droneActive = true;
     this.emitDrone();
     return true;
+  }
+
+  /** Schedules every pluck that starts within the look-ahead window. Timer jitter cannot move a pluck. */
+  private feedDrone(drone: DroneState): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    if (drone.nextAt < ctx.currentTime) drone.nextAt = ctx.currentTime;
+    const horizon = ctx.currentTime + DRONE_LOOKAHEAD_SEC;
+    while (drone.nextAt < horizon) {
+      const slot = drone.step % drone.plucks.length;
+      const p = drone.plucks[slot]!;
+      this.pluckTanpuraString(drone.bus, p.f, p.det, p.vol, drone.nextAt);
+      drone.nextAt += DRONE_GAP_SEC[slot]!;
+      drone.step += 1;
+    }
   }
 
   public stopTanpura(): void {
@@ -224,7 +252,14 @@ class SoundscapeEngine {
         // already stopped
       }
     }
+
+    // Detach the dead drone once the fade-out has finished, so toggling does not leak nodes.
+    window.setTimeout(() => {
+      active.bus.disconnect();
+      for (const node of active.nodes) node.disconnect();
+    }, 700);
   }
+
 
   private playNoise(
     t: number,
@@ -257,7 +292,7 @@ class SoundscapeEngine {
     src.stop(t + dur + 0.025);
   }
 
-  private playManjira(t: number, intensity = 0.7, durationScale = 1.0): void {
+  public playManjira(t: number, intensity = 0.7, durationScale = 1.0): void {
     if (!this.ctx || !this.dryBus || !this.reverbSend) return;
     const hp = this.ctx.createBiquadFilter();
     hp.type = "highpass";
@@ -291,7 +326,7 @@ class SoundscapeEngine {
     }
   }
 
-  private playBayan(
+  public playBayan(
     t: number,
     vel = 0.85,
     system: PercussionSystem = "carnatic",
@@ -331,20 +366,21 @@ class SoundscapeEngine {
     this.playNoise(t, 0.032, system === "hindustani" ? 680 : 840, 1.8, 0.17 * vel, "bandpass", 0.12);
   }
 
-  private playDayan(
+  public playDayan(
     t: number,
     vel = 0.75,
     open = true,
-    system: PercussionSystem = "carnatic"
+    system: PercussionSystem = "carnatic",
+    resonant = false
   ): void {
     if (!this.ctx || !this.dryBus || !this.reverbSend) return;
     const sa = this.shrutiHz * 2.0; // C4 = 261.63 Hz
-    const tail = open ? (system === "hindustani" ? 0.42 : 0.3) : 0.11;
+    const tail = open ? (resonant ? 0.62 : system === "hindustani" ? 0.42 : 0.3) : 0.11;
 
     const partials = open
       ? [
           { f: sa, a: 0.24, d: tail },
-          { f: sa * 2.0, a: system === "hindustani" ? 0.18 : 0.13, d: tail * 0.76 },
+          { f: sa * 2.0, a: resonant ? 0.26 : system === "hindustani" ? 0.18 : 0.13, d: tail * 0.76 },
           { f: sa * 2.98, a: system === "hindustani" ? 0.09 : 0.055, d: tail * 0.52 },
         ]
       : [
@@ -372,32 +408,6 @@ class SoundscapeEngine {
 
     const slapHz = system === "hindustani" ? 2250 : 1850;
     this.playNoise(t, open ? 0.026 : 0.016, open ? slapHz : 1380, 2.5, 0.16 * vel, "bandpass", 0.1);
-  }
-
-  public strikeBeat(
-    role: BeatRole,
-    volume = 1.0,
-    system: PercussionSystem = "carnatic"
-  ): void {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const t = ctx.currentTime;
-    const v = Math.max(0.15, Math.min(1.2, volume));
-
-    if (role === "sam") {
-      this.playBayan(t, 0.92 * v, system, 0.48);
-      this.playDayan(t, 0.85 * v, true, system);
-      this.playManjira(t, 0.8 * v, 1.1);
-    } else if (role === "tali") {
-      this.playBayan(t, 0.72 * v, system, 0.36);
-      this.playDayan(t, 0.7 * v, true, system);
-      this.playManjira(t, 0.34 * v, 0.75);
-    } else if (role === "khali") {
-      // Open resonant Tabla Tin/Na — no Bayan bass
-      this.playDayan(t, 0.8 * v, true, system);
-    } else {
-      this.playDayan(t, 0.46 * v, false, system);
-    }
   }
 }
 
