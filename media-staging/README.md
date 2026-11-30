@@ -14,6 +14,11 @@ AI-generated media received from the owner, checked against `docs/media-briefs/a
 | `mudras/mudra-alapadma.webp` | Pass | Fingers spread with the little finger curled most and the index least. Alta circle motif. |
 | `mudras/mudra-pataka.webp` | Pass | Four fingers straight and together, thumb folded along the palm. Replaces the incorrect `public/media/pataka.jpg` once approved. |
 | `mudras/rejected/mayura-attempt-index-not-ring.webp` | Fail | A left hand with the **index** finger folded under the thumb. Mayura joins the **ring** finger to the thumb. |
+| `mudras/mudra-hamsasya.webp` | Pass | Index tip joined to the thumb tip in a loop, the other three fingers straight and spread. |
+| `mudras/mudra-suchi.webp` | Pass | Index finger straight up, the others curled with the thumb over them. Shown as a left hand. |
+| `mudras/mudra-shikhara.webp` | Pass | Fist with the thumb straight up. |
+| `mudras/mudra-anjali.webp` | Pass | Palms pressed flat together and aligned, fingers up, at chest height. |
+| `mudras/mudra-pushpaputa.webp` | Pass | Both hands cupped and joined along the little-finger edges. Held upright rather than as a flat bowl; acceptable. |
 
 Common notes:
 - The tools add a visible AI mark (sparkle or "AI" badge). I have not removed these marks.
