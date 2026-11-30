@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Volume2, VolumeX, Sparkles, PauseCircle } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { soundscape } from "@/lib/audio/soundscape";
@@ -26,6 +26,7 @@ interface LocaleSwitchProps {
 
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const pathname = usePathname() || `/${locale}/`;
+  const router = useRouter();
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverReducedMotion);
   const systemReduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, serverReducedMotion);
   const [reducedOverride, setReducedOverride] = useState<boolean | null>(null);
@@ -67,6 +68,14 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
       window.clearTimeout(exitTimer);
     };
   }, [curtainWanted, curtainDone]);
+
+  // The href stays pathname-only for the server render and crawlers. On click, keep the query and hash
+  // (study, time, anchor) so the other locale opens the same place. Not useSearchParams: that forces a Suspense boundary.
+  const handleLocaleClick = (ev: MouseEvent<HTMLAnchorElement>) => {
+    if (ev.metaKey || ev.ctrlKey) return;
+    ev.preventDefault();
+    router.push(targetPath + location.search + location.hash);
+  };
 
   const handleToggleDrone = () => {
     soundscape.toggleTanpura();
@@ -121,6 +130,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
         <Link
           href={targetPath}
           hrefLang={otherLocale}
+          onClick={handleLocaleClick}
           className="hairline-btn px-3 text-xs font-medium"
           lang={otherLocale}
         >

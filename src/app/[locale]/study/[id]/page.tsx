@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/pageTitle";
 import { notFound } from "next/navigation";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import {
@@ -16,6 +18,17 @@ import type { LocalizedLabels, ResolvedContextClaim } from "@/components/islands
 
 export function generateStaticParams() {
   return loadAllStudies().map((s) => ({ id: s.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+  const { locale: raw, id } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return { title: pageTitle(loadStudyById(id)?.item.name[locale], strings) };
 }
 
 export default async function StudyPage({

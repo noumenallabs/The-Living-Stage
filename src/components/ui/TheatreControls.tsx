@@ -12,6 +12,7 @@ import {
   type PlaybackSpeed,
 } from "@/lib/theatre/cueEngine";
 import { prefersReducedMotion } from "@/styles/motion";
+import { sliderKeyTargetMs } from "@/lib/theatre/transport";
 
 export type CaptionMode = "off" | "en" | "te";
 
@@ -168,6 +169,12 @@ export function TheatreControls({
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onKeyDown={(e) => {
+            const target = sliderKeyTargetMs(e.key, currentMs, study.durationMs);
+            if (target === null) return;
+            e.preventDefault();
+            onSeek(target);
+          }}
           className="theatre-timeline"
         >
           <canvas ref={canvasRef} className="theatre-wave-canvas" aria-hidden="true" />
@@ -315,7 +322,7 @@ export function TheatreControls({
           </div>
         </div>
 
-        <span className="mono-label text-[10px] text-[var(--color-paper)]/65" lang={locale}>
+        <span className="theatre-keys-hint mono-label text-[10px] text-[var(--color-paper)]/65" lang={locale}>
           {strings.theatreKeysHint}
         </span>
       </div>

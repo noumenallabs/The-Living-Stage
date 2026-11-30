@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/pageTitle";
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllStudies, loadAllTraditions } from "@/lib/content/loader";
@@ -5,6 +7,17 @@ import { formatTimecode } from "@/lib/theatre/cueEngine";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return { title: pageTitle(strings.songbookTitle, strings) };
 }
 
 export default async function SongbookPage({
@@ -76,7 +89,7 @@ export default async function SongbookPage({
                           <p className="text-base text-[var(--color-gold-bright)]" lang="te">
                             {line.te}
                           </p>
-                          <p className="theatre-iast text-sm text-[var(--color-paper)]/80">{line.iast}</p>
+                          <p lang="und-Latn" translate="no" className="theatre-iast text-sm text-[var(--color-paper)]/80">{line.iast}</p>
                           <p className="text-sm text-[var(--color-paper)]/90" lang="en">
                             {line.en}
                           </p>

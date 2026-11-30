@@ -96,7 +96,7 @@ export function AnnotationRail({
                   <p className="text-[var(--color-paper)]" lang={noteLocale}>
                     {noteLocale === "te" ? cue.te : cue.en}
                   </p>
-                  <p className="theatre-iast text-xs text-[var(--color-paper)]/70">{cue.iast}</p>
+                  <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-paper)]/70">{cue.iast}</p>
                 </div>
               ) : cue.layer === "mudra" ? (
                 <div className="mt-1.5 flex items-start gap-3">
@@ -197,7 +197,7 @@ export function AnnotationRail({
                   <span className="mono-label text-xs text-[var(--color-gold-bright)]">
                     {formatTimecode(line.startMs)}
                   </span>
-                  <span className="theatre-iast text-xs text-[var(--color-gold-bright)]/90">
+                  <span lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-gold-bright)]/90">
                     {line.iast}
                   </span>
                 </div>

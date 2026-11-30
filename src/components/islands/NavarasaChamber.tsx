@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import {
@@ -8,58 +8,70 @@ import {
   getRasaByKey,
   stepRasaIndex,
 } from "@/lib/navarasa/catalog";
+import type { RasaTheatreLinks } from "@/lib/navarasa/theatreLinks";
 
 interface NavarasaChamberProps {
   locale: Locale;
   strings: UiStrings;
+  theatreLinks: RasaTheatreLinks;
 }
 
-export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
+export function NavarasaChamber({ locale, strings, theatreLinks }: NavarasaChamberProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
+  const theatreLink = theatreLinks[active.id];
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ls:mood", { detail: [...active.rgb] }));
     document.documentElement.dataset.momentDone = "navarasa-aura";
   }, [active]);
 
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement) return;
-      const byNum = getRasaByKey(ev.key);
-      if (byNum) {
-        setActiveIndex(byNum.index - 1);
-        return;
-      }
-      if (ev.key === "ArrowRight") {
-        setActiveIndex((prev) => stepRasaIndex(prev, 1));
-      } else if (ev.key === "ArrowLeft") {
-        setActiveIndex((prev) => stepRasaIndex(prev, -1));
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  // ARIA tabs: arrows, Home and End move selection and focus together, wrapping at the ends.
+  const handleTablistKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
+    let nextIndex: number | null = null;
+    if (ev.key === "ArrowRight") nextIndex = stepRasaIndex(activeIndex, 1);
+    else if (ev.key === "ArrowLeft") nextIndex = stepRasaIndex(activeIndex, -1);
+    else if (ev.key === "Home") nextIndex = 0;
+    else if (ev.key === "End") nextIndex = NAVARASA_CATALOG.length - 1;
+    if (nextIndex === null) return;
+    ev.preventDefault();
+    setActiveIndex(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
+  // Digits 1-9 select a rasa only while focus is inside the chamber.
+  const handleChamberKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
+    const byNum = getRasaByKey(ev.key);
+    if (byNum) setActiveIndex(byNum.index - 1);
+  };
 
   const auraStyle = {
     "--rasa-rgb": `${active.rgb[0]} ${active.rgb[1]} ${active.rgb[2]}`,
   } as CSSProperties;
 
   return (
-    <div data-moment="navarasa-aura" className="flex flex-col gap-8">
+    <div data-moment="navarasa-aura" className="flex flex-col gap-8" onKeyDown={handleChamberKeyDown}>
       <div
         role="tablist"
         aria-label={strings.navarasaTitle}
         className="grid grid-cols-3 gap-2 sm:grid-cols-9"
+        onKeyDown={handleTablistKeyDown}
       >
         {NAVARASA_CATALOG.map((rasa, idx) => {
           const selected = idx === activeIndex;
           return (
             <button
               key={rasa.id}
+              id={`rasa-tab-${rasa.id}`}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
               type="button"
               role="tab"
               aria-selected={selected}
+              aria-controls="rasa-panel"
+              tabIndex={selected ? 0 : -1}
               onClick={() => setActiveIndex(idx)}
               lang={locale}
               className={`hairline-btn flex-col gap-0.5 px-2 py-2 text-xs ${
@@ -74,13 +86,17 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
       </div>
 
       <article
+        id="rasa-panel"
+        role="tabpanel"
+        aria-labelledby={`rasa-tab-${active.id}`}
         style={auraStyle}
         className="aura-panel rounded border border-[var(--color-line-stage)] p-6 sm:p-10"
       >
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-7">
             <span className="mono-label text-[var(--color-gold)]">
-              0{active.index} · {active.iast} · {active.sourceRef}
+              0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
+              <span lang="en">{active.sourceRef}</span>
             </span>
             <h2 className="display-serif text-4xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
               {active.name[locale]}
@@ -117,13 +133,15 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
               >
                 {strings.openTradition}
               </Link>
-              <Link
-                href={`/${locale}/theatre/?study=${active.traditionId}`}
-                className="hairline-btn text-sm text-[var(--color-gold-bright)]"
-                lang={locale}
-              >
-                {strings.heroCtaSecondary}
-              </Link>
+              {theatreLink ? (
+                <Link
+                  href={`/${locale}/theatre/?study=${theatreLink.studyId}&t=${theatreLink.startMs}`}
+                  className="hairline-btn text-sm text-[var(--color-gold-bright)]"
+                  lang={locale}
+                >
+                  {strings.heroCtaSecondary}
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>

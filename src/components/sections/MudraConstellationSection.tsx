@@ -94,7 +94,7 @@ export function MudraConstellationSection({
                     <p className="display-serif text-2xl text-[var(--color-ink)]" lang={locale}>
                       {m.name[locale]}
                     </p>
-                    <p className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                    <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
                   </div>
                 </div>
                 <Link
@@ -148,7 +148,7 @@ export function MudraConstellationSection({
                       <p className="display-serif text-xl text-[var(--color-ink)]" lang={locale}>
                         {m.name[locale]}
                       </p>
-                      <p className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                      <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
                     </div>
                   </div>
                   <span className="mono-label text-[11px] text-[var(--color-vermilion)]">{m.adRef}</span>

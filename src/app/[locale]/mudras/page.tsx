@@ -1,8 +1,21 @@
+import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { buildSourceIndex } from "@/lib/content/dossier";
 import { loadAllMudras, loadAllStudies, loadAllTraditions } from "@/lib/content/loader";
 import { MudraStudio, type MudraCueLink } from "@/components/sections/MudraStudio";
 import { SourceList } from "@/components/ui/SourceList";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return { title: pageTitle(strings.navMudras, strings) };
+}
 
 export default async function MudrasPage({
   params,
