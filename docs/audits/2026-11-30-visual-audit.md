@@ -55,6 +55,122 @@ G9 failures, grouped:
 
 ---
 
+## Accuracy: right sounds, right images, right data
+
+The first pass asked whether things work. This pass asks whether what is shown and heard is correct for the tradition.
+
+### Theatre tabs: display is accurate, percussion is not
+
+A script opened every one of the 8 studies and stepped to every lyric and mudra window (`?study=<id>&t=<start+500>`). It compared the page against `content/studies/<id>.json`.
+
+| Study | Tab, title, image, raga and tala label | Captions and mudra inset at every cue | Drum heard | Drum that accompanies this tradition |
+| --- | --- | --- | --- | --- |
+| Kuchipudi | Correct | Correct | Mridangam voice | Mridangam: right family |
+| Bharatanatyam | Correct | Correct | Mridangam voice | Mridangam: right family |
+| Kathak | Correct | Correct | Tabla voice | Tabla (or pakhawaj): right family |
+| Mohiniyattam | Correct | Correct | Mridangam voice | Mridangam (plus edakka, Sopanam style): acceptable |
+| **Odissi** | Correct | Correct | **Mridangam voice, Carnatic 3-count Rupaka** | Mardala, with Odissi talas |
+| **Kathakali** | Correct | Correct | **Mridangam voice** | Chenda and maddalam |
+| **Manipuri** | Correct | Correct | **Mridangam voice, Carnatic Misra Chapu** | Pung, with Manipuri talas |
+| **Sattriya** | Correct | Correct | **Mridangam voice, Carnatic Khanda Chapu** | Khol, with Sattriya talas |
+
+The drum was identified from the bass-stroke start pitch logged from the audio graph: 140.6 Hz is the code's mridangam voice and 179.9 Hz its tabla voice.
+
+So **4 of 8 tabs play the wrong instrument**. The cause is `StudyPlayer` picking the voice from `TALA_CONFIGS[talaId].system`, and only two systems exist. The tala labels on the Manipuri and Sattriya studies ("Misra Chapu", "Khanda Chapu") are Carnatic tala names on non-Carnatic traditions, so the content needs checking against a source too.
+
+Other theatre accuracy gaps:
+- **Drum ignores the timeline:** it keeps its own beat counter from the moment Play is pressed. Seeking, changing chapter or starting at 0:30 doesn't move it, so the Sam heard doesn't fall at the cue the timeline shows.
+- **Word highlight is evenly spaced:** the caption highlight advances word by word in equal time slices across the cue (`getActiveLyricWordIndex`), not by when a word is sung. That is unavoidable without a recording, but it reads as if it were sung timing.
+- **Shared timing template:** all 8 studies share the same 60-second length and annotation timings (2 lyric, 2 mudra, 1 rasa, 1 tala, 2 context cues at identical times). Captions and cues don't come from any performance.
+
+### Drum strokes don't match the bols shown
+
+The engine plays by beat role (sam, tali, khali, other), not by the syllable on screen (`soundscape.strikeBeat`).
+
+Teentaal shows the standard theka "Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha". What it plays:
+- On every "Dhin" (beats 2, 3, 6, 7, 14, 15), a closed treble tap with no bass. Dhin is a resonant stroke with the bass drum.
+- On beats 4, 8 and 16, which show "Dha" (bass and treble together), the same closed tap.
+- Only beats 1, 5, 9 and 13 get the strokes their role implies.
+
+The Carnatic talas have the same problem. The mandala shows "Thom" (open bass) or "Nam" (ringing treble), and the engine plays a muted treble tap.
+
+A brass manjira also sounds on every sam and tali in all systems, including tabla theka, where it isn't part of the standard accompaniment.
+
+### Tala structures
+
+| Tala | Code | Standard | Verdict |
+| --- | --- | --- | --- |
+| Adi | 8 = 4 + 2 + 2, claps on 1, 5, 7 | Same | Correct (the waves on 6 and 8 aren't voiced) |
+| Rupaka | 3 = 1 + 2, notation "O I₂" | The 3-count practice form of Rupaka (drutam + laghu) | Count is fine. The notation mixes the compressed count with laghu notation; "O I₄" is how it is written. |
+| **Misra Chapu** | 7 = **3 + 4**, claps on 1, 4 | 3 + 2 + 2, claps on 1, 4, 6. The bols in the code are already grouped "Tha Ki Ta · Tha Ka · Dhi Mi" | **Wrong grouping: the third clap is missing** |
+| Khanda Chapu | 5 = 2 + 3 | Same | Correct |
+| Teentaal | 16 = 4 × 4, sam 1, tali 5 and 13, khali 9 | Same | Correct |
+
+The Adi and chapu bol strings ("Tha Ki Ta Thom Dhi Mi Nam Jhom") mix solkattu syllables with mridangam stroke names, and no source is cited for them. They sit in code (`rhythmEngine.ts`), not in claims, so they are never reviewed.
+
+### Tanpura
+
+Tuning is correct for a Pa-tuned tanpura with Sa = C:
+- mandra Pa: G3, 196 Hz
+- two madhya Sa: C4, 261.6 Hz, detuned −1.5 and +2.4 cents
+- kharaj Sa: C3, 130.8 Hz
+
+Pluck order is correct (Pa, Sa, Sa, low Sa). Measured spectrum peak: 129 Hz.
+
+Less right:
+- The four plucks are evenly spaced 1.12 s apart, where a player pauses after the kharaj string before the cycle restarts.
+- The jawari buzz is a peaking filter on triangle and saw waves, which sounds like a synth pad rather than the rich overtone sweep of a real jawari.
+- There is no way to change Sa. The drone is fixed at C, while singers and ensembles pitch from roughly A to E.
+
+Every percussion sound is built from sine waves and filtered noise. None of them will sound like the real instrument. **Right sounds need recorded strokes:** licensed one-shot samples per stroke and instrument, played by bol, with the synth kept only as a fallback.
+
+### Images
+
+| Image | Used as | What it actually shows | Problem |
+| --- | --- | --- | --- |
+| `pataka.jpg` | "Pataka hasta": the `/mudras` Pataka plate, home Act III, `mediaId` of every study | **Two hands, palms out, fingers spread, thumbs stretched away.** Pataka is one hand with the fingers held together and the thumb bent. | **Wrong mudra, and two hands for a one-hand gesture.** The image is credited "(placeholder)" under licence `lic-001`, whose scope is only `/mudras`, yet it also appears on `/`. The symmetrical hands and identical alta dots suggest it may be synthetic despite `origin: "commissioned"`; confirm the provenance. The mudra record is `status: "published"` with `reviewedBy: "guru-example"`, a placeholder reviewer. |
+| `hero-desktop.jpg` | Act I | Dancer in Bharatanatyam costume, hands in gesture | Alt says "Classical stage proscenium atmosphere", which hides that it is an AI-generated dancer |
+| `hero-mobile.jpg` | Act I on phones | Dancer, full costume | Alt "Vertical temple stage atmosphere"; same problem |
+| `tradition-kuchipudi.jpg` | Kuchipudi plate everywhere | **The same file as `hero-mobile.jpg`.** A generic Bharatanatyam-style figure, portrait. | Not a Kuchipudi-specific image, and it crops to a head in the theatre |
+| `theatre.jpg`, `footwork.jpg` | Act IV, footwork | Dancer on stage; feet with alta and ghungroo | AI figure and costume; alt calls them "atmosphere" |
+| The other 7 tradition plates | Act II, atlas, tradition pages, theatre | Costume broadly matches each tradition (Kathakali pacha vesham, Manipuri potloi, Mohiniyattam kasavu, and so on) | AI-generated dancers and hands are prohibited, and an AI hand in a "mudra" can't be trusted to be a real mudra |
+
+Every image's declared `width`/`height` in `media.json` is wrong. For example, `pataka-photo` declares 1200 × 800 but is 1120 × 836, and the plates declare 900 × 1200 but are 902 × 1120. The `<img>` aspect ratio the browser reserves doesn't match, which causes layout shift.
+
+### Mudra glyphs and locators
+
+- **Descriptions:** the mudra descriptions on `/mudras` match the standard definitions: Tripataka bends the ring finger, Ardhapataka also bends the little finger, Mayura joins ring finger and thumb, and so on.
+- **Glyphs:** the calligraphic glyphs for Pataka, Ardhachandra and Arala are near-identical, as are Mushti and Kapittha. They don't let a visitor tell those mudras apart.
+- **Locators:** the Abhinaya Darpana verse ranges share their boundary verses in a regular chain (Mushti "116–118", Shikhara "118–121", Kapittha "121–124", Katakamukha "124–127", Suchi "127–131"). That pattern suggests the ranges were laid out rather than read from the cited edition. Verify each against the Coomaraswamy and Duggirala text.
+
+### Navarasa page: 7 of 9 theatre links point at the wrong rasa
+
+Each rasa has an "Open theatre study" link to the tradition hard-coded in `catalog.ts`. The study it opens carries a different rasa annotation in 7 cases:
+
+| Rasa | Links to | That study's rasa |
+| --- | --- | --- |
+| Shringara | Kuchipudi | Shringara ✓ |
+| Hasya | Kuchipudi | Shringara ✗ |
+| Karuna | Bharatanatyam | Shringara ✗ |
+| Raudra | Kathakali | Veera ✗ |
+| Veera | Kathak | Adbhuta ✗ |
+| Bhayanaka | Kathakali | Veera ✗ |
+| Bibhatsa | Odissi | Shringara ✗ |
+| Adbhuta | Mohiniyattam | Karuna ✗ |
+| Shanta | Manipuri | Shanta ✓ |
+
+The rasa facts themselves (sthayibhava, deity, colour for the eight Natya Shastra rasas, and the Sahityadarpana entry for Shanta) match the texts named. But they live in `src/lib/navarasa/catalog.ts` rather than in `content/claims`, so they carry no citation or review status.
+
+### Claims added in `745f746`
+
+I spot-checked the 24 new claims against what I know of the subject and found no clear factual errors. Two rule problems:
+- **One assertion per claim:** most of them combine many facts, names and dates in one claim (the longest are 52–62 words). `odissi-jayantika-codification` alone asserts a founding date, a city, six founders and a five-part repertoire. CLAUDE.md requires one assertion per claim, each with its own citation. Split them so each fact can be reviewed and cited on its own.
+- **Locators:** many locators are section headings ("History & Gharanas sections"), not pages or paragraphs. That is acceptable for web pages, but ask reviewers to confirm each section actually states the fact.
+
+Details I would ask a reviewer to confirm: the exact Jayantika founding date (22 June 1958), "under the patronage of Kunjunni Thamburan" for Kalamandalam, the attributions of Mohiniyattam hairstyle lineages, and the term "aramandalam" for Mohiniyattam's stance.
+
+---
+
 ## Findings
 
 Severity:
@@ -243,6 +359,32 @@ All 56 pages are titled "The Living Stage — Indian Classical Dance Exhibition"
 - **Home and mudras:** the Act II hover swaps the stage plate, the Act II phone deck scroll-snaps, the mudra-studio filters work, and the motion toggle sets reduced motion.
 - **Atmospheric canvas:** animates and reacts to mood.
 - **Tala:** switching tala mid-cycle works, and the strokes kept time at 220 BPM after the first beat.
+
+## Implementation plan
+
+Code fixes are done by Haiku agents in three work packages, one after another on `claude/dazzling-rubin-nh2rcp`. After each package `npm run gate` runs (minus the owner-blocked G7) and is reviewed. Owner and content items stay with the owner.
+
+| Package | Scope |
+| --- | --- |
+| **WP-1 Gates and layout** | <ul><li>The three G9 markup fixes (timeline diamonds out of the slider, Navarasa `<dl>`, Act III radio hit boxes) and rail link targets</li><li>The curtain portal</li><li>Theatre column `min-w-0`, and the canvas sized by `ResizeObserver`</li><li>Dock clearance at the page foot</li><li>Correct `width`/`height` in `media.json`</li><li>Responsive tala ring</li></ul> |
+| **WP-2 Rhythm and sound accuracy** | <ul><li>Bol-to-stroke mapping so every syllable on screen is the stroke heard (tabla and mridangam)</li><li>Manjira only on Carnatic sam</li><li>Misra Chapu 3 + 2 + 2</li><li>Rupaka notation "O I₄"</li><li>Look-ahead scheduling on the audio clock for tala, theatre and drone</li><li>Tala starts on Sam; keyboard ring activation advances one beat; live region</li><li>Theatre drum follows the timeline position</li><li>No synthetic drum on traditions without a matching voice (Odissi, Kathakali, Manipuri, Sattriya), with a visible note</li><li>Master compressor and louder drone, drone bus disconnected after stop, a pause after the kharaj pluck</li></ul> |
+| **WP-3 Language, navigation and semantics** | <ul><li>Locale switch keeps query and hash</li><li>Per-page `<title>`</li><li>Romanised text tagged `lang="und-Latn"` with `translate="no"`</li><li>Navarasa roving-focus tabs with a tabpanel</li><li>Navarasa theatre links point only to a study whose rasa annotation matches</li><li>Theatre starts at 0:00 and stops at the end</li><li>Slider Home, End, PageUp and PageDown</li><li>Keys scoped to the player</li><li>Key hint hidden on touch</li></ul> |
+
+Any new UI string gets a Telugu draft, which is listed in the commit and marked for Telugu review rather than passed off as reviewed.
+
+**Owner and content, not done by agents:**
+- licensed recordings per study
+- recorded stroke samples per instrument
+- replacing the AI figure imagery and `pataka.jpg` with a correct, licensed Pataka photograph
+- licence scope for `/`
+- real reviewers in place of `guru-example`
+- splitting compound claims
+- verifying the Abhinaya Darpana locators
+- sourcing the tala and bol data and the percussion for Odissi, Kathakali, Manipuri and Sattriya
+- Telugu translations for lyrics, roles and composers
+- budgets for the five new routes, and the publisher key
+- honest theatre wording ("Play Study", "waveform")
+- the restricted-routes amendment
 
 ## Suggested order of work
 
