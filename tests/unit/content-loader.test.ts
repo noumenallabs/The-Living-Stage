@@ -77,7 +77,8 @@ describe("Content Loader & Governance Contracts", () => {
     const licences = loadAllLicences();
     // Spec v11 3.2-3.3: the AI dancer pictures are gone; only the mood plate (stage-plate) remains.
     assert.ok(media.some((m) => m.id === "stage-plate"));
-    assert.ok(media.every((m) => m.origin === "ai-concept" && m.id === "stage-plate"));
+    // The only AI image allowed is mood art with no person in it; licensed or commissioned photos may be added later.
+    assert.ok(media.filter((m) => m.origin === "ai-concept").every((m) => m.id === "stage-plate"));
     assert.ok(sources.length >= 5);
     assert.ok(licences.length >= 1);
   });
