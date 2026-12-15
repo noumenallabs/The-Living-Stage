@@ -119,7 +119,7 @@ Next.js static export on the latest versions listed in 10.2, built mobile first.
 
 ### 4.3 Page weight
 
-All budgets are in 10.4. First-load JavaScript at most 100 KB per page, compressed, excluding an embed after the visitor presses play. The tala instrument's sound module counts toward its page.
+All budgets are in 10.4. First-load JavaScript per page, compressed, is at most the Next.js framework baseline plus 20 KB of the museum's own code, excluding an embed after the visitor presses play (amendment 0003). The tala instrument's sound module counts toward its page.
 
 ### 4.4 What the Nov 30 build keeps
 
@@ -378,7 +378,7 @@ Measured with Lighthouse's mobile preset (mid-range Android, throttled 4G) and w
 | Interaction to Next Paint | 150 ms or less |
 | Cumulative Layout Shift | 0.05 or less |
 | Total Blocking Time | 150 ms or less |
-| First-load JavaScript | 100 KB or less, compressed |
+| First-load JavaScript | The Next.js framework baseline plus at most 20 KB of the museum's own code, compressed (amendment 0003; about 192 KB with Next 16.5) |
 | Everything needed for the first screen | 400 KB or less, compressed |
 | Font files | three at most, critical ones preloaded |
 

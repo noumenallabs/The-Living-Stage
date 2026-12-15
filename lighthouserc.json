@@ -11,7 +11,7 @@
         "largest-contentful-paint": ["warn", { "maxNumericValue": 1800, "aggregationMethod": "median-run" }],
         "cumulative-layout-shift": ["warn", { "maxNumericValue": 0.05, "aggregationMethod": "median-run" }],
         "total-blocking-time": ["warn", { "maxNumericValue": 150, "aggregationMethod": "median-run" }],
-        "resource-summary:script:size": ["warn", { "maxNumericValue": 102400, "aggregationMethod": "median-run" }],
+        "resource-summary:script:size": ["warn", { "maxNumericValue": 197120, "aggregationMethod": "median-run" }],
         "resource-summary:total:size": ["warn", { "maxNumericValue": 409600, "aggregationMethod": "median-run" }],
         "resource-summary:font:count": ["warn", { "maxNumericValue": 3, "aggregationMethod": "median-run" }]
       }
