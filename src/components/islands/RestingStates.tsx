@@ -84,9 +84,10 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
         style={auraStyle}
         className="aura-panel rounded border border-[var(--color-line-stage)] p-6 sm:p-10"
       >
+        <span aria-hidden="true" className="aura-layer" />
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-7">
-            <span className="mono-label text-[var(--color-gold)]">
+            <span className="mono-label text-[var(--color-gold-bright)]">
               0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
               <span lang="en">{active.sourceRef}</span>
             </span>
@@ -101,7 +102,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
           <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
-                <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
+                <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
                   {strings.sthayibhavaLabel}
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
@@ -109,7 +110,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
                 </dd>
               </div>
               <div>
-                <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
+                <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
                   {strings.deityLabel}
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>

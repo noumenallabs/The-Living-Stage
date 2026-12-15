@@ -8,6 +8,7 @@ import {
   getRasaByKey,
   stepRasaIndex,
 } from "@/lib/navarasa/catalog";
+import { dur } from "@/styles/motion";
 
 interface NavarasaChamberProps {
   locale: Locale;
@@ -18,10 +19,22 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
+  // The last rasa's colour stays underneath while the new one fades in over dur-8 (spec v11 9.4).
+  const shownRgb = useRef(active.rgb);
+  const [outgoingRgb, setOutgoingRgb] = useState<readonly number[] | null>(null);
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ls:mood", { detail: [...active.rgb] }));
     document.documentElement.dataset.momentDone = "navarasa-aura";
+  }, [active]);
+
+  useEffect(() => {
+    if (shownRgb.current === active.rgb) return undefined;
+    const previous = shownRgb.current;
+    shownRgb.current = active.rgb;
+    setOutgoingRgb(previous);
+    const timer = window.setTimeout(() => setOutgoingRgb(null), dur.d8);
+    return () => window.clearTimeout(timer);
   }, [active]);
 
   // ARIA tabs: arrows, Home and End move selection and focus together, wrapping at the ends.
@@ -89,9 +102,17 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
         style={auraStyle}
         className="aura-panel rounded border border-[var(--color-line-stage)] p-6 sm:p-10"
       >
+        {outgoingRgb ? (
+          <span
+            aria-hidden="true"
+            className="aura-layer"
+            style={{ "--rasa-rgb": `${outgoingRgb[0]} ${outgoingRgb[1]} ${outgoingRgb[2]}` } as CSSProperties}
+          />
+        ) : null}
+        <span key={active.id} aria-hidden="true" className="aura-layer aura-layer-in" />
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-7">
-            <span className="mono-label text-[var(--color-gold)]">
+            <span className="mono-label text-[var(--color-gold-bright)]">
               0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
               <span lang="en">{active.sourceRef}</span>
             </span>
@@ -106,7 +127,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
           <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
-                <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
+                <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
                   {strings.sthayibhavaLabel}
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
@@ -114,7 +135,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
                 </dd>
               </div>
               <div>
-                <dt className="mono-label text-[var(--color-gold)]" lang={locale}>
+                <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
                   {strings.deityLabel}
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>

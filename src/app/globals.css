@@ -623,13 +623,39 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   border: 2px solid var(--color-stage-deep);
 }
 
+/* Spec v11 9.4, navarasa aura. The colour lives in layers behind the text. A new rasa fades its layer in over dur-8
+   on top of the last one, so the colour moves with no jump and no banding (only opacity animates). The panel's own
+   labels use gold-bright, which keeps AA on every rasa's paler centre (see catalog contrast check in the PR). */
 .aura-panel {
+  position: relative;
+  isolation: isolate;
+  background-color: rgb(13 12 10 / 0.96);
+}
+
+.aura-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: radial-gradient(
     circle at 50% 28%,
     rgb(var(--rasa-rgb, 196 155 99) / 0.34),
     rgb(13 12 10 / 0.96) 72%
   );
-  transition: opacity var(--dur-8) var(--ease-abhinaya);
+}
+
+@keyframes aura-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.aura-layer-in {
+  animation: aura-in var(--dur-8) var(--ease-abhinaya) both;
 }
 
 /* Volumetric temple-lamp canvas ABOVE stage content (z-30, pointer-events: none, screen blend) */
