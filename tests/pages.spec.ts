@@ -33,7 +33,7 @@ for (const route of routes as string[]) {
       test.skip(!isMobile());
       await visit(page, route);
       const small = await page.$$eval("a, button, input, [role=button], [tabindex='0']", (els) => els
-        .filter((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && cs.visibility !== "hidden" && (r.width < 44 || r.height < 44); })
+        .filter((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 1 && r.height > 1 /* sr-only inputs: their label is the target */ && cs.visibility !== "hidden" && (r.width < 44 || r.height < 44); })
         .map((e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""} "${(e.textContent ?? "").trim().slice(0, 24)}"`));
       expect(small, "targets under 44×44").toEqual([]);
     });
