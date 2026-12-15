@@ -22,7 +22,6 @@ jobs:
       - run: npm run lint
       - run: npm run lint:css
       - run: npm run check:content
-      - run: npm run test:unit
 
   pages:
     name: Pages (budgets, English and Telugu, accessibility)
@@ -35,6 +34,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build          # next build with output: "export" → out/
+      - run: npm run test:unit      # some unit tests read out/
       - run: npm run check:pages
       - run: npx playwright install --with-deps chromium
       - run: npm run check:browser
