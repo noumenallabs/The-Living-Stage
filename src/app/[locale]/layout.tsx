@@ -1,33 +1,35 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Noto_Serif_Telugu } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 
-// Spec v11 10.3-10.4: Inter (body), Cormorant (display) and Noto Serif Telugu, self-hosted through next/font. The code
-// font is gone. Telugu is not preloaded, so English pages fetch it only for the Telugu language-switch label.
-// Measured (Lighthouse mobile, median of 3): this setup keeps TBT within budget (/en/mudras ~142 ms). The earlier
-// variant (no preload, adjustFontFallback, a variable Telugu file and a separate latin-ext Inter) pushed TBT to ~290 ms.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+// Spec v11 10.4: three self-hosted font files, cut by scripts/subset-fonts.py (src/fonts, SIL OFL licence texts in
+// src/fonts/licenses). Inter and Cormorant (Regular only, no italic) are preloaded; Telugu is not, so English pages
+// fetch it only for the Telugu language-switch label. The Telugu subset covers the characters the site uses.
+const cormorant = localFont({
+  src: "../../fonts/CormorantGaramond-400.woff2",
+  weight: "400",
+  style: "normal",
   display: "swap",
   variable: "--font-cormorant",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../../fonts/Inter-Latin.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
   variable: "--font-inter",
 });
 
-const notoTelugu = Noto_Serif_Telugu({
-  subsets: ["telugu"],
-  weight: ["400", "500", "600"],
+const notoTelugu = localFont({
+  src: "../../fonts/NotoSerifTelugu-Subset.woff2",
+  weight: "400 600",
+  style: "normal",
   display: "swap",
   preload: false,
   variable: "--font-noto-telugu",

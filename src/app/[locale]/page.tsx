@@ -65,7 +65,7 @@ export default async function HomePage({
               <span className="hero-monumental-italic">{strings.heroTitle}</span>
             </h1>
 
-            <p className="display-serif max-w-xl text-xl italic text-[var(--color-paper)]/80 sm:text-2xl" lang={locale}>
+            <p className="display-serif max-w-xl text-xl text-[var(--color-paper)]/80 sm:text-2xl" lang={locale}>
               {strings.heroSubtitle}
             </p>
 

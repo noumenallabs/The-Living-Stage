@@ -17,12 +17,12 @@ export function SourceList({ entries, locale }: { entries: readonly SourceEntry[
             target="_blank"
             rel="noopener"
             data-source-link=""
-            className="inline-flex min-h-[44px] items-center font-serif text-lg italic text-[var(--color-indigo)] underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center font-serif text-lg text-[var(--color-indigo)] underline underline-offset-4"
           >
             {source.title}
           </a>
         ) : (
-          <span data-source-link="" className="font-serif text-lg italic text-[var(--color-ink)]">
+          <span data-source-link="" className="font-serif text-lg text-[var(--color-ink)]">
             {source.title}
           </span>
         );

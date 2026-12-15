@@ -321,7 +321,6 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 
 .hero-monumental-italic {
   display: block;
-  font-style: italic;
   color: var(--color-gold-bright);
   transform: translate3d(calc(var(--hero-p, 0) * 22px), 0, 0);
   will-change: transform;
@@ -380,7 +379,6 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 }
 
 .jati-marquee-accent {
-  font-style: italic;
   color: var(--color-gold-bright);
 }
 
@@ -902,7 +900,6 @@ h1:lang(te).hero-title {
 
 .theatre-iast {
   font-family: var(--font-serif);
-  font-style: italic;
   letter-spacing: 0.01em;
   text-transform: none;
 }

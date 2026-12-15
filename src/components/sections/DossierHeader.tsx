@@ -23,7 +23,7 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
       </h1>
       <p
         lang={otherLocale}
-        className="display-serif text-[clamp(1.25rem,2.6vw,2rem)] italic text-[var(--color-indigo)]"
+        className="display-serif text-[clamp(1.25rem,2.6vw,2rem)] text-[var(--color-indigo)]"
       >
         {tradition.name[otherLocale]}
       </p>

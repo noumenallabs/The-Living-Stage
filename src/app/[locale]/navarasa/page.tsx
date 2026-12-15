@@ -60,7 +60,7 @@ export default async function NavarasaPage({
                 <p className="mono-label text-xs text-[var(--color-gold-bright)]">
                   {src.tier} · {src.publisher}{src.year ? ` (${src.year})` : ""}
                 </p>
-                <p className="mt-1 font-serif text-lg italic text-[var(--color-paper)]" data-source-link="">
+                <p className="mt-1 font-serif text-lg text-[var(--color-paper)]" data-source-link="">
                   {src.title}
                 </p>
                 {src.author ? (
