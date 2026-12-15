@@ -11,6 +11,7 @@ export const STATIC_ROOM_ROUTES: readonly RouteKey[] = [
   "/navarasa",
   "/atlas",
   "/archive",
+  "/making-of",
 ];
 
 export function roomRoutes(): RouteKey[] {

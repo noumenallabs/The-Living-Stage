@@ -53,9 +53,15 @@
       radial-gradient(ellipse 110% 98% at 50% 50%, transparent 58%, rgb(8 7 6 / 0.56) 100%);
   }
 
+  /* Spec v11 9.6: a designed focus ring. Gold on the stage; the ring sits 3 px off the control so it never sits on a seam. */
   :focus-visible {
     outline: 2px solid var(--color-gold-bright);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-stage-deep);
   }
 }
 
@@ -100,9 +106,34 @@
   color: var(--color-ink);
 }
 
+/* Spec v11 9.6: on paper the ring is ink, and the selection is ink with paper text. */
 .surface-paper :focus-visible {
-  outline: 2px solid var(--color-indigo);
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Spec v11 2.4: form fields on paper. Ink text, a hairline border, 44 px touch height. */
+.paper-field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-line-paper);
+  border-radius: 2px;
+  background-color: var(--color-paper-warm);
+  color: var(--color-ink);
+  font: inherit;
+  line-height: 1.6;
+}
+
+.paper-field:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+.surface-paper ::selection {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .display-serif {

@@ -57,6 +57,7 @@ loadArray(S.Correction, C("corrections.json"));
 const traditions = index(loadDir(S.Tradition, C("traditions")), "traditions");
 const rooms = index(loadDir(S.Room, C("rooms")), "rooms");
 loadArray(S.Person, C("people.json"));
+parse(S.MakingOf, C("pages", "making-of.json"), readJson(C("pages", "making-of.json")));
 
 const banFile = path.join(ROOT, "policy", "banned-domains.json");
 const banned = fs.existsSync(banFile) ? ((readJson(banFile) as string[] | null) ?? []) : [];

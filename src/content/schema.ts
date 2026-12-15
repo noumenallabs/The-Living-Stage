@@ -134,3 +134,16 @@ export type TRoom = z.infer<typeof Room>;
 export type TRoomSection = z.infer<typeof RoomSection>;
 export type TRoomParagraph = z.infer<typeof RoomParagraph>;
 export type TSourceRef = z.infer<typeof SourceRef>;
+
+// Spec v11 9.5: the making-of page, bilingual text in content/pages/making-of.json.
+export const MakingOfSection = z.strictObject({
+  id: Id,
+  heading: Bi,
+  paragraphs: z.array(Bi).min(1),
+});
+export const MakingOf = z.strictObject({
+  title: Bi,
+  intro: Bi,
+  sections: z.array(MakingOfSection).min(1),
+});
+export type TMakingOf = z.infer<typeof MakingOf>;

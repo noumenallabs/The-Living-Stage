@@ -1,47 +1,12 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import "../globals.css";
+import { fontClasses } from "../fonts";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SITE_ORIGIN } from "@/lib/seo/site";
-
-// Spec v11 10.4: three self-hosted font files, cut by scripts/subset-fonts.py (src/fonts, SIL OFL licence texts in
-// src/fonts/licenses). Inter and Cormorant (Regular only, no italic) are preloaded. Telugu is preloaded too: next/font
-// preloads are emitted by this shared layout, so they reach every page, and an unpreloaded Telugu font swapped into the
-// hero on /te/ (CLS 0.16). Measured on /te/ at 390 and 1440 px: no layout shift with the preload. The Telugu subset
-// covers the characters the site uses.
-const cormorant = localFont({
-  src: "../../fonts/CormorantGaramond-400.woff2",
-  weight: "400",
-  style: "normal",
-  display: "swap",
-  variable: "--font-cormorant",
-});
-
-const inter = localFont({
-  src: "../../fonts/Inter-Latin.woff2",
-  weight: "100 900",
-  style: "normal",
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const notoTelugu = localFont({
-  src: "../../fonts/NotoSerifTelugu-Subset.woff2",
-  weight: "400 600",
-  style: "normal",
-  display: "swap",
-  variable: "--font-noto-telugu",
-});
-
-const fontClasses = [
-  cormorant.variable,
-  inter.variable,
-  notoTelugu.variable,
-].join(" ");
 
 export const viewport: Viewport = {
   width: "device-width",

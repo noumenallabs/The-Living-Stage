@@ -20,6 +20,9 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
           <Link href={`/${locale}/archive/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navArchive}
           </Link>
+          <Link href={`/${locale}/making-of/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.footerMakingOf}
+          </Link>
         </div>
       </div>
     </footer>

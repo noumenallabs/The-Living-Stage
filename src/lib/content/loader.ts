@@ -10,6 +10,7 @@ export type TMedia = z.infer<typeof S.Media>;
 export type TPerson = z.infer<typeof S.Person>;
 export type TCorrection = z.infer<typeof S.Correction>;
 export type TEmbed = z.infer<typeof S.Embed>;
+export type TMakingOf = S.TMakingOf;
 export type TRoom = S.TRoom;
 export type TRoomSection = S.TRoomSection;
 export type TSourceRef = S.TSourceRef;
@@ -131,6 +132,11 @@ export function loadAllMedia(): TMedia[] {
 
 export function getMediaById(id: string): TMedia | undefined {
   return getStore().media.get(id);
+}
+
+/** The making-of page's text (spec v11 9.5), read from content/pages and checked by the schema. */
+export function loadMakingOf(): TMakingOf {
+  return S.MakingOf.parse(readJsonFile(path.join(CONTENT_DIR, "pages", "making-of.json")));
 }
 
 export function loadAllPeople(): TPerson[] {

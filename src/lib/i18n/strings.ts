@@ -87,6 +87,26 @@ export interface UiStrings {
   talaTaliExplain: string;
   talaKhaliExplain: string;
   talaRoomCta: string;
+  footerMakingOf: string;
+  makingOfTitle: string;
+  notFoundTitle: string;
+  notFoundBody: string;
+  notFoundHome: string;
+  correctionTitle: string;
+  correctionIntro: string;
+  correctionRoomLabel: string;
+  correctionRoomOther: string;
+  correctionAddressLabel: string;
+  correctionWhatLabel: string;
+  correctionSourceLabel: string;
+  correctionSubmit: string;
+  correctionOpenIssue: string;
+  correctionIssueHelp: string;
+  correctionNoJs: string;
+  correctionWeek: string;
+  correctionLastLabel: string;
+  correctionNone: string;
+  correctionMissing: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -176,6 +196,26 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     talaTaliExplain: "A clapped beat. Each group of beats (anga) in the cycle opens with a tali.",
     talaKhaliExplain: "An empty beat, marked by a wave of the hand instead of a clap. Teentaal has one, on its ninth beat.",
     talaRoomCta: "Open the tala room",
+    footerMakingOf: "How this was made",
+    makingOfTitle: "How this was made",
+    notFoundTitle: "This room is not in the museum",
+    notFoundBody: "The address may be out of date, or the page may have moved. The stage is still open.",
+    notFoundHome: "Back to the stage",
+    correctionTitle: "Report a correction or ask for removal",
+    correctionIntro: "Tell us what is wrong, with a source if you have one. We check each report and fix the page, then record the date below.",
+    correctionRoomLabel: "Room",
+    correctionRoomOther: "Another page (give its address)",
+    correctionAddressLabel: "Page address (optional)",
+    correctionWhatLabel: "What is wrong, and what it should say",
+    correctionSourceLabel: "Source (optional)",
+    correctionSubmit: "Prepare the report",
+    correctionOpenIssue: "Open the report on GitHub",
+    correctionIssueHelp: "The report opens as a public issue on GitHub, pre-filled with what you wrote. Do not include anything personal.",
+    correctionNoJs: "Report a correction on GitHub",
+    correctionWeek: "A fix goes live within a week.",
+    correctionLastLabel: "Last corrected",
+    correctionNone: "No corrections yet",
+    correctionMissing: "Please fill in the room and what is wrong.",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -263,6 +303,26 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     talaTaliExplain: "చప్పట్లతో వేసే బీట్. చక్రంలోని ప్రతి బీట్ సమూహం (అంగ) తాలితో మొదలవుతుంది.",
     talaKhaliExplain: "ఖాళీ బీట్; చప్పట్లకు బదులు చేతిని ఊపడం ద్వారా సూచిస్తారు. తీన్‌తాల్‌లో తొమ్మిదో బీట్‌లో ఇది ఉంటుంది.",
     talaRoomCta: "తాళ గదిని తెరవండి",
+    footerMakingOf: "ఇది ఎలా రూపొందింది",
+    makingOfTitle: "ఇది ఎలా రూపొందింది",
+    notFoundTitle: "ఈ గది మ్యూజియంలో లేదు",
+    notFoundBody: "చిరునామా పాతది కావచ్చు, లేదా పేజీ మరో చోటికి మారి ఉండవచ్చు. వేదిక ఇంకా తెరిచే ఉంది.",
+    notFoundHome: "వేదికకు తిరిగి వెళ్ళండి",
+    correctionTitle: "సవరణ నివేదించండి లేదా తొలగింపు కోరండి",
+    correctionIntro: "ఏది తప్పో చెప్పండి, మీ వద్ద ఆధారం ఉంటే దానితో. ప్రతి నివేదికను పరిశీలించి పేజీని సరిచేస్తాము, ఆ తేదీని కింద నమోదు చేస్తాము.",
+    correctionRoomLabel: "గది",
+    correctionRoomOther: "వేరొక పేజీ (దాని చిరునామా ఇవ్వండి)",
+    correctionAddressLabel: "పేజీ చిరునామా (ఐచ్ఛికం)",
+    correctionWhatLabel: "ఏది తప్పు, అది ఏమని ఉండాలి",
+    correctionSourceLabel: "ఆధారం (ఐచ్ఛికం)",
+    correctionSubmit: "నివేదికను సిద్ధం చేయండి",
+    correctionOpenIssue: "గిట్‌హబ్‌లో నివేదికను తెరవండి",
+    correctionIssueHelp: "మీరు రాసినదితో నింపిన నివేదిక గిట్‌హబ్‌లో బహిరంగ సమస్యగా తెరుచుకుంటుంది. వ్యక్తిగత వివరాలు ఏవీ చేర్చవద్దు.",
+    correctionNoJs: "గిట్‌హబ్‌లో సవరణను నివేదించండి",
+    correctionWeek: "ఒక వారంలో సవరణ ప్రత్యక్షమవుతుంది.",
+    correctionLastLabel: "చివరిగా సవరించిన తేదీ",
+    correctionNone: "ఇంకా సవరణలు లేవు",
+    correctionMissing: "దయచేసి గది, ఏది తప్పో నింపండి.",
   },
 };
 

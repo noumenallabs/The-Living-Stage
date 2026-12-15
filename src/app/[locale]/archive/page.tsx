@@ -5,11 +5,14 @@ import {
   loadAllCorrections,
   loadAllEmbeds,
   loadAllSources,
+  loadAllTraditions,
   loadTraditionById,
   type TEmbed,
   type TSource,
 } from "@/lib/content/loader";
 import { pickText } from "@/lib/content/pick";
+import { pageUrl } from "@/lib/seo/site";
+import { CorrectionForm, type CorrectionRoom } from "@/components/ui/CorrectionForm";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export async function generateMetadata({
@@ -40,6 +43,20 @@ export default async function ArchivePage({
   const embeds = loadAllEmbeds();
   const corrections = loadAllCorrections();
   const tiers = ["T1", "T2", "T3", "T4"] as const;
+  // Spec v11 2.4: the newest correction's date; ISO dates sort as text.
+  const lastCorrected = corrections.map((c) => c.date).sort().at(-1);
+  // The form's room list: each room's route key and its name in the visitor's language.
+  const roomList: { value: string; route: string; label: string }[] = [
+    { value: "entrance", route: "", label: strings.siteTitle },
+    { value: "/theatre", route: "/theatre", label: strings.navStudy },
+    { value: "/tala", route: "/tala", label: strings.navTala },
+    { value: "/mudras", route: "/mudras", label: strings.navMudras },
+    { value: "/navarasa", route: "/navarasa", label: strings.navNavarasa },
+    { value: "/atlas", route: "/atlas", label: strings.navAtlas },
+    { value: "/archive", route: "/archive", label: strings.navArchive },
+    ...loadAllTraditions().map((t) => ({ value: `/traditions/${t.id}`, route: `/traditions/${t.id}`, label: t.name[locale] })),
+  ];
+  const rooms: CorrectionRoom[] = roomList.map((r) => ({ value: r.value, label: r.label, url: pageUrl(locale, r.route) }));
 
   return (
     <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
@@ -85,6 +102,11 @@ export default async function ArchivePage({
           <h2 className="mono-label text-[var(--color-indigo)]" lang={locale}>
             {strings.archiveCorrections}
           </h2>
+          <p className="text-sm text-[var(--color-body)]" lang={locale}>
+            {lastCorrected
+              ? `${strings.correctionLastLabel}: ${lastCorrected}`
+              : strings.correctionNone}
+          </p>
           <ul className="flex flex-col gap-3">
             {corrections.map((c, idx) => (
               <li
@@ -100,6 +122,19 @@ export default async function ArchivePage({
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="flex flex-col gap-4 border-t border-[var(--color-line-paper)] pt-10">
+          <h2 className="display-serif text-3xl text-[var(--color-ink)]" lang={locale}>
+            {strings.correctionTitle}
+          </h2>
+          <p className="max-w-2xl text-sm text-[var(--color-body)]" lang={locale}>
+            {strings.correctionIntro}
+          </p>
+          <p className="mono-label text-xs text-[var(--color-vermilion)]" lang={locale}>
+            {strings.correctionWeek}
+          </p>
+          <CorrectionForm locale={locale} strings={strings} rooms={rooms} />
         </section>
       </div>
     </section>
