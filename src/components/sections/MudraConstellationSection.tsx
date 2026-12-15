@@ -82,7 +82,7 @@ export function MudraConstellationSection({
               <div
                 key={m.id}
                 data-constellation-preview={m.id}
-                className="constellation-preview items-center justify-between gap-4"
+                className="constellation-preview flex-wrap items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4">
                   {/* Spec v11 9.4: selecting or focusing a mudra opens it large (300 ms, see constellation-open). */}
