@@ -7,24 +7,5 @@
   "region": {
     "en": "Tamil Nadu",
     "te": "తమిళనాడు"
-  },
-  "overview": [
-    "bharatanatyam-overview"
-  ],
-  "texts": [
-    "bharatanatyam-texts",
-    "bharatanatyam-fourfold-abhinaya"
-  ],
-  "instruments": [
-    "bharatanatyam-instruments"
-  ],
-  "repertoire": [
-    "bharatanatyam-repertoire"
-  ],
-  "lineage": [
-    "bharatanatyam-lineage",
-    "bharatanatyam-kalakshetra-stagecraft",
-    "bharatanatyam-revival-debates"
-  ],
-  "status": "draft"
+  }
 }

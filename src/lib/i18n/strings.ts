@@ -25,6 +25,8 @@ export interface UiStrings {
   synthUnmute: string;
   synthNote: string;
   draftNotice: string;
+  practitionerPending: string;
+  sourceCitedAt: string;
   motionLabel: string;
   motionReduced: string;
   motionActive: string;
@@ -64,17 +66,11 @@ export interface UiStrings {
   deityLabel: string;
   openTradition: string;
   archiveTitle: string;
-  archiveLicences: string;
   archiveSources: string;
+  archivePerformances: string;
   archiveCorrections: string;
   dossierOverview: string;
-  dossierTexts: string;
-  dossierInstruments: string;
-  dossierRepertoire: string;
-  dossierLineage: string;
   dossierSources: string;
-  statusDraft: string;
-  statusPublished: string;
   footerColophon: string;
   navAtlas: string;
   atlasTitle: string;
@@ -83,8 +79,6 @@ export interface UiStrings {
   atlasTraditionCol: string;
   atlasRegionCol: string;
   atlasActionsCol: string;
-  licenceActive: string;
-  licenceRevoked: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -112,6 +106,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     synthUnmute: "Unmute synthesized sound",
     synthNote: "Synthesized in your browser, not a recording of musicians. It stops while a performance video plays.",
     draftNotice: "Draft: this room has not yet been checked by the museum's advisor.",
+    practitionerPending: "Practitioner check pending",
+    sourceCitedAt: "cited at",
     motionLabel: "Motion",
     motionReduced: "Motion: Calm",
     motionActive: "Motion: Full",
@@ -151,17 +147,11 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     deityLabel: "Presiding Deity",
     openTradition: "Open Tradition Dossier",
     archiveTitle: "Archive, Rights & Provenance",
-    archiveLicences: "Active & Revoked Licences",
     archiveSources: "Sources",
+    archivePerformances: "Performances",
     archiveCorrections: "Corrections Ledger",
     dossierOverview: "Overview",
-    dossierTexts: "Canonical Treatises",
-    dossierInstruments: "Musical Ensemble",
-    dossierRepertoire: "Signature Repertoire",
-    dossierLineage: "Documented Lineage",
     dossierSources: "Sources",
-    statusDraft: "Draft",
-    statusPublished: "Published",
     footerColophon: "The Living Stage · A bilingual museum of India's classical dance · Sources listed on every page.",
     navAtlas: "Atlas",
     atlasTitle: "Atlas of the Eight Forms",
@@ -170,8 +160,6 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     atlasTraditionCol: "Tradition",
     atlasRegionCol: "Region",
     atlasActionsCol: "Explore",
-    licenceActive: "Active Licence",
-    licenceRevoked: "Revoked Licence",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -197,6 +185,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     synthUnmute: "సింథసైజ్డ్ ధ్వనిని ప్రారంభించు",
     synthNote: "ఈ ధ్వని మీ బ్రౌజర్‌లో సింథసైజ్ చేయబడింది, కళాకారుల రికార్డింగ్ కాదు. ప్రదర్శన వీడియో ప్లే అవుతున్నప్పుడు ఇది ఆగిపోతుంది.",
     draftNotice: "ముసాయిదా: ఈ గదిని మ్యూజియం సలహాదారు ఇంకా పరిశీలించలేదు.",
+    practitionerPending: "అభ్యాసకుల పరిశీలన పెండింగ్‌లో ఉంది",
+    sourceCitedAt: "ఉదహరించిన చోటు",
     motionLabel: "చలనం",
     motionReduced: "చలనం: నిశ్చలం",
     motionActive: "చలనం: పూర్తి",
@@ -236,17 +226,11 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     deityLabel: "అధిదేవత",
     openTradition: "సంప్రదాయ వివరాలు",
     archiveTitle: "ఆర్కైవ్, హక్కులు & ఆధారాలు",
-    archiveLicences: "అనుమతులు & హక్కుల స్థితి",
     archiveSources: "ఆధారాలు",
+    archivePerformances: "ప్రదర్శనలు",
     archiveCorrections: "సవరణల పట్టిక",
     dossierOverview: "పరిచయం",
-    dossierTexts: "మూల గ్రంథాలు",
-    dossierInstruments: "సంగీత వాద్యాలు",
-    dossierRepertoire: "ప్రధాన అంశాలు",
-    dossierLineage: "గురు పరంపర",
     dossierSources: "ఆధారాలు",
-    statusDraft: "ముసాయిదా",
-    statusPublished: "ప్రచురితం",
     footerColophon: "ది లివింగ్ స్టేజ్ · భారత శాస్త్రీయ నృత్యాల ద్విభాషా ప్రదర్శనశాల · ప్రతి పేజీలో ఆధారాలు ఇవ్వబడ్డాయి.",
     navAtlas: "పటం",
     atlasTitle: "ఎనిమిది నాట్య రూపాల అట్లాస్",
@@ -255,8 +239,6 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     atlasTraditionCol: "సంప్రదాయం",
     atlasRegionCol: "ప్రాంతం",
     atlasActionsCol: "చూడండి",
-    licenceActive: "అనుమతి సక్రియం",
-    licenceRevoked: "అనుమతి ఉపసంహరించబడింది",
   },
 };
 

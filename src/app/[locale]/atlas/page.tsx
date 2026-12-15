@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { loadAllTraditions, resolveClaim } from "@/lib/content/loader";
-import { traditionHasDraft } from "@/lib/content/draft";
+import { loadAllRooms, loadAllTraditions, type TRoom } from "@/lib/content/loader";
+import { roomIsDraft } from "@/lib/content/draft";
+import { pickText } from "@/lib/content/pick";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { IndiaOriginMap } from "@/components/sections/IndiaOriginMap";
 
@@ -31,6 +32,13 @@ export default async function AtlasPage({
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
   const traditions = loadAllTraditions();
+  const rooms = new Map(loadAllRooms().map((r) => [r.id, r]));
+  // The comparison uses each room's first paragraph under "origins" (the Telugu fallback applies, spec 2.1).
+  const overviewOf = (room: TRoom | undefined) => {
+    const first = room?.sections.find((s) => s.id === "origins")?.paragraphs[0];
+    return first ? pickText(first.text, locale) : null;
+  };
+  const anyDraft = traditions.some((t) => roomIsDraft(rooms.get(t.id)));
 
   return (
     <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
@@ -47,7 +55,7 @@ export default async function AtlasPage({
           </p>
         </header>
 
-        {traditions.some(traditionHasDraft) ? <DraftNotice locale={locale} /> : null}
+        {anyDraft ? <DraftNotice locale={locale} /> : null}
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="flex justify-center rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 lg:col-span-5">
@@ -58,7 +66,7 @@ export default async function AtlasPage({
 
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {traditions.map((tr) => {
-              const overview = resolveClaim(tr.overview[0] ?? "");
+              const overview = overviewOf(rooms.get(tr.id));
               return (
                 <li
                   key={tr.id}
@@ -72,8 +80,8 @@ export default async function AtlasPage({
                       {tr.name[locale]}
                     </h2>
                     {overview ? (
-                      <p className="mt-2 text-sm text-[var(--color-body)]" lang={locale}>
-                        {overview.text[locale]}
+                      <p className="mt-2 text-sm text-[var(--color-body)]" lang={overview.lang}>
+                        {overview.text}
                       </p>
                     ) : null}
                   </div>
@@ -109,13 +117,13 @@ export default async function AtlasPage({
                 <tr className="border-b border-[var(--color-ink)] text-xs text-[var(--color-indigo)]">
                   <th className="py-3 pr-4 mono-label" lang={locale}>{strings.atlasTraditionCol}</th>
                   <th className="py-3 pr-4 mono-label" lang={locale}>{strings.atlasRegionCol}</th>
-                  <th className="py-3 pr-4 mono-label" lang={locale}>{strings.dossierTexts}</th>
+                  <th className="py-3 pr-4 mono-label" lang={locale}>{strings.dossierOverview}</th>
                   <th className="py-3 mono-label" lang={locale}>{strings.atlasActionsCol}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--color-line-paper)]">
                 {traditions.map((tr) => {
-                  const textClaim = resolveClaim(tr.texts[0] ?? "");
+                  const overview = overviewOf(rooms.get(tr.id));
                   return (
                     <tr key={tr.id}>
                       <td className="py-4 pr-4 font-serif text-lg text-[var(--color-ink)]" lang={locale}>
@@ -124,8 +132,8 @@ export default async function AtlasPage({
                       <td className="py-4 pr-4 text-[var(--color-body)]" lang={locale}>
                         {tr.region[locale]}
                       </td>
-                      <td className="py-4 pr-4 text-[var(--color-body)]" lang={locale}>
-                        {textClaim?.text[locale] ?? ""}
+                      <td className="py-4 pr-4 text-[var(--color-body)]" lang={overview?.lang ?? locale}>
+                        {overview?.text ?? ""}
                       </td>
                       <td className="py-4">
                         <Link

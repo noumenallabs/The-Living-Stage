@@ -7,24 +7,5 @@
   "region": {
     "en": "North India",
     "te": "ఉత్తర భారతదేశం"
-  },
-  "overview": [
-    "kathak-overview"
-  ],
-  "texts": [
-    "kathak-texts"
-  ],
-  "instruments": [
-    "kathak-instruments"
-  ],
-  "repertoire": [
-    "kathak-repertoire",
-    "kathak-recital-progression-padhant"
-  ],
-  "lineage": [
-    "kathak-lineage",
-    "kathak-lucknow-patronage-masters",
-    "kathak-raigarh-gharana"
-  ],
-  "status": "draft"
+  }
 }

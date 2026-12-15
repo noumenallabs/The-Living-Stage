@@ -7,24 +7,5 @@
   "region": {
     "en": "Manipur",
     "te": "మణిపూర్"
-  },
-  "overview": [
-    "manipuri-overview",
-    "manipuri-lai-haraoba",
-    "manipuri-bhagyachandra-potloi"
-  ],
-  "texts": [
-    "manipuri-texts"
-  ],
-  "instruments": [
-    "manipuri-instruments"
-  ],
-  "repertoire": [
-    "manipuri-repertoire",
-    "manipuri-sankirtana-unesco"
-  ],
-  "lineage": [
-    "manipuri-lineage"
-  ],
-  "status": "draft"
+  }
 }

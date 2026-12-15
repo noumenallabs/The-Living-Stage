@@ -1,6 +1,7 @@
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TEmbed } from "@/lib/content/loader";
 import { parseYouTubeId } from "@/lib/embeds/youtube";
+import { pickText } from "@/lib/content/pick";
 import { EmbedFacade, type WatchForNote } from "@/components/islands/EmbedFacade";
 
 interface PerformanceEntryProps {
@@ -10,22 +11,14 @@ interface PerformanceEntryProps {
   traditionName: string;
 }
 
-type Bi = TEmbed["item"];
-
-/** The text in the visitor's language, or English (tagged lang="en") when that is empty (spec 2.1). */
-function pick(text: Bi, locale: Locale): { text: string; lang: string } {
-  const own = text[locale].trim();
-  return own ? { text: text[locale], lang: locale } : { text: text.en, lang: "en" };
-}
-
 /** One performance in the theatre: heading, summary, the embed (or a credit card if it cannot play), credits. */
 export function PerformanceEntry({ locale, strings, embed, traditionName }: PerformanceEntryProps) {
-  const item = pick(embed.item, locale);
-  const summary = embed.summary ? pick(embed.summary, locale) : null;
+  const item = pickText(embed.item, locale);
+  const summary = embed.summary ? pickText(embed.summary, locale) : null;
   const videoId = parseYouTubeId(embed.url);
   const label = `${strings.embedPlay}: ${item.text} — ${embed.dancer}`;
   const watchFor: WatchForNote[] = embed.watchFor.map((w) => {
-    const note = pick(w.note, locale);
+    const note = pickText(w.note, locale);
     return { atSec: w.atSec, note: note.text, lang: note.lang };
   });
 

@@ -3,16 +3,11 @@ import { z } from "zod";
 
 export const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be kebab-case");
 export const Bi = z.object({ en: z.string(), te: z.string() }).strict();
-export const Status = z.enum(["draft", "reviewed", "published"]);
+// Content state (spec v11 2.3): a draft, or checked by a named person with a date.
+export const Status = z.enum(["draft", "checked"]);
+// Confidence is kept only for the lineage records in people.json (not rendered by any page).
 export const Confidence = z.enum(["documented", "traditional-account", "disputed"]);
-const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-
-const Review = {
-  status: Status,
-  reviewedBy: Id.optional(),
-  reviewedOn: IsoDate.optional(),
-  teReviewedBy: Id.optional(),
-};
+export const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const Source = z.object({
   id: Id,
@@ -25,25 +20,10 @@ export const Source = z.object({
   archivedAt: z.string().url().optional(),
 }).strict();
 
-export const Citation = z.object({
+// A pointer to a source and the place in it (page, section, verse, timestamp) that supports a paragraph.
+export const SourceRef = z.object({
   sourceId: Id,
-  locator: z.string().min(1, "citation needs a locator (page, verse, chapter, t=ms)"),
-}).strict();
-
-export const Claim = z.object({
-  id: Id,
-  text: Bi,
-  confidence: Confidence,
-  citations: z.array(Citation).min(1),
-  ...Review,
-}).strict();
-
-export const Reviewer = z.object({
-  id: Id,
-  name: z.string().min(1),
-  role: z.enum(["subject", "language"]),
-  credential: z.string().min(1),
-  scope: z.array(z.string()).min(1), // tradition ids or "te"
+  locator: z.string().min(1, "source reference needs a locator (page, verse, chapter, t=ms)"),
 }).strict();
 
 export const TraditionId = z.enum([
@@ -55,12 +35,6 @@ export const Tradition = z.object({
   id: TraditionId,
   name: Bi,
   region: Bi,
-  overview: z.array(Id),
-  texts: z.array(Id),
-  instruments: z.array(Id),
-  repertoire: z.array(Id),
-  lineage: z.array(Id),
-  status: Status,
 }).strict();
 
 export const Mudra = z.object({
@@ -69,9 +43,10 @@ export const Mudra = z.object({
   iast: z.string().min(1),
   class: z.enum(["asamyuta", "samyuta"]),
   adRef: z.string().min(1), // Abhinaya Darpana verse
-  viniyoga: z.array(Id).min(1),
+  meaning: Bi,
+  sources: z.array(SourceRef).min(1),
   mediaId: Id.optional(), // a drawn mudra has no picture (spec v11 3.2)
-  ...Review,
+  status: Status,
 }).strict();
 
 export const Tala = z.object({
@@ -80,8 +55,7 @@ export const Tala = z.object({
   system: z.enum(["carnatic", "hindustani", "odissi", "manipuri", "sattriya", "sopana"]),
   beats: z.number().int().positive(),
   angas: z.array(z.number().int().positive()).min(1),
-  claims: z.array(Id).min(1),
-  ...Review,
+  status: Status,
 }).strict();
 
 export const Media = z.object({
@@ -89,28 +63,40 @@ export const Media = z.object({
   path: z.string().min(1),
   kind: z.enum(["image", "video", "audio"]),
   origin: z.enum(["commissioned", "licensed", "public-domain", "ai-concept"]),
-  licenceId: Id.optional(),
   alt: Bi,
   credit: z.string().optional(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
 }).strict();
 
-export const Licence = z.object({
-  id: Id,
-  licensor: z.string().min(1),
-  performers: z.array(z.object({ name: z.string().min(1), role: z.string().min(1) }).strict()).min(1),
-  guruOrInstitution: z.string().min(1),
-  scope: z.object({
-    routes: z.array(z.string()).min(1),
-    territories: z.array(z.string()).min(1),
-    until: IsoDate.optional(),
-  }).strict(),
-  consentDocId: z.string().min(1), // offline reference, never the document itself
-  revocable: z.literal(true),
-  state: z.enum(["active", "revoked"]),
-  revokedOn: IsoDate.optional(),
+// Spec v11 4.4, 2.3: one sourced text file per form room. Review is a name and a date.
+export const Check = z.object({
+  by: z.string().min(1),
+  on: IsoDate,
 }).strict();
+
+export const RoomParagraph = z.object({
+  text: Bi,
+  sources: z.array(SourceRef).min(1),
+}).strict();
+
+export const RoomSection = z.object({
+  id: Id,
+  heading: Bi,
+  paragraphs: z.array(RoomParagraph).min(1),
+}).strict();
+
+export const Room = z.object({
+  id: Id,
+  status: z.enum(["draft", "checked"]),
+  checked: Check.optional(),
+  teChecked: Check.optional(),
+  practitioner: Check.optional(),
+  sections: z.array(RoomSection).min(1),
+}).strict().refine(
+  (r) => r.status !== "checked" || (r.checked !== undefined && r.teChecked !== undefined),
+  { message: "a checked room needs checked and teChecked (name and date)", path: ["status"] },
+);
 
 export const Person = z.object({
   id: Id,
@@ -141,4 +127,7 @@ export const Embed = z.object({
 }).strict();
 
 export type TSource = z.infer<typeof Source>;
-export type TClaim = z.infer<typeof Claim>;
+export type TRoom = z.infer<typeof Room>;
+export type TRoomSection = z.infer<typeof RoomSection>;
+export type TRoomParagraph = z.infer<typeof RoomParagraph>;
+export type TSourceRef = z.infer<typeof SourceRef>;

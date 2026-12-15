@@ -7,24 +7,5 @@
   "region": {
     "en": "Kerala",
     "te": "కేరళ"
-  },
-  "overview": [
-    "mohiniyattam-overview",
-    "mohiniyattam-costume-aharya"
-  ],
-  "texts": [
-    "mohiniyattam-texts",
-    "mohiniyattam-technique-kinetics"
-  ],
-  "instruments": [
-    "mohiniyattam-instruments"
-  ],
-  "repertoire": [
-    "mohiniyattam-repertoire"
-  ],
-  "lineage": [
-    "mohiniyattam-lineage",
-    "mohiniyattam-revival-sopanam"
-  ],
-  "status": "draft"
+  }
 }

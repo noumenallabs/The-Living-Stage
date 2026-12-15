@@ -7,24 +7,5 @@
   "region": {
     "en": "Kerala",
     "te": "కేరళ"
-  },
-  "overview": [
-    "kathakali-overview",
-    "kathakali-origins-ramanattam",
-    "kathakali-vesham-archetypes"
-  ],
-  "texts": [
-    "kathakali-texts"
-  ],
-  "instruments": [
-    "kathakali-instruments"
-  ],
-  "repertoire": [
-    "kathakali-repertoire"
-  ],
-  "lineage": [
-    "kathakali-lineage",
-    "kathakali-kalamandalam-lineage"
-  ],
-  "status": "draft"
+  }
 }

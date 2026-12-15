@@ -8,8 +8,15 @@
     "iast": "patāka",
     "class": "asamyuta",
     "adRef": "AD vv. 92–100",
-    "viniyoga": [
-      "pataka-flag"
+    "meaning": {
+      "en": "Pataka is a single-hand gesture with fingers extended and held together.",
+      "te": "పతాకం వేళ్ళన్నీ చాచి కలిపి పట్టే అసంయుత హస్తం."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 94–95"
+      }
     ],
     "status": "draft"
   },
@@ -22,8 +29,15 @@
     "iast": "tripatāka",
     "class": "asamyuta",
     "adRef": "AD vv. 100–102",
-    "viniyoga": [
-      "mudra-tripataka-viniyoga"
+    "meaning": {
+      "en": "Tripataka bends the ring finger from Pataka to denote a crown, tree, lamp flame, or thunderbolt.",
+      "te": "పతాక హస్తంలో ఉంగరపు వేలును వంచితే త్రిపతాక; కిరీటం, వృక్షం, దీపజ్వాలను సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 96–98"
+      }
     ],
     "status": "draft"
   },
@@ -36,8 +50,15 @@
     "iast": "ardhapatāka",
     "class": "asamyuta",
     "adRef": "AD vv. 103–104",
-    "viniyoga": [
-      "mudra-ardhapataka-viniyoga"
+    "meaning": {
+      "en": "Ardhapataka bends both ring and little fingers to indicate leaves, a river bank, or a knife.",
+      "te": "ఉంగరపు, చిటికెన వేళ్ళను వంచిన అర్ధపతాక ఆకులు, నదీ తీరం, కత్తిని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 99–101"
+      }
     ],
     "status": "draft"
   },
@@ -50,8 +71,15 @@
     "iast": "kartarīmukha",
     "class": "asamyuta",
     "adRef": "AD vv. 105–107",
-    "viniyoga": [
-      "mudra-kartarimukha-viniyoga"
+    "meaning": {
+      "en": "Kartarimukha parts index and middle fingers like scissors to signify separation, lightning, or opposition.",
+      "te": "చూపుడు, మధ్య వేళ్ళను కత్తెరలా తెరిచే కర్తరీముఖ వియోగం, మెరుపు, వైరుధ్యాన్ని తెలుపుతుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 102–104"
+      }
     ],
     "status": "draft"
   },
@@ -64,8 +92,15 @@
     "iast": "mayūra",
     "class": "asamyuta",
     "adRef": "AD vv. 108–110",
-    "viniyoga": [
-      "mudra-mayura-viniyoga"
+    "meaning": {
+      "en": "Mayura joins ring finger and thumb to evoke a peacock neck, applying tilaka, or wiping tears.",
+      "te": "ఉంగరపు వేలు, బొటనవేలు కలిపే మయూర నెమలి మెడ, తిలకం, కన్నీరు తుడవడాన్ని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 105–107"
+      }
     ],
     "status": "draft"
   },
@@ -78,8 +113,15 @@
     "iast": "ardhacandra",
     "class": "asamyuta",
     "adRef": "AD vv. 111–113",
-    "viniyoga": [
-      "mudra-ardhachandra-viniyoga"
+    "meaning": {
+      "en": "Ardhachandra extends the thumb outward from Pataka to represent the crescent moon, spear, or meditation.",
+      "te": "పతాక నుండి బొటనవేలును దూరంగా చాచే అర్ధచంద్ర నెలవంక, ఈటె, ధ్యానాన్ని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 108–110"
+      }
     ],
     "status": "draft"
   },
@@ -92,8 +134,15 @@
     "iast": "arāla",
     "class": "asamyuta",
     "adRef": "AD v. 114",
-    "viniyoga": [
-      "mudra-arala-viniyoga"
+    "meaning": {
+      "en": "Arala curves the index finger to denote drinking nectar or poison and the force of a strong wind.",
+      "te": "చూపుడు వేలును వంచే అరాళ అమృతం లేదా విషం త్రాగడం, ప్రచండ గాలిని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 111–113"
+      }
     ],
     "status": "draft"
   },
@@ -106,8 +155,15 @@
     "iast": "muṣṭi",
     "class": "asamyuta",
     "adRef": "AD vv. 116–118",
-    "viniyoga": [
-      "mudra-mushti-viniyoga"
+    "meaning": {
+      "en": "Mushti closes all fingers tightly over the palm to signify steadiness, grasping hair, or combat.",
+      "te": "వేళ్ళన్నీ అరచేతిలో గట్టిగా మూసే ముష్టి స్థిరత్వం, పట్టుదల, యుద్ధాన్ని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 117–119"
+      }
     ],
     "status": "draft"
   },
@@ -120,8 +176,15 @@
     "iast": "śikhara",
     "class": "asamyuta",
     "adRef": "AD vv. 118–121",
-    "viniyoga": [
-      "mudra-shikhara-viniyoga"
+    "meaning": {
+      "en": "Shikhara raises the thumb from a closed fist to show a bow, pillar, temple spire, or heroic resolve.",
+      "te": "ముష్టి నుండి బొటనవేలును పైకెత్తే శిఖర ధనస్సు, స్తంభం, గోపురం, వీరభావాన్ని తెలుపుతుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 120–122"
+      }
     ],
     "status": "draft"
   },
@@ -134,8 +197,15 @@
     "iast": "kapittha",
     "class": "asamyuta",
     "adRef": "AD vv. 121–124",
-    "viniyoga": [
-      "mudra-kapittha-viniyoga"
+    "meaning": {
+      "en": "Kapittha arches the index finger over the thumb tip to depict Lakshmi, Saraswati, or holding cymbals.",
+      "te": "బొటనవేలుపై చూపుడు వేలును వంచే కపిత్థ లక్ష్మి, సరస్వతి, తాళాలు పట్టడాన్ని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 123–125"
+      }
     ],
     "status": "draft"
   },
@@ -148,8 +218,15 @@
     "iast": "kaṭakāmukha",
     "class": "asamyuta",
     "adRef": "AD vv. 124–127",
-    "viniyoga": [
-      "mudra-katakamukha-viniyoga"
+    "meaning": {
+      "en": "Katakamukha joins index, middle, and thumb to represent plucking flowers, stringing garlands, or drawing a bowstring.",
+      "te": "చూపుడు, మధ్య, బొటనవేళ్ళను కలిపే కటకాముఖ పుష్పాలను కోయడం, మాల కట్టడం సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 126–128"
+      }
     ],
     "status": "draft"
   },
@@ -162,8 +239,15 @@
     "iast": "sūcī",
     "class": "asamyuta",
     "adRef": "AD vv. 127–131",
-    "viniyoga": [
-      "mudra-suchi-viniyoga"
+    "meaning": {
+      "en": "Suchi points the index finger upward to denote the supreme one, the sun, a city, or pointing afar.",
+      "te": "చూపుడు వేలును పైకి ఎత్తే సూచి పరబ్రహ్మం, సూర్యుడు, నగరం, దిక్కును సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 129–131"
+      }
     ],
     "status": "draft"
   },
@@ -176,8 +260,15 @@
     "iast": "alapadma",
     "class": "asamyuta",
     "adRef": "AD vv. 146–149",
-    "viniyoga": [
-      "mudra-alapadma-viniyoga"
+    "meaning": {
+      "en": "Alapadma fans every finger gracefully apart to evoke a full-blown lotus, beauty, or the full moon.",
+      "te": "వేళ్ళన్నీ విప్పారిన అలపద్మ వికసించిన కమలం, సౌందర్యం, పూర్ణచంద్రుని సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 141–143"
+      }
     ],
     "status": "draft"
   },
@@ -190,8 +281,15 @@
     "iast": "haṃsāsya",
     "class": "asamyuta",
     "adRef": "AD vv. 154–157",
-    "viniyoga": [
-      "mudra-hamsasya-viniyoga"
+    "meaning": {
+      "en": "Hamsasya touches thumb and index tip delicately to express tying a sacred thread, painting, or fine instruction.",
+      "te": "బొటనవేలు, చూపుడు వేలు చివరలను కలిపే హంసాస్య మంగళసూత్రం, చిత్రలేఖనం, సూక్ష్మ బోధనను సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 147–149"
+      }
     ],
     "status": "draft"
   },
@@ -204,8 +302,15 @@
     "iast": "añjali",
     "class": "samyuta",
     "adRef": "AD vv. 176–177",
-    "viniyoga": [
-      "mudra-anjali-viniyoga"
+    "meaning": {
+      "en": "Anjali brings both Pataka palms together before the head, face, or chest to salute deities, gurus, and audiences.",
+      "te": "రెండు పతాక హస్తాలను కలిపే అంజలి దేవతలకు, గురువులకు, ప్రేక్షకులకు నమస్కారాన్ని తెలుపుతుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 173–175"
+      }
     ],
     "status": "draft"
   },
@@ -218,8 +323,15 @@
     "iast": "puṣpapuṭa",
     "class": "samyuta",
     "adRef": "AD vv. 182–183",
-    "viniyoga": [
-      "mudra-pushpaputa-viniyoga"
+    "meaning": {
+      "en": "Pushpaputa cups both Sarpa-shirsha hands side by side to offer flowers, water, or evening lamp arati.",
+      "te": "రెండు అరచేతులను దోసిలిగా పట్టే పుష్పపుట పుష్పాంజలి, అర్ఘ్యం, హారతి సమర్పణను సూచిస్తుంది."
+    },
+    "sources": [
+      {
+        "sourceId": "coomaraswamy-1917",
+        "locator": "AD vv. 180–182"
+      }
     ],
     "status": "draft"
   }

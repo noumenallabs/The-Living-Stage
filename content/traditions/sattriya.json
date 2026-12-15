@@ -7,24 +7,5 @@
   "region": {
     "en": "Assam",
     "te": "అస్సాం"
-  },
-  "overview": [
-    "sattriya-overview"
-  ],
-  "texts": [
-    "sattriya-texts",
-    "sattriya-technique-mati-akhora"
-  ],
-  "instruments": [
-    "sattriya-instruments"
-  ],
-  "repertoire": [
-    "sattriya-repertoire",
-    "sattriya-repertoire-bhaona-prelude"
-  ],
-  "lineage": [
-    "sattriya-lineage",
-    "sattriya-lineage-recognition-gurus"
-  ],
-  "status": "draft"
+  }
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { buildSourceIndex } from "@/lib/content/dossier";
-import { loadAllMudras } from "@/lib/content/loader";
+import { collectSources, loadAllMudras } from "@/lib/content/loader";
 import { MudraStudio } from "@/components/sections/MudraStudio";
 import { SourceList } from "@/components/ui/SourceList";
 import { DraftNotice } from "@/components/ui/DraftNotice";
@@ -28,8 +27,8 @@ export default async function MudrasPage({
   const strings = getStrings(locale);
   const mudras = loadAllMudras();
 
-  const allClaimIds = mudras.flatMap((m) => m.viniyoga);
-  const { sources, index } = buildSourceIndex(allClaimIds);
+  const sources = collectSources(mudras.flatMap((m) => m.sources));
+  const index = new Map(sources.map((entry) => [entry.source.id, entry]));
 
   return (
     <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
@@ -56,7 +55,7 @@ export default async function MudrasPage({
           <h2 lang={locale} className="mono-label mb-4 text-[var(--color-indigo)]">
             {strings.dossierSources}
           </h2>
-          <SourceList entries={sources} />
+          <SourceList entries={sources} locale={locale} />
         </section>
       </div>
     </section>

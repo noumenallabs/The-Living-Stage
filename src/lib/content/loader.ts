@@ -7,12 +7,20 @@ export type TTradition = z.infer<typeof S.Tradition>;
 export type TMudra = z.infer<typeof S.Mudra>;
 export type TTala = z.infer<typeof S.Tala>;
 export type TMedia = z.infer<typeof S.Media>;
-export type TLicence = z.infer<typeof S.Licence>;
 export type TPerson = z.infer<typeof S.Person>;
 export type TCorrection = z.infer<typeof S.Correction>;
-export type TReviewer = z.infer<typeof S.Reviewer>;
 export type TEmbed = z.infer<typeof S.Embed>;
-export type { TClaim, TSource } from "../../content/schema.ts";
+export type TRoom = S.TRoom;
+export type TRoomSection = S.TRoomSection;
+export type TSourceRef = S.TSourceRef;
+export type { TSource } from "../../content/schema.ts";
+
+/** A source as the page numbers it: its number, the source, and the distinct locators cited for it. */
+export interface SourceEntry {
+  number: number;
+  source: S.TSource;
+  locators: readonly string[];
+}
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -40,45 +48,39 @@ function loadDirectory<Z extends z.ZodTypeAny>(schema: Z, relDir: string): z.inf
 
 let cache: {
   sources: Map<string, S.TSource>;
-  claims: Map<string, S.TClaim>;
   traditions: Map<string, TTradition>;
+  rooms: Map<string, TRoom>;
   mudras: TMudra[];
   talas: TTala[];
   embeds: TEmbed[];
   media: Map<string, TMedia>;
-  licences: Map<string, TLicence>;
   people: TPerson[];
   corrections: TCorrection[];
-  reviewers: TReviewer[];
 } | null = null;
 
 function getStore() {
   const isDev = process.env.NODE_ENV === "development";
   if (!isDev && cache) return cache;
   const sourcesArr = loadArray(S.Source, "sources.json");
-  const claimsArr = loadDirectory(S.Claim, "claims");
   const traditionsArr = loadDirectory(S.Tradition, "traditions");
+  const roomsArr = loadDirectory(S.Room, "rooms");
   const mudras = loadArray(S.Mudra, "mudras.json");
   const talas = loadArray(S.Tala, "talas.json");
   const embeds = loadArray(S.Embed, "embeds.json");
   const mediaArr = loadArray(S.Media, "media.json");
-  const licencesArr = loadArray(S.Licence, "licences.json");
   const people = loadArray(S.Person, "people.json");
   const corrections = loadArray(S.Correction, "corrections.json");
-  const reviewers = loadArray(S.Reviewer, "reviewers.json");
 
   const nextStore = {
     sources: new Map(sourcesArr.map((x) => [x.id, x])),
-    claims: new Map(claimsArr.map((x) => [x.id, x])),
     traditions: new Map(traditionsArr.map((x) => [x.id, x])),
+    rooms: new Map(roomsArr.map((x) => [x.id, x])),
     mudras,
     talas,
     embeds,
     media: new Map(mediaArr.map((x) => [x.id, x])),
-    licences: new Map(licencesArr.map((x) => [x.id, x])),
     people,
     corrections,
-    reviewers,
   };
   if (!isDev) {
     cache = nextStore;
@@ -92,6 +94,15 @@ export function loadAllTraditions(): TTradition[] {
 
 export function loadTraditionById(id: string): TTradition | undefined {
   return getStore().traditions.get(id);
+}
+
+/** The sourced text of one form room (spec v11 4.4). */
+export function loadRoom(id: string): TRoom | undefined {
+  return getStore().rooms.get(id);
+}
+
+export function loadAllRooms(): TRoom[] {
+  return [...getStore().rooms.values()];
 }
 
 export function loadAllMudras(): TMudra[] {
@@ -114,24 +125,12 @@ export function getSourceById(id: string): S.TSource | undefined {
   return getStore().sources.get(id);
 }
 
-export function resolveClaim(id: string): S.TClaim | undefined {
-  return getStore().claims.get(id);
-}
-
 export function loadAllMedia(): TMedia[] {
   return [...getStore().media.values()];
 }
 
 export function getMediaById(id: string): TMedia | undefined {
   return getStore().media.get(id);
-}
-
-export function loadAllLicences(): TLicence[] {
-  return [...getStore().licences.values()];
-}
-
-export function getLicenceById(id: string): TLicence | undefined {
-  return getStore().licences.get(id);
 }
 
 export function loadAllPeople(): TPerson[] {
@@ -142,19 +141,31 @@ export function loadAllCorrections(): TCorrection[] {
   return getStore().corrections;
 }
 
-export function loadAllReviewers(): TReviewer[] {
-  return getStore().reviewers;
+/**
+ * The distinct sources cited by a list of references, in first-cited order, with the locators cited for each.
+ * Numbers (1, 2, 3 ...) are what the page shows in its source marks and its sources list.
+ */
+export function collectSources(refs: readonly TSourceRef[]): SourceEntry[] {
+  const order: string[] = [];
+  const locators = new Map<string, string[]>();
+  for (const ref of refs) {
+    if (!locators.has(ref.sourceId)) {
+      order.push(ref.sourceId);
+      locators.set(ref.sourceId, []);
+    }
+    const list = locators.get(ref.sourceId)!;
+    if (!list.includes(ref.locator)) list.push(ref.locator);
+  }
+  const entries: SourceEntry[] = [];
+  for (const id of order) {
+    const source = getSourceById(id);
+    if (!source) continue;
+    entries.push({ number: entries.length + 1, source, locators: locators.get(id) ?? [] });
+  }
+  return entries;
 }
 
-export function collectSourcesForClaimIds(claimIds: readonly string[]): S.TSource[] {
-  const seen = new Map<string, S.TSource>();
-  for (const cid of claimIds) {
-    const claim = resolveClaim(cid);
-    if (!claim) continue;
-    for (const cit of claim.citations) {
-      const src = getSourceById(cit.sourceId);
-      if (src) seen.set(src.id, src);
-    }
-  }
-  return [...seen.values()];
+/** Every source a room cites, numbered in the order the room first cites it. */
+export function collectSourcesForRoom(room: TRoom): SourceEntry[] {
+  return collectSources(room.sections.flatMap((s) => s.paragraphs.flatMap((p) => p.sources)));
 }

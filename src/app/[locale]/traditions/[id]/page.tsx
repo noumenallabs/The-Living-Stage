@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { notFound } from "next/navigation";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { loadAllTraditions, loadTraditionById } from "@/lib/content/loader";
+import { loadAllEmbeds, loadAllTraditions, loadRoom, loadTraditionById } from "@/lib/content/loader";
 import { TraditionDossier } from "@/components/sections/TraditionDossier";
 
 export function generateStaticParams() {
@@ -29,7 +29,11 @@ export default async function TraditionPage({
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
   const tradition = loadTraditionById(id);
-  if (!tradition) notFound();
+  const room = loadRoom(id);
+  if (!tradition || !room) notFound();
 
-  return <TraditionDossier locale={locale} strings={strings} tradition={tradition} />;
+  const embed = loadAllEmbeds().find((e) => e.tradition === id);
+  return (
+    <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />
+  );
 }

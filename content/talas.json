@@ -12,9 +12,6 @@
       2,
       2
     ],
-    "claims": [
-      "tala-adi-structure"
-    ],
     "status": "draft"
   },
   {
@@ -28,9 +25,6 @@
     "angas": [
       2,
       4
-    ],
-    "claims": [
-      "tala-rupaka-structure"
     ],
     "status": "draft"
   },
@@ -46,9 +40,6 @@
       3,
       4
     ],
-    "claims": [
-      "tala-misra-chapu-structure"
-    ],
     "status": "draft"
   },
   {
@@ -62,9 +53,6 @@
     "angas": [
       2,
       3
-    ],
-    "claims": [
-      "tala-khanda-chapu-structure"
     ],
     "status": "draft"
   },
@@ -81,9 +69,6 @@
       4,
       4,
       4
-    ],
-    "claims": [
-      "tala-teentaal-structure"
     ],
     "status": "draft"
   }
