@@ -19,8 +19,8 @@
   --color-line-paper: rgb(37 34 29 / 0.16);
 
   /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-inter-ext), var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
-  --font-sans: var(--font-inter), var(--font-inter-ext), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
+  --font-sans: var(--font-inter), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
   --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
 

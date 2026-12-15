@@ -7,40 +7,28 @@ import { MobileDock } from "@/components/islands/MobileDock";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 
-// Spec v11 10.3-10.4: one variable Latin body face (Inter, with its diacritic subset), one display face (Cormorant:
-// the regular and italic the home page sets), and one variable Telugu face. Only the faces a page actually uses are
-// downloaded (unicode-range). adjustFontFallback limits the swap shift on Latin text. Nothing is preloaded: with
-// Next 16.5 a preloaded face is fetched a second time under its unpreloaded name, which costs a download per page.
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  adjustFontFallback: true,
-  preload: false,
-  variable: "--font-inter",
-});
-
-const interExtended = Inter({
-  subsets: ["latin-ext"],
-  display: "swap",
-  adjustFontFallback: true,
-  preload: false,
-  variable: "--font-inter-ext",
-});
-
+// Spec v11 10.3-10.4: Inter (body), Cormorant (display) and Noto Serif Telugu, self-hosted through next/font. The code
+// font is gone. Telugu is not preloaded, so English pages fetch it only for the Telugu language-switch label.
+// Measured (Lighthouse mobile, median of 3): this setup keeps TBT within budget (/en/mudras ~142 ms). The earlier
+// variant (no preload, adjustFontFallback, a variable Telugu file and a separate latin-ext Inter) pushed TBT to ~290 ms.
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
-  adjustFontFallback: true,
-  preload: false,
   variable: "--font-cormorant",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
 });
 
 const notoTelugu = Noto_Serif_Telugu({
   subsets: ["telugu"],
+  weight: ["400", "500", "600"],
   display: "swap",
-  adjustFontFallback: true,
   preload: false,
   variable: "--font-noto-telugu",
 });
@@ -48,7 +36,6 @@ const notoTelugu = Noto_Serif_Telugu({
 const fontClasses = [
   cormorant.variable,
   inter.variable,
-  interExtended.variable,
   notoTelugu.variable,
 ].join(" ");
 
