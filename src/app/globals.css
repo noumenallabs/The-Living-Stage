@@ -1044,21 +1044,45 @@ h1:lang(te).hero-title {
   cursor: pointer;
 }
 
-.theatre-wave-canvas {
-  display: block;
+.theatre-track {
+  position: relative;
   width: 100%;
-  max-width: 100%;
   height: 56px;
 }
 
-.theatre-cues {
+.theatre-track::before,
+.theatre-track-fill {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  content: "";
 }
 
-.theatre-cues .theatre-diamond {
-  pointer-events: auto;
+.theatre-track::before {
+  background: color-mix(in srgb, var(--color-gold) 32%, transparent);
+}
+
+.theatre-track-fill {
+  background: var(--color-gold-bright);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+
+.theatre-track[data-revoked="true"] .theatre-track-fill {
+  background: var(--color-vermilion);
+}
+
+.theatre-track-notch {
+  position: absolute;
+  bottom: 6px;
+  left: var(--cue-x, 0%);
+  width: 2px;
+  height: 8px;
+  background: var(--color-gold);
 }
 
 .theatre-diamond {

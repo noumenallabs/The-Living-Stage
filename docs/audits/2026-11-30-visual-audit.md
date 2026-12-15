@@ -2,6 +2,18 @@
 
 Audited build: `main` at `745f746` ("feat(theatre,tala,routes): …"), static export served locally.
 
+## Update, 15 Dec 2026: rebased onto spec v11
+
+This branch was rebased onto `main` after spec v11 (#2) and the v11 checks (#3) merged.
+
+- **Same accessibility fixes from both sides:** `main` fixed the same issues in `TheatreControls.tsx`, `NavarasaChamber.tsx` and `AnnotationRail.tsx`. I kept this branch's fixes and added `main`'s 44 px minimum width on the rail links. The unused `.theatre-cues` CSS from `main` is removed.
+- **AI media plan withdrawn:** spec v11 §3.2 rules out AI-generated dancers, hands, mudras and costume anywhere. The AI prompt pack, draft amendment 0003 and the 15 AI mudra stills are removed. Mudras will be drawn illustrations, and the theatre will use embedded performances (spec v11 §3 and §4). The empty stage plate stays: it is a mood image with no person, which §3.3 allows.
+- **Back under the 190 KB ceiling:** theatre and study pages were 190.9 KB against v11's 190 KB ceiling, and are now 189.4 KB. Three changes did it:
+  - the theatre's drum engine now loads on first Play, as the home page's tala already does
+  - the "Rights Revocation" demo toggle is removed (spec v11 §8)
+  - the fake waveform is replaced by a plain progress track with chapter marks (spec v11 §8.1); dragging, keys, chapters and cue diamonds still work
+- **Checks:** content, typecheck, ESLint, Stylelint, unit (36/36), pages (56 pages, none over the ceiling) and browser (284 passed, 0 failed, 94 skipped) all pass.
+
 ## Status after the fixes (WP-1 to WP-3)
 
 Haiku implemented WP-1 (`120b3cd`), WP-2 (`0b5c98a`) and WP-3 (`9611b36`). Afterwards I reran the full route sweep, the audio and interaction scripts, the theatre accuracy script and all gates on a fresh build.

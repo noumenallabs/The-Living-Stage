@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { Play, Pause, RotateCcw, RotateCw } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TStudy } from "@/lib/content/loader";
@@ -11,7 +11,6 @@ import {
   type OverlapWindow,
   type PlaybackSpeed,
 } from "@/lib/theatre/cueEngine";
-import { prefersReducedMotion } from "@/styles/motion";
 import { sliderKeyTargetMs } from "@/lib/theatre/transport";
 
 export type CaptionMode = "off" | "en" | "te";
@@ -29,7 +28,6 @@ interface TheatreControlsProps {
   captionMode: CaptionMode;
   noteLocale: Locale;
   overlaps: readonly OverlapWindow[];
-  waveform: readonly number[];
   onSeek: (ms: number) => void;
   onTogglePlay: () => void;
   onSpeedChange: (speed: PlaybackSpeed) => void;
@@ -50,84 +48,16 @@ export function TheatreControls({
   captionMode,
   noteLocale,
   overlaps,
-  waveform,
   onSeek,
   onTogglePlay,
   onSpeedChange,
   onCaptionModeChange,
   onNoteLocaleChange,
 }: TheatreControlsProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
-  const [timelineWidth, setTimelineWidth] = useState(0);
-
-  // Measure the timeline (not the canvas) so the canvas bitmap never feeds back into the grid track width.
-  useEffect(() => {
-    const el = timelineRef.current;
-    if (!el) return;
-    setTimelineWidth(Math.round(el.clientWidth));
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver((entries) => {
-      const w = Math.round(entries[0]?.contentRect.width ?? 0);
-      setTimelineWidth((prev) => (prev === w ? prev : w));
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || timelineWidth <= 0) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.max(120, timelineWidth);
-    const height = 48;
-    if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-    }
-
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, width, height);
-
-    const progress = computeProgressRatio(currentMs, study.durationMs);
-    const stepX = width / waveform.length;
-    const barW = Math.max(2, stepX * 0.56);
-    const reduced = prefersReducedMotion();
-
-    waveform.forEach((amp, i) => {
-      const ratio = i / waveform.length;
-      const pulse = playing && !reduced && !isRevoked ? 1 + Math.sin(currentMs * 0.008 + i * 0.6) * 0.1 : 1;
-      const barH = Math.max(4, amp * (height - 14) * pulse);
-      const x = i * stepX + (stepX - barW) / 2;
-      const y = (height - 6 - barH) / 2;
-
-      if (isRevoked) {
-        ctx.fillStyle = ratio <= progress ? "rgba(224, 122, 104, 0.72)" : "rgba(224, 122, 104, 0.25)";
-      } else {
-        ctx.fillStyle = ratio <= progress ? "rgba(232, 199, 148, 0.92)" : "rgba(196, 155, 99, 0.32)";
-      }
-      ctx.fillRect(x, y, barW, barH);
-    });
-
-    // Chapter notch ticks along bottom edge of waveform
-    if (study.chapters) {
-      ctx.fillStyle = "rgba(232, 199, 148, 0.65)";
-      for (const ch of study.chapters) {
-        const cx = computeProgressRatio(ch.startMs, study.durationMs) * width;
-        ctx.fillRect(Math.max(0, cx - 0.75), height - 6, 1.5, 6);
-      }
-    }
-
-    const px = progress * width;
-    ctx.fillStyle = isRevoked ? "rgba(224, 122, 104, 1)" : "rgba(243, 239, 231, 1)";
-    ctx.fillRect(Math.max(0, px - 1), 2, 2, height - 4);
-    ctx.restore();
-  }, [currentMs, isRevoked, playing, study.chapters, study.durationMs, timelineWidth, waveform]);
+  // A plain progress track. There is no recording behind the theatre yet, so nothing here pretends to be a waveform (spec v11 §8.1).
+  const trackStyle = { "--progress": computeProgressRatio(currentMs, study.durationMs).toFixed(4) } as CSSProperties;
 
   const scrubFromClientX = (clientX: number) => {
     const el = timelineRef.current;
@@ -177,7 +107,16 @@ export function TheatreControls({
           }}
           className="theatre-timeline"
         >
-          <canvas ref={canvasRef} className="theatre-wave-canvas" aria-hidden="true" />
+          <div className="theatre-track" data-revoked={isRevoked ? "true" : "false"} style={trackStyle} aria-hidden="true">
+            <span className="theatre-track-fill" />
+            {study.chapters?.map((ch) => (
+              <span
+                key={ch.id}
+                className="theatre-track-notch"
+                style={{ "--cue-x": `${(computeProgressRatio(ch.startMs, study.durationMs) * 100).toFixed(2)}%` } as CSSProperties}
+              />
+            ))}
+          </div>
         </div>
       <div role="group" aria-label={strings.theatreTimelineLabel} className="pointer-events-none absolute inset-0">
         {overlaps.map((ov) => {

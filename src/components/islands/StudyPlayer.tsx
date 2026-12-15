@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ShieldAlert, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TMedia, TSource, TStudy } from "@/lib/content/loader";
 import {
   SEEK_DELTA_MS,
   TRADITION_MOOD_RGB,
   TRADITION_PERCUSSION,
-  buildWaveformEnvelope,
   clampTimeMs,
   computeOverlapWindows,
   resolveStudyPlaybackState,
@@ -18,7 +17,6 @@ import {
 import { TALA_CONFIGS, type TalaId } from "@/lib/tala/rhythmEngine";
 import { soundscape } from "@/lib/audio/soundscape";
 import { isShortcutSuppressedTarget } from "@/lib/theatre/transport";
-import { playTimelineDrum } from "@/lib/theatre/percussionClock";
 import { TheatreControls, type CaptionMode } from "@/components/ui/TheatreControls";
 import { TheatreStage } from "@/components/ui/TheatreStage";
 import { AnnotationRail, type LocalizedLabels, type ResolvedContextClaim } from "./AnnotationRail";
@@ -75,7 +73,6 @@ export function StudyPlayer({
   const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [captionMode, setCaptionMode] = useState<CaptionMode>(locale);
   const [noteLocale, setNoteLocale] = useState<Locale>(locale);
-  const [simulatedRevoked, setSimulatedRevoked] = useState(false);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
   // Study time mirrored for effects; seekEpoch changes on every seek or loop, and realigns the drum.
   const msRef = useRef(0);
@@ -100,14 +97,10 @@ export function StudyPlayer({
   const currentMs =
     manualMs ?? (urlTime !== null ? clampTimeMs(urlTime, study.durationMs) : 0);
 
-  const isRevoked = baseRevoked || simulatedRevoked;
+  const isRevoked = baseRevoked;
   const playbackState = resolveStudyPlaybackState(isRevoked);
   const displayMedia = stagePlate ?? media;
   const overlaps = useMemo(() => computeOverlapWindows(study.annotations, study.durationMs), [study]);
-  const waveform = useMemo(
-    () => buildWaveformEnvelope(76, study.durationMs, study.annotations, study.id),
-    [study]
-  );
 
   // Null for traditions without an accurate synthetic drum: the theatre stays silent for them.
   const percussion = TRADITION_PERCUSSION[study.tradition] ?? null;
@@ -148,7 +141,6 @@ export function StudyPlayer({
   const handleSwitchStudy = (nextId: string) => {
     setSelectedId(nextId);
     setPlaying(false);
-    setSimulatedRevoked(false);
     setManualMs(0);
     setSeekEpoch((e) => e + 1);
     syncUrl(nextId, 0);
@@ -189,7 +181,17 @@ export function StudyPlayer({
   useEffect(() => {
     if (!playing || !playbackState.mediaAllowed || percussion === null) return undefined;
     const tid = (study.item.talaId && study.item.talaId in TALA_CONFIGS ? study.item.talaId : "adi") as TalaId;
-    return playTimelineDrum({ spec: TALA_CONFIGS[tid], system: percussion, baseMs: msRef.current, speed }) ?? undefined;
+    // The drum engine loads on first play, so it stays out of the page's first-load JavaScript.
+    let stop: (() => void) | null = null;
+    let cancelled = false;
+    void import("@/lib/theatre/percussionClock").then(({ playTimelineDrum }) => {
+      if (cancelled) return;
+      stop = playTimelineDrum({ spec: TALA_CONFIGS[tid], system: percussion, baseMs: msRef.current, speed });
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
   }, [playing, playbackState.mediaAllowed, speed, study.item.talaId, percussion, seekEpoch]);
 
   useEffect(() => {
@@ -283,24 +285,6 @@ export function StudyPlayer({
             {strings.tanpuraLabel}
           </button>
 
-          {!baseRevoked ? (
-            <button
-              type="button"
-              data-rights-toggle=""
-              onClick={() => {
-                setSimulatedRevoked((r) => !r);
-                setPlaying(false);
-              }}
-              aria-pressed={simulatedRevoked}
-              className={`hairline-btn text-xs ${
-                simulatedRevoked ? "border-[var(--color-vermilion)] bg-[var(--color-vermilion)]/25 text-[var(--color-paper)]" : ""
-              }`}
-              lang={locale}
-            >
-              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-              {simulatedRevoked ? strings.theatreRightsRestore : strings.theatreRightsToggle}
-            </button>
-          ) : null}
         </div>
       </header>
 
@@ -335,7 +319,6 @@ export function StudyPlayer({
             captionMode={captionMode}
             noteLocale={noteLocale}
             overlaps={overlaps}
-            waveform={waveform}
             onSeek={seekTo}
             percussionUnavailable={percussion === null}
             onTogglePlay={togglePlay}
