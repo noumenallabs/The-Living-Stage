@@ -1,14 +1,5 @@
-[
-  { "pattern": "/en", "kb": 185 }, { "pattern": "/te", "kb": 185 },
-  { "pattern": "/*/kuchipudi", "kb": 185 },
-  { "pattern": "/*/traditions/*", "kb": 185 },
-  { "pattern": "/*/study/*", "kb": 200 },
-  { "pattern": "/*/mudras", "kb": 185 },
-  { "pattern": "/*/archive", "kb": 185 },
-  { "pattern": "/*/navarasa", "kb": 185 },
-  { "pattern": "/*/atlas", "kb": 185 },
-  { "pattern": "/*/theatre", "kb": 185 },
-  { "pattern": "/*/lineage", "kb": 185 },
-  { "pattern": "/*/songbook", "kb": 185 },
-  { "pattern": "/*/search", "kb": 185 }
-]
+{
+  "note": "Spec v11 §10.4. targetKb is the launch budget. ceilingKb stops pages from growing until the section 10 mobile work brings them under target; then set ceilingKb to targetKb.",
+  "targetKb": 100,
+  "ceilingKb": 190
+}
