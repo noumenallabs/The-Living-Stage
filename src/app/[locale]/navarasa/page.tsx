@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getSourceById } from "@/lib/content/loader";
-import { NavarasaChamber } from "@/components/islands/NavarasaChamber";
+import { LazyIsland } from "@/components/islands/LazyIsland";
+import { NavarasaResting } from "@/components/islands/RestingStates";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 
 const NAVARASA_SOURCE_IDS = ["natya-shastra-ghosh", "abhinavabharati"] as const;
@@ -44,7 +45,9 @@ export default async function NavarasaPage({
         {/* The navarasa text has no status field yet, so it is shown as a draft (spec v11 8.4). */}
         <DraftNotice locale={locale} />
 
-        <NavarasaChamber locale={locale} strings={strings} />
+        <LazyIsland island="navarasa" locale={locale} strings={strings}>
+          <NavarasaResting locale={locale} strings={strings} />
+        </LazyIsland>
 
         <section className="mt-14 border-t border-[var(--color-line-stage)] pt-8">
           <h2 className="mono-label mb-4 text-[var(--color-gold)]" lang={locale}>

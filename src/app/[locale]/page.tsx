@@ -3,8 +3,8 @@ import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
-import { TalaMandala } from "@/components/islands/TalaMandala";
-import { AtmosphericShader } from "@/components/islands/AtmosphericShader";
+import { LazyIsland } from "@/components/islands/LazyIsland";
+import { TalaResting } from "@/components/islands/RestingStates";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 export function generateStaticParams() {
@@ -28,7 +28,7 @@ export default async function HomePage({
   return (
     <>
       {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
-      <AtmosphericShader />
+      <LazyIsland island="atmosphere" locale={locale} strings={strings} />
 
       <section className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
@@ -182,7 +182,9 @@ export default async function HomePage({
               {strings.actFiveTitle}
             </h2>
           </div>
-          <TalaMandala locale={locale} strings={strings} />
+          <LazyIsland island="tala" locale={locale} strings={strings}>
+            <TalaResting locale={locale} strings={strings} />
+          </LazyIsland>
         </div>
       </section>
     </>
