@@ -540,7 +540,8 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   background: linear-gradient(180deg, rgb(17 16 14 / 0.2) 0%, rgb(17 16 14 / 0.55) 52%, #11100E 96%);
 }
 
-/* Opening Curtain */
+/* Opening Curtain (spec v11 9.4). The cloth is the whole screen; the lamp lights, then the cloth lifts off the top.
+   Only transform and opacity animate, so the lift runs on the compositor while the page loads. */
 .opening-curtain {
   position: fixed;
   inset: 0;
@@ -550,16 +551,28 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  background: radial-gradient(ellipse 70% 55% at 50% 45%, #1A1713 0%, #0D0C0A 75%);
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, var(--color-stage-elevated) 0%, var(--color-stage-deep) 75%);
   color: var(--color-paper);
-  transition:
-    opacity var(--dur-6) var(--ease-abhinaya),
-    transform var(--dur-6) var(--ease-abhinaya);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-16) var(--ease-abhinaya);
 }
 
-.opening-curtain-exit {
+.opening-curtain-lamp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 42% at 50% 0%, rgb(232 199 148 / 0.3) 0%, rgb(232 199 148 / 0) 70%);
   opacity: 0;
-  transform: translateY(calc(var(--travel-max) * -1));
+  transition: opacity var(--dur-4) var(--ease-abhinaya);
+}
+
+.opening-curtain-lit .opening-curtain-lamp {
+  opacity: 1;
+}
+
+.opening-curtain-lift {
+  transform: translate3d(0, -100%, 0);
   pointer-events: none;
 }
 

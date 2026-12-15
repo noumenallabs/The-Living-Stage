@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -17,6 +17,7 @@ const subscribeReducedMotion = (onChange: () => void) => {
 const serverReducedMotion = () => false;
 const CURTAIN_KEY = "ls-curtain-seen";
 const subscribeNever = () => () => undefined;
+type CurtainPhase = "dark" | "lit" | "lifting";
 
 interface LocaleSwitchProps {
   locale: Locale;
@@ -30,7 +31,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const [reducedOverride, setReducedOverride] = useState<boolean | null>(null);
   const reduced = reducedOverride ?? systemReduced;
   const [curtainDone, setCurtainDone] = useState(false);
-  const [curtainExiting, setCurtainExiting] = useState(false);
+  const [curtainPhase, setCurtainPhase] = useState<CurtainPhase>("dark");
 
   const otherLocale: Locale = locale === "en" ? "te" : "en";
   const targetPath = pathname.replace(/^\/(en|te)(?=\/|$)/, `/${otherLocale}`);
@@ -50,22 +51,41 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     document.documentElement.dataset.motionFrozen = prefersReducedMotion() ? "true" : "false";
   }, []);
 
+  const endCurtain = useCallback(() => {
+    sessionStorage.setItem(CURTAIN_KEY, "1");
+    setCurtainDone(true);
+    document.documentElement.dataset.momentDone = "opening-curtain";
+  }, []);
+
+  // Spec v11 9.4: the title paints in the first frame, the lamp lights in the second, the cloth lifts once the lamp
+  // has lit. Any key or press ends it at once.
   useEffect(() => {
     if (!curtainWanted || curtainDone) return undefined;
-    let exitTimer = 0;
-    const timer = window.setTimeout(() => {
-      setCurtainExiting(true);
-      exitTimer = window.setTimeout(() => {
-        sessionStorage.setItem(CURTAIN_KEY, "1");
-        setCurtainDone(true);
-        document.documentElement.dataset.momentDone = "opening-curtain";
-      }, dur.d6);
-    }, dur.d8);
-    return () => {
-      window.clearTimeout(timer);
-      window.clearTimeout(exitTimer);
+    let frame = 0;
+    const timers: number[] = [];
+    const skip = () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", skip);
+      window.removeEventListener("pointerdown", skip);
+      endCurtain();
     };
-  }, [curtainWanted, curtainDone]);
+    frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => {
+        setCurtainPhase("lit");
+        timers.push(window.setTimeout(() => setCurtainPhase("lifting"), dur.d4));
+        timers.push(window.setTimeout(skip, dur.d4 + dur.d16));
+      });
+    });
+    window.addEventListener("keydown", skip);
+    window.addEventListener("pointerdown", skip);
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", skip);
+      window.removeEventListener("pointerdown", skip);
+    };
+  }, [curtainWanted, curtainDone, endCurtain]);
 
   // The href stays pathname-only for the server render and crawlers. On click, keep the query and hash
   // (study, time, anchor) so the other locale opens the same place. Not useSearchParams: that forces a Suspense boundary.
@@ -83,13 +103,6 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     if (next) {
       setCurtainDone(true);
     }
-  };
-
-  const handleSkipCurtain = () => {
-    setCurtainExiting(true);
-    sessionStorage.setItem(CURTAIN_KEY, "1");
-    setCurtainDone(true);
-    document.documentElement.dataset.momentDone = "opening-curtain";
   };
 
   return (
@@ -124,8 +137,9 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
             <div
               data-opening-curtain=""
               data-moment="opening-curtain"
-              className={`opening-curtain ${curtainExiting ? "opening-curtain-exit" : ""}`}
+              className={`opening-curtain${curtainPhase === "dark" ? "" : " opening-curtain-lit"}${curtainPhase === "lifting" ? " opening-curtain-lift" : ""}`}
             >
+              <span className="opening-curtain-lamp" aria-hidden="true" />
               <p className="mono-label text-[var(--color-gold)]" lang={locale}>
                 {strings.curtainTitle}
               </p>
@@ -134,7 +148,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
               </p>
               <button
                 type="button"
-                onClick={handleSkipCurtain}
+                onClick={endCurtain}
                 className="hairline-btn touch-target px-5 text-sm"
                 lang={locale}
               >
