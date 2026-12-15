@@ -15,7 +15,7 @@
  * DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  *
- * The site uses only these thirteen icons (spec v11 10.2). Server-compatible: no hooks, no 'use client'.
+ * The site uses only these fourteen icons (spec v11 10.2). Server-compatible: no hooks, no 'use client'.
  */
 import type { ReactNode, SVGProps } from "react";
 
@@ -97,6 +97,16 @@ export function Hand(props: IconProps) {
       <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
       <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
       <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+    </IconBase>
+  );
+}
+
+export function Metronome(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M8 21 10 4h4l2 17z" />
+      <path d="M12 15l3-7" />
+      <path d="M6 21h12" />
     </IconBase>
   );
 }

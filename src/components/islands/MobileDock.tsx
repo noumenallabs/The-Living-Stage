@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Hand, Theater, Sparkles, Flame, Archive } from "@/components/ui/icons";
+import { Compass, Hand, Theater, Sparkles, Flame, Archive, Metronome } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 
 interface MobileDockProps {
@@ -19,6 +19,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
     { href: `/${locale}/mudras/`, label: strings.navMudras, Icon: Hand },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa, Icon: Flame },
     { href: `/${locale}/theatre/`, label: strings.navStudy, Icon: Theater },
+    { href: `/${locale}/tala/`, label: strings.navTala, Icon: Metronome },
     { href: `/${locale}/archive/`, label: strings.navArchive, Icon: Archive },
   ];
 
@@ -27,7 +28,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
       aria-label={strings.siteTagline}
       className="site-dock fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/95 backdrop-blur-md lg:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-6">
+      <ul className="mx-auto grid max-w-lg grid-cols-7">
         {items.map(({ href, label, Icon }) => {
           const active = pathname === href || (href !== `/${locale}/` && pathname.startsWith(href));
           return (

@@ -79,6 +79,14 @@ export interface UiStrings {
   atlasTraditionCol: string;
   atlasRegionCol: string;
   atlasActionsCol: string;
+  navTala: string;
+  talaRoomTitle: string;
+  talaRoomIntro: string;
+  talaExplainTitle: string;
+  talaSamExplain: string;
+  talaTaliExplain: string;
+  talaKhaliExplain: string;
+  talaRoomCta: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -160,6 +168,14 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     atlasTraditionCol: "Tradition",
     atlasRegionCol: "Region",
     atlasActionsCol: "Explore",
+    navTala: "Tala",
+    talaRoomTitle: "Tala, the beat cycle",
+    talaRoomIntro: "A tala is a cycle of beats that repeats. Each dance in this museum is counted in one of them. Press Start to hear a cycle, or tap the ring to strike a beat yourself.",
+    talaExplainTitle: "Three marks in every cycle",
+    talaSamExplain: "The first beat of the cycle, where the count returns to the start. It is the strongest point in the cycle.",
+    talaTaliExplain: "A clapped beat. Each group of beats (anga) in the cycle opens with a tali.",
+    talaKhaliExplain: "An empty beat, marked by a wave of the hand instead of a clap. Teentaal has one, on its ninth beat.",
+    talaRoomCta: "Open the tala room",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -239,6 +255,14 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     atlasTraditionCol: "సంప్రదాయం",
     atlasRegionCol: "ప్రాంతం",
     atlasActionsCol: "చూడండి",
+    navTala: "తాళం",
+    talaRoomTitle: "తాళం: లయ చక్రం",
+    talaRoomIntro: "తాళం అనేది మళ్లీ మళ్లీ వచ్చే బీట్ల చక్రం. ఈ మ్యూజియంలోని ప్రతి నృత్యం వాటిలో ఒకదానితో లెక్కించబడుతుంది. ఒక చక్రాన్ని వినడానికి ప్రారంభించు నొక్కండి, లేదా ఒక బీట్‌ను మీరే వినడానికి వలయాన్ని తాకండి.",
+    talaExplainTitle: "ప్రతి చక్రంలో మూడు గుర్తులు",
+    talaSamExplain: "చక్రంలో మొదటి బీట్; లెక్కింపు మళ్లీ ప్రారంభానికి వచ్చే చోటు. చక్రంలో అత్యంత బలమైన బిందువు ఇదే.",
+    talaTaliExplain: "చప్పట్లతో వేసే బీట్. చక్రంలోని ప్రతి బీట్ సమూహం (అంగ) తాలితో మొదలవుతుంది.",
+    talaKhaliExplain: "ఖాళీ బీట్; చప్పట్లకు బదులు చేతిని ఊపడం ద్వారా సూచిస్తారు. తీన్‌తాల్‌లో తొమ్మిదో బీట్‌లో ఇది ఉంటుంది.",
+    talaRoomCta: "తాళ గదిని తెరవండి",
   },
 };
 

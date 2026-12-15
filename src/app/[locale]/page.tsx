@@ -185,6 +185,9 @@ export default async function HomePage({
           <LazyIsland island="tala" locale={locale} strings={strings}>
             <TalaResting locale={locale} strings={strings} />
           </LazyIsland>
+          <Link href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>
+            {strings.talaRoomCta} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </>

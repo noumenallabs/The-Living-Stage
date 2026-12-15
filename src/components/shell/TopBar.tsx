@@ -14,6 +14,7 @@ export function TopBar({ locale, strings }: TopBarProps) {
     { href: `/${locale}/mudras/`, label: strings.navMudras },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa },
     { href: `/${locale}/theatre/`, label: strings.navStudy },
+    { href: `/${locale}/tala/`, label: strings.navTala },
     { href: `/${locale}/archive/`, label: strings.navArchive },
   ];
 
