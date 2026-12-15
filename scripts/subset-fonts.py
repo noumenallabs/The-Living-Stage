@@ -149,6 +149,11 @@ def main() -> int:
                   + " ".join(f"U+{c:04X}" for c in missing[:20]), file=sys.stderr)
         print(f"wrote {out_path.relative_to(ROOT)} ({out_path.stat().st_size} bytes, {len(chars)} characters)")
         shutil.copyfile(SRC_DIR / f"{key}-OFL.txt", LICENCE_DIR / f"{key}-OFL.txt")
+        # The characters each file covers, for tests/unit/font-coverage.test.ts: a content change that brings in a
+        # character the subset lacks fails that test until this script is re-run.
+        covered = sorted(c for c in chars if c not in missing and c > 0x7E)
+        (OUT_DIR / out_name.replace(".woff2", ".chars.txt")).write_text(
+            "".join(chr(c) for c in covered) + "\n", encoding="utf-8")
 
     woff2 = sorted(p.name for p in OUT_DIR.glob("*.woff2"))
     if len(woff2) != 3:
