@@ -10,3 +10,6 @@ tsconfig.tsbuildinfo
 
 # Font sources downloaded by scripts/subset-fonts.py
 .font-sources/
+
+# Responsive image output (scripts/build-images.ts)
+public/media/generated/

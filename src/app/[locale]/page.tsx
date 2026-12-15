@@ -5,6 +5,7 @@ import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
 import { TalaMandala } from "@/components/islands/TalaMandala";
 import { AtmosphericShader } from "@/components/islands/AtmosphericShader";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -33,14 +34,14 @@ export default async function HomePage({
         <div className="hero-proscenium">
           {stagePlate ? (
             <figure className="hero-backdrop-figure">
-              <img
-                src={`/${stagePlate.path}`}
+              <ResponsiveImage
+                path={stagePlate.path}
                 alt={stagePlate.alt[locale]}
-                data-origin={stagePlate.origin}
+                origin={stagePlate.origin}
                 width={stagePlate.width ?? 1600}
                 height={stagePlate.height ?? 900}
-                fetchPriority="high"
-                loading="eager"
+                sizes="100vw"
+                eager
                 className="hero-backdrop-img"
               />
               <figcaption
@@ -134,15 +135,13 @@ export default async function HomePage({
       <section id="act-4" className="cinema-proscenium border-t border-[var(--color-line-stage)]">
         {stagePlate ? (
           <figure className="hero-backdrop-figure">
-            <img
-              src={`/${stagePlate.path}`}
+            <ResponsiveImage
+              path={stagePlate.path}
               alt={stagePlate.alt[locale]}
-              data-origin={stagePlate.origin}
+              origin={stagePlate.origin}
               width={stagePlate.width ?? 1400}
               height={stagePlate.height ?? 900}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
+              sizes="100vw"
               className="h-full w-full object-cover object-top"
             />
             <figcaption

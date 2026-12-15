@@ -113,7 +113,9 @@ for (const e of embeds.values()) {
 }
 
 // ---------- 6. media manifest ----------
+// public/media/generated holds build output from scripts/build-images.ts (git-ignored); it is not a source file.
 const walk = (d: string): string[] => !fs.existsSync(d) ? [] : fs.readdirSync(d, { withFileTypes: true })
+  .filter((e) => !(e.isDirectory() && e.name === "generated"))
   .flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const publicDir = path.join(ROOT, "public");
 const manifest = new Set([...media.values()].map((m) => path.normalize(m.path)));

@@ -957,3 +957,8 @@ h1:lang(te).hero-title {
   transform: scale(1.45);
   box-shadow: 0 0 0 8px rgb(232 199 148 / 0.55);
 }
+
+/* Spec v11 10.4: each picture shows its average colour until the file arrives (ResponsiveImage sets --media-placeholder). */
+picture img {
+  background-color: var(--media-placeholder, transparent);
+}
