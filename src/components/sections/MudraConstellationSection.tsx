@@ -26,7 +26,7 @@ export function MudraConstellationSection({
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-7">
           {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
-          <div className="constellation-field relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
+          <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
           <div className="absolute inset-0">
             {featured.map((m) => {
               const glyph = MUDRA_CALLIGRAPHY[m.id]?.path;
@@ -66,7 +66,7 @@ export function MudraConstellationSection({
                   lang={locale}
                 >
                   <span className="constellation-dot" aria-hidden="true" />
-                  <span className="hidden sm:inline">{m.name[locale]}</span>
+                  <span className="constellation-label hidden sm:block">{m.name[locale]}</span>
                 </label>
               );
             })}

@@ -9,6 +9,8 @@ interface EightWorldsSectionProps {
   traditions: readonly TTradition[];
 }
 
+// One Act II at every width (spec v11 10.3): a single column on a phone, the list on the left
+// and the origin map filling the right column from 1024 px up.
 export function EightWorldsSection({
   locale,
   strings,
@@ -22,59 +24,16 @@ export function EightWorldsSection({
       data-moment="shutter-wipe"
       className="surface-stage border-t border-[var(--color-line-stage)]"
     >
-      {/* Mobile horizontal snap-scroll deck (< 1024px) */}
-      <div className="flex flex-col gap-6 px-5 py-12 lg:hidden">
-        <div className="flex flex-col gap-2">
-          <p className="mono-label text-[var(--color-gold)]" lang={locale}>
-            {strings.actTwoEyebrow}
-          </p>
-          <h2 className="display-serif text-3xl text-[var(--color-paper)]" lang={locale}>
-            {strings.actTwoTitle}
-          </h2>
-          <p className="text-sm text-[var(--color-paper)]/75" lang={locale}>
-            {strings.actTwoHint}
-          </p>
-        </div>
-
-        <div className="ew-mobile-deck">
-          {traditions.map((tr, idx) => (
-            <article key={tr.id} className="ew-mobile-card rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)] p-5">
-              <p className="mono-label text-[10px] text-[var(--color-paper)]/70">0{idx + 1}</p>
-              <div className="mt-2 flex flex-col gap-2">
-                <Link
-                  href={`/${locale}/traditions/${tr.id}/`}
-                  className="touch-target display-serif inline-flex items-center text-2xl text-[var(--color-paper)]"
-                  lang={locale}
-                >
-                  {tr.name[locale]}
-                </Link>
-                <span className="mono-label text-[10px] text-[var(--color-gold)]" lang={locale}>
-                  {tr.region[locale]}
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between gap-4 rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/75 p-4">
-          <IndiaOriginMap locale={locale} activeTraditionId={defaultId} compact />
-          <Link href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
-            {strings.navAtlas} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* Desktop 100svh split-stage (>= 1024px) */}
-      <div className="ew-desktop-grid hidden lg:grid">
-        <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-20">
-          <div className="mb-8 flex flex-col gap-2">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-12 sm:px-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
             <p className="mono-label text-[var(--color-gold)]" lang={locale}>
               {strings.actTwoEyebrow}
             </p>
             <h2 className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
               {strings.actTwoTitle}
             </h2>
-            <p className="max-w-lg text-sm text-[var(--color-paper)]/70" lang={locale}>
+            <p className="max-w-lg text-sm text-[var(--color-paper)]/75" lang={locale}>
               {strings.actTwoHint}
             </p>
           </div>
@@ -109,10 +68,11 @@ export function EightWorldsSection({
           </ol>
         </div>
 
-        <div className="ew-stage">
-          <aside className="absolute right-5 top-20 z-10 rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/75 p-3 backdrop-blur-md">
-            <IndiaOriginMap locale={locale} activeTraditionId={defaultId} compact />
-          </aside>
+        <div className="flex flex-col items-center gap-6">
+          <IndiaOriginMap locale={locale} activeTraditionId={defaultId} fill />
+          <Link href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
+            {strings.navAtlas} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
