@@ -1,0 +1,82 @@
+[
+  {
+    "id": "kuchipudi-satyabhama-lakshmi-kameswari",
+    "tradition": "kuchipudi",
+    "url": "https://www.youtube.com/watch?v=2qD-9IRjr8I",
+    "dancer": "Vempati Lakshmi Kameswari",
+    "item": { "en": "Satyabhama", "te": "" },
+    "channel": "Kuchipudi Art Academy Chennai",
+    "channelUrl": "https://www.youtube.com/@vempatti",
+    "watchFor": []
+  },
+  {
+    "id": "bharatanatyam-alarmel-valli-bcmf-2012",
+    "tradition": "bharatanatyam",
+    "url": "https://www.youtube.com/watch?v=CVF0IGxsSAM",
+    "dancer": "Alarmel Valli",
+    "item": { "en": "Recital at the Bengal Classical Music Festival 2012", "te": "" },
+    "channel": "Bengal Foundation",
+    "channelUrl": "https://www.youtube.com/@BengalFoundationvideos",
+    "watchFor": []
+  },
+  {
+    "id": "kathak-aardhang-birju-maharaj-durga-arya",
+    "tradition": "kathak",
+    "url": "https://www.youtube.com/watch?v=fNqIVz-5hvA",
+    "dancer": "Pt. Birju Maharaj and Durga Arya",
+    "item": { "en": "Aardhang, at the 7th Parampara Festival", "te": "" },
+    "channel": "Durga Arya",
+    "channelUrl": "https://www.youtube.com/@DurgaArya",
+    "watchFor": []
+  },
+  {
+    "id": "odissi-srjan-ardhanariswara",
+    "tradition": "odissi",
+    "url": "https://www.youtube.com/watch?v=zlAdXqncsos",
+    "dancer": "Srjan (Guru Kelucharan Mohapatra Odissi Nrityabasa)",
+    "item": { "en": "Ardhanariswara", "te": "" },
+    "channel": "SṚJAN",
+    "channelUrl": "https://www.youtube.com/@srjangkcm",
+    "watchFor": []
+  },
+  {
+    "id": "kathakali-purappadu-kalamandalam-anjali",
+    "tradition": "kathakali",
+    "url": "https://www.youtube.com/watch?v=RpjNQV73FnY",
+    "dancer": "Kalamandalam Anjali and Kalamandalam Krishnakumar",
+    "item": { "en": "Purappadu", "te": "" },
+    "channel": "Kalamandalam Anjali | Bodhi School of Arts",
+    "channelUrl": "https://www.youtube.com/@Kalamandalamanjali-06",
+    "watchFor": []
+  },
+  {
+    "id": "mohiniyattam-methil-devika-dd-malayalam",
+    "tradition": "mohiniyattam",
+    "url": "https://www.youtube.com/watch?v=MzaTfdOcIGk",
+    "dancer": "Methil Devika",
+    "item": { "en": "Mohiniyattam recital", "te": "" },
+    "channel": "DD Malayalam",
+    "channelUrl": "https://www.youtube.com/@DoordarshanMalayalam",
+    "watchFor": []
+  },
+  {
+    "id": "manipuri-jnmda-mauritius",
+    "tradition": "manipuri",
+    "url": "https://www.youtube.com/watch?v=Gcf0z47Oxcw",
+    "dancer": "Jawaharlal Nehru Manipur Dance Academy",
+    "item": { "en": "Manipuri dance performance", "te": "" },
+    "channel": "High Commission of India, Mauritius (IndiaInMauritius)",
+    "channelUrl": "https://www.youtube.com/@IndiaInMauritius",
+    "watchFor": []
+  },
+  {
+    "id": "sattriya-chali-nach-dipjyoti-dipankar",
+    "tradition": "sattriya",
+    "url": "https://www.youtube.com/watch?v=g2VWpJMRDtI",
+    "dancer": "Dipjyoti Dipankar",
+    "item": { "en": "Chali Nach (pure dance)", "te": "" },
+    "channel": "dipjyotidipankar sattriya",
+    "channelUrl": "https://www.youtube.com/@dipjyotidipankarsattriya6007",
+    "watchFor": []
+  }
+]
