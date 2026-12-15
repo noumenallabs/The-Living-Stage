@@ -1,0 +1,280 @@
+{
+  "id": "kathakali",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathakali is a dance-theatre from Kerala, in south India. The actors do not speak. Two singers stand behind them and sing the text of the play, while the actors tell the story through gesture, expression and movement.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Vocal & Instrumental Music, first paragraph"
+            },
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Grooming, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "It grew out of Ramanattam, a dance-drama on the story of Rama, and has a history of about four centuries. Ramanattam rests on eight plays on the Ramayana by Kottarakkara Thampuran, a provincial king of south Kerala.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-legacy-revisited",
+              "locator": "paragraph beginning 'The four-hundred-year old history of Kathakali'"
+            },
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Literature, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kathakali borrowed widely. Its theatrical content owes much to kutiyattam, the Sanskrit theatre tradition of Kerala. Its make-up and costume draw on kalamezhuthu (floral floor drawing) in Bhagavathi temples, and on the ritual traditions of Theyyam and Mudiyettu. Its body exercises are adapted from kalaripayattu, Kerala's martial art.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "An Overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Later playwrights widened the repertoire. Kottayath Thampuran, a chieftain of north Kerala, wrote four plays from the Mahabharata, including Bakavadham and Kirmeeravadham, noted for their literary quality. Unnai Varrier's Nalacharitam is ranked first among Kathakali plays for its intensity and emotional depth.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Literature, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The drums changed too. From the time of Ramanattam the maddalam was the leading drum. The higher-pitched chenda came into use later.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Vocal & Instrumental Music, last two sentences"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the early twentieth century, Kathakali troupes were being disbanded by feudal landlords and their artists were disappearing. The poet Vallathol Narayana Menon spearheaded the movement to establish Kerala Kalamandalam, with the help of Manakkulam Mukundaraja. It was inaugurated in 1930 and at first taught only Kathakali. It now stands at Cheruthuruthy, near Thrissur.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-about",
+              "locator": "Genesis & Institutional Evolution; The Founding Visionaries, Co-Founder"
+            },
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "paragraph beginning 'The early twentieth century saw a revival'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "By the middle of the twentieth century Kathakali had also moved from temple yards to the proscenium stage, as the Kalamandalam troupe was invited to national and international festivals. One of its stars, Kalamandalam Krishnan Nair, dominated the Kathakali stage from the late 1950s until a few months before his death in 1990.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Stage & Dressing-room, last sentence"
+            },
+            {
+              "sourceId": "sahapedia-legacy-revisited",
+              "locator": "paragraph beginning 'The four-hundred-year old history of Kathakali'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathakali uses a hand-gesture language (mudra) for its main communication. Its basic gestures are taken from a text called the Hastalakshanadeepika. Training is physical: during the monsoon months, teachers massage the oil-soaked bodies of the students from head to foot in the early morning.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Grooming"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The traditional stage is a few palm-mats spread in a temple yard, with a lamp (nilavilakku) lit in front as the first ritual. The maddalam player then comes on and its sound heralds the performance. The flames of the lamp, against the darkness, give the space a divine aura.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Stage & Dressing-room, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Characters are sorted by make-up and costume into types. Pacha (green) marks noble characters. Kathi marks anti-heroes. Thadi (bearded) marks demonic characters. Female characters, sages and messengers belong to the minukku type.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Make-up & costuming"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The faces come alive in lines and colours that are mostly green, red, black and white, using natural colours such as manayola. A rounded paper frame fixed with rice paste, called chutty, rims the face of male characters. The costumes are elaborate: a wide variety of headgears, billowing skirts and golden ornaments.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Make-up & costuming"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The singers' text combines verses (slokam), songs (padam) and a few longer passages (dandakam). The principal singer holds a gong and the second singer plays a pair of cymbals to mark the beat.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Vocal & Instrumental Music, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The two major instruments are the chenda and the maddalam. The edaykka, gong and cymbals are the lesser ones.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Vocal & Instrumental Music"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Purappadu (written Purappad by Kerala Kalamandalam) is one of the two invocatory items that open a Kathakali evening, after thodayam. Kalamandalam describes it as a pure-dance piece in which dancers appear in the make-up and costume of Lord Krishna, with female roles included too.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Performance"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "This performance is by Kalamandalam Anjali and Kalamandalam Krishnakumar, shared on Anjali's own channel (Bodhi School of Arts). Because it is a pure-dance item, it is a good way to see Kathakali's movement before following a full story.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Performance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "In a temple, the traditional Kathakali performance begins with kelikottu at dusk, a drum announcement that the show will begin a couple of hours later. In the past this was the only publicity for an overnight Kathakali recital.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-kathakali",
+              "locator": "Performance"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kerala Kalamandalam, at Cheruthuruthy near Thrissur, is a residential institution that trains in Kathakali among other arts. Dates and programmes change, so check with the institution before you travel.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-about",
+              "locator": "Genesis & Institutional Evolution"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

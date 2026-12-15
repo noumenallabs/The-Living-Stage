@@ -1,0 +1,244 @@
+{
+  "id": "kathak",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathak is a dance of North India. People often say its name comes from kathavachan, the telling of stories. But the word had earlier named a community of hereditary musicians and dancers, who taught and accompanied dancing women. Only in the twentieth century did it become the name of a dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph beginning 'It is often quoted that Kathak comes from Kathavachan'"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Introduction, paragraph beginning 'The association of the word Kathak with the present day dance form'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Many accounts place Kathak's roots in ancient temples. Sahapedia's scholar finds that temple sculptures show bent-knee poses, while Kathak is the one classical form danced with straight legs. Its recognisable ancestors appear only about 300 to 400 years ago.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 1 (sculpture and straight legs)"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Introduction, paragraph 'Although it is commonly accepted that Kathak originated in the temples'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "In paintings of the 16th and 17th centuries we begin to see postures like Kathak's, along with the sarangi and pakhavaj, ankle bells (ghunghrus) and churidar, lehenga and dupatta. The tabla joins the picture around the 17th to 18th century.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 2"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A Persian account from 1775, the Tuhfat al-Hind, describes four dance styles of the 17th century. It also describes a performance of a singer, a dancer, a cymbal player and a drummer, with the singer reciting rhythm syllables aloud first. Kathak dancers still speak their rhythms before dancing them.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Section on Tuhfat al-Hind, list of four styles and performance description; paragraph 'He then adds that the dancers recite these syllables themselves'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kathak grew in courts. Lucknow, Benaras, Rampur, Murshidabad, Jaipur and Raigarh became major patrons. In the 19th century, in Awadh, the form came closer to its present shape, shaped by Kathak families and by the courtesans (tawaifs) who worked alongside them. Sahapedia calls it a fusion of folk dance, Persian influence, Bhakti and Sufi feeling, and the courtesans' repertoire.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "Overview (first paragraph); 'Locating the history of Kathak', paragraph 3"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Introduction, paragraph 1"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Three family schools (gharanas) are named: Lucknow, Jaipur and Benaras. Lucknow is known for a great variety of rhythmic syllables (bols) and deep expressive work. Benaras favours forceful, Shiva-like tandava footwork and is the one school with acrobatic touches. Jaipur dancers are skilled at long, slow elaboration of pure dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Kathak Gharanas', 'Lucknow Gharana', 'Benaras Gharana'; 'Kathak today', paragraph 2"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kathak Kendra, the national institute of Kathak in New Delhi, was established in 1964. In 1982 it began holding two national Kathak festivals a year.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sna-kathak-kendra",
+              "locator": "Page text on Kathak Kendra, opening and festivals paragraphs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathak is known by its upright posture, straight knees, spins (chakkars), fast footwork and expressive storytelling (abhinaya). The dancer looks the audience in the eye and invites them in, a courtly habit from performing close to patrons rather than to a deity.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "Overview, last sentences; 'Patron and audience'; 'The performance site and setting'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The foundation is the footwork pattern tatkar, built on the syllables ta ta thai thai. A recital often opens with an invocation, then sets the time cycle (tal) and begins in slow tempo (vilambit laya) before moving into fast tempo (drut laya). Pure dance pieces such as tukra, paran and tihai fill the fast section. A friendly contest between dancer and drummer (jugalbandi) is popular. An expressive piece, such as a thumri, dadra or bhajan, comes midway or near the end.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Paragraph beginning 'We also find mention of Ta ta thai thai'"
+            },
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Kathak today', paragraphs 1 to 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Women's dress seen in old paintings, with churidar, lehenga and dupatta, resembles what dancers wear today. Kathak uses more ankle bells than any other classical form, up to 200 on each foot, because its footwork is so central.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 2"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Paragraph beginning 'Kathak uses the most number of ghunghroos'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The sarangi and pakhavaj have long accompanied Kathak, and the tabla came later. Common time cycles are teental (16 beats), jhaptal (10), dhamar (14) and ashtamangal (11).",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 2; 'Kathak today', paragraph 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Start with \"Aardhang\", performed by Pt. Birju Maharaj and Durga Arya at the 7th Parampara Festival and shared on Durga Arya's own channel. Sahapedia describes Birju Maharaj as the senior-most exponent of the Lucknow gharana, and notes that Kathak is danced close to its audience. As you watch, notice how the performers face and speak to the people in front of them.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'The Lucknow Gharana', paragraphs 1 and 'Lucknow Gharana boasts'; 'The performance site and setting', last paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathak Kendra in New Delhi, a unit of the Sangeet Natak Akademi, runs the Kathak Mahotsav. The 37th edition in March 2025 had a literary festival on 21 to 23 March and a seminar on 24 to 26 March, with dance concerts, at its Swami Vivekanand Sabhagaar. Sahapedia notes that Kathak is a part of every major dance festival in India.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kathak-kendra-mahotsav-2025",
+              "locator": "Festival page: '37th Kathak Mahotsav 2025'; programme list and dates"
+            },
+            {
+              "sourceId": "sna-kathak-kendra",
+              "locator": "Page text on Kathak Kendra"
+            },
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Kathak today', last paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

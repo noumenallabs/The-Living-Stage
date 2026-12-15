@@ -1,0 +1,312 @@
+{
+  "id": "bharatanatyam",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Bharatanatyam took its present shape in Tanjavur, in what is now Tamil Nadu. Its early masters came from a dance lineage of the Brihadisvara temple and also served royal courts.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, \"A Quartet Who Made History\", near the end"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Its older name was sadir (also called Desi Attam), the dance of the devadasis, women who were temple dancers, though not always bound to the temple. Sadir was later renamed Bharatanatyam after some changes. One Sahapedia account says the new name was meant to remove a stigma that had attached to the form under British rule.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Article intro, paragraph on Devadasis"
+            },
+            {
+              "sourceId": "sahapedia-yakshagana-bharatanritya",
+              "locator": "Article, section on Bharatanritya and sadir"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "In the eighteenth century, four brothers from Tanjavur, the Tanjore Quartet, gave the dance its formal structure. Sahapedia names them Chinnayya, Ponnayya, Sivanandam and Vadivel, and spells the names slightly differently in a second article. They worked at the courts of Tanjavur, Tiruvananthapuram and Mysore. They codified the basic steps (adavus) and set the order of items in a performance, from the opening alarippu to the closing tillana.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, paragraph on Gangaimuthu and Subbarayan"
+            },
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, second paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the twentieth century, Rukmini Devi Arundale carried the dance to a new audience. Born in Madurai, Tamil Nadu, in 1904, she was taken by her brothers in 1927 to see a sadir performance by two sisters, and resolved to learn it from specialists. Kalakshetra names Pandanallur Meenakshisundaram Pillai as her guru, while noting that some say Mylapore Gowriammal first initiated her. Orthodox opinion held that girls of \"upper caste families\" must not learn the art, and her first performance faced threats of a boycott. Kalakshetra's own pages date that performance to 1935 and the founding of the school to 1936.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Opening paragraph"
+            },
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph beginning \"She began attend dance performances\""
+            },
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Same paragraph"
+            },
+            {
+              "sourceId": "sahapedia-herambanathan",
+              "locator": "Interview, Herambanathan on his father"
+            },
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph beginning \"Transcending orthodoxy\""
+            },
+            {
+              "sourceId": "kalakshetra-home",
+              "locator": "Home page, \"About\" text"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "At that first performance she seated the musicians at the side of the stage, where before they had followed the dancer back and forth, and used a plain backdrop.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph on the 1935 performance"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Today Bharatanatyam is a world form. The scholar Avanthi Meduri notes it is researched in the United Kingdom, Europe, the United States, Canada, Australia, India, Sri Lanka, Singapore and Malaysia.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "meduri-2004",
+              "locator": "Abstract, Part I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Training begins with adavus, the basic steps. Rukmini Devi classified them and refined many of the movements, giving them what Kalakshetra calls a geometric precision and grace. At Kalakshetra, students learn adavus through their first year and most of the second, and begin abhinaya pieces in the third.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-bharatnatyam-course",
+              "locator": "Courses - Bharatnatyam page"
+            },
+            {
+              "sourceId": "kalakshetra-prospectus-2026",
+              "locator": "Diploma in Bharatanatyam"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Footwork is made of complex movements of ankles, toes, heels, knees and thighs, set to intricate rhythm. Anklet bells (salangai in Tamil) accentuate it and help the dancer stay in rhythm. Alongside the feet is abhinaya (expression), seen in the eyes, torso and limbs. For a debut, the new anklets are offered to the deity in a ritual (salangai pooje), a custom popular in Bharatanatyam and Kuchipudi.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-ghungroo",
+              "locator": "Article, section on significance of ghungroo"
+            },
+            {
+              "sourceId": "sahapedia-ghungroo",
+              "locator": "Article, section on names of anklets"
+            },
+            {
+              "sourceId": "sahapedia-ghungroo",
+              "locator": "Article, section on method of wearing ghungroos"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Tanjore Quartet composed jatiswarams, pieces in which the notes of a raga suit the steps of the dance. Their pieces were set to ragas and talas, and composed in Telugu.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, paragraph on alarippu"
+            },
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, second paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kalakshetra says Rukmini Devi changed the costumes and jewellery then in use to ones inspired by those found in ancient sculpture.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph on the 1935 performance"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Tanjore Quartet trained in Carnatic music with Muttuswami Dikshitar for seven years. Kalakshetra teaches Bharatanatyam alongside Carnatic music, with vocal music and mridangam among its subjects. A nattuvanar conducts the dance with cymbals (nattuvangam). In the Tanjavur tradition, a small ensemble called chinnamelam includes the dancer, a nattuvanar who sings, and a flute player. A Tanjavur musician recalls that his father played mridangam for Bharatanatyam in Tanjavur and Pandanallur families.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, third paragraph"
+            },
+            {
+              "sourceId": "kalakshetra-prospectus-2026",
+              "locator": "Diploma in Bharatanatyam - Subjects"
+            },
+            {
+              "sourceId": "kalakshetra-prospectus-2026",
+              "locator": "Diploma courses offered"
+            },
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, opening paragraphs"
+            },
+            {
+              "sourceId": "sahapedia-herambanathan",
+              "locator": "Interview, answer on periyamelam and chinnamelam"
+            },
+            {
+              "sourceId": "sahapedia-herambanathan",
+              "locator": "Interview, Herambanathan on his father"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "This recital by Alarmel Valli comes from the Bengal Classical Music Festival 2012, on the Bengal Foundation's channel. A Bharatanatyam recital is a sequence of items, an order the Tanjore Quartet set in the eighteenth century, which Sahapedia lists as running from alarippu to tillana. Watch how one item gives way to the next.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, second paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The Music Academy, Madras holds an annual Dance Festival; its 19th edition ran from 3 to 9 January 2026. Its 100th annual concerts run from 15 December 2026 to 1 January 2027, part of Madras's December music festival, which the Academy calls one of the largest cultural events of the world. Check each year's programme for Bharatanatyam.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "music-academy-madras",
+              "locator": "Home page, \"Events\" panel"
+            },
+            {
+              "sourceId": "music-academy-madras",
+              "locator": "Home page, announcements"
+            },
+            {
+              "sourceId": "music-academy-madras",
+              "locator": "Home page, \"About Music Academy\""
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kalakshetra Foundation, the school Rukmini Devi founded, holds an annual art festival; the 73rd runs from 18 to 27 December 2026. It describes itself as a vital centre for the study and performance of fine arts.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-home",
+              "locator": "Home page, announcements"
+            },
+            {
+              "sourceId": "kalakshetra-home",
+              "locator": "Home page, \"About\" text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

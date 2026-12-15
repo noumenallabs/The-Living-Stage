@@ -1,0 +1,312 @@
+{
+  "id": "mohiniyattam",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Mohiniyattam is a solo dance from Kerala, in south India. Its name means the dance of the enchantress (Mohini), recalling the form Vishnu takes in a well-known story. Kerala Kalamandalam, the state's arts university, cautions that it is commonly misunderstood as having been Mohini's own dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 20, opening paragraph"
+            },
+            {
+              "sourceId": "kalamandalam-mohiniyattam",
+              "locator": "first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Scholar and dancer Kanak Rele places it among Kerala's secular arts: not tied to any cult or religious occasion, and free of the grip of ritual. Devotion is welcome, she writes, but not required.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 20, paragraphs on secular arts and 'a solo dance of sheer visual beauty'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "How old is it? Sources differ. Rele argues it must be 400 to 600 years old, because literary evidence shows it was well known by the early seventeenth century. Kerala Kalamandalam says it existed before Maharaja Swati Tirunal's time in the nineteenth century, but has a recent documented history.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 21, paragraph beginning 'Some scholars trace'"
+            },
+            {
+              "sourceId": "kalamandalam-mohiniyattam",
+              "locator": "second paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Swati Tirunal, the Maharaja of Travancore, brought the dance centre-stage during his nineteenth-century rule and wrote music for it. Rele adds that in his court it took on its affinity with Bharatanatyam technique and Carnatic music. The form then went into decline towards the end of that century.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-mohiniyattam",
+              "locator": "second and third paragraphs"
+            },
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 21"
+            },
+            {
+              "sourceId": "sahapedia-kshemavathy",
+              "locator": "V. Kaladharan's introduction"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In 1930 the poet Vallathol Narayana Menon founded Kerala Kalamandalam, at first a Kathakali training centre only. He wanted Mohiniyattam taught too, but public feeling ran strongly against it, and teachers and students were hard to find. Sources differ on when the first exponent arrived: 1932 in one account, 1933 in another.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-about",
+              "locator": "Genesis & Institutional Evolution"
+            },
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Kalamandalam and Kalyanikutty Amma', paragraphs 1-2"
+            },
+            {
+              "sourceId": "sahapedia-kshemavathy",
+              "locator": "V. Kaladharan's introduction"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Vallathol hoped that when girls from good families took up the dance, it would regain social acceptance. One of them, Kalyanikutty Amma, made her debut (arangettam) in 1939.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Kalamandalam and Kalyanikutty Amma', paragraph 3"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "By the 1950s the dance was travelling beyond Kerala. In 1958 Kalamandalam presented it at the All India Dance Seminar in Delhi. Today Sahapedia describes four major traditions (bani): those of Kalamandalam, Kalyanikutty Amma, Bharati Shivaji and Kanak Rele.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Bharati Shivaji'; opening paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Mohiniyattam is a lasya dance, soft and flowing. Dancer Kalamandalam Kshemavathy describes its swaying movements as resembling the rise and fall of waves, or coconut leaves in the wind. Rele sees the Kerala landscape in it: the heave of the torso and the soft walk evoke paddy fields, palm fronds and rippling backwaters.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kshemavathy",
+              "locator": "Kshemavathy's answer on lasya"
+            },
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 20-21"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Rele explains the technique this way: the upper body moves independently of the lower, in rounded, spiralling movements pivoting at the back of the waist. Even the stepping is not harsh. The smallest unit of pure dance (nritta) is the adavu, a movement linking two still poses.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 22-24, sections on 'revolution' and the adavu"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "One school, that of Kalyanikutty Amma, compares the movement to tender paddy leaves swaying in a gentle breeze, and avoids leaps and jumps. Hand gestures (mudras) are based on the text Hastalakshana Deepika.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Kalamandalam and Kalyanikutty Amma', paragraph on criteria"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Like other classical dances, it has pure dance (nritta) and expressive dance (nritya), where the meaning of the song is told through gesture and facial expression.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 22, section 'Technique of Mohini Attam'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "In the past a sari (cela) eight yards long, white with a golden border, was worn; today a stitched costume is common. In Kalyanikutty Amma's school the hair is plaited, with jasmine flowers at the nape and small gold discs tied into the braid. Kshemavathy names the costume, in the typical Kerala style, as the first thing that represents the dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Kalamandalam and Kalyanikutty Amma', paragraph on aharya"
+            },
+            {
+              "sourceId": "sahapedia-kshemavathy",
+              "locator": "Kshemavathy's answer on what represents Mohiniyattam"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The music follows the Carnatic system. Rele notes that the time cycles (tala) are the sapta tala and panchajati systems, and that a recital has no alarippu or shabdam; instead it opens with cholkettu, an invocation. A typical order is cholkettu, jatiswaram, varnam, padam, tillana, slokam and saptam. Changes made at Kalamandalam brought mridangam, violin, edakka and flute into the accompanying ensemble.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 21"
+            },
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Kalamandalam and Kalyanikutty Amma', paragraphs 5-6"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kerala has its own singing style, Sopanam. Rele argued that Mohiniyattam should adopt it in place of Carnatic singing, and some dancers have since done so, with an alternative item order: Ganapathy, mukhachalam, niram, padam, tatvam and jeeva.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "rele-mohiniyattam",
+              "locator": "p. 21 and p. 31"
+            },
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Sopanam in Mohiniyattam'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "This is a Mohiniyattam recital by Methil Devika, broadcast on DD Malayalam, Doordarshan's own channel. Sahapedia names Devika among dancers from several schools who have adopted Sopanam music.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Sopanam in Mohiniyattam', last paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A solo recital typically moves through cholkettu, jatiswaram, varnam, padam and tillana. Watch for the swaying upper body described above.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-mohiniyattam",
+              "locator": "section 'Kalamandalam and Kalyanikutty Amma', paragraph 5"
+            },
+            {
+              "sourceId": "sahapedia-kshemavathy",
+              "locator": "Kshemavathy's answer on lasya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kerala Kalamandalam in Cheruthuruthy, Thrissur district, is a residential institution that trains students in Mohiniyattam, and its website lists programmes, a 'Book a Program' option and guided tours under its Tourism menu. Kshemavathy cautions that there are not enough platforms for dancers to perform. Check the institution for current dates.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kalamandalam-about",
+              "locator": "Genesis & Institutional Evolution; site menu 'Tourism'"
+            },
+            {
+              "sourceId": "sahapedia-kshemavathy",
+              "locator": "Kshemavathy's answer on the future"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

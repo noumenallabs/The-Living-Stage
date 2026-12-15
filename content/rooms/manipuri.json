@@ -1,0 +1,248 @@
+{
+  "id": "manipuri",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Manipuri dance comes from Manipur, in India's north-east, where the Meitei people live and where dance is described as an integral part of socio-religious life. Manipuri tradition links the origin of dance to Shiva and Parvati and to the creator figures Guru Shidaba and Shidabi. In Manipur, the saying goes, a festival is incomplete without dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Dance section, opening paragraph"
+            },
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A deeper root is the Lai Haraoba (festival of the gods), held at neighbourhood shrines for local deities known as umanglai. Sahapedia says its ritual dances were the source of the Manipuri dance form and inspired the Ras Lila. Even the Meitei word for dance, jagoi, is believed to come from chat-koi, the circling dance of the festival.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction; 'The Umanglai Deities and the Lai Haraoba Festival'"
+            },
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Lai-Haraoba paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Vaishnavism, the worship of Vishnu and Krishna, was first adopted by the king and a few nobles. Sahapedia notes that the kings were great patrons of music and dance, and encouraged different forms of Ras Lila, a dance-drama of Krishna and Radha, and of sankirtana, a music-and-dance recital on the same love story.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-vaishnava-temples",
+              "locator": "Introduction to the history of Vaishnavism; King Bhagyachandra paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sources differ on how the old and new traditions relate. Sahapedia says Hindu myths explaining the origin of Lai Haraoba are not readily accepted by most Meiteis today, while IGNCA's account weaves Shiva, Parvati and Krishna's Ras into Manipur's beginnings.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction to the Lai Haraoba, 'Hence, it is significant...' passage"
+            },
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Introduction, Manipur legend paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sankirtana, the ritual singing, drumming and dancing of the Vaishnava people of the Manipur plains, was inscribed by UNESCO in 2013. Today the Jawaharlal Nehru Manipur Dance Academy, a unit of the Sangeet Natak Akademi, is described as the premier institution for teaching Manipuri dance and music.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "unesco-sankirtana-2013",
+              "locator": "Description"
+            },
+            {
+              "sourceId": "sna-jnmda",
+              "locator": "Academy profile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The Ras Lila is a seasonal dance-drama, performed in the temple enclosure at Vasant Purnima, Sarat Purnima and Kartika Purnima. Its movements are described as graceful and highly stylized.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Rasa Lila paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Pung Cholom is a different thing. In this male group performance the pung, a drum, hangs around the dancer's neck, and dancer and drummer are one person. They start with soft, graceful movements, gather momentum, then bend and turn sharply, never losing the rhythm.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Pung Cholam entry"
+            },
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Pung Cholom paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the Lai Haraoba the maibis, women who serve as spirit mediums, lead a dance joined by the community. One communal dance, the Lairen Mathek, traces a circle said to represent the python Pakhangba.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Ritual section, thougal jagoi passage"
+            },
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Lai-Haraoba list, Lairen Mathek"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "For the Ras Lila, costume-maker Laishram Sharat Kumar Singh describes the potloi, the skirt, and the poswan, a pleated cloth worn over it. He says the potloi evolved in three stages, from a heavy A-line skirt, and that its triangles and mirrors follow the pattern of the serpent god Pakhangba. Gopis in the three main Ras at the Govindaji temple wear a koktumbi headpiece with a veil, which he says signifies devotion (bhakti). Krishna's costume is called Natavaravesh and has a silk dhoti.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-raas-leela-costume",
+              "locator": "Interview, answers on potloi, poswan, koktumbi and Krishna's costume"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In Lai Haraoba the pena, a fiddle, can accompany a dance alone; the dance to draw out the deities is traditionally accompanied only by it, with no song. In sankirtana there are usually two drummers.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Ritual section, laiching jagoi passage"
+            },
+            {
+              "sourceId": "unesco-sankirtana-2013",
+              "locator": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "This is a Manipuri dance performance by the Jawaharlal Nehru Manipur Dance Academy, published on the High Commission of India in Mauritius channel. The academy is a constituent unit of the Sangeet Natak Akademi, and its own profile calls it the premier institution for teaching Manipuri dance and music. This room keeps the Ras Lila, the Pung Cholom and the Lai Haraoba apart, so use those distinctions as a guide to what you are watching.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sna-jnmda",
+              "locator": "Academy profile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Lai Haraoba itself is held at local shrines, so dates vary. Sahapedia places it between February and May-June, while IGNCA gives the Manipuri month of Kalen (April-May).",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction"
+            },
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Lai-Haraoba paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Ras Lila is performed at the Govindajee temple, beside the former royal palace, in the full-moon seasons named above.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Rasa Lila and Places of Interest paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

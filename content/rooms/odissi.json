@@ -1,0 +1,348 @@
+{
+  "id": "odissi",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Odissi is a dance from Odisha, on India's east coast, and is counted among the eight classical dance forms of India. Its story centres on four towns: Puri, Bhubaneswar, Cuttack and Konark.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "Opening paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "Paragraph 2"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Dance in this region is very old. Carvings in the Jain cave-temples of Udayagiri and Khandagiri near Bhubaneswar, dated to the second century BC, show scenes of music and dance. An inscription in the Hathigumpha cave mentions \"a performance of tandava and abhinaya\" arranged by King Kharavela. The Natya Shastra (the ancient treatise on performance) mentions an Odra-Magadhi style of dance, which many scholars consider a forerunner of Odissi.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, paragraph 2"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, paragraph 1"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sources differ on how old Odissi is as a classical form. Nrityagram, an Odissi centre, calls it \"a 2000-year-old classical dance\". Sahapedia notes that dancers claim it is the oldest classical form, but says that artists of the mid-twentieth century also shaped it as a 'classical' dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "nrityagram-about",
+              "locator": "'About Us' page, first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "Opening paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Women called maharis sang and danced as part of worship at the Jagannath temple in Puri, a tradition that lasted until the mid-twentieth century. Boys called gotipuas, who trained in acrobatics, singing and dancing, danced outside the temple dressed as women, to songs of devotion to Krishna.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, mahari paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, gotipua paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the 1930s to 1950s, Odia theatre companies in Puri and Cuttack presented dance between the acts of plays, and the gurus who became known as Odissi's architects trained there. Kala Vikash Kendra, opened in Cuttack in 1952, was the first centre for teaching Odissi.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Developments within Odisha'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Developments within Odisha', second paragraph"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer about early life"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the late 1950s, a group of gurus, scholars and writers in Cuttack formed an association called Jayantika to fix the dance's grammar and repertoire. Guru Mayadhar Raut recalls that dancers did the same hand gesture (mudra) differently, so they turned to the text Abhinaya Chandrika to standardise poses and mudras. Sources differ on the year: Sahapedia's history dates the first meeting to 1958, while Raut's own interview says Jayantika was formed in 1959.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation, ruptures, and a codified dance', first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer on Jayantika"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer on 'whose idea' (and intro)"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Interview introduction"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "From the 1960s, the five-part repertoire the group developed became the most widely practised: mangalacharan (an opening offering), batu or sthai (pure dance), pallavi (pure dance with melody and rhythm elaborated), abhinaya (dance that tells a text) and moksha (a closing dance of liberation).",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "same section, repertoire list"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Odissi movement grows from two stances. In chowk (square), the body is symmetrical and square, said to reflect the image of Jagannath. In tribhang (three bends), the body makes an S-shaped curve through the knee, torso and neck. Both come from the gotipua tradition, and were refined by studying the temple sculptures of Bhubaneswar and Konark.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section, gotipua paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "same"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Odissi also tells stories. In abhinaya (expressive dance), the songs of the Gita Govinda, a twelfth-century poem by Jayadeva about Radha and Krishna, have long been central; the Indira Gandhi National Centre for the Arts (IGNCA) says it was composed for dance in the worship of Jagannath. Odia poets of the sixteenth to eighteenth centuries, such as Upendra Bhanja, are also danced.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section, repertoire list"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, mahari paragraph"
+            },
+            {
+              "sourceId": "ignca-gita-govinda",
+              "locator": "Gita Govinda overview page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Odissi is unusual among classical forms for its silver. Dancers wear silver from head to waist, including a three-tiered silver belt (bengapatiya). The hair is tied in a bun crowned with a headpiece (pushpachuda) of shola pith, a pale plant stalk. Its tall part (tahiya) represents the spire of the Jagannath temple or Krishna's flute.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Odissi Jewellery' section"
+            },
+            {
+              "sourceId": "lowen-aharya-odissi",
+              "locator": "'addition from editor'"
+            },
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Ornaments' item 5"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer on costumes"
+            },
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Odissi Hair-styling' section"
+            },
+            {
+              "sourceId": "lowen-aharya-odissi",
+              "locator": "paragraph on shola pith"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The sari comes from Odisha's weaving traditions, notably Sambalpur, Berhampur and Cuttack. Guru Kelucharan Mohapatra designed a tailored costume whose pleated end-piece (pallu) fans out when the dancer sits in the chauka (square) position.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Material' section"
+            },
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Styles of tailoring'"
+            },
+            {
+              "sourceId": "lowen-aharya-odissi",
+              "locator": "paragraph on costume tailoring"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Odisha had its own music tradition. Scholar Jiwan Pani lists music treatises from the sixteenth to eighteenth centuries, such as Geeta Prakasha and Sangeeta Narayana, which describe ragas (melodic frameworks). He writes that today's Odissi music is often under Hindustani influence, and that only a few talas (rhythm cycles), such as Athatali, Nihsari and Jhula, set it apart.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-pani-odissi-music",
+              "locator": "p. 31"
+            },
+            {
+              "sourceId": "sahapedia-pani-odissi-music",
+              "locator": "p. 31, opening paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Odissi has its own style of playing the drum called the mardala. Ratikant Mohapatra, artistic director of Srjan, writes that Guru Banamali Maharana developed the grammar of Odissi mardala playing and established it as a solo instrument.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "narthaki-banamali-maharana",
+              "locator": "Obituary, second paragraph"
+            },
+            {
+              "sourceId": "narthaki-banamali-maharana",
+              "locator": "end of article"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Start with \"Ardhanariswara\", performed by Srjan and posted on Srjan's own channel. Srjan is listed by Sahapedia among the touring Odissi ensembles now active, and Kelucharan Mohapatra, who established the school in Bhubaneswar, was known as a choreographer and a percussionist. In any Odissi item, chowk and tribhang are the stances the movement is built from.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Odissi in the Twenty-First Century'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Important figures'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Nrityagram, a dance village near Bangalore devoted to Odissi, opens to visitors on Fridays, Saturdays and Sundays, from 10 am to 2 pm, and holds an Odissi 'informance' (a short performance with a talk) on selected weekends. Booking in advance is required.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "nrityagram-about",
+              "locator": "Page footer"
+            },
+            {
+              "sourceId": "nrityagram-visit",
+              "locator": "'Attend an Informance'"
+            },
+            {
+              "sourceId": "nrityagram-visit",
+              "locator": "'Watch a Private Performance'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Odissi in the Twenty-First Century'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
