@@ -15,6 +15,7 @@ import {
   classifyBeat,
 } from "@/lib/tala/rhythmEngine";
 import { soundscape } from "@/lib/audio/soundscape";
+import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
 import { prefersReducedMotion } from "@/styles/motion";
@@ -39,21 +40,45 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const [bpm, setBpm] = useState<number>(TALA_CONFIGS.adi.defaultBpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
-  const [pulseWave, setPulseWave] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
   const muted = useSyncExternalStore(soundscape.subscribeMute, soundscape.isMuted, serverDroneFalse);
   const [announcement, setAnnouncement] = useState("");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const cycleRef = useRef<CycleHandle | null>(null);
   const cycleToken = useRef(0);
+  // The ring is painted straight onto the canvas. The pulse decays in a frame loop that never re-renders React,
+  // and a strike paints in the same handler that schedules its sound (spec v11 9.4: the ring starts on the same frame).
+  const pulseRef = useRef(0);
+  const pulseFrame = useRef(0);
+  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS.adi });
 
   const spec = TALA_CONFIGS[talaId];
   const role = classifyBeat(spec, activeBeat);
 
+  const paintRing = useCallback(() => {
+    const { idx, spec: s } = ringRef.current;
+    if (canvasRef.current) drawTalaMandala(canvasRef.current, s, idx, pulseRef.current);
+  }, []);
+
+  const kickPulse = (beatIdx: number, s: TalaRuntimeSpec) => {
+    ringRef.current = { idx: beatIdx, spec: s };
+    pulseRef.current = prefersReducedMotion() ? 0 : 1;
+    paintRing();
+    if (pulseRef.current === 0 || pulseFrame.current !== 0) return;
+    const step = () => {
+      pulseRef.current = pulseRef.current > 0.05 ? pulseRef.current * 0.86 : 0;
+      paintRing();
+      pulseFrame.current = pulseRef.current > 0 ? window.requestAnimationFrame(step) : 0;
+    };
+    pulseFrame.current = window.requestAnimationFrame(step);
+  };
 
   useEffect(() => {
-    if (canvasRef.current) drawTalaMandala(canvasRef.current, spec, activeBeat, pulseWave);
-  }, [activeBeat, pulseWave, spec]);
+    ringRef.current = { idx: activeBeat, spec };
+    paintRing();
+  }, [activeBeat, spec, paintRing]);
+
+  useEffect(() => () => window.cancelAnimationFrame(pulseFrame.current), []);
 
   const stopCycle = useCallback(() => {
     cycleToken.current += 1;
@@ -76,7 +101,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   // Visible beat, announcement and ls:beat. Called from audio-aligned timers or from clicks.
   const landBeat = (beatIdx: number, beatRole: BeatRole, cycleSpec: TalaRuntimeSpec, manual: boolean) => {
     setActiveBeat(beatIdx);
-    if (!prefersReducedMotion()) setPulseWave(1);
+    kickPulse(beatIdx, cycleSpec);
     // While the cycle plays, only Sam is announced, to avoid chatter.
     if (!manual && beatRole !== "sam") return;
     const detail = manual ? (beatRole === "sam" ? 1 : 0.45) : 0.9;
@@ -124,10 +149,8 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   const strikeManual = (beatIndex: number) => {
     const beatRole = classifyBeat(spec, beatIndex);
-    const ctx = soundscape.getContext(); // created inside the click, so the browser allows audio
-    if (ctx) {
-      void loadCycleEngine().then((engine) => engine.strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95));
-    }
+    // The stroke is scheduled here, in the click, so it does not wait for the engine import or a React render.
+    strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95);
     landBeat(beatIndex, beatRole, spec, true);
   };
 
@@ -165,14 +188,6 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
     strikeManual(advanceBeat(activeBeat, spec.beats));
   };
-
-  useEffect(() => {
-    if (pulseWave <= 0.02 || prefersReducedMotion()) return undefined;
-    const raf = window.requestAnimationFrame(() => {
-      setPulseWave((w) => (w > 0.05 ? w * 0.86 : 0));
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [pulseWave]);
 
   return (
     <div data-moment="tala-strike" className="grid gap-8 lg:grid-cols-2 lg:items-center">
