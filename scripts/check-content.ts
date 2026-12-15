@@ -57,7 +57,6 @@ const embeds = index(loadArray(S.Embed, C("embeds.json")), "embeds");
 loadArray(S.Correction, C("corrections.json"));
 const claims = index(loadDir(S.Claim, C("claims")), "claims");
 const traditions = index(loadDir(S.Tradition, C("traditions")), "traditions");
-const studies = index(loadDir(S.Study, C("studies")), "studies");
 
 const banFile = path.join(ROOT, "policy", "banned-domains.json");
 const banned = fs.existsSync(banFile) ? ((readJson(banFile) as string[] | null) ?? []) : [];
@@ -78,10 +77,6 @@ for (const t of talas.values()) {
 for (const m of mudras.values()) {
   for (const id of m.viniyoga) ref(`mudra ${m.id}`, claims, id, "claim");
   ref(`mudra ${m.id}`, media, m.mediaId, "media");
-}
-for (const s of studies.values()) {
-  ref(`study ${s.id}`, media, s.mediaId, "media");
-  for (const a of s.annotations) if (a.startMs >= a.endMs || a.endMs > s.durationMs) fail(`study ${s.id} ann ${a.id}`, "span must satisfy startMs < endMs ≤ durationMs");
 }
 
 // ---------- 2. three sources per live room ----------
@@ -110,12 +105,10 @@ for (const c of claims.values()) {
 }
 for (const m of mudras.values()) checked(`mudra ${m.id}`, m);
 for (const t of talas.values()) checked(`tala ${t.id}`, t);
-for (const s of studies.values()) checked(`study ${s.id}`, s);
 
 // ---------- 4. no AI image of a person, hand, costume or instrument ----------
 const PEOPLE_SURFACES = new Map<string, string>();
 for (const m of mudras.values()) PEOPLE_SURFACES.set(m.mediaId, `mudra ${m.id}`);
-for (const s of studies.values()) PEOPLE_SURFACES.set(s.mediaId, `study ${s.id}`);
 for (const [id, where] of PEOPLE_SURFACES) {
   if (media.get(id)?.origin === "ai-concept") fail(`media ${id}`, `AI image used for ${where}; mudras and performances must show real hands and dancers`);
 }

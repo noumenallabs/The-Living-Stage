@@ -1,20 +1,12 @@
-import Link from "next/link";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { resolveClaim, type TMudra } from "@/lib/content/loader";
 import type { DossierSourceEntry } from "@/lib/content/dossier";
-import { formatTimecode } from "@/lib/theatre/cueEngine";
 import { CitationMarks } from "@/components/ui/CitationMarks";
 import { ConfidenceBadge } from "@/components/ui/ConfidenceBadge";
 import { MUDRA_CALLIGRAPHY } from "@/lib/mudras/svgPaths";
 
 type MudraClass = TMudra["class"];
 type FilterKey = "all" | MudraClass;
-
-export interface MudraCueLink {
-  studyId: string;
-  traditionLabel: string;
-  startMs: number;
-}
 
 const CLASS_ORDER: readonly MudraClass[] = ["asamyuta", "samyuta"];
 
@@ -42,10 +34,9 @@ interface MudraStudioProps {
   strings: UiStrings;
   mudras: readonly TMudra[];
   index: ReadonlyMap<string, DossierSourceEntry>;
-  cuesByMudra?: ReadonlyMap<string, readonly MudraCueLink[]>;
 }
 
-export function MudraStudio({ locale, strings, mudras, index, cuesByMudra }: MudraStudioProps) {
+export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps) {
   return (
     <div className="mudra-studio">
       <fieldset className="mudra-filter">
@@ -98,7 +89,6 @@ export function MudraStudio({ locale, strings, mudras, index, cuesByMudra }: Mud
                     locale={locale}
                     strings={strings}
                     index={index}
-                    cues={cuesByMudra?.get(m.id) ?? []}
                   />
                 </li>
               ))}
@@ -115,10 +105,9 @@ interface MudraCardProps {
   locale: Locale;
   strings: UiStrings;
   index: ReadonlyMap<string, DossierSourceEntry>;
-  cues: readonly MudraCueLink[];
 }
 
-function MudraCard({ mudra, locale, strings, index, cues }: MudraCardProps) {
+function MudraCard({ mudra, locale, index }: MudraCardProps) {
   const claims = mudra.viniyoga
     .map((id) => resolveClaim(id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -158,20 +147,6 @@ function MudraCard({ mudra, locale, strings, index, cues }: MudraCardProps) {
               ) : null}
             </div>
           ))}
-          {cues.length > 0 ? (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {cues.slice(0, 2).map((cue) => (
-                <Link
-                  key={`${cue.studyId}-${cue.startMs}`}
-                  href={`/${locale}/theatre/?study=${cue.studyId}&t=${cue.startMs}`}
-                  lang={locale}
-                  className="hairline-btn-paper px-2 text-xs text-[var(--color-vermilion)]"
-                >
-                  {strings.jumpToCue} · {cue.traditionLabel} ({formatTimecode(cue.startMs)})
-                </Link>
-              ))}
-            </div>
-          ) : null}
         </div>
       ) : null}
     </article>

@@ -5,13 +5,10 @@ import {
   loadTraditionById,
   loadAllMudras,
   loadAllTalas,
-  loadAllStudies,
-  loadStudyById,
   loadAllSources,
   loadAllLicences,
   loadAllMedia,
   getMediaById,
-  isStudyRevoked,
   resolveClaim,
 } from "../../src/lib/content/loader.ts";
 
@@ -69,36 +66,6 @@ describe("Content Loader & Governance Contracts", () => {
       const sum = t.angas.reduce((acc, v) => acc + v, 0);
       assert.equal(sum, t.beats, `Tala ${t.id} angas sum ${sum} != beats ${t.beats}`);
     }
-  });
-
-  it("enforces rights revocation on fixture-revoked and any revoked licence while allowing fixture-active", () => {
-    const studies = loadAllStudies();
-    assert.ok(studies.length >= 2);
-
-    const revoked = loadStudyById("fixture-revoked");
-    const active = loadStudyById("fixture-active");
-    assert.ok(revoked, "fixture-revoked study must exist");
-    assert.ok(active, "fixture-active study must exist");
-
-    assert.equal(isStudyRevoked(revoked), true, "fixture-revoked must be revoked");
-    assert.equal(isStudyRevoked(active), false, "fixture-active must be active");
-
-    // Synthetic revoked licence check
-    assert.equal(
-      isStudyRevoked(active, {
-        id: "lic-test",
-        licensor: "Test",
-        performers: [{ name: "Artist", role: "dancer" }],
-        guruOrInstitution: "Inst",
-        scope: { routes: ["/study"], territories: ["worldwide"] },
-        consentDocId: "DOC-1",
-        revocable: true,
-        state: "revoked",
-        revokedOn: "2026-11-01",
-      }),
-      true,
-      "Any study with a revoked licence must report revoked"
-    );
   });
 
   it("registers all media items and sources cleanly", () => {

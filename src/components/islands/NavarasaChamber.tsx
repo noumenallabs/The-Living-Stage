@@ -8,19 +8,16 @@ import {
   getRasaByKey,
   stepRasaIndex,
 } from "@/lib/navarasa/catalog";
-import type { RasaTheatreLinks } from "@/lib/navarasa/theatreLinks";
 
 interface NavarasaChamberProps {
   locale: Locale;
   strings: UiStrings;
-  theatreLinks: RasaTheatreLinks;
 }
 
-export function NavarasaChamber({ locale, strings, theatreLinks }: NavarasaChamberProps) {
+export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
-  const theatreLink = theatreLinks[active.id];
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ls:mood", { detail: [...active.rgb] }));
@@ -133,15 +130,6 @@ export function NavarasaChamber({ locale, strings, theatreLinks }: NavarasaChamb
               >
                 {strings.openTradition}
               </Link>
-              {theatreLink ? (
-                <Link
-                  href={`/${locale}/theatre/?study=${theatreLink.studyId}&t=${theatreLink.startMs}`}
-                  className="hairline-btn text-sm text-[var(--color-gold-bright)]"
-                  lang={locale}
-                >
-                  {strings.heroCtaSecondary}
-                </Link>
-              ) : null}
             </div>
           </div>
         </div>

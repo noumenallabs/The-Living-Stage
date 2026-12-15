@@ -12,8 +12,6 @@ const EXPECTED_ROUTES = [
   "/navarasa",
   "/theatre",
   "/archive",
-  "/study/fixture-active",
-  "/study/fixture-revoked",
   "/traditions/kuchipudi",
   "/traditions/bharatanatyam",
   "/traditions/kathak",
@@ -61,17 +59,6 @@ describe("Static Export Output & Governance Verification (out/)", () => {
     }
   });
 
-  it("enforces rights revocation on /study/fixture-revoked while preserving transcripts and sources", () => {
-    for (const locale of ["en", "te"] as const) {
-      const html = readRouteHtml(locale, "/study/fixture-revoked");
-      assert.ok(!html.includes("<video"), `/${locale}/study/fixture-revoked must not render <video>`);
-      assert.ok(!html.includes("data-study-media"), `/${locale}/study/fixture-revoked must not render media`);
-      assert.ok(html.includes("data-revocation-placard"), `/${locale}/study/fixture-revoked must show placard`);
-      assert.ok(html.includes("data-transcript-line"), `/${locale}/study/fixture-revoked must keep transcript`);
-      assert.ok(html.includes("data-source-link"), `/${locale}/study/fixture-revoked must keep sources`);
-    }
-  });
-
   it("labels concept images on home routes and exposes all required signature moments", () => {
     for (const locale of ["en", "te"] as const) {
       const home = readRouteHtml(locale, "");
@@ -82,10 +69,6 @@ describe("Static Export Output & Governance Verification (out/)", () => {
       assert.ok(home.includes('data-moment="mudra-constellation"'));
       assert.ok(home.includes('data-moment="tala-strike"'));
       assert.ok(home.includes('data-tala-ring'));
-
-      const activeStudy = readRouteHtml(locale, "/study/fixture-active");
-      assert.ok(activeStudy.includes('data-moment="theatre-cue"'));
-      assert.ok(activeStudy.includes('data-study-media'));
 
       const navarasa = readRouteHtml(locale, "/navarasa");
       assert.ok(navarasa.includes('data-moment="navarasa-aura"'));

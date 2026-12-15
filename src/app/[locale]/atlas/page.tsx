@@ -82,7 +82,7 @@ export default async function AtlasPage({
                       {strings.openTradition}
                     </Link>
                     <Link
-                      href={`/${locale}/theatre/?study=${tr.id}`}
+                      href={`/${locale}/theatre/#perf-${tr.id}`}
                       className="hairline-btn-paper text-xs text-[var(--color-vermilion)]"
                       lang={locale}
                     >
@@ -125,7 +125,7 @@ export default async function AtlasPage({
                       </td>
                       <td className="py-4">
                         <Link
-                          href={`/${locale}/theatre/?study=${tr.id}`}
+                          href={`/${locale}/theatre/#perf-${tr.id}`}
                           className="hairline-btn-paper text-xs"
                           lang={locale}
                         >

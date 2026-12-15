@@ -112,36 +112,6 @@ export const Licence = z.object({
   revokedOn: IsoDate.optional(),
 }).strict();
 
-const Span = { id: Id, startMs: z.number().int().nonnegative(), endMs: z.number().int().positive(), annotatedBy: Id, reviewedBy: Id.optional() };
-
-export const Annotation = z.discriminatedUnion("layer", [
-  z.object({ layer: z.literal("lyric"), ...Span, original: z.string().min(1), te: z.string().min(1), iast: z.string().min(1), en: z.string().min(1), sung: z.boolean().default(true) }).strict(),
-  z.object({ layer: z.literal("mudra"), ...Span, mudraId: Id, hand: z.enum(["left", "right", "both"]), meaningClaimId: Id }).strict(),
-  z.object({ layer: z.literal("rasa"), ...Span, rasaId: Id, kind: z.enum(["sthayi", "vyabhichari"]) }).strict(),
-  z.object({ layer: z.literal("adavu"), ...Span, adavuId: Id, count: z.number().int().positive() }).strict(),
-  z.object({ layer: z.literal("tala"), ...Span, talaId: Id, angaIndex: z.number().int().nonnegative(), sam: z.boolean() }).strict(),
-  z.object({ layer: z.literal("context"), ...Span, claims: z.array(Id).min(1) }).strict(),
-]);
-
-export const StudyChapter = z.object({
-  id: Id,
-  startMs: z.number().int().nonnegative(),
-  label: Bi,
-}).strict();
-
-export const Study = z.object({
-  id: Id,
-  tradition: TraditionId,
-  mediaId: Id,
-  durationMs: z.number().int().positive(),
-  // Spans where text is sung; the denominator for lyric and mudra coverage (§5).
-  sungRanges: z.array(z.object({ startMs: z.number().int().nonnegative(), endMs: z.number().int().positive() }).strict()).min(1),
-  item: z.object({ name: Bi, composer: z.string().optional(), raga: z.string().optional(), talaId: Id.optional() }).strict(),
-  chapters: z.array(StudyChapter).optional(),
-  annotations: z.array(Annotation),
-  ...Review,
-}).strict();
-
 export const Person = z.object({
   id: Id,
   name: Bi,
@@ -164,6 +134,7 @@ export const Embed = z.object({
   dancer: z.string().min(1),
   accompanists: z.array(z.string().min(1)).optional(),
   item: Bi,
+  summary: Bi.optional(),
   channel: z.string().min(1),
   channelUrl: z.string().url(),
   watchFor: z.array(z.object({ atSec: z.number().int().nonnegative(), note: Bi }).strict()),
@@ -171,4 +142,3 @@ export const Embed = z.object({
 
 export type TSource = z.infer<typeof Source>;
 export type TClaim = z.infer<typeof Claim>;
-export type TStudy = z.infer<typeof Study>;

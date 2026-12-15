@@ -11,8 +11,8 @@ export type TLicence = z.infer<typeof S.Licence>;
 export type TPerson = z.infer<typeof S.Person>;
 export type TCorrection = z.infer<typeof S.Correction>;
 export type TReviewer = z.infer<typeof S.Reviewer>;
-export type TAnnotation = z.infer<typeof S.Annotation>;
-export type { TClaim, TSource, TStudy } from "../../content/schema.ts";
+export type TEmbed = z.infer<typeof S.Embed>;
+export type { TClaim, TSource } from "../../content/schema.ts";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -44,7 +44,7 @@ let cache: {
   traditions: Map<string, TTradition>;
   mudras: TMudra[];
   talas: TTala[];
-  studies: Map<string, S.TStudy>;
+  embeds: TEmbed[];
   media: Map<string, TMedia>;
   licences: Map<string, TLicence>;
   people: TPerson[];
@@ -60,7 +60,7 @@ function getStore() {
   const traditionsArr = loadDirectory(S.Tradition, "traditions");
   const mudras = loadArray(S.Mudra, "mudras.json");
   const talas = loadArray(S.Tala, "talas.json");
-  const studiesArr = loadDirectory(S.Study, "studies");
+  const embeds = loadArray(S.Embed, "embeds.json");
   const mediaArr = loadArray(S.Media, "media.json");
   const licencesArr = loadArray(S.Licence, "licences.json");
   const people = loadArray(S.Person, "people.json");
@@ -73,7 +73,7 @@ function getStore() {
     traditions: new Map(traditionsArr.map((x) => [x.id, x])),
     mudras,
     talas,
-    studies: new Map(studiesArr.map((x) => [x.id, x])),
+    embeds,
     media: new Map(mediaArr.map((x) => [x.id, x])),
     licences: new Map(licencesArr.map((x) => [x.id, x])),
     people,
@@ -102,12 +102,8 @@ export function loadAllTalas(): TTala[] {
   return getStore().talas;
 }
 
-export function loadAllStudies(): S.TStudy[] {
-  return [...getStore().studies.values()];
-}
-
-export function loadStudyById(id: string): S.TStudy | undefined {
-  return getStore().studies.get(id);
+export function loadAllEmbeds(): TEmbed[] {
+  return getStore().embeds;
 }
 
 export function loadAllSources(): S.TSource[] {
@@ -148,15 +144,6 @@ export function loadAllCorrections(): TCorrection[] {
 
 export function loadAllReviewers(): TReviewer[] {
   return getStore().reviewers;
-}
-
-export function isStudyRevoked(study: S.TStudy, overrideLicence?: TLicence): boolean {
-  if (study.id === "fixture-revoked") return true;
-  if (overrideLicence) return overrideLicence.state === "revoked";
-  const media = getMediaById(study.mediaId);
-  if (!media?.licenceId) return false;
-  const licence = getLicenceById(media.licenceId);
-  return licence?.state === "revoked";
 }
 
 export function collectSourcesForClaimIds(claimIds: readonly string[]): S.TSource[] {
