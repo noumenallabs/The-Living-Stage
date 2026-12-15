@@ -45,3 +45,8 @@ export function formatTimecode(totalSec: number): string {
   const sec = String(s % 60).padStart(2, "0");
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
 }
+
+/** The privacy-enhanced player address without autoplay, for structured data (spec v11 9.3). */
+export function embedPlayerUrl(videoId: string): string {
+  return `https://www.youtube-nocookie.com/embed/${videoId}`;
+}

@@ -3,6 +3,7 @@ import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { LazyIsland } from "@/components/islands/LazyIsland";
 import { TalaResting } from "@/components/islands/RestingStates";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 // Spec v11 1.1, 3.4: the tala room is the tala instrument on its own route. The instrument is labelled synthesized and
 // has a mute control (both inside TalaMandala); the sam, tali and khali explanation below is static text.
@@ -13,8 +14,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale: raw } = await params;
-  const strings = getStrings(normalizeLocale(raw));
-  return { title: pageTitle(strings.navTala, strings) };
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return {
+    title: pageTitle(strings.navTala, strings),
+    alternates: roomAlternates(locale, "/tala"),
+    ...roomSocial(locale, "/tala", strings.navTala),
+  };
 }
 
 export default async function TalaPage({

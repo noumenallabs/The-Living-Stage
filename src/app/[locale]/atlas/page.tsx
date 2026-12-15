@@ -7,6 +7,7 @@ import { roomIsDraft } from "@/lib/content/draft";
 import { pickText } from "@/lib/content/pick";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { IndiaOriginMap } from "@/components/sections/IndiaOriginMap";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -20,7 +21,11 @@ export async function generateMetadata({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
-  return { title: pageTitle(strings.atlasTitle, strings) };
+  return {
+    title: pageTitle(strings.atlasTitle, strings),
+    alternates: roomAlternates(locale, "/atlas"),
+    ...roomSocial(locale, "/atlas", strings.navAtlas),
+  };
 }
 
 export default async function AtlasPage({

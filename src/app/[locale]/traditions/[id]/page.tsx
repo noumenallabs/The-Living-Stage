@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllEmbeds, loadAllTraditions, loadRoom, loadTraditionById } from "@/lib/content/loader";
 import { TraditionDossier } from "@/components/sections/TraditionDossier";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export function generateStaticParams() {
   return loadAllTraditions().map((t) => ({ id: t.id }));
@@ -17,7 +18,12 @@ export async function generateMetadata({
   const { locale: raw, id } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
-  return { title: pageTitle(loadTraditionById(id)?.name[locale], strings) };
+  const name = loadTraditionById(id)?.name[locale];
+  return {
+    title: pageTitle(name, strings),
+    alternates: roomAlternates(locale, `/traditions/${id}`),
+    ...(name ? roomSocial(locale, `/traditions/${id}`, name) : {}),
+  };
 }
 
 export default async function TraditionPage({

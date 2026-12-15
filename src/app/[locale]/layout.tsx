@@ -6,6 +6,7 @@ import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SITE_ORIGIN } from "@/lib/seo/site";
 
 // Spec v11 10.4: three self-hosted font files, cut by scripts/subset-fonts.py (src/fonts, SIL OFL licence texts in
 // src/fonts/licenses). Inter and Cormorant (Regular only, no italic) are preloaded. Telugu is preloaded too: next/font
@@ -78,6 +79,8 @@ export async function generateMetadata({
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
   return {
+    // Spec v11 9.3: relative metadata URLs (share images, canonicals) resolve against the site origin.
+    metadataBase: new URL(SITE_ORIGIN),
     title: `${strings.siteTitle} — ${strings.siteTagline}`,
     description: strings.heroSubtitle,
   };

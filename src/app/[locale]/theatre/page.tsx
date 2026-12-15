@@ -1,9 +1,12 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllEmbeds, loadAllTraditions, type TEmbed } from "@/lib/content/loader";
 import { PerformanceEntry } from "@/components/sections/PerformanceEntry";
 import { DraftNotice } from "@/components/ui/DraftNotice";
+import { VideoObjectData } from "@/components/ui/VideoObjectData";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -29,7 +32,11 @@ export async function generateMetadata({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
-  return { title: pageTitle(strings.navStudy, strings) };
+  return {
+    title: pageTitle(strings.navStudy, strings),
+    alternates: roomAlternates(locale, "/theatre"),
+    ...roomSocial(locale, "/theatre", strings.navStudy),
+  };
 }
 
 export default async function TheatrePage({
@@ -67,13 +74,15 @@ export default async function TheatrePage({
           if (!embed) return null;
           const tradition = traditions.get(tid);
           return (
-            <PerformanceEntry
-              key={tid}
-              locale={locale}
-              strings={strings}
-              embed={embed}
-              traditionName={tradition ? tradition.name[locale] : tid}
-            />
+            <Fragment key={tid}>
+              <PerformanceEntry
+                locale={locale}
+                strings={strings}
+                embed={embed}
+                traditionName={tradition ? tradition.name[locale] : tid}
+              />
+              <VideoObjectData embed={embed} locale={locale} />
+            </Fragment>
           );
         })}
       </div>

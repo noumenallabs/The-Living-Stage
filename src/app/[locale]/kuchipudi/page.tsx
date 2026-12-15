@@ -4,6 +4,7 @@ import { pageTitle } from "@/lib/i18n/pageTitle";
 import { notFound } from "next/navigation";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadTraditionById } from "@/lib/content/loader";
+import { roomAlternates } from "@/lib/seo/site";
 
 // Spec v11 §4.4: the Kuchipudi room lives at /traditions/kuchipudi/. This page is a short link to it.
 export async function generateMetadata({
@@ -16,7 +17,8 @@ export async function generateMetadata({
   const strings = getStrings(locale);
   return {
     title: pageTitle(loadTraditionById("kuchipudi")?.name[locale], strings),
-    alternates: { canonical: `/${locale}/traditions/kuchipudi/` },
+    // A short link: the Kuchipudi room carries the canonical address and both language alternates.
+    alternates: roomAlternates(locale, "/traditions/kuchipudi"),
   };
 }
 

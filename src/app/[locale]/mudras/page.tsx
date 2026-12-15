@@ -5,6 +5,7 @@ import { collectSources, loadAllMudras } from "@/lib/content/loader";
 import { MudraStudio } from "@/components/sections/MudraStudio";
 import { SourceList } from "@/components/ui/SourceList";
 import { DraftNotice } from "@/components/ui/DraftNotice";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,11 @@ export async function generateMetadata({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
-  return { title: pageTitle(strings.navMudras, strings) };
+  return {
+    title: pageTitle(strings.navMudras, strings),
+    alternates: roomAlternates(locale, "/mudras"),
+    ...roomSocial(locale, "/mudras", strings.navMudras),
+  };
 }
 
 export default async function MudrasPage({

@@ -10,6 +10,7 @@ import {
   type TSource,
 } from "@/lib/content/loader";
 import { pickText } from "@/lib/content/pick";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export async function generateMetadata({
   params,
@@ -19,7 +20,11 @@ export async function generateMetadata({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
-  return { title: pageTitle(strings.archiveTitle, strings) };
+  return {
+    title: pageTitle(strings.archiveTitle, strings),
+    alternates: roomAlternates(locale, "/archive"),
+    ...roomSocial(locale, "/archive", strings.navArchive),
+  };
 }
 
 export default async function ArchivePage({
