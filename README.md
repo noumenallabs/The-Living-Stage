@@ -1,35 +1,22 @@
-# The Living Stage — enforcement kit (Spec v9)
+# The Living Stage
 
-Drop these files into the repo root before writing any app code. They turn the spec into checks that block merges.
+A modern, museum-style site for India's eight classical dance forms, in English and Telugu. The plan is `docs/spec-v11.md`.
 
-## Install
-1. Copy everything except `node_modules/` into the repo root. Merge `package.json` scripts and `devDependencies` (add `tsx`, `zod`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`, `serve`).
-2. Replace `@OWNER` in `.github/CODEOWNERS` with your GitHub handle.
-3. Put your signing-key fingerprint in `policy/publishers.json`, and your public key in the repo secret `PUBLISHER_PUBKEYS`.
-4. Replace the placeholder reviewers in `content/reviewers.json` with real people (one subject reviewer for Kuchipudi, one Telugu language reviewer).
-5. GitHub → Settings → Branches → protect `main`: require PRs, require code-owner review, require the status checks `G1-G5 content`, `G6 code policy` and `G7-G10 build + browser`, require signed commits and linear history, **Do not allow bypassing**, and turn on "include administrators".
-6. Export the spec doc as `SPEC.md` into the repo root.
+## Checks (spec v11 §6.1)
+Every pull request runs `.github/workflows/gate.yml`:
 
-## What's here
-| Path | Gate |
-| --- | --- |
-| `src/content/schema.ts` | Strict Zod schemas (§4, §5) |
-| `scripts/validate-content.ts` | G1–G5 |
-| `scripts/publish-guard.ts` | G3 lock: only signed publisher commits may publish or touch locked files |
-| `scripts/policy-check.ts` | G6 |
-| `scripts/budget-check.ts` | G7 |
-| `scripts/link-check.ts` | G8 |
-| `tests/gates.spec.ts`, `playwright.config.ts` | G9 |
-| `lighthouserc.json` | G10 |
-| `src/styles/motion.css`, `src/styles/motion.ts` | Motion tokens (§7A.2); the only place timing may be written |
-| `tests/motion.spec.ts`, `policy/moments.json` | G11 frame budget, G12 visual baselines for the 6 signature moments |
-| `.github/pull_request_template.md` | G14: forces recordings on visual PRs |
-| `.github/workflows/gate.yml` | Runs all of it on every PR and nightly |
-| `CLAUDE.md`, `AGENTS.md` | Rules for coding agents |
-| `policy/*.json` | Allowlists, budgets, banned domains, routes |
-| `content/` | Minimal valid fixtures (one mudra) so the gate runs green on day one |
+| Job | What it checks | Files |
+| --- | --- | --- |
+| Code and content | TypeScript strict, ESLint, Stylelint, unit tests; every content file matches its schema; a live room cites at least 3 sources and records who checked it; no AI image on a mudra or performance; every embed credits dancer and channel | `scripts/check-content.ts`, `src/content/schema.ts` |
+| Pages | Static build; every page in English and Telugu; JavaScript per page under the ceiling in `policy/budgets.json`; in a real browser at 390 and 1440 px, both languages and reduced motion: no errors, no overflow, 44 px touch targets, Telugu line height, no serious accessibility issues | `scripts/check-pages.ts`, `tests/pages.spec.ts`, `policy/routes.json` |
+| Speed report | Lighthouse on the mobile preset against the §10.4 budgets (LCP 1.8 s, CLS 0.05, TBT 150 ms, 100 KB JS, 400 KB first screen, 3 fonts). Warns for now; switch `warn` to `error` in `lighthouserc.json` once the section 10 mobile work lands | `lighthouserc.json` |
+| Nightly | Every source URL answers, and every embed is still public and embeddable | `scripts/check-links.ts` |
 
-`content/` is placeholder data: replace it. `tests/gates.spec.ts` expects the app to provide `/study/fixture-revoked` and the `data-*` hooks it queries.
+Run them locally with `npm run check`.
+
+The JavaScript ceiling (190 KB) stops pages from growing. The launch budget is 100 KB; lower `ceilingKb` to `targetKb` when the pages get there.
+
+The rest of the launch list is checked by hand: see §6.2 of the spec.
 
 ## Visual baselines (G12)
-When a signature moment looks right to you, record its baseline yourself: `npx playwright test tests/motion.spec.ts --update-snapshots`, then commit it with your signing key. From then on, any pixel drift over 0.1% fails CI until you approve a new baseline.
+When a signature moment looks right to you, record its baseline yourself: `npx playwright test tests/motion.spec.ts --update-snapshots`, then commit it. From then on, any pixel drift over 0.1% fails CI until you approve a new baseline.

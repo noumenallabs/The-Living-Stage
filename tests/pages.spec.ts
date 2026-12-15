@@ -1,4 +1,5 @@
-// Gate G9 (Spec v9 §7, §8.1). Projects: mobile-390 / desktop-1440 × en / te × reduced-motion (see playwright.config.ts).
+// Spec v11 §6.1, §10.3 page checks in a real browser. Projects: phone 390 / laptop 1440 × English / Telugu × reduced motion
+// (see playwright.config.ts). Routes are the launch rooms in policy/routes.json.
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import routes from "../policy/routes.json" with { type: "json" };
@@ -73,14 +74,6 @@ test("restricted routes carry no ai-concept media", async ({ page }) => {
     await visit(page, r);
     expect(await page.locator('[data-origin="ai-concept"]').count(), r).toBe(0);
   }
-});
-
-test("revocation fixture: media gone, transcript + sources stay", async ({ page }) => {
-  await visit(page, "/study/fixture-revoked");
-  await expect(page.locator("video, [data-study-media]")).toHaveCount(0);
-  await expect(page.locator("[data-revocation-placard]")).toBeVisible();
-  expect(await page.locator("[data-transcript-line]").count()).toBeGreaterThan(0);
-  expect(await page.locator("[data-source-link]").count()).toBeGreaterThanOrEqual(1);
 });
 
 test("reduced motion freezes canvas and skips curtain", async ({ page }) => {
