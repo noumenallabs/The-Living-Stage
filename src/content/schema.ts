@@ -70,7 +70,7 @@ export const Mudra = z.object({
   class: z.enum(["asamyuta", "samyuta"]),
   adRef: z.string().min(1), // Abhinaya Darpana verse
   viniyoga: z.array(Id).min(1),
-  mediaId: Id,
+  mediaId: Id.optional(), // a drawn mudra has no picture (spec v11 3.2)
   ...Review,
 }).strict();
 

@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import {
-  getMediaById,
-  loadAllMudras,
-  loadAllTraditions,
-  type TMedia,
-} from "@/lib/content/loader";
+import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
 import { TalaMandala } from "@/components/islands/TalaMandala";
@@ -25,36 +20,25 @@ export default async function HomePage({
 
   const traditions = loadAllTraditions();
   const mudras = loadAllMudras();
-  const heroDesktop = getMediaById("hero-desktop");
-  const heroMobile = getMediaById("hero-mobile");
-  const patakaPhoto = getMediaById("pataka-photo");
-  const theatrePlate = getMediaById("stage-theatre");
-
-  const mediaByTradition: Record<string, TMedia | undefined> = {};
-  for (const tr of traditions) {
-    mediaByTradition[tr.id] = getMediaById(`plate-${tr.id}`);
-  }
+  // Spec v11 3.2-3.3: the only picture on the home page is the mood plate (no person in it).
+  const stagePlate = getMediaById("stage-plate");
 
   return (
     <>
       <section className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
-          {heroDesktop ? (
+          {stagePlate ? (
             <figure className="hero-backdrop-figure">
-              <picture>
-                {heroMobile ? (
-                  <source media="(max-width: 959px)" srcSet={`/${heroMobile.path}`} />
-                ) : null}
-                <img
-                  src={`/${heroDesktop.path}`}
-                  alt={heroDesktop.alt[locale]}
-                  data-origin={heroDesktop.origin}
-                  width={heroDesktop.width ?? 1600}
-                  height={heroDesktop.height ?? 900}
-                  fetchPriority="high"
-                  className="hero-backdrop-img"
-                />
-              </picture>
+              <img
+                src={`/${stagePlate.path}`}
+                alt={stagePlate.alt[locale]}
+                data-origin={stagePlate.origin}
+                width={stagePlate.width ?? 1600}
+                height={stagePlate.height ?? 900}
+                fetchPriority="high"
+                loading="eager"
+                className="hero-backdrop-img"
+              />
               <figcaption
                 data-concept-label=""
                 className="concept-badge absolute bottom-5 right-5 z-10"
@@ -120,30 +104,20 @@ export default async function HomePage({
         </div>
       </div>
 
-      <EightWorldsSection
-        locale={locale}
-        strings={strings}
-        traditions={traditions}
-        mediaByTradition={mediaByTradition}
-      />
+      <EightWorldsSection locale={locale} strings={strings} traditions={traditions} />
 
-      <MudraConstellationSection
-        locale={locale}
-        strings={strings}
-        mudras={mudras}
-        plate={patakaPhoto}
-      />
+      <MudraConstellationSection locale={locale} strings={strings} mudras={mudras} />
 
       <section id="act-4" className="cinema-proscenium border-t border-[var(--color-line-stage)]">
-        {theatrePlate ? (
+        {stagePlate ? (
           <figure className="hero-backdrop-figure">
             <img
-              src={`/${theatrePlate.path}`}
-              alt={theatrePlate.alt[locale]}
-              data-origin={theatrePlate.origin}
-              width={theatrePlate.width ?? 1400}
-              height={theatrePlate.height ?? 900}
-              loading="eager"
+              src={`/${stagePlate.path}`}
+              alt={stagePlate.alt[locale]}
+              data-origin={stagePlate.origin}
+              width={stagePlate.width ?? 1400}
+              height={stagePlate.height ?? 900}
+              loading="lazy"
               decoding="async"
               fetchPriority="low"
               className="h-full w-full object-cover object-top"

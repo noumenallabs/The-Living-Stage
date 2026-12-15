@@ -3,6 +3,7 @@ import { pageTitle } from "@/lib/i18n/pageTitle";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllEmbeds, loadAllTraditions, type TEmbed } from "@/lib/content/loader";
 import { PerformanceEntry } from "@/components/sections/PerformanceEntry";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -57,6 +58,9 @@ export default async function TheatrePage({
             {strings.theatreIntro}
           </p>
         </header>
+
+        {/* Embeds carry no status field yet, so the room is shown as a draft (spec v11 8.4). */}
+        <DraftNotice locale={locale} />
 
         {TRADITION_ORDER.map((tid) => {
           const embed = embeds.get(tid);

@@ -4,9 +4,8 @@ import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "reac
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Volume2, VolumeX, Sparkles, PauseCircle } from "lucide-react";
+import { Sparkles, PauseCircle } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { soundscape } from "@/lib/audio/soundscape";
 import { dur, prefersReducedMotion } from "@/styles/motion";
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
@@ -27,7 +26,6 @@ interface LocaleSwitchProps {
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const pathname = usePathname() || `/${locale}/`;
   const router = useRouter();
-  const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverReducedMotion);
   const systemReduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, serverReducedMotion);
   const [reducedOverride, setReducedOverride] = useState<boolean | null>(null);
   const reduced = reducedOverride ?? systemReduced;
@@ -77,10 +75,6 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     router.push(targetPath + location.search + location.hash);
   };
 
-  const handleToggleDrone = () => {
-    soundscape.toggleTanpura();
-  };
-
   const handleToggleMotion = () => {
     const next = !reduced;
     setReducedOverride(next);
@@ -101,19 +95,6 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   return (
     <>
       <div className="flex items-center gap-1.5 sm:gap-2">
-        <button
-          type="button"
-          onClick={handleToggleDrone}
-          aria-pressed={droneOn}
-          aria-label={strings.tanpuraLabel}
-          className="hairline-btn px-2.5 text-xs"
-        >
-          {droneOn ? <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" /> : <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" />}
-          <span className="hidden sm:inline" lang={locale}>
-            {strings.tanpuraLabel}
-          </span>
-        </button>
-
         <button
           type="button"
           onClick={handleToggleMotion}

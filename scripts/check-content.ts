@@ -76,7 +76,7 @@ for (const t of talas.values()) {
 }
 for (const m of mudras.values()) {
   for (const id of m.viniyoga) ref(`mudra ${m.id}`, claims, id, "claim");
-  ref(`mudra ${m.id}`, media, m.mediaId, "media");
+  if (m.mediaId) ref(`mudra ${m.id}`, media, m.mediaId, "media");
 }
 
 // ---------- 2. three sources per live room ----------
@@ -108,7 +108,7 @@ for (const t of talas.values()) checked(`tala ${t.id}`, t);
 
 // ---------- 4. no AI image of a person, hand, costume or instrument ----------
 const PEOPLE_SURFACES = new Map<string, string>();
-for (const m of mudras.values()) PEOPLE_SURFACES.set(m.mediaId, `mudra ${m.id}`);
+for (const m of mudras.values()) if (m.mediaId) PEOPLE_SURFACES.set(m.mediaId, `mudra ${m.id}`);
 for (const [id, where] of PEOPLE_SURFACES) {
   if (media.get(id)?.origin === "ai-concept") fail(`media ${id}`, `AI image used for ${where}; mudras and performances must show real hands and dancers`);
 }

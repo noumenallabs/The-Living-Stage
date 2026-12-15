@@ -5,6 +5,7 @@ import { buildSourceIndex } from "@/lib/content/dossier";
 import { loadAllMudras } from "@/lib/content/loader";
 import { MudraStudio } from "@/components/sections/MudraStudio";
 import { SourceList } from "@/components/ui/SourceList";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 
 export async function generateMetadata({
   params,
@@ -41,6 +42,8 @@ export default async function MudrasPage({
             {strings.navMudras}
           </h1>
         </header>
+
+        {mudras.some((m) => m.status === "draft") ? <DraftNotice locale={locale} /> : null}
 
         <MudraStudio
           locale={locale}

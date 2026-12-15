@@ -3,6 +3,8 @@ import { pageTitle } from "@/lib/i18n/pageTitle";
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllTraditions, resolveClaim } from "@/lib/content/loader";
+import { traditionHasDraft } from "@/lib/content/draft";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 import { IndiaOriginMap } from "@/components/sections/IndiaOriginMap";
 
 export function generateStaticParams() {
@@ -44,6 +46,8 @@ export default async function AtlasPage({
             {strings.atlasSubtitle}
           </p>
         </header>
+
+        {traditions.some(traditionHasDraft) ? <DraftNotice locale={locale} /> : null}
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="flex justify-center rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 lg:col-span-5">

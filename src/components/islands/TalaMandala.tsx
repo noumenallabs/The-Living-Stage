@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Ear, EarOff } from "lucide-react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import {
   TALA_CONFIGS,
@@ -41,6 +41,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const [activeBeat, setActiveBeat] = useState(0);
   const [pulseWave, setPulseWave] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
+  const muted = useSyncExternalStore(soundscape.subscribeMute, soundscape.isMuted, serverDroneFalse);
   const [announcement, setAnnouncement] = useState("");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const cycleRef = useRef<CycleHandle | null>(null);
@@ -263,6 +264,17 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             {strings.tanpuraLabel}
           </button>
 
+          <button
+            type="button"
+            onClick={() => soundscape.setMuted(!muted)}
+            aria-pressed={muted}
+            className="hairline-btn text-sm"
+            lang={locale}
+          >
+            {muted ? <EarOff className="h-4 w-4" aria-hidden="true" /> : <Ear className="h-4 w-4" aria-hidden="true" />}
+            {muted ? strings.synthUnmute : strings.synthMute}
+          </button>
+
           <span className="mono-label text-[var(--color-gold-bright)]">{bpm} BPM</span>
         </div>
 
@@ -277,6 +289,10 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             className="tala-slider"
           />
         </label>
+
+        <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
+          {strings.synthNote}
+        </p>
       </div>
     </div>
   );

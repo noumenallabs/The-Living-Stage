@@ -1,5 +1,7 @@
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { loadAllTraditions, type TTradition } from "@/lib/content/loader";
+import { traditionHasDraft } from "@/lib/content/draft";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 import { buildDossier, type ChapterKey } from "@/lib/content/dossier";
 import { SourceList } from "@/components/ui/SourceList";
 import { DossierHeader } from "./DossierHeader";
@@ -44,6 +46,7 @@ export function TraditionDossier({ locale, strings, tradition }: TraditionDossie
   return (
     <article className="surface-paper px-4 pb-16 pt-24 sm:px-6 lg:pb-20 lg:pt-28">
       <div className="mx-auto max-w-6xl">
+        {traditionHasDraft(tradition) ? <DraftNotice locale={locale} /> : null}
         <DossierHeader locale={locale} otherLocale={otherLocale} strings={strings} tradition={tradition} />
 
         <div className="mt-10 grid gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">

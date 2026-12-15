@@ -1,21 +1,19 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import type { TMedia, TMudra } from "@/lib/content/loader";
+import type { TMudra } from "@/lib/content/loader";
 import { MUDRA_CALLIGRAPHY } from "@/lib/mudras/svgPaths";
 
 interface MudraConstellationSectionProps {
   locale: Locale;
   strings: UiStrings;
   mudras: readonly TMudra[];
-  plate: TMedia | undefined;
 }
 
 export function MudraConstellationSection({
   locale,
   strings,
   mudras,
-  plate,
 }: MudraConstellationSectionProps) {
   const featured = mudras.filter((m) => Boolean(MUDRA_CALLIGRAPHY[m.id]?.constellation));
 
@@ -27,44 +25,53 @@ export function MudraConstellationSection({
     >
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-7">
-          {plate ? (
-            <figure className="relative overflow-hidden bg-[var(--color-ink)]">
-              <img
-                src={`/${plate.path}`}
-                alt={plate.alt[locale]}
-                data-origin={plate.origin}
-                width={plate.width ?? 1200}
-                height={plate.height ?? 800}
-                loading="eager"
-                decoding="async"
-                fetchPriority="low"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <div className="absolute inset-0">
-                {featured.map((m) => {
-                  const pos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
-                  if (!pos) return null;
-                  const nodeStyle = {
-                    "--node-x": `${pos.x}%`,
-                    "--node-y": `${pos.y}%`,
-                  } as CSSProperties;
-                  return (
-                    <label
-                      key={m.id}
-                      htmlFor={`act3-m-${m.id}`}
-                      data-constellation-node={m.id}
-                      style={nodeStyle}
-                      className="constellation-node cursor-pointer"
-                      lang={locale}
-                    >
-                      <span className="constellation-dot" aria-hidden="true" />
-                      <span className="hidden sm:inline">{m.name[locale]}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </figure>
-          ) : null}
+          {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
+          <div className="constellation-field relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
+          <div className="absolute inset-0">
+            {featured.map((m) => {
+              const glyph = MUDRA_CALLIGRAPHY[m.id]?.path;
+              const glyphPos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
+              if (!glyph || !glyphPos) return null;
+              const glyphStyle = {
+                "--node-x": `${glyphPos.x}%`,
+                "--node-y": `${glyphPos.y}%`,
+              } as CSSProperties;
+              return (
+                <svg
+                  key={`glyph-${m.id}`}
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  focusable="false"
+                  style={glyphStyle}
+                  className="constellation-glyph"
+                >
+                  <path d={glyph} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              );
+            })}
+            {featured.map((m) => {
+              const pos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
+              if (!pos) return null;
+              const nodeStyle = {
+                "--node-x": `${pos.x}%`,
+                "--node-y": `${pos.y}%`,
+              } as CSSProperties;
+              return (
+                <label
+                  key={m.id}
+                  htmlFor={`act3-m-${m.id}`}
+                  data-constellation-node={m.id}
+                  style={nodeStyle}
+                  className="constellation-node cursor-pointer"
+                  lang={locale}
+                >
+                  <span className="constellation-dot" aria-hidden="true" />
+                  <span className="hidden sm:inline">{m.name[locale]}</span>
+                </label>
+              );
+            })}
+          </div>
+          </div>
 
           {/* Active Mudra Visual Preview Card — updates immediately when selecting any mudra */}
           <div className="rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4">

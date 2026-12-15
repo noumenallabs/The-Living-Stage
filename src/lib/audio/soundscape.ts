@@ -25,6 +25,24 @@ const DRONE_GAP_SEC = [1.12, 1.12, 1.12, 1.68] as const;
 const DRONE_LOOKAHEAD_SEC = 1.5;
 const DRONE_TICK_MS = 250;
 const DRONE_BUS_LEVEL = 0.6;
+const MASTER_LEVEL = 0.85;
+const MUTE_STORAGE_KEY = "ls-muted";
+
+function readMuted(): boolean {
+  try {
+    return typeof sessionStorage !== "undefined" && sessionStorage.getItem(MUTE_STORAGE_KEY) === "1";
+  } catch {
+    return false; // storage blocked or unavailable: start unmuted
+  }
+}
+
+function writeMuted(on: boolean): void {
+  try {
+    if (typeof sessionStorage !== "undefined") sessionStorage.setItem(MUTE_STORAGE_KEY, on ? "1" : "0");
+  } catch {
+    // storage blocked: the choice lasts only for this page
+  }
+}
 
 
 /**
@@ -44,6 +62,31 @@ class SoundscapeEngine {
   private droneActive = false;
   private droneListeners = new Set<() => void>();
   private readonly shrutiHz = 130.81; // Low Sa (C3)
+  private master: GainNode | null = null;
+  private muted = readMuted();
+  private muteListeners = new Set<() => void>();
+
+  /** Mute silences the drone and every tala stroke: all of them route through the master gain. */
+  public setMuted = (on: boolean): void => {
+    this.muted = on;
+    writeMuted(on);
+    if (this.master && this.ctx) {
+      this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.master.gain.setValueAtTime(on ? 0 : MASTER_LEVEL, this.ctx.currentTime);
+    }
+    for (const fn of this.muteListeners) fn();
+  };
+
+  public isMuted = (): boolean => {
+    return this.muted;
+  };
+
+  public subscribeMute = (listener: () => void): (() => void) => {
+    this.muteListeners.add(listener);
+    return () => {
+      this.muteListeners.delete(listener);
+    };
+  };
 
   public subscribeDrone = (listener: () => void): (() => void) => {
     this.droneListeners.add(listener);
@@ -73,7 +116,8 @@ class SoundscapeEngine {
       this.ctx = ctx;
 
       const master = ctx.createGain();
-      master.gain.value = 0.85;
+      master.gain.value = this.muted ? 0 : MASTER_LEVEL;
+      this.master = master;
       // Gentle limiter on the master bus so drum peaks cannot clip over the drone.
       const limiter = ctx.createDynamicsCompressor();
       limiter.threshold.value = -18;

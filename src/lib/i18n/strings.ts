@@ -21,6 +21,10 @@ export interface UiStrings {
   navArchive: string;
   localeToggleLabel: string;
   tanpuraLabel: string;
+  synthMute: string;
+  synthUnmute: string;
+  synthNote: string;
+  draftNotice: string;
   motionLabel: string;
   motionReduced: string;
   motionActive: string;
@@ -103,7 +107,11 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     kuchipudiShortLink: "Kuchipudi has its own room in the museum.",
     navArchive: "Archive",
     localeToggleLabel: "తెలుగు",
-    tanpuraLabel: "Tanpura",
+    tanpuraLabel: "Tanpura (synthesized)",
+    synthMute: "Mute synthesized sound",
+    synthUnmute: "Unmute synthesized sound",
+    synthNote: "Synthesized in your browser, not a recording of musicians. It stops while a performance video plays.",
+    draftNotice: "Draft: this room has not yet been checked by the museum's advisor.",
     motionLabel: "Motion",
     motionReduced: "Motion: Calm",
     motionActive: "Motion: Full",
@@ -112,7 +120,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     indiaMapLabel: "Survey-of-India Classical Dance Origins Map",
     heroEyebrow: "ACT I · PROSCENIUM",
     heroTitle: "Eight Living Classical Traditions",
-    heroSubtitle: "A bilingual digital museum of gesture, rhythm, emotion, and verified lineage.",
+    heroSubtitle: "A bilingual museum of India's eight classical dance forms: gesture, rhythm and feeling.",
     heroCtaPrimary: "Explore Kuchipudi",
     heroCtaSecondary: "Open Theatre Study",
     conceptPlateCaption: "Concept atmosphere plate",
@@ -144,14 +152,14 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     openTradition: "Open Tradition Dossier",
     archiveTitle: "Archive, Rights & Provenance",
     archiveLicences: "Active & Revoked Licences",
-    archiveSources: "Audited Source Registry",
+    archiveSources: "Sources",
     archiveCorrections: "Corrections Ledger",
     dossierOverview: "Overview",
     dossierTexts: "Canonical Treatises",
     dossierInstruments: "Musical Ensemble",
     dossierRepertoire: "Signature Repertoire",
     dossierLineage: "Documented Lineage",
-    dossierSources: "Verified Citations",
+    dossierSources: "Sources",
     statusDraft: "Draft",
     statusPublished: "Published",
     footerColophon: "The Living Stage · Bilingual Museum Exhibition · Claims grounded in T1–T4 registries.",
@@ -184,7 +192,11 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     kuchipudiShortLink: "మ్యూజియంలో కూచిపూడికి ప్రత్యేక గది ఉంది.",
     navArchive: "ఆర్కైవ్",
     localeToggleLabel: "English",
-    tanpuraLabel: "తంబురా",
+    tanpuraLabel: "తంబురా (సింథసైజ్డ్)",
+    synthMute: "సింథసైజ్డ్ ధ్వనిని ఆపు",
+    synthUnmute: "సింథసైజ్డ్ ధ్వనిని ప్రారంభించు",
+    synthNote: "ఈ ధ్వని మీ బ్రౌజర్‌లో సింథసైజ్ చేయబడింది, కళాకారుల రికార్డింగ్ కాదు. ప్రదర్శన వీడియో ప్లే అవుతున్నప్పుడు ఇది ఆగిపోతుంది.",
+    draftNotice: "ముసాయిదా: ఈ గదిని మ్యూజియం సలహాదారు ఇంకా పరిశీలించలేదు.",
     motionLabel: "చలనం",
     motionReduced: "చలనం: నిశ్చలం",
     motionActive: "చలనం: పూర్తి",
@@ -193,7 +205,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     indiaMapLabel: "భారత నాట్య క్షేత్రాల పటం",
     heroEyebrow: "అంకం I · రంగస్థలం",
     heroTitle: "ఎనిమిది శాస్త్రీయ నృత్య సంప్రదాయాలు",
-    heroSubtitle: "ముద్రలు, తాళం, రసం, ప్రామాణిక పరంపరల ద్విభాషా ప్రదర్శనశాల.",
+    heroSubtitle: "భారతదేశ ఎనిమిది శాస్త్రీయ నృత్య రూపాల ద్విభాషా ప్రదర్శనశాల: ముద్ర, తాళం, రసం.",
     heroCtaPrimary: "కూచిపూడి చూడండి",
     heroCtaSecondary: "ప్రదర్శన అధ్యయనం",
     conceptPlateCaption: "భావనాత్మక వాతావరణ చిత్రం",
@@ -225,14 +237,14 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     openTradition: "సంప్రదాయ వివరాలు",
     archiveTitle: "ఆర్కైవ్, హక్కులు & ఆధారాలు",
     archiveLicences: "అనుమతులు & హక్కుల స్థితి",
-    archiveSources: "ధృవీకరించిన గ్రంథాలు",
+    archiveSources: "ఆధారాలు",
     archiveCorrections: "సవరణల పట్టిక",
     dossierOverview: "పరిచయం",
     dossierTexts: "మూల గ్రంథాలు",
     dossierInstruments: "సంగీత వాద్యాలు",
     dossierRepertoire: "ప్రధాన అంశాలు",
     dossierLineage: "గురు పరంపర",
-    dossierSources: "ప్రామాణిక ఆధారాలు",
+    dossierSources: "ఆధారాలు",
     statusDraft: "ముసాయిదా",
     statusPublished: "ప్రచురితం",
     footerColophon: "ది లివింగ్ స్టేజ్ · ద్విభాషా ప్రదర్శనశాల · T1–T4 ఆధారాలతో రూపొందించబడింది.",

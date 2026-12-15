@@ -45,13 +45,16 @@ describe("Content Loader & Governance Contracts", () => {
     }
   });
 
-  it("loads all 16 Abhinaya Darpana mudras with non-ai-concept media only", () => {
+  it("loads all 16 Abhinaya Darpana mudras; any picture attached to one is never ai-concept", () => {
     const mudras = loadAllMudras();
     assert.equal(mudras.length, 16);
     for (const m of mudras) {
-      const media = getMediaById(m.mediaId);
-      assert.ok(media, `Missing media ${m.mediaId} for mudra ${m.id}`);
-      assert.notEqual(media.origin, "ai-concept", `Mudra ${m.id} must never use ai-concept media`);
+      // Mudras are drawn glyphs now (spec v11 3.2), so mediaId is optional; when present it must resolve to a real picture.
+      if (m.mediaId) {
+        const media = getMediaById(m.mediaId);
+        assert.ok(media, `Missing media ${m.mediaId} for mudra ${m.id}`);
+        assert.notEqual(media.origin, "ai-concept", `Mudra ${m.id} must never use ai-concept media`);
+      }
       assert.ok(m.viniyoga.length >= 1);
       for (const cid of m.viniyoga) {
         assert.ok(resolveClaim(cid), `Missing viniyoga claim ${cid}`);
@@ -72,7 +75,9 @@ describe("Content Loader & Governance Contracts", () => {
     const media = loadAllMedia();
     const sources = loadAllSources();
     const licences = loadAllLicences();
-    assert.ok(media.length >= 13);
+    // Spec v11 3.2-3.3: the AI dancer pictures are gone; only the mood plate (stage-plate) remains.
+    assert.ok(media.some((m) => m.id === "stage-plate"));
+    assert.ok(media.every((m) => m.origin === "ai-concept" && m.id === "stage-plate"));
     assert.ok(sources.length >= 5);
     assert.ok(licences.length >= 1);
   });

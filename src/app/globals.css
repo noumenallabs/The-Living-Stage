@@ -520,6 +520,25 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   animation: constellation-pulse var(--dur-16) var(--ease-abhinaya) infinite;
 }
 
+/* Act III: drawn mudra glyphs sit where the constellation nodes are (spec v11 3.2). */
+.constellation-field {
+  min-height: 18rem;
+}
+
+.constellation-glyph {
+  position: absolute;
+  left: var(--node-x, 50%);
+  top: var(--node-y, 50%);
+  width: 22%;
+  max-width: 8rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  stroke: var(--color-gold-bright);
+  stroke-width: 3.2;
+  opacity: 0.55;
+}
+
 .specimen-row {
   border-bottom: 1px solid var(--color-line-paper);
   transition:

@@ -3,6 +3,7 @@ import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getSourceById } from "@/lib/content/loader";
 import { NavarasaChamber } from "@/components/islands/NavarasaChamber";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 
 const NAVARASA_SOURCE_IDS = ["natya-shastra-ghosh", "abhinavabharati"] as const;
 
@@ -39,6 +40,9 @@ export default async function NavarasaPage({
             {strings.navarasaHint}
           </p>
         </header>
+
+        {/* The navarasa text has no status field yet, so it is shown as a draft (spec v11 8.4). */}
+        <DraftNotice locale={locale} />
 
         <NavarasaChamber locale={locale} strings={strings} />
 
