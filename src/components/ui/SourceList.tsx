@@ -47,7 +47,7 @@ export function SourceList({ entries, locale }: { entries: readonly SourceEntry[
                   <span className="mono-label mr-2" lang={locale}>
                     {citedAt}:
                   </span>
-                  <span className="font-mono">{locators.join(" · ")}</span>
+                  <span className="font-sans">{locators.join(" · ")}</span>
                 </p>
               ) : null}
             </div>

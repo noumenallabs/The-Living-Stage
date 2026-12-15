@@ -4,6 +4,7 @@ import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/lo
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
 import { TalaMandala } from "@/components/islands/TalaMandala";
+import { AtmosphericShader } from "@/components/islands/AtmosphericShader";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -25,6 +26,9 @@ export default async function HomePage({
 
   return (
     <>
+      {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
+      <AtmosphericShader />
+
       <section className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
           {stagePlate ? (
@@ -73,6 +77,25 @@ export default async function HomePage({
                 {strings.heroCtaSecondary} <span aria-hidden="true">→</span>
               </Link>
             </div>
+
+            {/* Spec v11 10.3: on a phone the entrance shows an index of the acts; each act's piece loads as it nears the screen. */}
+            <nav className="flex flex-col gap-1 lg:hidden">
+              {[
+                { href: "#act-2", label: strings.actTwoEyebrow },
+                { href: "#act-3", label: strings.actThreeEyebrow },
+                { href: "#act-4", label: strings.actFourEyebrow },
+                { href: "#act-5", label: strings.actFiveEyebrow },
+              ].map((act) => (
+                <a
+                  key={act.href}
+                  href={act.href}
+                  lang={locale}
+                  className="touch-target mono-label inline-flex items-center justify-between border-b border-[var(--color-line-stage)] text-[var(--color-paper)]/85"
+                >
+                  {act.label} <span aria-hidden="true">↓</span>
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
       </section>

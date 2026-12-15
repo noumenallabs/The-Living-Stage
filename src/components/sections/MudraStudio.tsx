@@ -144,7 +144,7 @@ function MudraCard({ mudra, locale, index }: MudraCardProps) {
                     <span aria-hidden="true">{entry.number}</span>
                   </a>
                 ) : null}
-                <span className="font-mono">{ref.locator}</span>
+                <span className="font-sans">{ref.locator}</span>
               </li>
             );
           })}

@@ -19,9 +19,8 @@
   --color-line-paper: rgb(37 34 29 / 0.16);
 
   /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
-  --font-sans: var(--font-inter), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", var(--font-noto-telugu), ui-monospace, monospace;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-inter-ext), var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
+  --font-sans: var(--font-inter), var(--font-inter-ext), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
   --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
 
@@ -113,7 +112,7 @@
 }
 
 .mono-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -189,7 +188,7 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   gap: 0.65rem;
   min-height: 46px;
   padding: 0 2px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -438,7 +437,7 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   top: calc(50% + 0.6rem);
   transform: translateX(-50%);
   white-space: nowrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -593,7 +592,21 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 }
 
 .mobile-dock-spacer {
-  padding-bottom: 5.5rem;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0));
+}
+
+/* Spec v11 10.3: fixed chrome clears the notch and the home indicator. */
+.site-top-bar {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.site-dock {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Act anchors land below the fixed top bar. */
+[id^="act-"] {
+  scroll-margin-top: 4.5rem;
 }
 
 @media (min-width: 960px) {
@@ -603,7 +616,7 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 }
 
 .concept-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -687,7 +700,7 @@ h1:lang(te).hero-title {
   min-width: 44px;
   min-height: 44px;
   margin: -14px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   color: var(--color-indigo);
   text-decoration: none;

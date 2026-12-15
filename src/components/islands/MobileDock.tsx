@@ -25,7 +25,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
   return (
     <nav
       aria-label={strings.siteTagline}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/95 backdrop-blur-md lg:hidden"
+      className="site-dock fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/95 backdrop-blur-md lg:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-6">
         {items.map(({ href, label, Icon }) => {
