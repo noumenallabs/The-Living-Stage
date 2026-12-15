@@ -994,6 +994,41 @@ h1:lang(te).hero-title {
   display: none;
 }
 
+/* Spec v11 9.4, mudra constellation. The glyphs draw in with a clip-path wipe on the Adi stagger; each glyph's delay
+   is set by --draw-delay from talaDelay(). Gated on motion-ready, so without JavaScript every glyph shows at once. */
+@keyframes constellation-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-motion-ready="true"] .constellation-glyph {
+  clip-path: inset(0 100% 0 0);
+  animation: constellation-draw var(--dur-6) var(--ease-nritta) both;
+  animation-delay: var(--draw-delay, 0);
+}
+
+/* The selected mudra opens large: it scales up from its thumbnail over dur-3 when its specimen is shown. */
+@keyframes constellation-open {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.constellation-open {
+  animation: constellation-open var(--dur-3) var(--ease-abhinaya) both;
+}
+
 .constellation-root:has(#act3-m-pataka:checked) [data-constellation-preview="pataka"],
 .constellation-root:has(#act3-m-tripataka:checked) [data-constellation-preview="tripataka"],
 .constellation-root:has(#act3-m-mayura:checked) [data-constellation-preview="mayura"],

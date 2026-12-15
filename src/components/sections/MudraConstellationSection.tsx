@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TMudra } from "@/lib/content/loader";
 import { MUDRA_CALLIGRAPHY } from "@/lib/mudras/svgPaths";
+import { angas, talaDelay } from "@/styles/motion";
 
 interface MudraConstellationSectionProps {
   locale: Locale;
@@ -28,13 +29,15 @@ export function MudraConstellationSection({
           {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
           <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
           <div className="absolute inset-0">
-            {featured.map((m) => {
+            {featured.map((m, idx) => {
               const glyph = MUDRA_CALLIGRAPHY[m.id]?.path;
               const glyphPos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
               if (!glyph || !glyphPos) return null;
+              // Spec v11 9.4: the glyphs draw in on the Adi stagger (4+2+2), with the delays from the motion tokens.
               const glyphStyle = {
                 "--node-x": `${glyphPos.x}%`,
                 "--node-y": `${glyphPos.y}%`,
+                "--draw-delay": `${talaDelay(idx, angas.adi)}ms`,
               } as CSSProperties;
               return (
                 <svg
@@ -82,9 +85,10 @@ export function MudraConstellationSection({
                 className="constellation-preview items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4">
+                  {/* Spec v11 9.4: selecting or focusing a mudra opens it large (300 ms, see constellation-open). */}
                   <svg
                     viewBox="0 0 100 100"
-                    className="h-16 w-16 shrink-0 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper)] p-1.5 text-[var(--color-ink)]"
+                    className="constellation-open h-32 w-32 shrink-0 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper)] p-1.5 text-[var(--color-ink)]"
                     aria-hidden="true"
                   >
                     <path
