@@ -95,6 +95,7 @@ export function AtmosphericShader() {
     let pointerY = 0.22;
     let beatEnergy = 0;
     let phase = 0;
+    let frameNo = 0;
     let rafId = 0;
     let activeTraditionId = "bharatanatyam";
 
@@ -116,7 +117,9 @@ export function AtmosphericShader() {
 
     const resize = () => {
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Backing store at most half a CSS pixel per side: the glow is soft and the embers are small, and every extra
+      // pixel is copied to the compositor each frame. This keeps the glow inside the 4x frame budget (spec v11 9.4).
+      const dpr = Math.min(window.devicePixelRatio || 1, 0.5);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
     };
@@ -261,7 +264,10 @@ export function AtmosphericShader() {
         if (e.x < 0) e.x = 1;
         if (e.x > 1) e.x = 0;
       }
-      drawFrame(phase);
+      // The glow drifts slowly, so it is painted on every other frame. The paint is most of this loop's cost;
+      // halving it keeps the entrance inside the 4x frame budget (spec v11 9.4) without changing the drift.
+      frameNo += 1;
+      if (frameNo % 2 === 0) drawFrame(phase);
       rafId = window.requestAnimationFrame(tick);
     };
 
