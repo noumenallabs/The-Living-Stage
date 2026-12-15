@@ -10,9 +10,14 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
   return (
     <footer className="surface-stage-deep border-t border-[var(--color-line-stage)] px-4 pt-10 pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] sm:px-6 lg:pb-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-[var(--color-paper)]/80" lang={locale}>
-          {strings.footerColophon}
-        </p>
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-[var(--color-paper)]/80" lang={locale}>
+            {strings.footerColophon}
+          </p>
+          <p className="text-xs text-[var(--color-paper)]/80" lang={locale} role="note">
+            {strings.teMachineNotice}
+          </p>
+        </div>
         <div className="flex flex-wrap gap-2">
           <Link href={`/${locale}/atlas/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navAtlas}

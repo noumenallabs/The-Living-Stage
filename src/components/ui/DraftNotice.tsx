@@ -16,6 +16,7 @@ export function DraftNotice({ locale }: DraftNoticeProps) {
       className="mb-8 rounded border-l-4 border-[var(--color-vermilion)] bg-[var(--color-paper-warm)] px-4 py-3 text-sm leading-loose text-[var(--color-ink)]"
     >
       {getStrings(locale).draftNotice}
+      {locale === "te" ? ` ${getStrings(locale).teMachineNotice}` : null}
     </p>
   );
 }

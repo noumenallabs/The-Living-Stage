@@ -25,6 +25,7 @@ export interface UiStrings {
   synthUnmute: string;
   synthNote: string;
   draftNotice: string;
+  teMachineNotice: string;
   practitionerPending: string;
   sourceCitedAt: string;
   motionLabel: string;
@@ -134,6 +135,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     synthUnmute: "Unmute synthesized sound",
     synthNote: "Synthesized in your browser, not a recording of musicians. It stops while a performance video plays.",
     draftNotice: "Draft: this room has not yet been checked by the museum's advisor.",
+    teMachineNotice: "The Telugu version of this site is a machine-assisted draft. No Telugu reader has checked it yet.",
     practitionerPending: "Practitioner check pending",
     sourceCitedAt: "cited at",
     motionLabel: "Motion",
@@ -241,6 +243,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     synthUnmute: "సింథసైజ్డ్ ధ్వనిని ప్రారంభించు",
     synthNote: "ఈ ధ్వని మీ బ్రౌజర్‌లో సింథసైజ్ చేయబడింది, కళాకారుల రికార్డింగ్ కాదు. ప్రదర్శన వీడియో ప్లే అవుతున్నప్పుడు ఇది ఆగిపోతుంది.",
     draftNotice: "ముసాయిదా: ఈ గదిని మ్యూజియం సలహాదారు ఇంకా పరిశీలించలేదు.",
+    teMachineNotice: "ఈ సైట్‌లోని తెలుగు పాఠం యంత్ర సహాయంతో రాసిన ముసాయిదా. తెలుగు పాఠకులు ఎవరూ దీన్ని ఇంకా సరిచూడలేదు.",
     practitionerPending: "అభ్యాసకుల పరిశీలన పెండింగ్‌లో ఉంది",
     sourceCitedAt: "ఉదహరించిన చోటు",
     motionLabel: "చలనం",
