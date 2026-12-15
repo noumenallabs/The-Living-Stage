@@ -1044,6 +1044,16 @@ h1:lang(te).hero-title {
   height: 56px;
 }
 
+.theatre-cues {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.theatre-cues .theatre-diamond {
+  pointer-events: auto;
+}
+
 .theatre-diamond {
   position: absolute;
   left: var(--cue-x, 50%);

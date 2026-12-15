@@ -156,6 +156,19 @@ export const Correction = z.object({
   reason: z.string().min(1),
 }).strict();
 
+// Spec v11 §3, §4.2: a performance embedded from the dancer's or an institution's own channel.
+export const Embed = z.object({
+  id: Id,
+  tradition: TraditionId,
+  url: z.string().url(),
+  dancer: z.string().min(1),
+  accompanists: z.array(z.string().min(1)).optional(),
+  item: Bi,
+  channel: z.string().min(1),
+  channelUrl: z.string().url(),
+  watchFor: z.array(z.object({ atSec: z.number().int().nonnegative(), note: Bi }).strict()),
+}).strict();
+
 export type TSource = z.infer<typeof Source>;
 export type TClaim = z.infer<typeof Claim>;
 export type TStudy = z.infer<typeof Study>;

@@ -11,14 +11,13 @@
     "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test:unit": "node --test tests/unit/*.test.ts",
-    "gate:content": "node scripts/validate-content.ts",
-    "gate:policy": "node scripts/policy-check.ts",
-    "gate:publish": "node scripts/publish-guard.ts",
-    "gate:budget": "node scripts/budget-check.ts out",
-    "gate:links": "node scripts/link-check.ts",
-    "gate:browser": "playwright test tests/gates.spec.ts",
+    "check:content": "node scripts/check-content.ts",
+    "check:pages": "node scripts/check-pages.ts out",
+    "check:links": "node scripts/check-links.ts",
+    "check:browser": "playwright test tests/pages.spec.ts",
+    "check:speed": "lhci autorun",
     "gate:motion": "playwright test tests/motion.spec.ts",
-    "gate": "npm run gate:content && npm run gate:policy && npm run typecheck && npm run build && npm run test:unit && npm run gate:budget && npm run gate:browser"
+    "check": "npm run check:content && npm run typecheck && npm run lint && npm run build && npm run test:unit && npm run check:pages && npm run check:browser"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

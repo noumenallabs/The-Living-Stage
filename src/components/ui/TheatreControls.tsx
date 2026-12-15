@@ -139,44 +139,48 @@ export function TheatreControls({
 
   return (
     <div className="flex flex-col gap-2 rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)] p-3">
-      <div
-        ref={timelineRef}
-        role="slider"
-        tabIndex={0}
-        aria-label={strings.theatreTimelineLabel}
-        aria-valuemin={0}
-        aria-valuemax={study.durationMs}
-        aria-valuenow={Math.round(currentMs)}
-        aria-valuetext={`${formatTimecode(currentMs)} / ${formatTimecode(study.durationMs)}`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        className="theatre-timeline"
-      >
-        <canvas ref={canvasRef} className="theatre-wave-canvas" aria-hidden="true" />
-        {overlaps.map((ov) => {
-          const pct = computeProgressRatio(ov.cueMs, study.durationMs) * 100;
-          const active = currentMs >= ov.startMs && currentMs <= ov.endMs;
-          const posStyle = { "--cue-x": `${pct.toFixed(2)}%` } as CSSProperties;
-          return (
-            <button
-              key={ov.id}
-              type="button"
-              style={posStyle}
-              data-overlap-diamond=""
-              data-active={active ? "true" : "false"}
-              onClick={(e) => {
-                e.stopPropagation();
-                onSeek(ov.cueMs);
-              }}
-              aria-label={ov.label}
-              className="theatre-diamond"
-            >
-              <span className="theatre-diamond-tag">{ov.label}</span>
-              <span className="theatre-diamond-gem" aria-hidden="true" />
-            </button>
-          );
-        })}
+      <div className="relative">
+        <div
+          ref={timelineRef}
+          role="slider"
+          tabIndex={0}
+          aria-label={strings.theatreTimelineLabel}
+          aria-valuemin={0}
+          aria-valuemax={study.durationMs}
+          aria-valuenow={Math.round(currentMs)}
+          aria-valuetext={`${formatTimecode(currentMs)} / ${formatTimecode(study.durationMs)}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          className="theatre-timeline"
+        >
+          <canvas ref={canvasRef} className="theatre-wave-canvas" aria-hidden="true" />
+        </div>
+        <div className="theatre-cues">
+          {overlaps.map((ov) => {
+            const pct = computeProgressRatio(ov.cueMs, study.durationMs) * 100;
+            const active = currentMs >= ov.startMs && currentMs <= ov.endMs;
+            const posStyle = { "--cue-x": `${pct.toFixed(2)}%` } as CSSProperties;
+            return (
+              <button
+                key={ov.id}
+                type="button"
+                style={posStyle}
+                data-overlap-diamond=""
+                data-active={active ? "true" : "false"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSeek(ov.cueMs);
+                }}
+                aria-label={ov.label}
+                className="theatre-diamond"
+              >
+                <span className="theatre-diamond-tag">{ov.label}</span>
+                <span className="theatre-diamond-gem" aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {study.chapters && study.chapters.length > 0 ? (
