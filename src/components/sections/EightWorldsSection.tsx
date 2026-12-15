@@ -38,7 +38,7 @@ export function EightWorldsSection({
             </p>
           </div>
 
-          <ol className="ew-list border-t border-[var(--color-line-stage)]" data-has-hover="false">
+          <ol className="ew-list border-t border-[var(--color-line-stage)]" data-has-hover="false" data-moment="room-morph">
             {traditions.map((tr, idx) => {
               const isDefault = tr.id === defaultId;
               return (
@@ -48,20 +48,22 @@ export function EightWorldsSection({
                   data-active={isDefault ? "true" : "false"}
                   className="ew-row"
                 >
-                  <Link
+                  {/* A plain link, so the browser's cross-document View Transition morphs this name into the room's
+                      heading (spec v11 9.4); the Speculation Rules prerender keeps the load instant. */}
+                  <a
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="touch-target grid w-full grid-cols-[2.2rem_1fr_auto] items-baseline gap-3 py-4"
                   >
                     <span className="mono-label text-xs text-[var(--color-paper)]/70">
                       0{idx + 1}
                     </span>
-                    <span className="ew-name text-[var(--color-paper)]" lang={locale}>
+                    <span className="ew-name text-[var(--color-paper)]" lang={locale} data-vt={tr.id}>
                       {tr.name[locale]}
                     </span>
                     <span className="mono-label text-[11px] text-[var(--color-gold)]" lang={locale}>
                       {tr.region[locale]}
                     </span>
-                  </Link>
+                  </a>
                 </li>
               );
             })}

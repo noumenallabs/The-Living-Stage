@@ -1078,3 +1078,41 @@ html[data-motion-ready="true"] .constellation-glyph {
 picture img {
   background-color: var(--media-placeholder, transparent);
 }
+
+/* Spec v11 9.4, into a form room: the entrance's form name morphs into the room's heading over dur-8 with the
+   browser's cross-document View Transitions; Back reverses it. Durations come from the tokens, so reduced motion
+   (matra 0.01 ms) leaves no morph. Browsers without the feature just navigate. */
+@view-transition {
+  navigation: auto;
+}
+[data-vt="bharatanatyam"] {
+  view-transition-name: form-bharatanatyam;
+}
+[data-vt="kathak"] {
+  view-transition-name: form-kathak;
+}
+[data-vt="kathakali"] {
+  view-transition-name: form-kathakali;
+}
+[data-vt="kuchipudi"] {
+  view-transition-name: form-kuchipudi;
+}
+[data-vt="manipuri"] {
+  view-transition-name: form-manipuri;
+}
+[data-vt="mohiniyattam"] {
+  view-transition-name: form-mohiniyattam;
+}
+[data-vt="odissi"] {
+  view-transition-name: form-odissi;
+}
+[data-vt="sattriya"] {
+  view-transition-name: form-sattriya;
+}
+::view-transition-group(*) {
+  animation-duration: var(--dur-8);
+  animation-timing-function: var(--ease-abhinaya);
+}
+::view-transition-group(root) {
+  animation-duration: var(--dur-3);
+}

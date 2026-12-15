@@ -17,6 +17,7 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
       </p>
       <h1
         lang={locale}
+        data-vt={tradition.id}
         className="hero-title display-serif text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] text-[var(--color-ink)]"
       >
         {tradition.name[locale]}
