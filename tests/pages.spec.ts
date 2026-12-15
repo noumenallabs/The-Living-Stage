@@ -68,6 +68,21 @@ for (const route of routes as string[]) {
       expect(bad).toEqual([]);
     });
 
+    test("text and links show with JavaScript off (spec 9.3)", async ({ browser }) => {
+      // A fresh context with scripting disabled. The page's own heading and a paragraph must still be visible.
+      const { viewport, deviceScaleFactor, isMobile, hasTouch, reducedMotion } = test.info().project.use;
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport, deviceScaleFactor, isMobile, hasTouch, reducedMotion });
+      const page = await context.newPage();
+      try {
+        await page.goto(`/${locale()}${route}`, { waitUntil: "load" });
+        await expect(page.locator("h1").first()).toBeVisible();
+        await expect(page.locator("main p").first()).toBeVisible();
+        await expect(page.getByRole("link").filter({ visible: true }).first()).toBeVisible();
+      } finally {
+        await context.close();
+      }
+    });
+
     test("axe WCAG 2.2 AA: 0 serious/critical", async ({ page }) => {
       await visit(page, route);
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
