@@ -19,19 +19,19 @@ function readJson(file: string): unknown {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); }
   catch (e) { fail(path.relative(ROOT, file), `unreadable JSON (${(e as Error).message})`); return null; }
 }
-function parse<Z extends z.ZodTypeAny>(schema: Z, file: string, data: unknown): z.infer<Z> | null {
+function parse<Z extends z.ZodType>(schema: Z, file: string, data: unknown): z.infer<Z> | null {
   const r = schema.safeParse(data);
   if (r.success) return r.data;
   for (const i of r.error.issues) fail(`${path.relative(ROOT, file)}#${i.path.join(".")}`, i.message);
   return null;
 }
-function loadArray<Z extends z.ZodTypeAny>(schema: Z, file: string): z.infer<Z>[] {
+function loadArray<Z extends z.ZodType>(schema: Z, file: string): z.infer<Z>[] {
   if (!fs.existsSync(file)) return [];
   const d = readJson(file);
   if (!Array.isArray(d)) { if (d !== null) fail(path.relative(ROOT, file), "must be a JSON array"); return []; }
   return d.map((x) => parse(schema, file, x)).filter((x) => x !== null);
 }
-function loadDir<Z extends z.ZodTypeAny>(schema: Z, dir: string): z.infer<Z>[] {
+function loadDir<Z extends z.ZodType>(schema: Z, dir: string): z.infer<Z>[] {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
     .map((f) => parse(schema, path.join(dir, f), readJson(path.join(dir, f))))

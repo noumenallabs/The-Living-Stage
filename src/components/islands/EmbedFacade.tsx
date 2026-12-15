@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { soundscape } from "@/lib/audio/soundscape";
 import { embedSrc, formatTimecode, posterUrl } from "@/lib/embeds/youtube";

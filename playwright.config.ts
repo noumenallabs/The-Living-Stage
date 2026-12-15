@@ -10,7 +10,7 @@ export default defineConfig({
   retries: 0, // flaky = failing. No retries.
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: "http://localhost:4173", ...devices["Desktop Chrome"] },
-  webServer: { command: "npx serve out -l 4173", port: 4173, reuseExistingServer: false },
+  webServer: { command: "pnpm exec serve out -l 4173", port: 4173, reuseExistingServer: false },
   projects: [
     { name: "mobile-en", use: mobile, metadata: { locale: "en" } },
     { name: "mobile-te", use: mobile, metadata: { locale: "te" } },

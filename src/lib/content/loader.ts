@@ -28,7 +28,7 @@ function readJsonFile(filePath: string): unknown {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
-function loadArray<Z extends z.ZodTypeAny>(schema: Z, relPath: string): z.infer<Z>[] {
+function loadArray<Z extends z.ZodType>(schema: Z, relPath: string): z.infer<Z>[] {
   const full = path.join(CONTENT_DIR, relPath);
   if (!fs.existsSync(full)) return [];
   const raw = readJsonFile(full);
@@ -36,7 +36,7 @@ function loadArray<Z extends z.ZodTypeAny>(schema: Z, relPath: string): z.infer<
   return raw.map((item) => schema.parse(item));
 }
 
-function loadDirectory<Z extends z.ZodTypeAny>(schema: Z, relDir: string): z.infer<Z>[] {
+function loadDirectory<Z extends z.ZodType>(schema: Z, relDir: string): z.infer<Z>[] {
   const full = path.join(CONTENT_DIR, relDir);
   if (!fs.existsSync(full)) return [];
   return fs

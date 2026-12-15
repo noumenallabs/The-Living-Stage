@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Hand, Theater, Sparkles, Flame, Archive } from "lucide-react";
+import { Compass, Hand, Theater, Sparkles, Flame, Archive } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 
 interface MobileDockProps {

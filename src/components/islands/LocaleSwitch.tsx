@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "reac
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Sparkles, PauseCircle } from "lucide-react";
+import { Sparkles, PauseCircle } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { dur, prefersReducedMotion } from "@/styles/motion";
 
