@@ -5,5 +5,10 @@
   { "pattern": "/*/study/*", "kb": 200 },
   { "pattern": "/*/mudras", "kb": 185 },
   { "pattern": "/*/archive", "kb": 185 },
-  { "pattern": "/*/navarasa", "kb": 185 }
+  { "pattern": "/*/navarasa", "kb": 185 },
+  { "pattern": "/*/atlas", "kb": 185 },
+  { "pattern": "/*/theatre", "kb": 185 },
+  { "pattern": "/*/lineage", "kb": 185 },
+  { "pattern": "/*/songbook", "kb": 185 },
+  { "pattern": "/*/search", "kb": 185 }
 ]
