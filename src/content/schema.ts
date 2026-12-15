@@ -9,6 +9,9 @@ export const Status = z.enum(["draft", "checked"]);
 export const Confidence = z.enum(["documented", "traditional-account", "disputed"]);
 export const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+// Links must be real web addresses: http or https with a hostname. z.url() alone accepts any scheme ("htp:/x").
+const WebUrl = () => z.url({ protocol: /^https?$/, hostname: z.regexes.domain });
+
 export const Source = z.strictObject({
   id: Id,
   tier: z.enum(["T1", "T2", "T3", "T4"]),
@@ -16,8 +19,8 @@ export const Source = z.strictObject({
   author: z.string().optional(),
   publisher: z.string().min(1),
   year: z.int().optional(),
-  url: z.url().optional(),
-  archivedAt: z.url().optional(),
+  url: WebUrl().optional(),
+  archivedAt: WebUrl().optional(),
 });
 
 // A pointer to a source and the place in it (page, section, verse, timestamp) that supports a paragraph.
@@ -116,13 +119,13 @@ export const Correction = z.strictObject({
 export const Embed = z.strictObject({
   id: Id,
   tradition: TraditionId,
-  url: z.url(),
+  url: WebUrl(),
   dancer: z.string().min(1),
   accompanists: z.array(z.string().min(1)).optional(),
   item: Bi,
   summary: Bi.optional(),
   channel: z.string().min(1),
-  channelUrl: z.url(),
+  channelUrl: WebUrl(),
   watchFor: z.array(z.strictObject({ atSec: z.int().nonnegative(), note: Bi })),
 });
 
