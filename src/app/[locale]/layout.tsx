@@ -8,8 +8,10 @@ import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 
 // Spec v11 10.4: three self-hosted font files, cut by scripts/subset-fonts.py (src/fonts, SIL OFL licence texts in
-// src/fonts/licenses). Inter and Cormorant (Regular only, no italic) are preloaded; Telugu is not, so English pages
-// fetch it only for the Telugu language-switch label. The Telugu subset covers the characters the site uses.
+// src/fonts/licenses). Inter and Cormorant (Regular only, no italic) are preloaded. Telugu is preloaded too: next/font
+// preloads are emitted by this shared layout, so they reach every page, and an unpreloaded Telugu font swapped into the
+// hero on /te/ (CLS 0.16). Measured on /te/ at 390 and 1440 px: no layout shift with the preload. The Telugu subset
+// covers the characters the site uses.
 const cormorant = localFont({
   src: "../../fonts/CormorantGaramond-400.woff2",
   weight: "400",
@@ -31,7 +33,6 @@ const notoTelugu = localFont({
   weight: "400 600",
   style: "normal",
   display: "swap",
-  preload: false,
   variable: "--font-noto-telugu",
 });
 
