@@ -211,6 +211,17 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   transform: translate3d(0, 0, 0);
 }
 
+/* Spec v11 9.4, act change: a vertical clip-path wipe from the top edge over dur-6, with no flash of the act
+   before it. Only shown when JavaScript has set motion-ready, so the act is always readable without it. */
+html[data-motion-ready="true"] [data-act-wipe] {
+  clip-path: inset(0 0 100% 0);
+}
+
+html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-6) var(--ease-nritta);
+}
+
 /* Museum Hairline Stage Triggers (zero boxy chrome) */
 .stage-trigger {
   position: relative;

@@ -85,6 +85,32 @@ export function AtmosphericShader() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Spec v11 9.4, act change: each act that opens with [data-act-wipe] is wiped in from its top edge as it arrives.
+  // Without JavaScript, or under reduced motion, the act is simply shown.
+  useEffect(() => {
+    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
+    if (wipes.length === 0) return undefined;
+    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+      wipes.forEach((el) => {
+        el.dataset.wiped = "true";
+      });
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.wiped = "true";
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
+    );
+    wipes.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
   useEffect(() => {
     const canvas = canvasOn ? canvasRef.current : null;
     const ctx = canvas?.getContext("2d") ?? null;

@@ -148,7 +148,12 @@ export default async function HomePage({
 
       <MudraConstellationSection locale={locale} strings={strings} mudras={mudras} />
 
-      <section id="act-4" className="cinema-proscenium border-t border-[var(--color-line-stage)]">
+      <section
+        id="act-4"
+        data-moment="act-change"
+        data-act-wipe=""
+        className="cinema-proscenium border-t border-[var(--color-line-stage)]"
+      >
         {stagePlate ? (
           <figure className="hero-backdrop-figure">
             <ResponsiveImage
@@ -187,6 +192,7 @@ export default async function HomePage({
 
       <section
         id="act-5"
+        data-act-wipe=""
         className="surface-stage-deep border-t border-[var(--color-line-stage)] px-6 py-24 sm:px-12 lg:py-32"
       >
         <div data-reveal="" className="mx-auto max-w-[1400px]">
