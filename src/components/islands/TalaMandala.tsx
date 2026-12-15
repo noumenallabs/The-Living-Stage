@@ -88,6 +88,25 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   useEffect(() => stopCycle, [stopCycle]);
 
+  // Spec v11 9.4: the first strike must sound within one short task. Once the visitor has interacted with the page,
+  // the audio graph is built in idle time, so the strike itself only schedules its stroke.
+  useEffect(() => {
+    const idle = (fn: () => void) =>
+      typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(fn) : window.setTimeout(fn, 0);
+    const warm = () => idle(soundscape.prewarm);
+    if (navigator.userActivation?.hasBeenActive) {
+      warm();
+      return undefined;
+    }
+    const opts = { once: true, passive: true } as const;
+    window.addEventListener("pointerdown", warm, opts);
+    window.addEventListener("keydown", warm, opts);
+    return () => {
+      window.removeEventListener("pointerdown", warm);
+      window.removeEventListener("keydown", warm);
+    };
+  }, []);
+
   // A performance video takes over the sound, so the tala cycle stops (spec 3.4).
   useEffect(() => {
     const onVideoPlay = () => {

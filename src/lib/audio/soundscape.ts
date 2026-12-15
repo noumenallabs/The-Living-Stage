@@ -1,5 +1,5 @@
 import type { PercussionSystem } from "../tala/strokes.ts";
-import { createHallImpulse, createNoiseBuffer } from "./buffers.ts";
+import { createHallImpulse, fillHallChannel, createNoiseBuffer } from "./buffers.ts";
 
 export type { PercussionSystem };
 
@@ -130,17 +130,14 @@ class SoundscapeEngine {
       dry.connect(master);
       this.dryBus = dry;
 
+      // The reverb send exists at once, so strokes can route to it; the hall itself (a 1.4 s impulse, the costliest
+      // part of start-up) is joined a task later, so the first strike stays within one short task (spec v11 9.4).
       const revSend = ctx.createGain();
       revSend.gain.value = 0.34;
-      const convolver = ctx.createConvolver();
-      convolver.buffer = createHallImpulse(ctx);
-      const revLP = ctx.createBiquadFilter();
-      revLP.type = "lowpass";
-      revLP.frequency.value = 2500;
-      revSend.connect(convolver).connect(revLP).connect(master);
       this.reverbSend = revSend;
 
       this.noiseBuf = createNoiseBuffer(ctx);
+      window.setTimeout(() => this.connectHall(), 0);
     }
 
     if (this.ctx.state === "suspended") {
@@ -148,6 +145,35 @@ class SoundscapeEngine {
     }
     return this.ctx;
   }
+
+  private hallConnected = false;
+
+  private connectHall(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.reverbSend || !this.master || this.hallConnected) return;
+    this.hallConnected = true;
+    const ir = createHallImpulse(ctx);
+    fillHallChannel(ir, 0);
+    window.setTimeout(() => {
+      if (!this.reverbSend || !this.master) return;
+      fillHallChannel(ir, 1);
+      const convolver = ctx.createConvolver();
+      convolver.buffer = ir;
+      const revLP = ctx.createBiquadFilter();
+      revLP.type = "lowpass";
+      revLP.frequency.value = 2500;
+      this.reverbSend.connect(convolver).connect(revLP).connect(this.master);
+    }, 0);
+  }
+
+  /**
+   * Builds the audio graph ahead of the first strike. Call only after the visitor has interacted with the page,
+   * so the browser allows the context to start; the tala instrument calls it in idle time once that has happened.
+   */
+  public prewarm = (): void => {
+    if (!navigator.userActivation?.hasBeenActive) return;
+    this.ensureContext();
+  };
 
   /** The shared audio context, created on first use. Used by the audio-clock schedulers. */
   public getContext(): AudioContext | null {
