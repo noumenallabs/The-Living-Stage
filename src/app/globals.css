@@ -39,7 +39,16 @@
     color: var(--color-paper);
     min-height: 100svh;
     overflow-x: clip;
+    overscroll-behavior-y: contain;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  input,
+  label {
+    touch-action: manipulation;
   }
 
   body::after {
@@ -688,10 +697,46 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   scroll-margin-top: 4.5rem;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .mobile-dock-spacer {
     padding-bottom: 0;
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.native-press {
+  transition: transform var(--dur-2) var(--ease-abhinaya);
+}
+
+.native-press:active {
+  transform: scale(0.98);
+}
+
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--travel-max), 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mobile-sheet {
+  animation: sheet-rise var(--dur-3) var(--ease-abhinaya) both;
+}
+
+.mobile-sheet-backdrop {
+  animation: aura-in var(--dur-2) var(--ease-abhinaya) both;
 }
 
 .concept-badge {
@@ -826,10 +871,13 @@ h1:lang(te).hero-title {
 }
 
 .mudra-filter-options {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  border-top: 1px solid var(--color-line-paper);
-  border-bottom: 1px solid var(--color-line-paper);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-line-paper);
+  border-radius: 9999px;
+  background-color: var(--color-paper-soft);
 }
 
 /* The label is the touch target (44 px minimum). The radio fills the label, stays focusable and is invisible. */
@@ -837,20 +885,48 @@ h1:lang(te).hero-title {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 1.25rem;
+  padding: 0 1.15rem;
+  border-radius: 9999px;
   color: var(--color-indigo);
   cursor: pointer;
-}
-
-.mudra-filter-option + .mudra-filter-option {
-  border-left: 1px solid var(--color-line-paper);
+  transition:
+    background-color var(--dur-2) var(--ease-abhinaya),
+    color var(--dur-2) var(--ease-abhinaya);
 }
 
 .mudra-filter-option:has(.mudra-filter-input:checked) {
-  color: var(--color-ink);
-  box-shadow: inset 0 -3px 0 var(--color-vermilion);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (min-width: 64rem) {
+  .mudra-filter-options {
+    display: flex;
+    gap: 0;
+    padding: 0;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .mudra-filter-option {
+    padding: 0 1.25rem;
+    border-radius: 0;
+  }
+
+  .mudra-filter-option + .mudra-filter-option {
+    border-left: 1px solid var(--color-line-paper);
+  }
+
+  .mudra-filter-option:has(.mudra-filter-input:checked) {
+    background-color: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 -3px 0 var(--color-vermilion);
+  }
 }
 
 .mudra-filter-option:has(.mudra-filter-input:focus-visible) {
@@ -888,35 +964,48 @@ h1:lang(te).hero-title {
   color: var(--color-vermilion);
 }
 
-/* Catalogue grid: hairlines on the paper, no filled cards. */
+/* Catalogue grid: native compact gallery cards on mobile/tablet; hairlines on paper at desktop lg:. */
 .mudra-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin: 0;
+  gap: 0.875rem;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--color-line-paper);
-  border-left: 1px solid var(--color-line-paper);
 }
 
 @media (min-width: 40rem) {
   .mudra-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .mudra-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
 .mudra-cell {
   display: flex;
   min-width: 0;
-  padding: 1.5rem 1.25rem 1.75rem;
-  border-right: 1px solid var(--color-line-paper);
-  border-bottom: 1px solid var(--color-line-paper);
+  padding: 1.25rem 1.25rem 1.5rem;
+  border: 1px solid var(--color-line-paper);
+  border-radius: 1rem;
+  background-color: var(--color-paper-warm);
+}
+
+@media (min-width: 64rem) {
+  .mudra-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 0;
+    border-top: 1px solid var(--color-line-paper);
+    border-left: 1px solid var(--color-line-paper);
+  }
+
+  .mudra-cell {
+    padding: 1.5rem 1.25rem 1.75rem;
+    border-top: 0;
+    border-left: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
 }
 
 .mudra-card {
@@ -992,7 +1081,14 @@ h1:lang(te).hero-title {
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--color-line-stage);
+  border-radius: 0.75rem;
   background-color: var(--color-stage-deep);
+}
+
+@media (min-width: 64rem) {
+  .embed-frame {
+    border-radius: 0;
+  }
 }
 
 .embed-frame-media {

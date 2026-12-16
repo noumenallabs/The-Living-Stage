@@ -130,12 +130,15 @@ export function MudraConstellationSection({
             </h2>
           </div>
 
-          <ul className="border-t border-[var(--color-line-paper)]">
+          <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:border-t lg:border-[var(--color-line-paper)] lg:pb-0">
             {featured.map((m, idx) => (
-              <li key={m.id} className="specimen-row">
+              <li
+                key={m.id}
+                className="specimen-row w-[72vw] max-w-[260px] shrink-0 snap-start rounded-xl border border-[var(--color-line-paper)] bg-[var(--color-paper-warm)] sm:w-[42vw] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
+              >
                 <label
                   htmlFor={`act3-m-${m.id}`}
-                  className="act3-option touch-target relative flex cursor-pointer items-center justify-between gap-4 py-3.5"
+                  className="act3-option native-press touch-target relative flex cursor-pointer items-center justify-between gap-3 p-3.5 lg:gap-4 lg:px-0 lg:py-3.5"
                 >
                   <input
                     type="radio"

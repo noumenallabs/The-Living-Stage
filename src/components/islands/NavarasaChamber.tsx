@@ -61,11 +61,11 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
   } as CSSProperties;
 
   return (
-    <div data-moment="navarasa-aura" className="flex flex-col gap-8" onKeyDown={handleChamberKeyDown}>
+    <div data-moment="navarasa-aura" className="flex flex-col gap-6 lg:gap-8" onKeyDown={handleChamberKeyDown}>
       <div
         role="tablist"
         aria-label={strings.navarasaTitle}
-        className="grid grid-cols-3 gap-2 sm:grid-cols-9"
+        className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-9 lg:overflow-visible lg:pb-0"
         onKeyDown={handleTablistKeyDown}
       >
         {NAVARASA_CATALOG.map((rasa, idx) => {
@@ -84,12 +84,14 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveIndex(idx)}
               lang={locale}
-              className={`hairline-btn flex-col gap-0.5 px-2 py-2 text-xs ${
-                selected ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""
+              className={`native-press hairline-btn shrink-0 snap-start flex-col gap-0.5 rounded-xl border px-3.5 py-2 text-xs lg:rounded-none lg:border-0 lg:border-b lg:px-2 ${
+                selected
+                  ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]"
+                  : "border-[var(--color-line-stage)]"
               }`}
             >
               <span className="mono-label text-[10px]">0{rasa.index}</span>
-              <span className="truncate max-w-full">{rasa.name[locale]}</span>
+              <span className="whitespace-nowrap lg:max-w-full lg:truncate">{rasa.name[locale]}</span>
             </button>
           );
         })}

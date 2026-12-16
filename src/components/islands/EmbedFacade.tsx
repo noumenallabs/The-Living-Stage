@@ -92,9 +92,11 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
               type="button"
               aria-label={label}
               onClick={() => begin(null)}
-              className="embed-play"
+              className="embed-play native-press"
             >
-              <Play className="h-8 w-8" aria-hidden="true" />
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--color-gold-bright)]/60 bg-[var(--color-stage-deep)]/75 backdrop-blur-md">
+                <Play className="h-7 w-7 translate-x-0.5" aria-hidden="true" />
+              </span>
             </button>
           </>
         )}
@@ -111,9 +113,11 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                 <button
                   type="button"
                   onClick={() => begin(w.atSec)}
-                  className="hairline-btn w-full justify-start gap-3 text-left text-sm"
+                  className="native-press hairline-btn w-full justify-start gap-3 rounded-xl border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/55 px-3 py-2 text-left text-sm lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-3.5"
                 >
-                  <span className="mono-label text-[var(--color-gold-bright)]">{formatTimecode(w.atSec)}</span>
+                  <span className="mono-label shrink-0 rounded-full bg-[var(--color-gold)]/15 px-2.5 py-0.5 text-[var(--color-gold-bright)] lg:bg-transparent lg:px-0 lg:py-0">
+                    {formatTimecode(w.atSec)}
+                  </span>
                   <span lang={w.lang}>{w.note}</span>
                 </button>
               </li>

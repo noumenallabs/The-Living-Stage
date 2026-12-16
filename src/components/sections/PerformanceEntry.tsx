@@ -25,7 +25,10 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
   });
 
   return (
-    <article id={`perf-${embed.tradition}`} className="flex flex-col gap-6 border-t border-[var(--color-line-stage)] py-10">
+    <article
+      id={`perf-${embed.tradition}`}
+      className="mt-5 flex flex-col gap-5 rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/65 p-4 sm:p-6 lg:mt-0 lg:gap-6 lg:rounded-none lg:border-0 lg:border-t lg:bg-transparent lg:p-0 lg:py-10"
+    >
       <h2 className="display-serif text-3xl text-[var(--color-paper)] sm:text-4xl" lang={locale}>
         {traditionName}
       </h2>

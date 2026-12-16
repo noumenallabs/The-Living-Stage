@@ -6,6 +6,11 @@ export interface UiStrings {
   siteTagline: string;
   skipToContent: string;
   navHome: string;
+  navForms: string;
+  navMore: string;
+  closeLabel: string;
+  bpmDecrease: string;
+  bpmIncrease: string;
   navKuchipudi: string;
   navMudras: string;
   navNavarasa: string;
@@ -116,6 +121,11 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     siteTagline: "Indian Classical Dance Exhibition",
     skipToContent: "Skip to main content",
     navHome: "Stage",
+    navForms: "Forms",
+    navMore: "More",
+    closeLabel: "Close",
+    bpmDecrease: "Decrease tempo",
+    bpmIncrease: "Increase tempo",
     navKuchipudi: "Kuchipudi",
     navMudras: "Mudras",
     navNavarasa: "Navarasa",
@@ -224,6 +234,11 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     siteTagline: "భారతీయ శాస్త్రీయ నృత్య ప్రదర్శన",
     skipToContent: "ప్రధాన విషయానికి వెళ్ళండి",
     navHome: "వేదిక",
+    navForms: "రూపాలు",
+    navMore: "మరిన్ని",
+    closeLabel: "మూసివేయి",
+    bpmDecrease: "గతి తగ్గించు",
+    bpmIncrease: "గతి పెంచు",
     navKuchipudi: "కూచిపూడి",
     navMudras: "ముద్రలు",
     navNavarasa: "నవరసాలు",

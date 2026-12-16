@@ -13,6 +13,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Spec v11 10.3: respect safe-area insets on the fixed top bar and bottom dock.
   viewportFit: "cover",
+  themeColor: "#0D0C0A",
 };
 
 // Spec v11 10.4: prerender the likely next room. Inert JSON, so it is not JavaScript. Same-origin room links only;
@@ -48,6 +49,12 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_ORIGIN),
     title: `${strings.siteTitle} — ${strings.siteTagline}`,
     description: strings.heroSubtitle,
+    manifest: "/manifest.webmanifest",
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "black-translucent",
+      title: strings.siteTitle,
+    },
   };
 }
 

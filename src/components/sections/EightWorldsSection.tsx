@@ -38,7 +38,11 @@ export function EightWorldsSection({
             </p>
           </div>
 
-          <ol className="ew-list border-t border-[var(--color-line-stage)]" data-has-hover="false" data-moment="room-morph">
+          <ol
+            className="ew-list no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 lg:block lg:overflow-visible lg:border-t lg:border-[var(--color-line-stage)] lg:pb-0"
+            data-has-hover="false"
+            data-moment="room-morph"
+          >
             {traditions.map((tr, idx) => {
               const isDefault = tr.id === defaultId;
               return (
@@ -46,13 +50,13 @@ export function EightWorldsSection({
                   key={tr.id}
                   data-tradition={tr.id}
                   data-active={isDefault ? "true" : "false"}
-                  className="ew-row"
+                  className="ew-row w-[78vw] max-w-[300px] shrink-0 snap-start rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/85 sm:w-[44vw] sm:max-w-[320px] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
                 >
                   {/* A plain link, so the browser's cross-document View Transition morphs this name into the room's
                       heading (spec v11 9.4); the Speculation Rules prerender keeps the load instant. */}
                   <a
                     href={`/${locale}/traditions/${tr.id}/`}
-                    className="touch-target grid w-full grid-cols-[2.2rem_1fr_auto] items-baseline gap-3 py-4"
+                    className="native-press touch-target flex h-full w-full flex-col justify-between gap-4 p-5 lg:grid lg:grid-cols-[2.2rem_1fr_auto] lg:items-baseline lg:gap-3 lg:p-0 lg:py-4"
                   >
                     <span className="mono-label text-xs text-[var(--color-paper)]/70">
                       0{idx + 1}

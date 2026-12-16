@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { TALA_CONFIGS, classifyBeat } from "../../src/lib/tala/rhythmEngine.ts";
+import fs from "node:fs";
+import path from "node:path";
+import { TALA_CONFIGS, classifyBeat, type TalaId } from "../../src/lib/tala/rhythmEngine.ts";
 import { strokeForBol } from "../../src/lib/tala/strokes.ts";
 
 describe("Tala structures", () => {
@@ -12,8 +14,25 @@ describe("Tala structures", () => {
     assert.deepEqual(claps, [0, 3, 5]);
   });
 
-  it("uses the corrected Rupaka notation", () => {
-    assert.equal(TALA_CONFIGS.rupaka.angaNotation, "O I₄ · 1 + 2");
+  it("uses full 6-beat Chatusra Jati Rupaka (O I₄ · 2 + 4)", () => {
+    const spec = TALA_CONFIGS.rupaka;
+    assert.equal(spec.beats, 6);
+    assert.deepEqual(spec.angas, [2, 4]);
+    assert.equal(spec.angaNotation, "O I₄ · 2 + 4");
+    assert.equal(classifyBeat(spec, 0), "sam");
+    assert.equal(classifyBeat(spec, 2), "tali");
+  });
+
+  it("matches content/talas.json beats and angas with rhythmEngine.ts", () => {
+    const talasJson = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "content", "talas.json"), "utf8")
+    ) as Array<{ id: TalaId; beats: number; angas: number[] }>;
+    for (const item of talasJson) {
+      const cfg = TALA_CONFIGS[item.id];
+      assert.ok(cfg, `Missing rhythmEngine config for ${item.id}`);
+      assert.equal(cfg.beats, item.beats, `${item.id}: beats mismatch`);
+      assert.deepEqual([...cfg.angas], item.angas, `${item.id}: angas mismatch`);
+    }
   });
 
   it("places Teentaal sam, tali and khali correctly", () => {
