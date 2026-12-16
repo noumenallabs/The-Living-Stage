@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Hand, Theater, Sparkles, Flame, Archive, Metronome } from "@/components/ui/icons";
@@ -12,6 +13,12 @@ interface MobileDockProps {
 
 export function MobileDock({ locale, strings }: MobileDockProps) {
   const pathname = usePathname() || `/${locale}/`;
+
+  // Amendment 0004: the dock is on every page, so its first effect marks when the framework finished hydrating.
+  // G11 counts a load or navigation moment's frames and long tasks from this point on.
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = String(Math.round(performance.now()));
+  }, []);
 
   const items = [
     { href: `/${locale}/`, label: strings.navHome, Icon: Compass },

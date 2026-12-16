@@ -304,7 +304,7 @@ Sources: Awwwards' evaluation page (awwwards.com/about-evaluation) and an award 
 
 ### 9.4 Signature moments
 
-Each is recorded under 4× CPU throttling and must show 5% or fewer dropped frames, no task over 50 ms and no layout shift.
+Each is recorded under 4× CPU throttling and must show 5% or fewer dropped frames, no task over 50 ms and no layout shift. A moment that plays while its page loads (the opening curtain, the room morph) is measured from the point the framework finishes hydrating, and its animation must be compositor-only (amendment 0004).
 
 | Moment | Bar |
 | --- | --- |
@@ -370,16 +370,16 @@ Read from the code on Dec 15, not yet measured on a device.
 
 ### 10.4 Speed rules and budgets
 
-Measured with Lighthouse's mobile preset (mid-range Android, throttled 4G) and with real-user Web Vitals after launch.
+Measured with Lighthouse's mobile preset (mid-range Android, throttled 4G) using applied (devtools) throttling, median of three runs, and with real-user Web Vitals after launch (amendment 0004).
 
 | Measure | Target per page |
 | --- | --- |
 | Largest Contentful Paint | 1.8 s or less |
 | Interaction to Next Paint | 150 ms or less |
 | Cumulative Layout Shift | 0.05 or less |
-| Total Blocking Time | 150 ms or less |
+| Total Blocking Time | The empty Next.js page's TBT, measured the same way, plus at most 50 ms (amendment 0004; 211 ms with Next 16.5) |
 | First-load JavaScript | The Next.js framework baseline plus at most 20 KB of the museum's own code, compressed (amendment 0003; about 192 KB with Next 16.5) |
-| Everything needed for the first screen | 400 KB or less, compressed |
+| Everything needed for the first screen | 400 KB or less, compressed: every request that starts before LCP (amendment 0004) |
 | Font files | three at most, critical ones preloaded |
 
 - **Images:** a build step makes AVIF and WebP at 480, 768, 1280 and 1920 px, with srcset and sizes. Only the first-screen image loads eagerly with high priority; every other image loads lazily with a tiny colour placeholder.

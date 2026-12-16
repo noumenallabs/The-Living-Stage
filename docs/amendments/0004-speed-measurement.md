@@ -1,6 +1,6 @@
 # 0004: How the speed budgets are measured
 
-Status: **proposed**, waiting for the owner. Nothing in this amendment is applied yet: `lighthouserc.json`, `policy/budgets.json`, `tests/motion.spec.ts` and `docs/spec-v11.md` are unchanged.
+Status: **accepted** by the owner on 16 Dec 2026, and applied.
 
 The budgets themselves stay as they are (spec v11 §10.4 and §9.4): LCP 1.8 s, CLS 0.05, first screen 400 KB, three font files, and for signature moments 5% dropped frames and no task over 50 ms. This amendment changes how three of them are measured. The museum can't control any of the three as they are measured today.
 
@@ -43,7 +43,7 @@ These are committed on their own and don't depend on this amendment:
 - **Per page:** `lhci collect` (3 runs, devtools throttling), then `scripts/check-speed.ts` reads `.lighthouseci/lhr-*.json` and checks each page's median: LCP ≤ 1800 ms, CLS ≤ 0.05, TBT ≤ `frameworkTbtMs` + `ownTbtMs`, first-screen bytes ≤ 400 KB, and at most 3 font files. It exits 1 on any failure.
 - **G11:** an effect in an island on every page (MobileDock) sets `document.documentElement.dataset.hydrated`. For `load` and `nav:` moments, `tests/motion.spec.ts` starts the moment's sampling window at that mark and drops frames and long tasks that began before it. Every other moment is measured as today.
 
-## Checks affected (once accepted)
+## Checks affected
 
 - `lighthouserc.json`: `throttlingMethod` becomes `devtools`. CLS, script size and font count become `error`. Total size is removed, replaced by the first-screen check.
 - `policy/budgets.json`: a `speed` block with `lcpMs` 1800, `cls` 0.05, `frameworkTbtMs` 161, `ownTbtMs` 50, `firstScreenKb` 400 and `fontFiles` 3.

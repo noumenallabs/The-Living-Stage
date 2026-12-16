@@ -15,7 +15,7 @@
     "check:pages": "node scripts/check-pages.ts out",
     "check:links": "node scripts/check-links.ts",
     "check:browser": "playwright test tests/pages.spec.ts",
-    "check:speed": "lhci autorun",
+    "check:speed": "lhci autorun && node scripts/check-speed.ts",
     "gate:motion": "playwright test tests/motion.spec.ts",
     "check": "pnpm run check:content && pnpm run typecheck && pnpm run lint && pnpm run build && pnpm run test:unit && pnpm run check:pages && pnpm run check:browser"
   },
