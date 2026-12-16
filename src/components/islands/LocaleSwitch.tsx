@@ -58,7 +58,11 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   );
   const curtainOpen = curtainWanted && !curtainDone && !reduced;
   // The curtain is portalled to <body>: the header's backdrop-filter would otherwise trap its fixed layout box.
-  const isClient = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const isClient = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     const frozen = prefersReducedMotion() ? "true" : "false";
@@ -128,7 +132,11 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
           aria-pressed={reduced}
           className="hairline-btn px-2.5 text-xs"
         >
-          {reduced ? <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />}
+          {reduced ? (
+            <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+          )}
           <span className="sr-only md:not-sr-only" lang={locale}>
             {reduced ? strings.motionReduced : strings.motionActive}
           </span>
@@ -158,10 +166,10 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
               className={`opening-curtain${curtainPhase === "dark" ? "" : " opening-curtain-lit"}${curtainPhase === "lifting" ? " opening-curtain-lift" : ""}`}
             >
               <span className="opening-curtain-lamp" aria-hidden="true" />
-              <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+              <p className="mono-label text-gold" lang={locale}>
                 {strings.curtainTitle}
               </p>
-              <p id="opening-curtain-title" className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
+              <p id="opening-curtain-title" className="display-serif text-3xl sm:text-5xl text-paper" lang={locale}>
                 {strings.siteTitle}
               </p>
               <button

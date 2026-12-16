@@ -17,13 +17,7 @@ interface AtlasExplorerProps {
   children: ReactNode;
 }
 
-export function AtlasExplorer({
-  locale,
-  idleHint,
-  traditions,
-  mapSlot,
-  children,
-}: AtlasExplorerProps) {
+export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children }: AtlasExplorerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
 
@@ -50,7 +44,7 @@ export function AtlasExplorer({
     if (activeId !== null) syncPins(null);
   };
 
-  const active = activeId ? traditions.find((t) => t.id === activeId) ?? null : null;
+  const active = activeId ? (traditions.find((t) => t.id === activeId) ?? null) : null;
 
   return (
     <div
@@ -65,20 +59,18 @@ export function AtlasExplorer({
         }
       }}
     >
-      <div className="flex min-w-0 flex-col items-center gap-4 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 lg:sticky lg:top-28 lg:col-span-5">
-        <div className="max-h-[520px] w-full max-w-[360px] text-[var(--color-indigo)]">
-          {mapSlot}
-        </div>
+      <div className="flex min-w-0 flex-col items-center gap-4 rounded border border-line-paper bg-paper-soft p-6 lg:sticky lg:top-28 lg:col-span-5">
+        <div className="max-h-[520px] w-full max-w-[360px] text-indigo">{mapSlot}</div>
         <p
           aria-live="polite"
           lang={locale}
-          className="min-h-[1.5rem] border-t border-[var(--color-line-paper)] pt-3 text-center text-xs text-[var(--color-body)]"
+          className="min-h-[1.5rem] border-t border-line-paper pt-3 text-center text-xs text-body"
         >
           {active ? (
             <>
-              <span className="font-medium text-[var(--color-ink)]">{active.name}</span>
+              <span className="font-medium text-ink">{active.name}</span>
               {" · "}
-              <span className="text-[var(--color-vermilion)]">{active.region}</span>
+              <span className="text-vermilion">{active.region}</span>
             </>
           ) : (
             idleHint

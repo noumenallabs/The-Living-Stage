@@ -47,14 +47,10 @@ export function ModalDialog({
 
   useEffect(() => {
     if (!open) return undefined;
-    previousFocusRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
     const dialog = dialogRef.current;
-    const target =
-      initialFocusRef?.current ??
-      dialog?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ??
-      dialog;
+    const target = initialFocusRef?.current ?? dialog?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? dialog;
     target?.focus();
 
     const onKeyDown = (ev: KeyboardEvent) => {

@@ -79,7 +79,7 @@ export function AtmosphericShader() {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
     revealEls.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -105,7 +105,7 @@ export function AtmosphericShader() {
           }
         }
       },
-      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" },
     );
     wipes.forEach((el) => observer.observe(el));
     return () => observer.disconnect();

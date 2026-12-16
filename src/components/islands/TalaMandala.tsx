@@ -1,12 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import { Play, Pause, Volume2, VolumeX, Ear, EarOff, Minus, Plus } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import {
   TALA_CONFIGS,
-  MIN_BPM,
-  MAX_BPM,
+  TALA_IDS,
   type BeatRole,
   type TalaId,
   type TalaRuntimeSpec,
@@ -20,6 +18,7 @@ import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
 import { prefersReducedMotion } from "@/styles/motion";
+import { TalaView } from "@/components/islands/TalaView";
 
 export const TALA_MANDALA_KEYS = [
   "samLabel",
@@ -44,17 +43,19 @@ interface TalaMandalaProps {
   strings: TalaMandalaStrings;
 }
 
-const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
 const serverDroneFalse = () => false;
 
 type CycleEngine = typeof import("@/lib/tala/cycleEngine");
 let cycleEngine: Promise<CycleEngine> | null = null;
 const loadCycleEngine = () => (cycleEngine ??= import("@/lib/tala/cycleEngine"));
-function markStrikeDone(): void { document.documentElement.dataset.momentDone = "tala-strike"; }
+function markStrikeDone(): void {
+  document.documentElement.dataset.momentDone = "tala-strike";
+}
 
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
-  const [talaId, setTalaId] = useState<TalaId>("adi");
-  const [bpm, setBpm] = useState<number>(TALA_CONFIGS.adi.defaultBpm);
+  const defaultId = TALA_IDS[0]!;
+  const [talaId, setTalaId] = useState<TalaId>(defaultId);
+  const [bpm, setBpm] = useState<number>(TALA_CONFIGS[defaultId].defaultBpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
@@ -66,10 +67,9 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const cycleToken = useRef(0);
   const pulseRef = useRef(0);
   const pulseFrame = useRef(0);
-  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS.adi });
+  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS[defaultId] });
 
   const spec = TALA_CONFIGS[talaId];
-  const role = classifyBeat(spec, activeBeat);
 
   const roleText = (r: BeatRole) =>
     r === "sam" ? strings.samLabel : r === "khali" ? strings.khaliLabel : r === "tali" ? strings.taliLabel : "";
@@ -153,7 +153,9 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     markStrikeDone();
     void loadCycleEngine().then((engine) => {
       if (token !== cycleToken.current) return;
-      cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, r) => landBeat(idx, r, cycleSpec, false));
+      cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, r) =>
+        landBeat(idx, r, cycleSpec, false),
+      );
     });
   };
 
@@ -226,196 +228,27 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   };
 
   return (
-    <div data-moment="tala-strike" className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-8">
-      <p className="sr-only" aria-live="polite">
-        {announcement}
-      </p>
-      <div className="flex min-w-0 flex-col items-center gap-4">
-        <button
-          type="button"
-          data-tala-ring=""
-          onClick={handleRingClick}
-          aria-describedby="tala-strike-hint"
-          className="native-press relative flex aspect-square w-full max-w-[300px] sm:max-w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
-        >
-          <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
-          <span className="pointer-events-none absolute flex flex-col items-center text-center">
-            <span className="mono-label text-[11px] text-[var(--color-gold)]">
-              {activeBeat + 1} / {spec.beats}
-            </span>
-            <span className="display-serif text-4xl text-[var(--color-paper)]">
-              {spec.bols[activeBeat]}
-            </span>
-            <span className="mono-label text-[10px] text-[var(--color-gold-bright)]" lang={locale}>
-              {roleText(role) || "\u00A0"}
-            </span>
-          </span>
-        </button>
-
-        {/* Tappable & keyboard-navigable beat-sequence strip synchronized with the orbital mandala */}
-        <div
-          role="group"
-          aria-label={spec.name[locale]}
-          className="no-scrollbar flex w-full max-w-full gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible"
-        >
-          {spec.bols.map((bol, idx) => {
-            const bRole = classifyBeat(spec, idx);
-            const bRoleLabel = roleText(bRole);
-            const isCurrent = idx === activeBeat;
-            const marker = bRole === "sam" ? "×" : bRole === "khali" ? "0" : bRole === "tali" ? "•" : "";
-            return (
-              <button
-                key={`${spec.id}-b-${idx}`}
-                ref={(el) => { beatRefs.current[idx] = el; }}
-                type="button"
-                aria-pressed={isCurrent}
-                onClick={() => strikeManual(idx)}
-                onKeyDown={(ev) => handleBeatKeyDown(ev, idx)}
-                className={`native-press flex min-h-[48px] min-w-[46px] shrink-0 flex-col items-center justify-center rounded-lg border px-2 py-1 text-center ${
-                  isCurrent
-                    ? "border-[var(--color-gold-bright)] bg-[var(--color-gold)]/25 text-[var(--color-paper)]"
-                    : bRole === "sam"
-                      ? "border-[var(--color-gold)]/55 bg-[var(--color-stage-elevated)] text-[var(--color-gold-bright)]"
-                      : bRole === "khali"
-                        ? "border-dashed border-[var(--color-line-stage-strong)] bg-[var(--color-stage-deep)]/80 text-[var(--color-paper)]/85"
-                        : "border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/60 text-[var(--color-paper)]/80"
-                }`}
-              >
-                <span className="mono-label text-[10px] leading-none text-[var(--color-gold-bright)]">
-                  {idx + 1}
-                  {marker ? <span aria-hidden="true"> {marker}</span> : null}
-                  {bRoleLabel ? <span className="sr-only"> {bRoleLabel}</span> : null}
-                </span>
-                <span className="mt-0.5 text-xs font-medium leading-tight">{bol}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <p id="tala-strike-hint" className="text-center text-sm text-[var(--color-paper)]/80" lang={locale}>
-          {strings.talaStrikeHint}
-        </p>
-      </div>
-
-      <div className="flex min-w-0 flex-col gap-5 rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/65 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-line-stage)] pb-3">
-          <span className="mono-label text-xs text-[var(--color-gold)]" lang={locale}>
-            {spec.systemLabel[locale]}
-          </span>
-          <span className="mono-label text-xs text-[var(--color-paper)]/75">
-            · {spec.angaNotation}
-          </span>
-        </div>
-
-        <div
-          className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
-          role="group"
-          aria-label={strings.actFiveTitle}
-        >
-          {TALA_IDS.map((id) => {
-            const item = TALA_CONFIGS[id];
-            const selected = id === talaId;
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => handleSelectTala(id)}
-                lang={locale}
-                className={`native-press hairline-btn shrink-0 rounded-full border px-3.5 text-sm lg:rounded-none lg:border-0 lg:border-b ${
-                  selected
-                    ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]"
-                    : "border-[var(--color-line-stage)]"
-                }`}
-              >
-                {item.name[locale]}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="native-press hairline-btn rounded-full border border-[var(--color-gold)]/60 bg-[var(--color-gold)]/15 px-5 text-sm font-medium text-[var(--color-gold-bright)] lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:text-[var(--color-paper)]"
-            lang={locale}
-          >
-            {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-            {playing ? strings.talaPause : strings.talaPlay}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => soundscape.toggleTanpura()}
-            aria-pressed={droneOn}
-            className={`native-press hairline-btn rounded-full border text-sm lg:rounded-none lg:border-0 lg:border-b ${
-              droneOn
-                ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]"
-                : "border-[var(--color-line-stage)]"
-            }`}
-            lang={locale}
-          >
-            {droneOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
-            {strings.tanpuraLabel}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => soundscape.setMuted(!muted)}
-            aria-pressed={muted}
-            className={`native-press hairline-btn rounded-full border text-sm lg:rounded-none lg:border-0 lg:border-b ${
-              muted
-                ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]"
-                : "border-[var(--color-line-stage)]"
-            }`}
-            lang={locale}
-          >
-            {muted ? <EarOff className="h-4 w-4" aria-hidden="true" /> : <Ear className="h-4 w-4" aria-hidden="true" />}
-            {strings.synthMute}
-          </button>
-
-          <span className="mono-label ml-auto text-[var(--color-gold-bright)]">{bpm} BPM</span>
-        </div>
-
-        <div className="flex flex-col gap-1.5 text-sm text-[var(--color-paper)]/85">
-          <label htmlFor="tala-bpm-slider" lang={locale}>
-            {strings.bpmLabel}
-          </label>
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => handleBpm(bpm - 4)}
-              aria-label={strings.bpmDecrease}
-              className="native-press touch-target inline-flex items-center justify-center rounded-full border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-deep)]/80 text-[var(--color-paper)] hover:border-[var(--color-gold-bright)] hover:text-[var(--color-gold-bright)]"
-            >
-              <Minus className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <input
-              id="tala-bpm-slider"
-              type="range"
-              min={MIN_BPM}
-              max={MAX_BPM}
-              value={bpm}
-              aria-valuetext={`${bpm} BPM`}
-              onChange={(e) => handleBpm(Number(e.target.value))}
-              className="tala-slider flex-1"
-            />
-            <button
-              type="button"
-              onClick={() => handleBpm(bpm + 4)}
-              aria-label={strings.bpmIncrease}
-              className="native-press touch-target inline-flex items-center justify-center rounded-full border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-deep)]/80 text-[var(--color-paper)] hover:border-[var(--color-gold-bright)] hover:text-[var(--color-gold-bright)]"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
-          {strings.synthNote}
-        </p>
-      </div>
-    </div>
+    <TalaView
+      locale={locale}
+      strings={strings}
+      talaId={talaId}
+      bpm={bpm}
+      activeBeat={activeBeat}
+      playing={playing}
+      droneOn={droneOn}
+      muted={muted}
+      interactive
+      announcement={announcement}
+      canvasRef={canvasRef}
+      beatRefs={beatRefs}
+      onRingClick={handleRingClick}
+      onStrikeBeat={strikeManual}
+      onBeatKeyDown={handleBeatKeyDown}
+      onSelectTala={handleSelectTala}
+      onTogglePlay={togglePlay}
+      onToggleDrone={() => soundscape.toggleTanpura()}
+      onToggleMute={() => soundscape.setMuted(!muted)}
+      onChangeBpm={handleBpm}
+    />
   );
 }

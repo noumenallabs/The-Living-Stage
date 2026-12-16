@@ -17,7 +17,7 @@ export function startTalaCycle(
   ctx: AudioContext,
   spec: TalaRuntimeSpec,
   bpm: number,
-  land: (beatIdx: number, role: BeatRole) => void
+  land: (beatIdx: number, role: BeatRole) => void,
 ): CycleHandle {
   const pending = new Set<() => void>();
   const sched = new BeatScheduler(ctx, beatIntervalMs(bpm) / 1000, (beatNo, at) => {

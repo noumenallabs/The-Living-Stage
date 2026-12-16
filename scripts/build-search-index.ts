@@ -12,13 +12,7 @@ import {
 } from "../src/lib/content/loader.ts";
 import { NAVARASA_CATALOG } from "../src/lib/navarasa/catalog.ts";
 
-export type SearchEntryType =
-  | "tradition"
-  | "mudra"
-  | "tala"
-  | "rasa"
-  | "performance"
-  | "source";
+export type SearchEntryType = "tradition" | "mudra" | "tala" | "rasa" | "performance" | "source";
 
 export interface SearchIndexEntry {
   id: string;
@@ -88,14 +82,7 @@ export function buildSearchIndex(): SearchIndexEntry[] {
       subtitle: { en: t.region.en, te: t.region.te || t.region.en },
       href: `/traditions/${t.id}/`,
       traditions: [t.id],
-      searchText: normalizeSearch([
-        t.id,
-        t.name.en,
-        t.name.te,
-        t.region.en,
-        t.region.te,
-        ...roomParagraphs,
-      ]),
+      searchText: normalizeSearch([t.id, t.name.en, t.name.te, t.region.en, t.region.te, ...roomParagraphs]),
     });
   }
 
@@ -110,16 +97,7 @@ export function buildSearchIndex(): SearchIndexEntry[] {
       },
       href: `/mudras/#mudra-${m.id}`,
       traditions: [],
-      searchText: normalizeSearch([
-        m.id,
-        m.name.en,
-        m.name.te,
-        m.iast,
-        m.class,
-        m.adRef,
-        m.meaning.en,
-        m.meaning.te,
-      ]),
+      searchText: normalizeSearch([m.id, m.name.en, m.name.te, m.iast, m.class, m.adRef, m.meaning.en, m.meaning.te]),
     });
   }
 
@@ -234,8 +212,7 @@ export function buildSearchIndex(): SearchIndexEntry[] {
 }
 
 const isMain =
-  typeof process.argv[1] === "string" &&
-  path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
+  typeof process.argv[1] === "string" && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 
 if (isMain) {
   const ROOT = path.resolve(import.meta.dirname, "..");

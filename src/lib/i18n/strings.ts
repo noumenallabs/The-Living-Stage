@@ -157,7 +157,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     embedAccompanists: "Accompanists",
     embedChannel: "Channel",
     embedWatchFor: "What to watch for",
-    theatreIntro: "One performance for each of the eight forms, from the dancer's or an institution's own channel. The player loads only when you press play.",
+    theatreIntro:
+      "One performance for each of the eight forms, from the dancer's or an institution's own channel. The player loads only when you press play.",
     kuchipudiShortLink: "Kuchipudi has its own room in the museum.",
     navArchive: "Archive",
     localeToggleLabel: "తెలుగు",
@@ -166,7 +167,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     synthUnmute: "Unmute synthesized sound",
     synthNote: "Synthesized in your browser, not a recording of musicians. It stops while a performance video plays.",
     draftNotice: "Draft: this room has not yet been checked by the museum's advisor.",
-    teMachineNotice: "The Telugu version of this site is a machine-assisted draft. No Telugu reader has checked it yet.",
+    teMachineNotice:
+      "The Telugu version of this site is a machine-assisted draft. No Telugu reader has checked it yet.",
     practitionerPending: "Practitioner check pending",
     sourceCitedAt: "cited at",
     motionLabel: "Motion",
@@ -237,18 +239,23 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     mudraFilterPlaceholder: "Filter mudras by name, IAST, or meaning...",
     mudraShowingCount: "Showing",
     atlasTitle: "Atlas of the Eight Forms",
-    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and open each dossier or theatre performance.",
+    atlasSubtitle:
+      "Explore all eight Sangeet Natak Akademi traditions by sacred geography and open each dossier or theatre performance.",
     atlasCompareHeading: "Eight-Tradition Comparison Matrix",
     atlasTraditionCol: "Tradition",
     atlasRegionCol: "Region",
     atlasActionsCol: "Explore",
     navTala: "Tala",
     talaRoomTitle: "Tala, the beat cycle",
-    talaRoomIntro: "A tala is a cycle of beats that repeats. Each form keeps its own talas: Kathakali, Odissi, Manipuri and Sattriya count in their own, not in these. Below are four Carnatic talas, played on a synthesized mridangam, and the Hindustani teentaal, on a synthesized tabla. Press Start to hear a cycle, or tap the ring to strike a beat yourself.",
+    talaRoomIntro:
+      "A tala is a cycle of beats that repeats. Each form keeps its own talas: Kathakali, Odissi, Manipuri and Sattriya count in their own, not in these. Below are four Carnatic talas, played on a synthesized mridangam, and the Hindustani teentaal, on a synthesized tabla. Press Start to hear a cycle, or tap the ring to strike a beat yourself.",
     talaExplainTitle: "Three marks in a cycle",
-    talaSamExplain: "The first beat of the cycle, where the count returns to the start. It is the strongest point in the cycle.",
-    talaTaliExplain: "A clapped beat. Groups of beats (anga, or vibhag in Hindustani) open with one, except where a group opens with an empty beat.",
-    talaKhaliExplain: "An empty beat, marked by a wave of the hand instead of a clap. It belongs to Hindustani talas: teentaal has one, on its ninth beat.",
+    talaSamExplain:
+      "The first beat of the cycle, where the count returns to the start. It is the strongest point in the cycle.",
+    talaTaliExplain:
+      "A clapped beat. Groups of beats (anga, or vibhag in Hindustani) open with one, except where a group opens with an empty beat.",
+    talaKhaliExplain:
+      "An empty beat, marked by a wave of the hand instead of a clap. It belongs to Hindustani talas: teentaal has one, on its ninth beat.",
     talaRoomCta: "Open the tala room",
     footerMakingOf: "How this was made",
     makingOfTitle: "How this was made",
@@ -256,7 +263,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     notFoundBody: "The address may be out of date, or the page may have moved. The stage is still open.",
     notFoundHome: "Back to the stage",
     correctionTitle: "Report a correction or ask for removal",
-    correctionIntro: "Tell us what is wrong, with a source if you have one. We check each report and fix the page, then record the date below.",
+    correctionIntro:
+      "Tell us what is wrong, with a source if you have one. We check each report and fix the page, then record the date below.",
     correctionRoomLabel: "Room",
     correctionRoomOther: "Another page (give its address)",
     correctionAddressLabel: "Page address (optional)",
@@ -264,7 +272,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     correctionSourceLabel: "Source (optional)",
     correctionSubmit: "Prepare the report",
     correctionOpenIssue: "Open the report on GitHub",
-    correctionIssueHelp: "The report opens as a public issue on GitHub, pre-filled with what you wrote. Do not include anything personal.",
+    correctionIssueHelp:
+      "The report opens as a public issue on GitHub, pre-filled with what you wrote. Do not include anything personal.",
     correctionNoJs: "Report a correction on GitHub",
     correctionWeek: "A fix goes live within a week.",
     correctionLastLabel: "Last corrected",
@@ -378,7 +387,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     atlasActionsCol: "చూడండి",
     navTala: "తాళం",
     talaRoomTitle: "తాళం: లయ చక్రం",
-    talaRoomIntro: "తాళం అనేది మళ్లీ మళ్లీ వచ్చే బీట్ల చక్రం. ప్రతి నృత్య రూపానికి దాని సొంత తాళాలు ఉన్నాయి: కథకళి, ఒడిస్సీ, మణిపురి, సత్రియా వాటి సొంత తాళాలలో లెక్కిస్తాయి, ఇక్కడి తాళాలలో కాదు. కింద నాలుగు కర్ణాటక తాళాలు సింథసైజ్డ్ మృదంగంపై, హిందుస్తానీ తీన్‌తాల్ సింథసైజ్డ్ తబలాపై వినిపిస్తాయి. ఒక చక్రాన్ని వినడానికి ప్రారంభించు నొక్కండి, లేదా ఒక బీట్‌ను మీరే వినడానికి వలయాన్ని తాకండి.",
+    talaRoomIntro:
+      "తాళం అనేది మళ్లీ మళ్లీ వచ్చే బీట్ల చక్రం. ప్రతి నృత్య రూపానికి దాని సొంత తాళాలు ఉన్నాయి: కథకళి, ఒడిస్సీ, మణిపురి, సత్రియా వాటి సొంత తాళాలలో లెక్కిస్తాయి, ఇక్కడి తాళాలలో కాదు. కింద నాలుగు కర్ణాటక తాళాలు సింథసైజ్డ్ మృదంగంపై, హిందుస్తానీ తీన్‌తాల్ సింథసైజ్డ్ తబలాపై వినిపిస్తాయి. ఒక చక్రాన్ని వినడానికి ప్రారంభించు నొక్కండి, లేదా ఒక బీట్‌ను మీరే వినడానికి వలయాన్ని తాకండి.",
     talaExplainTitle: "చక్రంలో మూడు గుర్తులు",
     talaSamExplain: "చక్రంలో మొదటి బీట్; లెక్కింపు మళ్లీ ప్రారంభానికి వచ్చే చోటు. చక్రంలో అత్యంత బలమైన బిందువు ఇదే.",
     talaTaliExplain: "చప్పట్లతో వేసే బీట్. బీట్ సమూహాలు (అంగం, హిందుస్తానీలో విభాగ్) తాలితో మొదలవుతాయి, ఖాళీ బీట్‌తో మొదలయ్యే సమూహం తప్ప.",
@@ -419,10 +429,7 @@ export function getStrings(locale: Locale): UiStrings {
   return DICTIONARIES[locale];
 }
 
-export function pickStrings<K extends keyof UiStrings>(
-  strings: UiStrings,
-  keys: readonly K[],
-): Pick<UiStrings, K> {
+export function pickStrings<K extends keyof UiStrings>(strings: UiStrings, keys: readonly K[]): Pick<UiStrings, K> {
   const out = {} as Pick<UiStrings, K>;
   for (const key of keys) {
     out[key] = strings[key];

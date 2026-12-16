@@ -73,10 +73,10 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
   const hasFilter = query.trim().length > 0 || tier !== "all" || tradition !== "all";
 
   return (
-    <div className="flex flex-col gap-3 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4">
+    <div className="flex flex-col gap-3 rounded border border-line-paper bg-paper-soft p-4">
       <div className="grid gap-3 sm:grid-cols-12">
         <div className="flex flex-col gap-1 sm:col-span-6">
-          <label htmlFor="archive-filter-q" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+          <label htmlFor="archive-filter-q" className="mono-label text-xs text-indigo" lang={locale}>
             {strings.archiveFilterLabel}
           </label>
           <input
@@ -91,7 +91,7 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
         </div>
 
         <div className="flex flex-col gap-1 sm:col-span-3">
-          <label htmlFor="archive-filter-tier" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+          <label htmlFor="archive-filter-tier" className="mono-label text-xs text-indigo" lang={locale}>
             {strings.searchAllTiers}
           </label>
           <select
@@ -109,7 +109,7 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
         </div>
 
         <div className="flex flex-col gap-1 sm:col-span-3">
-          <label htmlFor="archive-filter-trad" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+          <label htmlFor="archive-filter-trad" className="mono-label text-xs text-indigo" lang={locale}>
             {strings.searchAllTraditions}
           </label>
           <select
@@ -130,7 +130,7 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p role="status" aria-live="polite" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+        <p role="status" aria-live="polite" className="mono-label text-xs text-indigo" lang={locale}>
           {visibleCount === 0
             ? strings.searchNoResults
             : `${visibleCount} / ${totalCount} ${strings.searchResultsLabel}`}

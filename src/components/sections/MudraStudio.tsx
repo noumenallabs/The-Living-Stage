@@ -46,12 +46,7 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
         </legend>
         <div className="mudra-filter-options">
           {FILTER_ORDER.map((key) => (
-            <label
-              key={key}
-              htmlFor={FILTER_ID[key]}
-              lang={locale}
-              className="mudra-filter-option mono-label"
-            >
+            <label key={key} htmlFor={FILTER_ID[key]} lang={locale} className="mudra-filter-option mono-label">
               <input
                 id={FILTER_ID[key]}
                 type="radio"
@@ -77,12 +72,7 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
         const items = mudras.filter((m) => m.class === cls);
         const headingId = `mudra-group-${cls}`;
         return (
-          <section
-            key={cls}
-            data-mudra-group={cls}
-            aria-labelledby={headingId}
-            className="mudra-group"
-          >
+          <section key={cls} data-mudra-group={cls} aria-labelledby={headingId} className="mudra-group">
             <h2 id={headingId} className="mudra-group-heading">
               <span lang={locale} className="display-serif">
                 {CLASS_LABEL[cls](strings)}
@@ -105,12 +95,7 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
                     data-mudra-search={searchBlob}
                     className="mudra-cell dossier-chapter"
                   >
-                    <MudraCard
-                      mudra={m}
-                      locale={locale}
-                      strings={strings}
-                      index={index}
-                    />
+                    <MudraCard mudra={m} locale={locale} strings={strings} index={index} />
                   </li>
                 );
               })}
@@ -151,10 +136,12 @@ function MudraCard({ mudra, locale, index }: MudraCardProps) {
       <h3 lang={locale} className="display-serif mudra-name">
         {name}
       </h3>
-      <p lang="und-Latn" translate="no" className="theatre-iast mudra-iast">{mudra.iast}</p>
+      <p lang="und-Latn" translate="no" className="theatre-iast mudra-iast">
+        {mudra.iast}
+      </p>
       <div className="mudra-claim">
         <p lang={meaning.lang}>{meaning.text}</p>
-        <ul className="flex flex-col gap-1 text-[0.8rem] text-[var(--color-indigo)]">
+        <ul className="flex flex-col gap-1 text-[0.8rem] text-indigo">
           {mudra.sources.map((ref, i) => {
             const entry = index.get(ref.sourceId);
             return (

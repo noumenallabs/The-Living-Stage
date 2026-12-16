@@ -43,12 +43,15 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
   useEffect(() => {
     const frame = frameRef.current;
     if (near || !frame) return undefined;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        setNear(true);
-        io.disconnect();
-      }
-    }, { rootMargin: "50% 0px" });
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "50% 0px" },
+    );
     io.observe(frame);
     return () => io.disconnect();
   }, [near]);
@@ -89,13 +92,8 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                 />
               </picture>
             ) : null}
-            <button
-              type="button"
-              aria-label={label}
-              onClick={() => begin(null)}
-              className="embed-play native-press"
-            >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--color-gold-bright)]/60 bg-[var(--color-stage-deep)]/75 backdrop-blur-md">
+            <button type="button" aria-label={label} onClick={() => begin(null)} className="embed-play native-press">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold-bright/60 bg-stage-deep/75 backdrop-blur-md">
                 <Play className="h-7 w-7 translate-x-0.5" aria-hidden="true" />
               </span>
             </button>
@@ -105,7 +103,7 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
 
       {watchFor.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <h3 className="mono-label text-[var(--color-gold)]" lang={locale}>
+          <h3 className="mono-label text-gold" lang={locale}>
             {strings.embedWatchFor}
           </h3>
           <ul className="flex flex-col gap-2">
@@ -114,9 +112,9 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                 <button
                   type="button"
                   onClick={() => begin(w.atSec)}
-                  className="native-press hairline-btn w-full justify-start gap-3 rounded-xl border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/55 px-3 py-2 text-left text-sm lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-3.5"
+                  className="native-press hairline-btn w-full justify-start gap-3 rounded-xl border border-line-stage bg-stage-deep/55 px-3 py-2 text-left text-sm lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-3.5"
                 >
-                  <span className="mono-label shrink-0 rounded-full bg-[var(--color-gold)]/15 px-2.5 py-0.5 text-[var(--color-gold-bright)] lg:bg-transparent lg:px-0 lg:py-0">
+                  <span className="mono-label shrink-0 rounded-full bg-gold/15 px-2.5 py-0.5 text-gold-bright lg:bg-transparent lg:px-0 lg:py-0">
                     {formatTimecode(w.atSec)}
                   </span>
                   <span lang={w.lang}>{w.note}</span>

@@ -14,14 +14,14 @@ Truth first, then credit to artists, then accessibility, then craft. When two ru
 
 ### 0.2 What changed from v9 and v10
 
-| Topic | v9 and v10 | v11 |
-| --- | --- | --- |
-| Launch bar | Nothing live until partners sign and performances are filmed | The museum launches with all eight forms, using performances already online |
-| Performances | Eight commissioned shoots under signed licences | Embedded videos from performers' and institutions' own channels, credited; commissioned shoots come later |
-| Review | Per-sentence claims, a reviewer per form and per language, signed publishing | Sourced text per page, checked by one advisor; a Telugu reader for Telugu text |
-| Annotation | Frame-by-frame dance score per performance | Moved to Phase 2; at launch, a short guide to what to watch for, with timestamps |
-| Enforcement | 16 gates, publisher keys, CODEOWNERS on content | A short launch checklist and a handful of build checks |
-| Unchanged | No AI-made dancers, hands or mudras; every source and artist credited; bilingual English and Telugu; the lamp-lit stage design | Same |
+| Topic        | v9 and v10                                                                                                                     | v11                                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Launch bar   | Nothing live until partners sign and performances are filmed                                                                   | The museum launches with all eight forms, using performances already online                               |
+| Performances | Eight commissioned shoots under signed licences                                                                                | Embedded videos from performers' and institutions' own channels, credited; commissioned shoots come later |
+| Review       | Per-sentence claims, a reviewer per form and per language, signed publishing                                                   | Sourced text per page, checked by one advisor; a Telugu reader for Telugu text                            |
+| Annotation   | Frame-by-frame dance score per performance                                                                                     | Moved to Phase 2; at launch, a short guide to what to watch for, with timestamps                          |
+| Enforcement  | 16 gates, publisher keys, CODEOWNERS on content                                                                                | A short launch checklist and a handful of build checks                                                    |
+| Unchanged    | No AI-made dancers, hands or mudras; every source and artist credited; bilingual English and Telugu; the lamp-lit stage design | Same                                                                                                      |
 
 ## 1. The museum
 
@@ -29,16 +29,16 @@ The site is a walk through a museum, in acts. Each room works on its own, so a v
 
 ### 1.1 Rooms at launch
 
-| Room | Route | What it shows |
-| --- | --- | --- |
-| Entrance | /\[locale\] | Lamp-lit proscenium, then the acts in order: eight forms, mudras, theatre, tala, navarasa |
-| Eight form rooms | /\[locale\]/traditions/\[form\] | One room per form: where it comes from, how it grew, what makes it look and sound like itself, costume and music, one performance to start with, and where to see it live |
-| Theatre | /\[locale\]/theatre | One featured performance per form, embedded, with a short "what to watch for" guide and timestamps |
-| Mudras | /\[locale\]/mudras | The core hand gestures, drawn, with what each means and which forms use it |
-| Navarasa | /\[locale\]/navarasa | The nine rasas, each with a moment from a featured performance where it shows |
-| Tala | inside the entrance today; its own /\[locale\]/tala route is new work | A playable tala instrument that teaches the beat cycles behind the dances |
-| Atlas | /\[locale\]/atlas | A map of where each form comes from, with a simple side-by-side compare |
-| Credits and sources | /\[locale\]/archive | Every source, every artist and channel credited, and a way to ask for a correction or removal |
+| Room                | Route                                                                 | What it shows                                                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entrance            | /\[locale\]                                                           | Lamp-lit proscenium, then the acts in order: eight forms, mudras, theatre, tala, navarasa                                                                                 |
+| Eight form rooms    | /\[locale\]/traditions/\[form\]                                       | One room per form: where it comes from, how it grew, what makes it look and sound like itself, costume and music, one performance to start with, and where to see it live |
+| Theatre             | /\[locale\]/theatre                                                   | One featured performance per form, embedded, with a short "what to watch for" guide and timestamps                                                                        |
+| Mudras              | /\[locale\]/mudras                                                    | The core hand gestures, drawn, with what each means and which forms use it                                                                                                |
+| Navarasa            | /\[locale\]/navarasa                                                  | The nine rasas, each with a moment from a featured performance where it shows                                                                                             |
+| Tala                | inside the entrance today; its own /\[locale\]/tala route is new work | A playable tala instrument that teaches the beat cycles behind the dances                                                                                                 |
+| Atlas               | /\[locale\]/atlas                                                     | A map of where each form comes from, with a simple side-by-side compare                                                                                                   |
+| Credits and sources | /\[locale\]/archive                                                   | Every source, every artist and channel credited, and a way to ask for a correction or removal                                                                             |
 
 ### 1.2 Later rooms (Phase 2)
 
@@ -66,11 +66,11 @@ The text should read like a good museum label: short, vivid, correct, and with i
 
 ### 2.3 Review
 
-| Who | Checks | When |
-| --- | --- | --- |
-| One advisor, ideally a working dancer or teacher | All eight rooms, the mudra meanings and the "what to watch for" guides | Before launch, and for each correction |
-| A fluent Telugu reader | Every Telugu page | Before launch |
-| A practitioner of the form, where you can find one | That form's room | Before or after launch; a room checked by a practitioner says so |
+| Who                                                | Checks                                                                 | When                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| One advisor, ideally a working dancer or teacher   | All eight rooms, the mudra meanings and the "what to watch for" guides | Before launch, and for each correction                           |
+| A fluent Telugu reader                             | Every Telugu page                                                      | Before launch                                                    |
+| A practitioner of the form, where you can find one | That form's room                                                       | Before or after launch; a room checked by a practitioner says so |
 
 Content has two states: draft and checked. Only checked pages go live. The review is recorded as a name and a date in the content file, not with keys or signatures.
 
@@ -125,18 +125,18 @@ All budgets are in 10.4. First-load JavaScript per page, compressed, is at most 
 
 Most of the current repo already fits v11. The work is swapping media and simplifying content, not rebuilding.
 
-| In the repo now | Under v11 |
-| --- | --- |
-| Entrance, eight tradition rooms, mudras, navarasa, atlas, archive routes | Keep |
-| /kuchipudi page | Keep as a short link to the Kuchipudi room |
-| Theatre with eight simulated studies (a timer over an AI picture, with synthesized drums) | Keep the room; replace each study with an embedded performance and its watch-for notes |
-| Tala mandala and synthesized tanpura, mridangam and tabla | Keep on the tala instrument only, with a visible "synthesized" label and mute; silence it while a video plays |
-| Rights revocation toggle | Remove; a removal request means taking the embed out and rebuilding |
-| Songbook, lineage, search and /study/\[id\] routes | Hide from launch; bring back in Phase 2 |
-| All 13 images in public/media, including the hero, theatre and footwork pictures | Replace before launch: every one shows AI-made dancers, hands or feet, which §3.2 rules out. Keep only mood images with no person in them |
-| Pataka hand photo marked "commissioned" with a placeholder credit, used for all 16 mudras | Replace with the drawn mudra set |
-| 87 claim files with placeholder reviewers and licences | Fold into one sourced text file per room; drop the reviewer and licence registries |
-| Fixture studies (active and revoked) | Delete |
+| In the repo now                                                                           | Under v11                                                                                                                                 |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Entrance, eight tradition rooms, mudras, navarasa, atlas, archive routes                  | Keep                                                                                                                                      |
+| /kuchipudi page                                                                           | Keep as a short link to the Kuchipudi room                                                                                                |
+| Theatre with eight simulated studies (a timer over an AI picture, with synthesized drums) | Keep the room; replace each study with an embedded performance and its watch-for notes                                                    |
+| Tala mandala and synthesized tanpura, mridangam and tabla                                 | Keep on the tala instrument only, with a visible "synthesized" label and mute; silence it while a video plays                             |
+| Rights revocation toggle                                                                  | Remove; a removal request means taking the embed out and rebuilding                                                                       |
+| Songbook, lineage, search and /study/\[id\] routes                                        | Hide from launch; bring back in Phase 2                                                                                                   |
+| All 13 images in public/media, including the hero, theatre and footwork pictures          | Replace before launch: every one shows AI-made dancers, hands or feet, which §3.2 rules out. Keep only mood images with no person in them |
+| Pataka hand photo marked "commissioned" with a placeholder credit, used for all 16 mudras | Replace with the drawn mudra set                                                                                                          |
+| 87 claim files with placeholder reviewers and licences                                    | Fold into one sourced text file per room; drop the reviewer and licence registries                                                        |
+| Fixture studies (active and revoked)                                                      | Delete                                                                                                                                    |
 
 ## 5. Design and accessibility
 
@@ -203,12 +203,12 @@ One form at a time, with a partner who agrees: a filmed performance, the frame-b
 
 ### 7.3 Open decisions
 
-| Decision | Default in this spec |
-| --- | --- |
-| Which awards, and their deadlines | Best design and best implementation, for example Awwwards (Site of the Day and Developer Award) and CSS Design Awards. Phase 1 gets dates once you name the awards and deadlines |
-| Who the advisor is | A working Kuchipudi dancer or teacher, since Kuchipudi leads Phase 2 too |
-| Whether to write to featured artists before or after launch | Before; it costs little and avoids surprises |
-| Mudra pictures | Drawn illustrations at launch, a hand-photo shoot later |
+| Decision                                                    | Default in this spec                                                                                                                                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Which awards, and their deadlines                           | Best design and best implementation, for example Awwwards (Site of the Day and Developer Award) and CSS Design Awards. Phase 1 gets dates once you name the awards and deadlines |
+| Who the advisor is                                          | A working Kuchipudi dancer or teacher, since Kuchipudi leads Phase 2 too                                                                                                         |
+| Whether to write to featured artists before or after launch | Before; it costs little and avoids surprises                                                                                                                                     |
+| Mudra pictures                                              | Drawn illustrations at launch, a hand-photo shoot later                                                                                                                          |
 
 ## 8. Fixes due before launch
 
@@ -276,22 +276,22 @@ The site is judged twice: once on how it looks and feels, once on how it is buil
 
 ### 9.1 How the juries score
 
-| Award | How it is judged |
-| --- | --- |
-| Awwwards | At least 18 jurors score Design 40%, Usability 30%, Creativity 20%, Content 10%. 6.5 or more earns an Honorable Mention; the highest scores win Site of the Day. Site of the Day winners go to a developer jury, and a score above 7 earns the Developer Award. |
-| CSS Design Awards | Judges score UI, UX and Innovation. An average above 8.0 earns Website of the Day; above 6.0 earns Special Kudos. |
+| Award             | How it is judged                                                                                                                                                                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Awwwards          | At least 18 jurors score Design 40%, Usability 30%, Creativity 20%, Content 10%. 6.5 or more earns an Honorable Mention; the highest scores win Site of the Day. Site of the Day winners go to a developer jury, and a score above 7 earns the Developer Award. |
+| CSS Design Awards | Judges score UI, UX and Innovation. An average above 8.0 earns Website of the Day; above 6.0 earns Special Kudos.                                                                                                                                               |
 
 Sources: Awwwards' evaluation page (awwwards.com/about-evaluation) and an award reference for CSSDA (webdesignawards.io/awards/cssda), read Dec 15. Check each award's current rules and fees before entering.
 
 ### 9.2 What earns each score here
 
-| Criterion | What this site does |
-| --- | --- |
-| Design | The lamp-lit stage and paper, hard seams between acts, sculptural Telugu display type. Each form room takes one accent colour sampled from real photographs of that form's own costume or stage, tuned by eye against paper and stage, never a generated palette, and AA on text. |
-| Usability | Every room is two taps from the entrance. The language switch keeps your place. Works by keyboard and touch, mobile first, reduced motion fully supported. |
-| Creativity | A tala instrument you can play; mudras that draw themselves; each rasa opens a real performance at the moment it shows; the curtain that opens the museum. |
-| Content | Real artists' performances, credited; short checked text in English and Telugu; sources one tap away. This is where most culture sites are thin, and where this one should lead. |
-| Implementation | The targets in 9.3, met on every room, in both languages. |
+| Criterion      | What this site does                                                                                                                                                                                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design         | The lamp-lit stage and paper, hard seams between acts, sculptural Telugu display type. Each form room takes one accent colour sampled from real photographs of that form's own costume or stage, tuned by eye against paper and stage, never a generated palette, and AA on text. |
+| Usability      | Every room is two taps from the entrance. The language switch keeps your place. Works by keyboard and touch, mobile first, reduced motion fully supported.                                                                                                                        |
+| Creativity     | A tala instrument you can play; mudras that draw themselves; each rasa opens a real performance at the moment it shows; the curtain that opens the museum.                                                                                                                        |
+| Content        | Real artists' performances, credited; short checked text in English and Telugu; sources one tap away. This is where most culture sites are thin, and where this one should lead.                                                                                                  |
+| Implementation | The targets in 9.3, met on every room, in both languages.                                                                                                                                                                                                                         |
 
 ### 9.3 Implementation targets
 
@@ -306,14 +306,14 @@ Sources: Awwwards' evaluation page (awwwards.com/about-evaluation) and an award 
 
 Each is recorded under 4× CPU throttling and must show 5% or fewer dropped frames, no task over 50 ms and no layout shift. A moment that plays while its page loads (the opening curtain, the room morph) is measured from the point the framework finishes hydrating, and its animation must be compositor-only (amendment 0004).
 
-| Moment | Bar |
-| --- | --- |
-| Opening curtain | The lamp lights, then the curtain lifts over 1.6 s on the abhinaya easing. The title paints before the lift, so the curtain never delays LCP. Any key or tap skips it; reduced motion skips it. |
-| Act change | A vertical clip-path wipe in 600 ms between acts, with no flash of the old scene. |
-| Into a form room | The form's card on the entrance morphs into its room's heading in 800 ms (View Transitions). Back reverses it. |
-| Mudra constellation | The drawn mudras draw in on an Adi stagger (4+2+2). Labels never cover a hand. Tap or focus opens a mudra large in 300 ms. |
-| Tala strike | Sound within 15 ms of the strike; the ring starts on the same frame. Labelled synthesized, muted on request. |
-| Navarasa aura | The colour temperature moves over 800 ms with no banding, text stays AA throughout, and each rasa opens its performance at the right moment. |
+| Moment              | Bar                                                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening curtain     | The lamp lights, then the curtain lifts over 1.6 s on the abhinaya easing. The title paints before the lift, so the curtain never delays LCP. Any key or tap skips it; reduced motion skips it. |
+| Act change          | A vertical clip-path wipe in 600 ms between acts, with no flash of the old scene.                                                                                                               |
+| Into a form room    | The form's card on the entrance morphs into its room's heading in 800 ms (View Transitions). Back reverses it.                                                                                  |
+| Mudra constellation | The drawn mudras draw in on an Adi stagger (4+2+2). Labels never cover a hand. Tap or focus opens a mudra large in 300 ms.                                                                      |
+| Tala strike         | Sound within 15 ms of the strike; the ring starts on the same frame. Labelled synthesized, muted on request.                                                                                    |
+| Navarasa aura       | The colour temperature moves over 800 ms with no banding, text stays AA throughout, and each rasa opens its performance at the right moment.                                                    |
 
 ### 9.5 Submission kit
 
@@ -338,15 +338,15 @@ Most visitors in India will arrive on a phone, and jurors check phones too. The 
 
 Read from the code on Dec 15, not yet measured on a device.
 
-| Problem | Effect on a phone |
-| --- | --- |
-| Every image except the hero is set to load eagerly | The home page pulls about 1.2 MB of pictures before the visitor scrolls |
-| One JPG per picture, image optimisation turned off, no sizes | A phone downloads desktop-width files |
-| The ember canvas runs from the layout on every page, all the time | Drains battery and competes with taps for the main thread |
-| Four font families, including Telugu in three weights and a code font | Slow first text, layout shift when fonts swap |
+| Problem                                                                                                                        | Effect on a phone                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Every image except the hero is set to load eagerly                                                                             | The home page pulls about 1.2 MB of pictures before the visitor scrolls    |
+| One JPG per picture, image optimisation turned off, no sizes                                                                   | A phone downloads desktop-width files                                      |
+| The ember canvas runs from the layout on every page, all the time                                                              | Drains battery and competes with taps for the main thread                  |
+| Four font families, including Telugu in three weights and a code font                                                          | Slow first text, layout shift when fonts swap                              |
 | Layouts written for wide screens first in places (54 large-screen rules, 1 medium) and every act stacked on one long home page | Long scroll, heavy first load, small-screen layouts that are afterthoughts |
-| Two lockfiles (npm and pnpm) | Builds can differ between machines |
-| Older major versions: Zod 3, TypeScript 5.8, lucide 0.511 | Larger, slower tooling than current releases |
+| Two lockfiles (npm and pnpm)                                                                                                   | Builds can differ between machines                                         |
+| Older major versions: Zod 3, TypeScript 5.8, lucide 0.511                                                                      | Larger, slower tooling than current releases                               |
 
 ### 10.2 Stack (latest releases, checked on npm Dec 15)
 
@@ -372,15 +372,15 @@ Read from the code on Dec 15, not yet measured on a device.
 
 Measured with Lighthouse's mobile preset (mid-range Android, throttled 4G) using applied (devtools) throttling, median of three runs, and with real-user Web Vitals after launch (amendment 0004).
 
-| Measure | Target per page |
-| --- | --- |
-| Largest Contentful Paint | 1.8 s or less |
-| Interaction to Next Paint | 150 ms or less |
-| Cumulative Layout Shift | 0.05 or less |
-| Total Blocking Time | The empty Next.js page's TBT, measured the same way, plus at most 50 ms (amendment 0004; 211 ms with Next 16.5) |
-| First-load JavaScript | The Next.js framework baseline plus at most 20 KB of the museum's own code, compressed (amendment 0003; about 192 KB with Next 16.5) |
-| Everything needed for the first screen | 400 KB or less, compressed: every request that starts before LCP (amendment 0004) |
-| Font files | three at most, critical ones preloaded |
+| Measure                                | Target per page                                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Largest Contentful Paint               | 1.8 s or less                                                                                                                        |
+| Interaction to Next Paint              | 150 ms or less                                                                                                                       |
+| Cumulative Layout Shift                | 0.05 or less                                                                                                                         |
+| Total Blocking Time                    | The empty Next.js page's TBT, measured the same way, plus at most 50 ms (amendment 0004; 211 ms with Next 16.5)                      |
+| First-load JavaScript                  | The Next.js framework baseline plus at most 20 KB of the museum's own code, compressed (amendment 0003; about 192 KB with Next 16.5) |
+| Everything needed for the first screen | 400 KB or less, compressed: every request that starts before LCP (amendment 0004)                                                    |
+| Font files                             | three at most, critical ones preloaded                                                                                               |
 
 - **Images:** a build step makes AVIF and WebP at 480, 768, 1280 and 1920 px, with srcset and sizes. Only the first-screen image loads eagerly with high priority; every other image loads lazily with a tiny colour placeholder.
 - **Fonts:** self-hosted through next/font. Drop the code font. The Telugu display face is cut to the characters the site uses. Body text uses one variable file per script.

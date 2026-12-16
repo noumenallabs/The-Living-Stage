@@ -107,23 +107,17 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
   });
 
   const hasFilter =
-    query.trim().length > 0 ||
-    typeFilter !== "all" ||
-    tierFilter !== "all" ||
-    traditionFilter !== "all";
+    query.trim().length > 0 || typeFilter !== "all" || tierFilter !== "all" || traditionFilter !== "all";
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4 sm:p-6">
+      <div className="flex flex-col gap-4 rounded border border-line-paper bg-paper-soft p-4 sm:p-6">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="museum-search-input" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+          <label htmlFor="museum-search-input" className="mono-label text-xs text-indigo" lang={locale}>
             {strings.searchTitle}
           </label>
           <div className="relative flex items-center">
-            <Search
-              className="pointer-events-none absolute left-3 h-4 w-4 text-[var(--color-indigo)]"
-              aria-hidden="true"
-            />
+            <Search className="pointer-events-none absolute left-3 h-4 w-4 text-indigo" aria-hidden="true" />
             <input
               id="museum-search-input"
               type="search"
@@ -147,9 +141,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
                 onClick={() => setTypeFilter(opt.value)}
                 lang={locale}
                 className={`native-press hairline-btn-paper rounded-full border px-3.5 text-xs ${
-                  active
-                    ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]"
-                    : "border-[var(--color-control-border-paper)]"
+                  active ? "border-ink bg-ink text-paper" : "border-control-border-paper"
                 }`}
               >
                 {opt.label}
@@ -160,7 +152,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
-            <label htmlFor="search-tier-select" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+            <label htmlFor="search-tier-select" className="mono-label text-xs text-indigo" lang={locale}>
               {strings.searchAllTiers}
             </label>
             <select
@@ -178,7 +170,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="search-tradition-select" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+            <label htmlFor="search-tradition-select" className="mono-label text-xs text-indigo" lang={locale}>
               {strings.searchAllTraditions}
             </label>
             <select
@@ -199,7 +191,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p role="status" aria-live="polite" className="mono-label text-xs text-[var(--color-indigo)]" lang={locale}>
+          <p role="status" aria-live="polite" className="mono-label text-xs text-indigo" lang={locale}>
             {entries === null
               ? ""
               : filtered.length === 0
@@ -229,30 +221,23 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
           {filtered.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col justify-between gap-2 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4"
+              className="flex flex-col justify-between gap-2 rounded border border-line-paper bg-paper-soft p-4"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mono-label text-[11px] text-[var(--color-vermilion)]" lang={locale}>
+                  <span className="mono-label text-[11px] text-vermilion" lang={locale}>
                     {typeLabels[item.type]}
                   </span>
-                  {item.tier ? (
-                    <span className="mono-label text-[11px] text-[var(--color-indigo)]">
-                      · {item.tier}
-                    </span>
-                  ) : null}
+                  {item.tier ? <span className="mono-label text-[11px] text-indigo">· {item.tier}</span> : null}
                 </div>
                 <Link
                   href={`/${locale}${item.href}`}
-                  className="display-serif mt-1 inline-flex min-h-[44px] min-w-[44px] items-center text-2xl text-[var(--color-ink)] hover:text-[var(--color-vermilion)]"
+                  className="display-serif mt-1 inline-flex min-h-[44px] min-w-[44px] items-center text-2xl text-ink hover:text-vermilion"
                   lang={item.type === "source" ? "en" : locale}
                 >
                   {item.title[locale]}
                 </Link>
-                <p
-                  className="text-xs text-[var(--color-body)]"
-                  lang={item.type === "source" ? "en" : locale}
-                >
+                <p className="text-xs text-body" lang={item.type === "source" ? "en" : locale}>
                   {item.subtitle[locale]}
                 </p>
               </div>

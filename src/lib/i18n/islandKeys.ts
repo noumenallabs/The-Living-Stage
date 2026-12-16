@@ -1,10 +1,6 @@
 import type { UiStrings } from "@/lib/i18n/strings";
 
-export const NAVARASA_KEYS = [
-  "navarasaTitle",
-  "sthayibhavaLabel",
-  "deityLabel",
-] as const;
+export const NAVARASA_KEYS = ["navarasaTitle", "sthayibhavaLabel", "deityLabel"] as const;
 export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
 
 export const TOP_NAV_KEYS = [

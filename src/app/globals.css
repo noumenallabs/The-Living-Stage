@@ -2,18 +2,18 @@
 @import "../styles/motion.css";
 
 @theme {
-  --color-stage: #11100E;
-  --color-stage-deep: #0D0C0A;
-  --color-stage-elevated: #1A1815;
+  --color-stage: #11100e;
+  --color-stage-deep: #0d0c0a;
+  --color-stage-elevated: #1a1815;
   --color-ink: #191713;
-  --color-paper: #F3EFE7;
-  --color-paper-soft: #EAE4D8;
-  --color-paper-warm: #F7F3EC;
-  --color-body: #25221D;
-  --color-gold: #C49B63;
-  --color-gold-bright: #E8C794;
-  --color-vermilion: #A14835;
-  --color-indigo: #39435E;
+  --color-paper: #f3efe7;
+  --color-paper-soft: #eae4d8;
+  --color-paper-warm: #f7f3ec;
+  --color-body: #25221d;
+  --color-gold: #c49b63;
+  --color-gold-bright: #e8c794;
+  --color-vermilion: #a14835;
+  --color-indigo: #39435e;
   --color-line-stage: rgb(243 239 231 / 0.14);
   --color-line-stage-strong: rgb(196 155 99 / 0.42);
   --color-line-paper: rgb(37 34 29 / 0.16);
@@ -22,7 +22,9 @@
   --color-control-border-paper-accent: rgb(161 72 53 / 0.75);
 
   /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
+  --font-serif:
+    var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-noto-telugu), "Iowan Old Style", georgia,
+    serif;
   --font-sans: var(--font-inter), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
   --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
@@ -400,7 +402,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   pointer-events: none;
   background:
     radial-gradient(ellipse 75% 50% at 52% 28%, rgb(196 155 99 / 0.1), transparent 64%),
-    linear-gradient(to top, #11100E 0%, rgb(17 16 14 / 0.88) 25%, rgb(17 16 14 / 0.2) 58%, rgb(17 16 14 / 0.42) 100%);
+    linear-gradient(to top, #11100e 0%, rgb(17 16 14 / 0.88) 25%, rgb(17 16 14 / 0.2) 58%, rgb(17 16 14 / 0.42) 100%);
 }
 
 .hero-monumental {
@@ -441,8 +443,8 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
   .hero-scrim {
     background:
-      linear-gradient(90deg, #11100E 0%, rgb(17 16 14 / 0.86) 35%, rgb(17 16 14 / 0.18) 65%, rgb(17 16 14 / 0.3) 100%),
-      linear-gradient(180deg, rgb(17 16 14 / 0.45) 0%, transparent 22%, transparent 74%, #11100E 100%);
+      linear-gradient(90deg, #11100e 0%, rgb(17 16 14 / 0.86) 35%, rgb(17 16 14 / 0.18) 65%, rgb(17 16 14 / 0.3) 100%),
+      linear-gradient(180deg, rgb(17 16 14 / 0.45) 0%, transparent 22%, transparent 74%, #11100e 100%);
   }
 
   .hero-monumental-italic {
@@ -501,7 +503,9 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   font-size: clamp(1.75rem, 3vw, 3.1rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
-  transition: transform var(--dur-4) var(--ease-abhinaya), color var(--dur-2) var(--ease-abhinaya);
+  transition:
+    transform var(--dur-4) var(--ease-abhinaya),
+    color var(--dur-2) var(--ease-abhinaya);
 }
 
 .ew-row[data-active="true"] .ew-name,
@@ -604,7 +608,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(17 16 14 / 0.2) 0%, rgb(17 16 14 / 0.55) 52%, #11100E 96%);
+  background: linear-gradient(180deg, rgb(17 16 14 / 0.2) 0%, rgb(17 16 14 / 0.55) 52%, #11100e 96%);
 }
 
 /* Opening Curtain (spec v11 9.4). The cloth is the whole screen; the lamp lights, then the cloth lifts off the top.

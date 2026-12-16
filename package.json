@@ -4,9 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "husky",
     "dev": "next dev --turbopack",
     "build": "node scripts/build-images.ts && node scripts/build-search-index.ts && next build",
     "start": "serve out -l 4173",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings 0",
     "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
     "typecheck": "tsc --noEmit",
@@ -17,7 +20,18 @@
     "check:browser": "playwright test tests/pages.spec.ts",
     "check:speed": "lhci autorun && node scripts/check-speed.ts",
     "gate:motion": "playwright test tests/motion.spec.ts",
-    "check": "pnpm run check:content && pnpm run typecheck && pnpm run lint && pnpm run build && pnpm run test:unit && pnpm run check:pages && pnpm run check:browser"
+    "check": "pnpm run format:check && pnpm run check:content && pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run build && pnpm run test:unit && pnpm run check:pages && pnpm run check:browser"
+  },
+  "lint-staged": {
+    "*": [
+      "prettier --check --ignore-unknown"
+    ],
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "eslint --max-warnings 0"
+    ],
+    "src/**/*.css": [
+      "stylelint --max-warnings 0"
+    ]
   },
   "dependencies": {
     "next": "16.5.1",
@@ -37,6 +51,9 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9.26.0",
     "eslint-config-next": "16.5.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
     "serve": "^14.2.4",
     "sharp": "^0.35.6",
     "stylelint": "^16.19.1",

@@ -7,11 +7,7 @@ import { TraditionDossier } from "@/components/sections/TraditionDossier";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 // Spec v11 §4.4: render the full Kuchipudi room directly while keeping /traditions/kuchipudi as canonical.
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -23,11 +19,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function KuchipudiPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function KuchipudiPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -36,7 +28,5 @@ export default async function KuchipudiPage({
   if (!tradition || !room) notFound();
 
   const embed = loadAllEmbeds().find((e) => e.tradition === "kuchipudi");
-  return (
-    <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />
-  );
+  return <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />;
 }

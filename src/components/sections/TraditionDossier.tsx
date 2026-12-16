@@ -52,22 +52,17 @@ export function TraditionDossier({ locale, strings, tradition, room, embed }: Tr
         {roomIsDraft(room) ? <DraftNotice locale={locale} /> : null}
         <DossierHeader locale={locale} otherLocale={otherLocale} strings={strings} tradition={tradition} />
         {room.practitioner ? null : (
-          <p lang={locale} className="mt-6 text-sm text-[var(--color-indigo)]">
+          <p lang={locale} className="mt-6 text-sm text-indigo">
             {strings.practitionerPending}
           </p>
         )}
 
         <div className="mt-10 grid gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">
-          <aside className="dossier-aside order-last flex min-w-0 flex-col gap-6 rounded-2xl border border-[var(--color-line-paper)] bg-[var(--color-paper-warm)] p-5 min-[960px]:order-none min-[960px]:col-span-4 min-[960px]:col-start-9 min-[960px]:row-start-1 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-            <div className="mx-auto w-full max-w-[240px] text-[var(--color-indigo)] min-[960px]:max-w-[280px]">
+          <aside className="dossier-aside order-last flex min-w-0 flex-col gap-6 rounded-2xl border border-line-paper bg-paper-warm p-5 min-[960px]:order-none min-[960px]:col-span-4 min-[960px]:col-start-9 min-[960px]:row-start-1 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+            <div className="mx-auto w-full max-w-[240px] text-indigo min-[960px]:max-w-[280px]">
               <IndiaOriginMap locale={locale} activeTraditionId={tradition.id} tone="paper" />
             </div>
-            <OriginList
-              locale={locale}
-              label={strings.indiaMapLabel}
-              traditions={traditions}
-              activeId={tradition.id}
-            />
+            <OriginList locale={locale} label={strings.indiaMapLabel} traditions={traditions} activeId={tradition.id} />
           </aside>
 
           <div className="flex min-w-0 flex-col gap-10 lg:gap-12 min-[960px]:col-span-8 min-[960px]:col-start-1 min-[960px]:row-start-1">
@@ -82,13 +77,18 @@ export function TraditionDossier({ locale, strings, tradition, room, embed }: Tr
               >
                 {section.id === "start-here" && embed ? (
                   <div className="surface-stage mt-8 overflow-hidden rounded-2xl px-4 sm:px-6 lg:mt-10 lg:rounded-none">
-                    <PerformanceEntry locale={locale} strings={strings} embed={embed} traditionName={tradition.name[locale]} />
+                    <PerformanceEntry
+                      locale={locale}
+                      strings={strings}
+                      embed={embed}
+                      traditionName={tradition.name[locale]}
+                    />
                   </div>
                 ) : null}
               </DossierSection>
             ))}
-            <section id="dossier-sources" className="dossier-chapter border-t border-[var(--color-line-paper)] pt-8">
-              <h2 lang={locale} className="mono-label mb-4 text-[var(--color-indigo)]">
+            <section id="dossier-sources" className="dossier-chapter border-t border-line-paper pt-8">
+              <h2 lang={locale} className="mono-label mb-4 text-indigo">
                 {strings.dossierSources}
               </h2>
               <SourceList entries={sources} locale={locale} />

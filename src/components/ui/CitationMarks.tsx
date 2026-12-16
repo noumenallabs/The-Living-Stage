@@ -19,12 +19,7 @@ export function CitationMarks({ refs, index }: CitationMarksProps) {
         const { source, number } = entry;
         const name = [source.author, source.title].filter(Boolean).join(", ");
         return (
-          <a
-            key={ref.sourceId}
-            href={`#src-${number}`}
-            className="cite-mark"
-            aria-label={`${name}, ${ref.locator}`}
-          >
+          <a key={ref.sourceId} href={`#src-${number}`} className="cite-mark" aria-label={`${name}, ${ref.locator}`}>
             <span aria-hidden="true">{number}</span>
           </a>
         );

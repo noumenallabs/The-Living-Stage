@@ -16,8 +16,12 @@ const errors: string[] = [];
 const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
 
 function readJson(file: string): unknown {
-  try { return JSON.parse(fs.readFileSync(file, "utf8")); }
-  catch (e) { fail(path.relative(ROOT, file), `unreadable JSON (${(e as Error).message})`); return null; }
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (e) {
+    fail(path.relative(ROOT, file), `unreadable JSON (${(e as Error).message})`);
+    return null;
+  }
 }
 function parse<Z extends z.ZodType>(schema: Z, file: string, data: unknown): z.infer<Z> | null {
   const r = schema.safeParse(data);
@@ -28,22 +32,34 @@ function parse<Z extends z.ZodType>(schema: Z, file: string, data: unknown): z.i
 function loadArray<Z extends z.ZodType>(schema: Z, file: string): z.infer<Z>[] {
   if (!fs.existsSync(file)) return [];
   const d = readJson(file);
-  if (!Array.isArray(d)) { if (d !== null) fail(path.relative(ROOT, file), "must be a JSON array"); return []; }
+  if (!Array.isArray(d)) {
+    if (d !== null) fail(path.relative(ROOT, file), "must be a JSON array");
+    return [];
+  }
   return d.map((x) => parse(schema, file, x)).filter((x) => x !== null);
 }
 function loadDir<Z extends z.ZodType>(schema: Z, dir: string): z.infer<Z>[] {
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
     .map((f) => parse(schema, path.join(dir, f), readJson(path.join(dir, f))))
     .filter((x) => x !== null);
 }
 function index<T extends { id: string }>(items: T[], label: string): Map<string, T> {
   const m = new Map<string, T>();
-  for (const it of items) { if (m.has(it.id)) fail(label, `duplicate id "${it.id}"`); m.set(it.id, it); }
+  for (const it of items) {
+    if (m.has(it.id)) fail(label, `duplicate id "${it.id}"`);
+    m.set(it.id, it);
+  }
   return m;
 }
 const ref = (where: string, map: Map<string, unknown>, id: string, kind: string) => {
-  if (!map.has(id)) { fail(where, `unknown ${kind} "${id}"`); return false; }
+  if (!map.has(id)) {
+    fail(where, `unknown ${kind} "${id}"`);
+    return false;
+  }
   return true;
 };
 
@@ -61,13 +77,20 @@ parse(S.MakingOf, C("pages", "making-of.json"), readJson(C("pages", "making-of.j
 
 const banFile = path.join(ROOT, "policy", "banned-domains.json");
 const banned = fs.existsSync(banFile) ? ((readJson(banFile) as string[] | null) ?? []) : [];
-const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const host = (u: string) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
 for (const s of sources.values()) {
   const h = s.url ? host(s.url) : "";
   if (h && banned.some((b) => h === b || h.endsWith("." + b))) fail(`source ${s.id}`, `banned domain ${h}`);
 }
 for (const t of talas.values()) {
-  if (t.angas.reduce((a, b) => a + b, 0) !== t.beats) fail(`tala ${t.id}`, `angas add up to ${t.angas.reduce((a, b) => a + b, 0)}, not ${t.beats} beats`);
+  if (t.angas.reduce((a, b) => a + b, 0) !== t.beats)
+    fail(`tala ${t.id}`, `angas add up to ${t.angas.reduce((a, b) => a + b, 0)}, not ${t.beats} beats`);
 }
 if (mudras.size !== 16) fail("mudras.json", `${mudras.size} mudras; the Abhinaya Darpana set has 16`);
 for (const m of mudras.values()) {
@@ -101,7 +124,10 @@ for (const r of rooms.values()) {
 // ---------- 4. no AI image of a person, hand, costume or instrument ----------
 for (const m of mudras.values()) {
   if (m.mediaId && media.get(m.mediaId)?.origin === "ai-concept") {
-    fail(`media ${m.mediaId}`, `AI image used for mudra ${m.id}; mudras and performances must show real hands and dancers`);
+    fail(
+      `media ${m.mediaId}`,
+      `AI image used for mudra ${m.id}; mudras and performances must show real hands and dancers`,
+    );
   }
 }
 
@@ -109,15 +135,20 @@ for (const m of mudras.values()) {
 const VIDEO_HOSTS = ["youtube.com", "youtube-nocookie.com", "youtu.be", "vimeo.com", "player.vimeo.com"];
 for (const e of embeds.values()) {
   const h = host(e.url);
-  if (!VIDEO_HOSTS.some((v) => h === v || h.endsWith("." + v))) fail(`embed ${e.id}`, `host ${h || "(none)"} is not an allowed video host`);
+  if (!VIDEO_HOSTS.some((v) => h === v || h.endsWith("." + v)))
+    fail(`embed ${e.id}`, `host ${h || "(none)"} is not an allowed video host`);
   ref(`embed ${e.id}`, traditions, e.tradition, "tradition");
 }
 
 // ---------- 6. media manifest ----------
 // public/media/generated holds build output from scripts/build-images.ts (git-ignored); it is not a source file.
-const walk = (d: string): string[] => !fs.existsSync(d) ? [] : fs.readdirSync(d, { withFileTypes: true })
-  .filter((e) => !(e.isDirectory() && e.name === "generated"))
-  .flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+const walk = (d: string): string[] =>
+  !fs.existsSync(d)
+    ? []
+    : fs
+        .readdirSync(d, { withFileTypes: true })
+        .filter((e) => !(e.isDirectory() && e.name === "generated"))
+        .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const publicDir = path.join(ROOT, "public");
 const manifest = new Set([...media.values()].map((m) => path.normalize(m.path)));
 for (const f of walk(path.join(publicDir, "media"))) {

@@ -11,12 +11,7 @@ interface DraftNoticeProps {
  * stage styling with accessible contrast while paper rooms keep warm paper styling.
  */
 export function DraftNotice({ locale, surface = "auto" }: DraftNoticeProps) {
-  const surfaceClass =
-    surface === "stage"
-      ? " draft-notice-stage"
-      : surface === "paper"
-        ? " draft-notice-paper"
-        : "";
+  const surfaceClass = surface === "stage" ? " draft-notice-stage" : surface === "paper" ? " draft-notice-paper" : "";
   return (
     <p
       role="note"

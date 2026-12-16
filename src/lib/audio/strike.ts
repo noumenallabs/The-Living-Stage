@@ -14,7 +14,7 @@ export function strikeBol(
   role: BeatRole,
   system: PercussionSystem = "carnatic",
   when?: number,
-  volume = 1.0
+  volume = 1.0,
 ): void {
   const ctx = soundscape.getContext();
   if (!ctx) return;
@@ -23,9 +23,7 @@ export function strikeBol(
   const rawParts: readonly StrokeComponent[] = strokeForBol(bol, system);
   // Ensure Carnatic Sam always has clear open bass + treble resonance rather than a muted closed thump.
   const parts: readonly StrokeComponent[] =
-    role === "sam" && system === "carnatic" && !rawParts.includes("bassOpen")
-      ? ["bassOpen", "trebleRing"]
-      : rawParts;
+    role === "sam" && system === "carnatic" && !rawParts.includes("bassOpen") ? ["bassOpen", "trebleRing"] : rawParts;
 
   for (const part of parts) {
     if (part === "bassOpen") soundscape.playBayan(t, 0.92 * a, system, 0.44);

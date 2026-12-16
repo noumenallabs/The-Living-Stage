@@ -1,4 +1,5 @@
 export type TalaId = "adi" | "rupaka" | "misra-chapu" | "khanda-chapu" | "teentaal";
+export const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
 export type BeatRole = "sam" | "tali" | "khali" | "beat";
 
 export interface TalaRuntimeSpec {
@@ -76,10 +77,22 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     angas: [4, 4, 4, 4],
     khaliIndices: [8],
     bols: [
-      "Dha", "Dhin", "Dhin", "Dha",
-      "Dha", "Dhin", "Dhin", "Dha",
-      "Dha", "Tin", "Tin", "Ta",
-      "Ta", "Dhin", "Dhin", "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Tin",
+      "Tin",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "Dhin",
+      "Dha",
     ],
     defaultBpm: 104,
   },

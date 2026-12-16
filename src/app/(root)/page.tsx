@@ -13,12 +13,8 @@ export default function RootRedirectPage() {
           __html: 'window.location.replace("/en/");',
         }}
       />
-      <h1 className="display-serif text-3xl text-[var(--color-paper)] sm:text-5xl">
-        The Living Stage
-      </h1>
-      <p className="text-sm text-[var(--color-paper)]/80">
-        Redirecting to the English stage…
-      </p>
+      <h1 className="display-serif text-3xl text-paper sm:text-5xl">The Living Stage</h1>
+      <p className="text-sm text-paper/80">Redirecting to the English stage…</p>
       <nav aria-label="Choose language" className="flex flex-wrap justify-center gap-4">
         <Link href="/en/" className="stage-trigger" lang="en">
           Enter in English <span aria-hidden="true">→</span>

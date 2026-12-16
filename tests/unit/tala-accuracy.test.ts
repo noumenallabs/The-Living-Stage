@@ -24,9 +24,11 @@ describe("Tala structures", () => {
   });
 
   it("matches content/talas.json beats and angas with rhythmEngine.ts", () => {
-    const talasJson = JSON.parse(
-      fs.readFileSync(path.join(process.cwd(), "content", "talas.json"), "utf8")
-    ) as Array<{ id: TalaId; beats: number; angas: number[] }>;
+    const talasJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "talas.json"), "utf8")) as Array<{
+      id: TalaId;
+      beats: number;
+      angas: number[];
+    }>;
     for (const item of talasJson) {
       const cfg = TALA_CONFIGS[item.id];
       assert.ok(cfg, `Missing rhythmEngine config for ${item.id}`);

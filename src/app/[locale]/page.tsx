@@ -1,8 +1,7 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { LOCALES, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { TALA_MANDALA_KEYS } from "@/lib/i18n/islandKeys";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { createRoomMetadata } from "@/lib/seo/site";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
@@ -14,25 +13,12 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    alternates: roomAlternates(locale, ""),
-    ...roomSocial(locale, "", strings.siteTitle),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "",
+  socialAlt: (s) => s.siteTitle,
+});
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -61,11 +47,7 @@ export default async function HomePage({
                 eager
                 className="hero-backdrop-img"
               />
-              <figcaption
-                data-concept-label=""
-                className="concept-badge absolute bottom-5 right-5 z-10"
-                lang={locale}
-              >
+              <figcaption data-concept-label="" className="concept-badge absolute bottom-5 right-5 z-10" lang={locale}>
                 {strings.conceptPlateCaption}
               </figcaption>
             </figure>
@@ -74,20 +56,20 @@ export default async function HomePage({
           <div className="hero-scrim" />
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-6 pb-16 pt-28 sm:px-12 lg:px-16 lg:pb-20">
-            <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+            <p className="mono-label text-gold" lang={locale}>
               {strings.heroEyebrow}
             </p>
 
-            <h1 className="hero-title hero-monumental max-w-4xl text-[var(--color-paper)]" lang={locale}>
+            <h1 className="hero-title hero-monumental max-w-4xl text-paper" lang={locale}>
               <span className="hero-split-1">{strings.siteTitle}</span>
               <span className="hero-monumental-italic">{strings.heroTitle}</span>
             </h1>
 
-            <p className="display-serif max-w-xl text-xl text-[var(--color-paper)]/80 sm:text-2xl" lang={locale}>
+            <p className="display-serif max-w-xl text-xl text-paper/80 sm:text-2xl" lang={locale}>
               {strings.heroSubtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-8 border-t border-[var(--color-line-stage)] pt-6 lg:max-w-xl">
+            <div className="flex flex-wrap items-center gap-8 border-t border-line-stage pt-6 lg:max-w-xl">
               <Link href={`/${locale}/traditions/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
               </Link>
@@ -108,7 +90,7 @@ export default async function HomePage({
                   key={act.href}
                   href={act.href}
                   lang={locale}
-                  className="touch-target mono-label inline-flex items-center justify-between border-b border-[var(--color-line-stage)] text-[var(--color-paper)]/85"
+                  className="touch-target mono-label inline-flex items-center justify-between border-b border-line-stage text-paper/85"
                 >
                   {act.label} <span aria-hidden="true">↓</span>
                 </a>
@@ -124,7 +106,9 @@ export default async function HomePage({
             <div key={dup} className="flex items-center gap-10">
               <span>Kuchipudi</span>
               <span className="jati-marquee-accent">·</span>
-              <span className="te" lang="te">కూచిపూడి</span>
+              <span className="te" lang="te">
+                కూచిపూడి
+              </span>
               <span className="jati-marquee-accent">·</span>
               <span>Bharatanatyam</span>
               <span className="jati-marquee-accent">·</span>
@@ -153,7 +137,7 @@ export default async function HomePage({
         id="act-4"
         data-moment="act-change"
         data-act-wipe=""
-        className="cinema-proscenium border-t border-[var(--color-line-stage)]"
+        className="cinema-proscenium border-t border-line-stage"
       >
         {stagePlate ? (
           <figure className="hero-backdrop-figure">
@@ -166,11 +150,7 @@ export default async function HomePage({
               sizes="100vw"
               className="h-full w-full object-cover object-top"
             />
-            <figcaption
-              data-concept-label=""
-              className="concept-badge absolute bottom-5 right-5 z-10"
-              lang={locale}
-            >
+            <figcaption data-concept-label="" className="concept-badge absolute bottom-5 right-5 z-10" lang={locale}>
               {strings.conceptPlateCaption}
             </figcaption>
           </figure>
@@ -178,11 +158,14 @@ export default async function HomePage({
 
         <div className="cinema-veil" />
 
-        <div data-reveal="" className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-6 pb-16 pt-28 sm:px-12 lg:px-16">
-          <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+        <div
+          data-reveal=""
+          className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-6 pb-16 pt-28 sm:px-12 lg:px-16"
+        >
+          <p className="mono-label text-gold" lang={locale}>
             {strings.actFourEyebrow}
           </p>
-          <h2 className="display-serif max-w-2xl text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+          <h2 className="display-serif max-w-2xl text-4xl sm:text-6xl text-paper" lang={locale}>
             {strings.actFourTitle}
           </h2>
           <Link href={`/${locale}/theatre/`} className="stage-trigger w-fit" lang={locale}>
@@ -194,14 +177,14 @@ export default async function HomePage({
       <section
         id="act-5"
         data-act-wipe=""
-        className="surface-stage-deep border-t border-[var(--color-line-stage)] px-6 py-24 sm:px-12 lg:py-32"
+        className="surface-stage-deep border-t border-line-stage px-6 py-24 sm:px-12 lg:py-32"
       >
         <div data-reveal="" className="mx-auto max-w-[1400px]">
           <div className="mb-12 flex flex-col gap-2">
-            <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+            <p className="mono-label text-gold" lang={locale}>
               {strings.actFiveEyebrow}
             </p>
-            <h2 className="display-serif text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+            <h2 className="display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
               {strings.actFiveTitle}
             </h2>
           </div>

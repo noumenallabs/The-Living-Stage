@@ -44,7 +44,6 @@ function writeMuted(on: boolean): void {
   }
 }
 
-
 /**
  * Expressive Indian Classical Web Audio Soundscape:
  * - Synthesized temple-hall convolution reverb + dry bus
@@ -117,8 +116,7 @@ class SoundscapeEngine {
     if (typeof window === "undefined") return null;
     if (!this.ctx) {
       const Ctor =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctor) return null;
       const ctx = new Ctor();
       this.ctx = ctx;
@@ -249,7 +247,7 @@ class SoundscapeEngine {
 
     const t = ctx.currentTime;
     const saLow = this.shrutiHz;
-    const pa = saLow * 1.5;    // Pure just-intonation fifth (3:2 ratio)
+    const pa = saLow * 1.5; // Pure just-intonation fifth (3:2 ratio)
     const saMid = saLow * 2.0; // C4 = 261.63 Hz
 
     const bus = ctx.createGain();
@@ -338,7 +336,6 @@ class SoundscapeEngine {
     }, 700);
   }
 
-
   private playNoise(
     t: number,
     dur: number,
@@ -346,7 +343,7 @@ class SoundscapeEngine {
     q: number,
     vol: number,
     type: BiquadFilterType = "bandpass",
-    sendRev = 0.12
+    sendRev = 0.12,
   ): void {
     if (!this.ctx || !this.noiseBuf || !this.dryBus || !this.reverbSend) return;
     const src = this.ctx.createBufferSource();
@@ -423,12 +420,7 @@ class SoundscapeEngine {
     }
   }
 
-  public playBayan(
-    t: number,
-    vel = 0.85,
-    system: PercussionSystem = "carnatic",
-    tail = 0.44
-  ): void {
+  public playBayan(t: number, vel = 0.85, system: PercussionSystem = "carnatic", tail = 0.44): void {
     if (!this.ctx || !this.dryBus) return;
     // Lock both Tabla Dagga and Mridangam Thoppi to C2 (shrutiHz * 0.5) so bass stays in tune with C3 tanpura.
     const baseHz = this.shrutiHz * 0.5;
@@ -471,13 +463,7 @@ class SoundscapeEngine {
     this.playNoise(t, 0.032, system === "hindustani" ? 680 : 840, 1.8, 0.17 * vel, "bandpass", 0.12);
   }
 
-  public playDayan(
-    t: number,
-    vel = 0.75,
-    open = true,
-    system: PercussionSystem = "carnatic",
-    resonant = false
-  ): void {
+  public playDayan(t: number, vel = 0.75, open = true, system: PercussionSystem = "carnatic", resonant = false): void {
     if (!this.ctx || !this.dryBus || !this.reverbSend) return;
     const sa = this.shrutiHz * 2.0; // C4 = 261.63 Hz
     const tail = open ? (resonant ? 0.62 : system === "hindustani" ? 0.42 : 0.3) : 0.11;
