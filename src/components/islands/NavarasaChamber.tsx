@@ -61,7 +61,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
   } as CSSProperties;
 
   return (
-    <div data-moment="navarasa-aura" className="flex flex-col gap-6 lg:gap-8" onKeyDown={handleChamberKeyDown}>
+    <div data-moment="navarasa-aura" className="flex min-w-0 flex-col gap-6 lg:gap-8" onKeyDown={handleChamberKeyDown}>
       <div
         role="tablist"
         aria-label={strings.navarasaTitle}
@@ -113,7 +113,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
         ) : null}
         <span key={active.id} aria-hidden="true" className="aura-layer aura-layer-in" />
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
-          <div className="flex flex-col gap-3 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-7">
             <span className="mono-label text-[var(--color-gold-bright)]">
               0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
               <span lang="en">{active.sourceRef}</span>
@@ -126,7 +126,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="flex min-w-0 flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>

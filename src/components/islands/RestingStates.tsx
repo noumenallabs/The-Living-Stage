@@ -14,7 +14,7 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
   const spec = TALA_CONFIGS.adi;
   return (
     <div data-moment="tala-strike" className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-8">
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex min-w-0 flex-col items-center gap-4">
         <div
           data-tala-ring=""
           className="relative flex aspect-square w-full max-w-[300px] sm:max-w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
@@ -60,7 +60,7 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
         </p>
       </div>
 
-      <div className="flex flex-col gap-5 rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/65 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+      <div className="flex min-w-0 flex-col gap-5 rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/65 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
         <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-line-stage)] pb-3">
           <span className="mono-label text-xs text-[var(--color-gold)]" lang={locale}>
             {spec.systemLabel[locale]}
@@ -129,7 +129,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
   } as CSSProperties;
 
   return (
-    <div data-moment="navarasa-aura" className="flex flex-col gap-6 lg:gap-8">
+    <div data-moment="navarasa-aura" className="flex min-w-0 flex-col gap-6 lg:gap-8">
       <div
         tabIndex={0}
         className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-9 lg:overflow-visible lg:pb-0"
@@ -160,7 +160,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
       >
         <span aria-hidden="true" className="aura-layer" />
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
-          <div className="flex flex-col gap-3 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-7">
             <span className="mono-label text-[var(--color-gold-bright)]">
               0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
               <span lang="en">{active.sourceRef}</span>
@@ -173,7 +173,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="flex min-w-0 flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>

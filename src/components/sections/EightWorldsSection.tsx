@@ -25,7 +25,7 @@ export function EightWorldsSection({
       className="surface-stage border-t border-[var(--color-line-stage)]"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-12 sm:px-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
-        <div className="flex flex-col gap-8">
+        <div className="flex min-w-0 flex-col gap-8">
           <div className="flex flex-col gap-2">
             <p className="mono-label text-[var(--color-gold)]" lang={locale}>
               {strings.actTwoEyebrow}
@@ -74,7 +74,7 @@ export function EightWorldsSection({
           </ol>
         </div>
 
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex min-w-0 flex-col items-center gap-6">
           <IndiaOriginMap locale={locale} activeTraditionId={defaultId} fill />
           <Link href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
             {strings.navAtlas} <span aria-hidden="true">→</span>

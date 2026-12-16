@@ -215,7 +215,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex min-w-0 flex-col items-center gap-4">
         <button
           type="button"
           data-tala-ring=""
@@ -284,7 +284,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-5 rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/65 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+      <div className="flex min-w-0 flex-col gap-5 rounded-2xl border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)]/65 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
         <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-line-stage)] pb-3">
           <span className="mono-label text-xs text-[var(--color-gold)]" lang={locale}>
             {spec.systemLabel[locale]}

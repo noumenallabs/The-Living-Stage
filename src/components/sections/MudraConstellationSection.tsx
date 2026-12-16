@@ -25,7 +25,7 @@ export function MudraConstellationSection({
       className="constellation-root surface-paper border-t border-[var(--color-line-paper)] px-6 py-20 sm:px-12 lg:py-28"
     >
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
-        <div className="flex flex-col gap-4 lg:col-span-7">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
           {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
           <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
           <div className="absolute inset-0">
@@ -120,7 +120,7 @@ export function MudraConstellationSection({
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 lg:col-span-5">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
           <div className="flex flex-col gap-2">
             <p className="mono-label text-[var(--color-vermilion)]" lang={locale}>
               {strings.actThreeEyebrow}

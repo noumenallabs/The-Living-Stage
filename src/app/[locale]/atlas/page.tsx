@@ -62,14 +62,14 @@ export default async function AtlasPage({
 
         {anyDraft ? <DraftNotice locale={locale} /> : null}
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="flex justify-center rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 lg:col-span-5">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="flex min-w-0 justify-center rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 lg:sticky lg:top-24 lg:col-span-5">
             <div className="max-h-[520px] w-full max-w-[360px]">
               <IndiaOriginMap locale={locale} activeTraditionId="kuchipudi" tone="paper" />
             </div>
           </div>
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <ul className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-7">
             {traditions.map((tr) => {
               const overview = overviewOf(rooms.get(tr.id));
               return (
@@ -112,11 +112,11 @@ export default async function AtlasPage({
           </ul>
         </div>
 
-        <section className="flex flex-col gap-4 border-t border-[var(--color-line-paper)] pt-10">
+        <section className="flex min-w-0 flex-col gap-4 border-t border-[var(--color-line-paper)] pt-10">
           <h2 className="mono-label text-[var(--color-indigo)]" lang={locale}>
             {strings.atlasCompareHeading}
           </h2>
-          <div className="overflow-x-auto">
+          <div className="min-w-0 overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--color-ink)] text-xs text-[var(--color-indigo)]">

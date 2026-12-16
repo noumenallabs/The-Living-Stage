@@ -38,6 +38,26 @@ for (const route of routes as string[]) {
       expect(broken, "broken images").toEqual([]);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, "horizontal overflow px").toBeLessThanOrEqual(0);
+      // Guard against CSS Grid blowouts hidden by `overflow-x: clip` on html/body.
+      const clippedBlowouts = await page.evaluate(() => {
+        const limit = window.innerWidth + 4;
+        const nodes = document.querySelectorAll("section, article, .grid > *");
+        const bad: string[] = [];
+        for (const el of nodes) {
+          if (el.closest(".jati-marquee, .jati-marquee-track")) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") continue;
+          if (cs.overflowX === "auto" || cs.overflowX === "scroll") continue;
+          const r = el.getBoundingClientRect();
+          if (r.width <= 1 && r.height <= 1) continue; // sr-only / collapsed
+          if (r.right > limit) {
+            const cls = typeof el.className === "string" ? el.className.split(/\s+/).slice(0, 3).join(".") : "";
+            bad.push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${cls ? "." + cls : ""} right=${Math.round(r.right)}px > ${window.innerWidth}px`);
+          }
+        }
+        return bad;
+      });
+      expect(clippedBlowouts, "clipped structural grid/section blowouts").toEqual([]);
       const dupes = await page.$$eval("[id]", (els) => { const s = new Set<string>(), d: string[] = []; els.forEach((e) => s.has(e.id) ? d.push(e.id) : s.add(e.id)); return d; });
       expect(dupes, "duplicate ids").toEqual([]);
       expect(await page.content(), "[object Object] leak").not.toContain("[object Object]");
