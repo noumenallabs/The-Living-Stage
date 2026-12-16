@@ -4,8 +4,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { TALA_CONFIGS, type TalaId } from "@/lib/tala/rhythmEngine";
+import { TALA_CONFIGS, MIN_BPM, MAX_BPM, type TalaId } from "@/lib/tala/rhythmEngine";
 import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
+import { Play, VolumeX, Ear } from "@/components/ui/icons";
 
 const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
 
@@ -21,6 +22,9 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
           <span className="flex flex-col items-center text-center">
             <span className="mono-label text-[11px] text-[var(--color-gold)]">1 / {spec.beats}</span>
             <span className="display-serif text-4xl text-[var(--color-paper)]">{spec.bols[0]}</span>
+            <span className="mono-label text-[10px] text-[var(--color-gold-bright)]" lang={locale}>
+              {strings.samLabel}
+            </span>
           </span>
         </div>
         <p className="text-center text-sm text-[var(--color-paper)]/80" lang={locale}>
@@ -46,10 +50,28 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="hairline-btn px-5 text-sm font-medium" lang={locale}>
+            <Play className="h-4 w-4" aria-hidden="true" />
             {strings.talaPlay}
+          </span>
+          <span className="hairline-btn text-sm" lang={locale}>
+            <VolumeX className="h-4 w-4" aria-hidden="true" />
+            {strings.tanpuraLabel}
+          </span>
+          <span className="hairline-btn text-sm" lang={locale}>
+            <Ear className="h-4 w-4" aria-hidden="true" />
+            {strings.synthMute}
           </span>
           <span className="mono-label text-[var(--color-gold-bright)]">{spec.defaultBpm} BPM</span>
         </div>
+
+        <label className="flex flex-col gap-1 text-sm text-[var(--color-paper)]/85" lang={locale}>
+          <span>{strings.bpmLabel}</span>
+          <input type="range" disabled defaultValue={spec.defaultBpm} min={MIN_BPM} max={MAX_BPM} className="tala-slider" />
+        </label>
+
+        <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
+          {strings.synthNote}
+        </p>
       </div>
     </div>
   );
