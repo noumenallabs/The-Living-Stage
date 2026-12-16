@@ -3,19 +3,68 @@
     "collect": {
       "staticDistDir": "out",
       "numberOfRuns": 3,
-      "url": ["/en/", "/te/", "/en/traditions/kuchipudi/", "/te/traditions/kuchipudi/", "/en/theatre/", "/en/mudras/"],
-      "settings": { "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 412, "height": 823, "deviceScaleFactor": 1.75, "disabled": false }, "throttlingMethod": "simulate" }
+      "url": [
+        "/en/",
+        "/te/",
+        "/en/traditions/kuchipudi/",
+        "/te/traditions/kuchipudi/",
+        "/en/theatre/",
+        "/en/mudras/"
+      ],
+      "settings": {
+        "formFactor": "mobile",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "throttlingMethod": "devtools"
+      }
     },
     "assert": {
       "assertions": {
-        "largest-contentful-paint": ["warn", { "maxNumericValue": 1800, "aggregationMethod": "median-run" }],
-        "cumulative-layout-shift": ["warn", { "maxNumericValue": 0.05, "aggregationMethod": "median-run" }],
-        "total-blocking-time": ["warn", { "maxNumericValue": 150, "aggregationMethod": "median-run" }],
-        "resource-summary:script:size": ["warn", { "maxNumericValue": 197120, "aggregationMethod": "median-run" }],
-        "resource-summary:total:size": ["warn", { "maxNumericValue": 409600, "aggregationMethod": "median-run" }],
-        "resource-summary:font:count": ["warn", { "maxNumericValue": 3, "aggregationMethod": "median-run" }]
+        "largest-contentful-paint": [
+          "warn",
+          {
+            "maxNumericValue": 1800,
+            "aggregationMethod": "median-run"
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.05,
+            "aggregationMethod": "median-run"
+          }
+        ],
+        "total-blocking-time": [
+          "warn",
+          {
+            "maxNumericValue": 150,
+            "aggregationMethod": "median-run"
+          }
+        ],
+        "resource-summary:script:size": [
+          "error",
+          {
+            "maxNumericValue": 197120,
+            "aggregationMethod": "median-run"
+          }
+        ],
+        "resource-summary:font:count": [
+          "error",
+          {
+            "maxNumericValue": 3,
+            "aggregationMethod": "median-run"
+          }
+        ]
       }
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci/reports" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/reports"
+    }
   }
 }

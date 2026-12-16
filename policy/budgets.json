@@ -1,6 +1,14 @@
 {
-  "note": "Spec v11 §10.4 as amended by docs/amendments/0003-js-budget.md: a page's first-load JavaScript may be the Next.js framework baseline plus at most ownCodeKb of the museum's own code. frameworkBaselineKb is an empty one-page Next.js app with the same static-export settings, measured with Node's default gzip as scripts/check-pages.ts does. Re-measure it (method in the amendment) whenever Next.js or React is upgraded.",
+  "note": "Spec v11 §10.4 as amended by docs/amendments/0003-js-budget.md: a page's first-load JavaScript may be the Next.js framework baseline plus at most ownCodeKb of the museum's own code. frameworkBaselineKb is an empty one-page Next.js app with the same static-export settings, measured with Node's default gzip as scripts/check-pages.ts does. Re-measure it (method in the amendment) whenever Next.js or React is upgraded. The speed block is spec v11 §10.4 as amended by docs/amendments/0004-speed-measurement.md and checked by scripts/check-speed.ts: frameworkTbtMs is the empty Next.js page's TBT on Lighthouse's mobile preset with devtools throttling (median of 3), re-measured with frameworkBaselineKb.",
   "frameworkBaselineKb": 172.5,
   "frameworkMeasuredWith": "next 16.5.1, react 19.3.1, output: export, trailingSlash: true",
-  "ownCodeKb": 20
+  "ownCodeKb": 20,
+  "speed": {
+    "lcpMs": 1800,
+    "cls": 0.05,
+    "frameworkTbtMs": 161,
+    "ownTbtMs": 50,
+    "firstScreenKb": 400,
+    "fontFiles": 3
+  }
 }
