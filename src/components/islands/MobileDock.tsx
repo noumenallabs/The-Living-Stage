@@ -28,6 +28,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
   const moreOpen = openPath === pathname;
   const moreBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
 
   // Amendment 0004: the dock is on every page, so its first effect marks when the framework finished hydrating.
   // G11 counts a load or navigation moment's frames and long tasks from this point on.
@@ -42,6 +43,26 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
       if (ev.key === "Escape") {
         setOpenPath(null);
         moreBtnRef.current?.focus();
+        return;
+      }
+      if (ev.key !== "Tab") return;
+      const sheet = sheetRef.current;
+      if (!sheet) return;
+      const focusables = sheet.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      const active = document.activeElement;
+      if (ev.shiftKey) {
+        if (active === first || !sheet.contains(active)) {
+          ev.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !sheet.contains(active)) {
+        ev.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -52,6 +73,8 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
     setOpenPath(null);
     moreBtnRef.current?.focus();
   };
+
+  const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
 
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const isForms =
@@ -92,11 +115,12 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
             className="mobile-sheet-backdrop fixed inset-0 bg-[var(--color-stage-deep)]/75 backdrop-blur-xs"
           />
           <div
+            ref={sheetRef}
             id="mobile-more-sheet"
             role="dialog"
             aria-modal="true"
             aria-label={strings.navMore}
-            className="mobile-sheet site-dock fixed inset-x-0 bottom-0 z-50 mx-auto max-w-lg rounded-t-2xl border-t border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-5 pt-3 pb-6 shadow-2xl md:bottom-4 md:rounded-2xl md:border"
+            className="mobile-sheet site-dock fixed inset-x-0 bottom-0 z-50 mx-auto max-w-lg rounded-t-2xl border-t border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl md:bottom-4 md:rounded-2xl md:border md:pb-6"
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--color-paper)]/25" aria-hidden="true" />
             <div className="mb-4 flex items-center justify-between border-b border-[var(--color-line-stage)] pb-3">
@@ -115,7 +139,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
             </div>
             <ul className="grid grid-cols-2 gap-2.5">
               {sheetItems.map(({ href, label, Icon }) => {
-                const active = pathname === href || pathname.startsWith(href);
+                const active = normalizedPath === href || normalizedPath.startsWith(href);
                 return (
                   <li key={href}>
                     <Link

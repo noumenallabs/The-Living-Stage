@@ -19,6 +19,17 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <noscript className="contents">
+            <a href={`/${locale}/kuchipudi/`} className="hairline-btn text-xs" lang={locale}>
+              {strings.navKuchipudi}
+            </a>
+            <a href={`/${locale}/mudras/`} className="hairline-btn text-xs" lang={locale}>
+              {strings.navMudras}
+            </a>
+            <a href={`/${locale}/navarasa/`} className="hairline-btn text-xs" lang={locale}>
+              {strings.navNavarasa}
+            </a>
+          </noscript>
           <Link href={`/${locale}/atlas/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navAtlas}
           </Link>

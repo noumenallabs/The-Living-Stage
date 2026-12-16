@@ -429,15 +429,16 @@ class SoundscapeEngine {
     const body = this.ctx.createOscillator();
     const bodyG = this.ctx.createGain();
     body.type = "sine";
-    if (system === "hindustani") {
+    if (system === "hindustani" && tail > 0.18) {
       // Characteristic Tabla Dagga elastic wrist-pressure upward bloom before settling to C2.
+      const bloomAt = Math.min(pitchDrop + 0.09, tail * 0.55);
       body.frequency.setValueAtTime(baseHz * 1.85, t);
       body.frequency.exponentialRampToValueAtTime(baseHz * 0.96, t + pitchDrop);
-      body.frequency.exponentialRampToValueAtTime(baseHz * 1.24, t + pitchDrop + 0.09);
+      body.frequency.exponentialRampToValueAtTime(baseHz * 1.24, t + bloomAt);
       body.frequency.exponentialRampToValueAtTime(baseHz, t + tail * 0.85);
     } else {
       body.frequency.setValueAtTime(baseHz * 2.15, t);
-      body.frequency.exponentialRampToValueAtTime(baseHz * 1.08, t + pitchDrop);
+      body.frequency.exponentialRampToValueAtTime(baseHz * 1.08, t + Math.min(pitchDrop, tail * 0.5));
       body.frequency.exponentialRampToValueAtTime(baseHz, t + tail * 0.82);
     }
     bodyG.gain.setValueAtTime(0.0001, t);

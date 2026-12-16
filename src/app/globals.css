@@ -267,52 +267,66 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   border-bottom-color: var(--color-vermilion);
 }
 
-.hairline-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.45rem 0.9rem;
-  border-bottom: 1px solid var(--color-line-stage-strong);
-  background-color: transparent;
-  color: var(--color-paper);
-  transition:
-    opacity var(--dur-2) var(--ease-abhinaya),
-    transform var(--dur-2) var(--ease-abhinaya),
-    border-color var(--dur-2) var(--ease-abhinaya),
-    background-color var(--dur-2) var(--ease-abhinaya);
-}
+@layer components {
+  .native-press {
+    transition: transform var(--dur-2) var(--ease-abhinaya);
+  }
 
-.hairline-btn:hover {
-  border-bottom-color: var(--color-gold-bright);
-  color: var(--color-gold-bright);
-  background-color: rgb(196 155 99 / 0.1);
-}
+  .native-press:active {
+    transform: scale(0.98);
+  }
 
-.hairline-btn-paper {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.45rem 0.9rem;
-  border-bottom: 1px solid var(--color-line-paper);
-  background-color: transparent;
-  color: var(--color-ink);
-  transition:
-    opacity var(--dur-2) var(--ease-abhinaya),
-    transform var(--dur-2) var(--ease-abhinaya),
-    border-color var(--dur-2) var(--ease-abhinaya),
-    background-color var(--dur-2) var(--ease-abhinaya);
-}
+  .hairline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.9rem;
+    border-bottom: 1px solid var(--color-line-stage-strong);
+    background-color: transparent;
+    color: var(--color-paper);
+    transition:
+      opacity var(--dur-2) var(--ease-abhinaya),
+      transform var(--dur-2) var(--ease-abhinaya),
+      border-color var(--dur-2) var(--ease-abhinaya),
+      background-color var(--dur-2) var(--ease-abhinaya);
+  }
 
-.hairline-btn-paper:hover {
-  border-bottom-color: var(--color-vermilion);
-  color: var(--color-vermilion);
-  background-color: rgb(161 72 53 / 0.06);
+  .hairline-btn:hover {
+    border-bottom-color: var(--color-gold-bright);
+    color: var(--color-gold-bright);
+    background-color: rgb(196 155 99 / 0.1);
+  }
+
+  .hairline-btn-paper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.9rem;
+    border-bottom: 1px solid var(--color-line-paper);
+    background-color: transparent;
+    color: var(--color-ink);
+    transition:
+      opacity var(--dur-2) var(--ease-abhinaya),
+      transform var(--dur-2) var(--ease-abhinaya),
+      border-color var(--dur-2) var(--ease-abhinaya),
+      background-color var(--dur-2) var(--ease-abhinaya);
+  }
+
+  .hairline-btn-paper:hover {
+    border-bottom-color: var(--color-vermilion);
+    color: var(--color-vermilion);
+    background-color: rgb(161 72 53 / 0.06);
+  }
+
+  .site-dock {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
 }
 
 /* Act I — Full-Bleed Scroll-Choreographed Proscenium */
@@ -688,10 +702,6 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   padding-top: env(safe-area-inset-top, 0);
 }
 
-.site-dock {
-  padding-bottom: env(safe-area-inset-bottom, 0);
-}
-
 /* Act anchors land below the fixed top bar. */
 [id^="act-"] {
   scroll-margin-top: 4.5rem;
@@ -709,14 +719,6 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-.native-press {
-  transition: transform var(--dur-2) var(--ease-abhinaya);
-}
-
-.native-press:active {
-  transform: scale(0.98);
 }
 
 @keyframes sheet-rise {
@@ -811,9 +813,18 @@ h1:lang(te).hero-title {
   }
 }
 
-.dossier-chapter,
 [id^="src-"] {
   scroll-margin-top: calc(var(--top-h) + 1.5rem);
+}
+
+.dossier-chapter {
+  scroll-margin-top: calc(7.5rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 1024px) {
+  .dossier-chapter {
+    scroll-margin-top: calc(var(--top-h) + 1.5rem);
+  }
 }
 
 /* Citation mark: 44 x 44 px hit box, negative margins keep the visual glyph tight to the text. */
