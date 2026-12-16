@@ -27,7 +27,7 @@ export function OriginList({ locale, label, traditions, activeId }: OriginListPr
                   <span
                     aria-hidden="true"
                     className={`inline-block size-2 shrink-0 rounded-full ${
-                      current ? "bg-[var(--color-vermilion)]" : "bg-[var(--color-indigo)]/40"
+                      current ? "bg-[var(--color-vermilion)]" : "bg-[var(--color-indigo)]/65"
                     }`}
                   />
                   {t.name[locale]}

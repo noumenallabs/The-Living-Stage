@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { soundscape } from "@/lib/audio/soundscape";
 import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
+
+export const EMBED_FACADE_KEYS = ["embedWatchFor"] as const;
+export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
 
 export interface WatchForNote {
   atSec: number;
@@ -15,7 +17,7 @@ export interface WatchForNote {
 
 interface EmbedFacadeProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: EmbedFacadeStrings;
   videoId: string;
   /** Accessible name for the play button and the iframe title, e.g. "Play: Satyabhama — Vempati Lakshmi Kameswari". */
   label: string;
@@ -28,7 +30,7 @@ interface EmbedFacadeProps {
 /**
  * A light facade (spec 4.2): the poster and a real button load first. The privacy-enhanced
  * player is added to the page only when the visitor presses play, or a watch-for note.
- * Playing a performance silences the synthesized sound (spec 3.4).
+ * Playing a performance dispatches ls:video-play so SoundscapeEngine silences active audio (spec 3.4).
  */
 export function EmbedFacade({ locale, strings, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
   // startSec: where to start, or null for the start. nonce remounts the iframe so a repeat press reloads it.
@@ -52,7 +54,6 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
   }, [near]);
 
   const begin = (startSec: number | null) => {
-    if (soundscape.isDroneActive()) soundscape.stopTanpura();
     window.dispatchEvent(new CustomEvent("ls:video-play"));
     setRequest((prev) => ({ startSec, nonce: (prev?.nonce ?? 0) + 1 }));
   };

@@ -30,6 +30,9 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
               {strings.navNavarasa}
             </a>
           </noscript>
+          <Link href={`/${locale}/search/`} className="hairline-btn text-xs" lang={locale}>
+            {strings.navSearch}
+          </Link>
           <Link href={`/${locale}/atlas/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navAtlas}
           </Link>

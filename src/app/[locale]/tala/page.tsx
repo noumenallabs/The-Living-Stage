@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
+import { getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { LazyIsland } from "@/components/islands/LazyIsland";
+import { TALA_MANDALA_KEYS } from "@/lib/i18n/islandKeys";
 import { TalaResting } from "@/components/islands/RestingStates";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
@@ -50,7 +51,7 @@ export default async function TalaPage({
           </p>
         </header>
 
-        <LazyIsland island="tala" locale={locale} strings={strings}>
+        <LazyIsland island="tala" locale={locale} strings={pickStrings(strings, TALA_MANDALA_KEYS)}>
           <TalaResting locale={locale} strings={strings} />
         </LazyIsland>
 

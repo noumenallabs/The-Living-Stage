@@ -12,13 +12,34 @@ import {
   Archive,
   Metronome,
   LayoutGrid,
+  Search,
   X,
 } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 
+export const MOBILE_DOCK_KEYS = [
+  "siteTitle",
+  "siteTagline",
+  "navHome",
+  "navForms",
+  "navStudy",
+  "navTala",
+  "navMore",
+  "navKuchipudi",
+  "navMudras",
+  "navNavarasa",
+  "navAtlas",
+  "navArchive",
+  "navSearch",
+  "footerMakingOf",
+  "closeLabel",
+] as const;
+
+export type MobileDockStrings = Pick<UiStrings, (typeof MOBILE_DOCK_KEYS)[number]>;
+
 interface MobileDockProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: MobileDockStrings;
 }
 
 export function MobileDock({ locale, strings }: MobileDockProps) {
@@ -87,6 +108,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
     pathname.startsWith(`/${locale}/mudras`) ||
     pathname.startsWith(`/${locale}/navarasa`) ||
     pathname.startsWith(`/${locale}/archive`) ||
+    pathname.startsWith(`/${locale}/search`) ||
     pathname.startsWith(`/${locale}/making-of`);
 
   const primaryTabs = [
@@ -97,6 +119,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
   ];
 
   const sheetItems = [
+    { href: `/${locale}/search/`, label: strings.navSearch, Icon: Search },
     { href: `/${locale}/kuchipudi/`, label: strings.navKuchipudi, Icon: Sparkles },
     { href: `/${locale}/mudras/`, label: strings.navMudras, Icon: Hand },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa, Icon: Flame },

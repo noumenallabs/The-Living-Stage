@@ -4,33 +4,33 @@
 // the island's static resting state (children), so the page has its shape before any island code arrives. Once the
 // placeholder is within 400 px of the viewport, the real island is imported and replaces the resting state.
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale } from "@/lib/i18n/strings";
+import type { TalaMandalaStrings } from "@/components/islands/TalaMandala";
+import type { NavarasaStrings } from "@/components/islands/NavarasaChamber";
 
 export type IslandKind = "tala" | "navarasa" | "atmosphere";
 
-interface IslandProps {
-  locale: Locale;
-  strings: UiStrings;
-}
+export type LazyIslandProps =
+  | { island: "atmosphere"; children?: ReactNode }
+  | { island: "tala"; locale: Locale; strings: TalaMandalaStrings; children?: ReactNode }
+  | { island: "navarasa"; locale: Locale; strings: NavarasaStrings; children?: ReactNode };
+
+type LoadedComponent =
+  | ComponentType<Record<string, never>>
+  | ComponentType<{ locale: Locale; strings: TalaMandalaStrings }>
+  | ComponentType<{ locale: Locale; strings: NavarasaStrings }>;
 
 // Each island is a separate import, so each one becomes its own chunk. Add a kind here, not in the page.
-const loaders: Record<IslandKind, () => Promise<ComponentType<IslandProps>>> = {
+const loaders: Record<IslandKind, () => Promise<LoadedComponent>> = {
   tala: () => import("@/components/islands/TalaMandala").then((m) => m.TalaMandala),
   navarasa: () => import("@/components/islands/NavarasaChamber").then((m) => m.NavarasaChamber),
   atmosphere: () => import("@/components/islands/AtmosphericShader").then((m) => m.AtmosphericShader),
 };
 
-export interface LazyIslandProps {
-  island: IslandKind;
-  locale: Locale;
-  strings: UiStrings;
-  /** The static resting state, rendered by the server. It must take the same space as the island. */
-  children?: ReactNode;
-}
-
-export function LazyIsland({ island, locale, strings, children }: LazyIslandProps) {
+export function LazyIsland(props: LazyIslandProps) {
+  const { island, children } = props;
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const [Loaded, setLoaded] = useState<ComponentType<IslandProps> | null>(null);
+  const [Loaded, setLoaded] = useState<LoadedComponent | null>(null);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -65,6 +65,17 @@ export function LazyIsland({ island, locale, strings, children }: LazyIslandProp
     };
   }, [island, Loaded]);
 
-  if (Loaded) return <Loaded locale={locale} strings={strings} />;
+  if (Loaded) {
+    if (props.island === "atmosphere") {
+      const Comp = Loaded as ComponentType<Record<string, never>>;
+      return <Comp />;
+    }
+    if (props.island === "tala") {
+      const Comp = Loaded as ComponentType<{ locale: Locale; strings: TalaMandalaStrings }>;
+      return <Comp locale={props.locale} strings={props.strings} />;
+    }
+    const Comp = Loaded as ComponentType<{ locale: Locale; strings: NavarasaStrings }>;
+    return <Comp locale={props.locale} strings={props.strings} />;
+  }
   return <div ref={hostRef}>{children}</div>;
 }

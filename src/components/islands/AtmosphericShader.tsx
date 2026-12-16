@@ -134,14 +134,28 @@ export function AtmosphericShader() {
       a: 0.22 + (i % 4) * 0.12,
     }));
 
+    let scrollRafId = 0;
+    let heroRunway: HTMLElement | null = null;
+    let heroMaxScroll = 1;
+    let lastHeroP = "";
+
     const applyMotionFlag = () => {
       const reduced = prefersReducedMotion();
-      document.documentElement.dataset.motionFrozen = reduced ? "true" : "false";
-      document.documentElement.dataset.motionReady = reduced ? "false" : "true";
+      const frozenStr = reduced ? "true" : "false";
+      const readyStr = reduced ? "false" : "true";
+      const ds = document.documentElement.dataset;
+      if (ds.motionFrozen !== frozenStr) ds.motionFrozen = frozenStr;
+      if (ds.motionReady !== readyStr) ds.motionReady = readyStr;
       return reduced;
     };
 
+    const cacheHeroMetrics = () => {
+      heroRunway = document.querySelector<HTMLElement>("[data-hero-runway]");
+      heroMaxScroll = heroRunway ? Math.max(1, heroRunway.offsetHeight - window.innerHeight) : 1;
+    };
+
     const resize = () => {
+      cacheHeroMetrics();
       if (!canvas) return;
       // Backing store at most half a CSS pixel per side: the glow is soft and the embers are small, and every extra
       // pixel is copied to the compositor each frame. This keeps the glow inside the 4x frame budget (spec v11 9.4).
@@ -187,15 +201,22 @@ export function AtmosphericShader() {
       }
     };
 
-    // Passive scroll-linked Act I hero zoom & split-title choreography
+    // Passive scroll-linked Act I hero zoom & split-title choreography (rAF-coalesced, cached runway)
     const updateHeroScroll = () => {
-      if (prefersReducedMotion()) return;
-      const runway = document.querySelector<HTMLElement>("[data-hero-runway]");
-      if (!runway) return;
-      const rect = runway.getBoundingClientRect();
-      const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -rect.top / maxScroll));
-      runway.style.setProperty("--hero-p", progress.toFixed(4));
+      scrollRafId = 0;
+      if (frozen || !heroRunway) return;
+      const rect = heroRunway.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / heroMaxScroll));
+      const nextP = progress.toFixed(4);
+      if (nextP !== lastHeroP) {
+        lastHeroP = nextP;
+        heroRunway.style.setProperty("--hero-p", nextP);
+      }
+    };
+
+    const onScroll = () => {
+      if (frozen || !heroRunway || scrollRafId !== 0) return;
+      scrollRafId = window.requestAnimationFrame(updateHeroScroll);
     };
 
     // Scroll reveals are managed per-route by the pathname effect above.
@@ -277,7 +298,7 @@ export function AtmosphericShader() {
     // The loop runs only while the tab is visible and the canvas is on screen (spec 10.4).
     let onScreen = true;
     const tick = () => {
-      if (!ctx || document.hidden || !onScreen || applyMotionFlag()) {
+      if (!ctx || document.hidden || !onScreen || frozen) {
         rafId = 0;
         return;
       }
@@ -298,7 +319,7 @@ export function AtmosphericShader() {
     };
 
     const resumeLoop = () => {
-      if (ctx && rafId === 0 && onScreen && !document.hidden && !applyMotionFlag()) {
+      if (ctx && rafId === 0 && onScreen && !document.hidden && !frozen) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
@@ -335,10 +356,11 @@ export function AtmosphericShader() {
     }
 
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("scroll", updateHeroScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("ls:mood", onMood);
     window.addEventListener("ls:beat", onBeat);
+    window.addEventListener("ls:motion-change", onMotionChange);
     document.addEventListener("pointerover", onPointerOver);
     document.addEventListener("pointerout", onPointerOut);
     document.addEventListener("focusin", onPointerOver);
@@ -347,12 +369,14 @@ export function AtmosphericShader() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
       observer?.disconnect();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", updateHeroScroll);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("ls:mood", onMood);
       window.removeEventListener("ls:beat", onBeat);
+      window.removeEventListener("ls:motion-change", onMotionChange);
       document.removeEventListener("pointerover", onPointerOver);
       document.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("focusin", onPointerOver);

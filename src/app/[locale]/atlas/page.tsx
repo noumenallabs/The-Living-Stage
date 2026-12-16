@@ -7,6 +7,7 @@ import { roomIsDraft } from "@/lib/content/draft";
 import { pickText } from "@/lib/content/pick";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { IndiaOriginMap } from "@/components/sections/IndiaOriginMap";
+import { AtlasExplorer, type AtlasTraditionMeta } from "@/components/islands/AtlasExplorer";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 export function generateStaticParams() {
@@ -38,12 +39,16 @@ export default async function AtlasPage({
   const strings = getStrings(locale);
   const traditions = loadAllTraditions();
   const rooms = new Map(loadAllRooms().map((r) => [r.id, r]));
-  // The comparison uses each room's first paragraph under "origins" (the Telugu fallback applies, spec 2.1).
   const overviewOf = (room: TRoom | undefined) => {
     const first = room?.sections.find((s) => s.id === "origins")?.paragraphs[0];
     return first ? pickText(first.text, locale) : null;
   };
   const anyDraft = traditions.some((t) => roomIsDraft(rooms.get(t.id)));
+  const traditionMeta: AtlasTraditionMeta[] = traditions.map((tr) => ({
+    id: tr.id,
+    name: tr.name[locale],
+    region: tr.region[locale],
+  }));
 
   return (
     <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
@@ -62,20 +67,20 @@ export default async function AtlasPage({
 
         {anyDraft ? <DraftNotice locale={locale} /> : null}
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="flex min-w-0 justify-center rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-6 lg:sticky lg:top-24 lg:col-span-5">
-            <div className="max-h-[520px] w-full max-w-[360px]">
-              <IndiaOriginMap locale={locale} activeTraditionId="kuchipudi" tone="paper" />
-            </div>
-          </div>
-
-          <ul className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-7">
+        <AtlasExplorer
+          locale={locale}
+          idleHint={strings.atlasIdleHint}
+          traditions={traditionMeta}
+          mapSlot={<IndiaOriginMap locale={locale} tone="paper" />}
+        >
+          <ul className="grid min-w-0 gap-4 sm:grid-cols-2">
             {traditions.map((tr) => {
               const overview = overviewOf(rooms.get(tr.id));
               return (
                 <li
                   key={tr.id}
-                  className="flex flex-col justify-between gap-3 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-5"
+                  data-atlas-tradition={tr.id}
+                  className="flex flex-col justify-between gap-3 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-5 transition-colors hover:border-[var(--color-vermilion)]"
                 >
                   <div>
                     <p className="mono-label text-xs text-[var(--color-vermilion)]" lang={locale}>
@@ -110,52 +115,7 @@ export default async function AtlasPage({
               );
             })}
           </ul>
-        </div>
-
-        <section className="flex min-w-0 flex-col gap-4 border-t border-[var(--color-line-paper)] pt-10">
-          <h2 className="mono-label text-[var(--color-indigo)]" lang={locale}>
-            {strings.atlasCompareHeading}
-          </h2>
-          <div className="min-w-0 overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-[var(--color-ink)] text-xs text-[var(--color-indigo)]">
-                  <th className="py-3 pr-4 mono-label" lang={locale}>{strings.atlasTraditionCol}</th>
-                  <th className="py-3 pr-4 mono-label" lang={locale}>{strings.atlasRegionCol}</th>
-                  <th className="py-3 pr-4 mono-label" lang={locale}>{strings.dossierOverview}</th>
-                  <th className="py-3 mono-label" lang={locale}>{strings.atlasActionsCol}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--color-line-paper)]">
-                {traditions.map((tr) => {
-                  const overview = overviewOf(rooms.get(tr.id));
-                  return (
-                    <tr key={tr.id}>
-                      <td className="py-4 pr-4 font-serif text-lg text-[var(--color-ink)]" lang={locale}>
-                        {tr.name[locale]}
-                      </td>
-                      <td className="py-4 pr-4 text-[var(--color-body)]" lang={locale}>
-                        {tr.region[locale]}
-                      </td>
-                      <td className="py-4 pr-4 text-[var(--color-body)]" lang={overview?.lang ?? locale}>
-                        {overview?.text ?? ""}
-                      </td>
-                      <td className="py-4">
-                        <Link
-                          href={`/${locale}/theatre/#perf-${tr.id}`}
-                          className="hairline-btn-paper text-xs"
-                          lang={locale}
-                        >
-                          {strings.navStudy}
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        </AtlasExplorer>
       </div>
     </section>
   );

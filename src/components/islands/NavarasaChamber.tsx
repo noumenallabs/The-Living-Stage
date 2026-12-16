@@ -10,9 +10,17 @@ import {
 } from "@/lib/navarasa/catalog";
 import { dur } from "@/styles/motion";
 
+export const NAVARASA_KEYS = [
+  "navarasaTitle",
+  "sthayibhavaLabel",
+  "deityLabel",
+] as const;
+
+export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
+
 interface NavarasaChamberProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: NavarasaStrings;
 }
 
 export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
@@ -151,7 +159,9 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
                 className="hairline-btn text-sm"
                 lang={locale}
               >
-                {strings.openTradition}
+                {locale === "te"
+                  ? `${active.traditionName.te} సంప్రదాయ వివరాలు`
+                  : `Open ${active.traditionName.en} Dossier`}
               </Link>
             </div>
           </div>

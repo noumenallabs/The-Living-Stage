@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TMudra } from "@/lib/content/loader";
 import { MUDRA_CALLIGRAPHY } from "@/lib/mudras/svgPaths";
+import { StatusAnnouncer } from "@/components/islands/StatusAnnouncer";
 import { angas, talaDelay } from "@/styles/motion";
 
 interface MudraConstellationSectionProps {
@@ -60,17 +61,17 @@ export function MudraConstellationSection({
                 "--node-y": `${pos.y}%`,
               } as CSSProperties;
               return (
-                <label
+                <span
                   key={m.id}
-                  htmlFor={`act3-m-${m.id}`}
+                  aria-hidden="true"
                   data-constellation-node={m.id}
                   style={nodeStyle}
-                  className="constellation-node cursor-pointer"
+                  className="constellation-node"
                   lang={locale}
                 >
-                  <span className="constellation-dot" aria-hidden="true" />
+                  <span className="constellation-dot" />
                   <span className="constellation-label hidden sm:block">{m.name[locale]}</span>
-                </label>
+                </span>
               );
             })}
           </div>
@@ -130,46 +131,52 @@ export function MudraConstellationSection({
             </h2>
           </div>
 
-          <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:border-t lg:border-[var(--color-line-paper)] lg:pb-0">
-            {featured.map((m, idx) => (
-              <li
-                key={m.id}
-                className="specimen-row w-[72vw] max-w-[260px] shrink-0 snap-start rounded-xl border border-[var(--color-line-paper)] bg-[var(--color-paper-warm)] sm:w-[42vw] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
-              >
-                <label
-                  htmlFor={`act3-m-${m.id}`}
-                  className="act3-option native-press touch-target relative flex cursor-pointer items-center justify-between gap-3 p-3.5 lg:gap-4 lg:px-0 lg:py-3.5"
+          <fieldset className="min-w-0 border-0 p-0">
+            <legend className="sr-only" lang={locale}>
+              {strings.actThreeTitle}
+            </legend>
+            <StatusAnnouncer radioName="act3-mudra" />
+            <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:border-t lg:border-[var(--color-line-paper)] lg:pb-0">
+              {featured.map((m, idx) => (
+                <li
+                  key={m.id}
+                  className="specimen-row w-[72vw] max-w-[260px] shrink-0 snap-start rounded-xl border border-[var(--color-line-paper)] bg-[var(--color-paper-warm)] sm:w-[42vw] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
                 >
-                  <input
-                    type="radio"
-                    name="act3-mudra"
-                    id={`act3-m-${m.id}`}
-                    defaultChecked={idx === 0}
-                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
-                  />
-                  <div className="flex items-center gap-3">
-                    <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-[var(--color-indigo)]" aria-hidden="true">
-                      <path
-                        d={MUDRA_CALLIGRAPHY[m.id]?.path ?? ""}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <div>
-                      <p className="display-serif text-xl text-[var(--color-ink)]" lang={locale}>
-                        {m.name[locale]}
-                      </p>
-                      <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                  <label
+                    htmlFor={`act3-m-${m.id}`}
+                    className="act3-option native-press touch-target relative flex cursor-pointer items-center justify-between gap-3 p-3.5 lg:gap-4 lg:px-0 lg:py-3.5"
+                  >
+                    <input
+                      type="radio"
+                      name="act3-mudra"
+                      id={`act3-m-${m.id}`}
+                      defaultChecked={idx === 0}
+                      className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+                    />
+                    <div className="flex items-center gap-3">
+                      <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-[var(--color-indigo)]" aria-hidden="true">
+                        <path
+                          d={MUDRA_CALLIGRAPHY[m.id]?.path ?? ""}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <div>
+                        <p className="display-serif text-xl text-[var(--color-ink)]" lang={locale}>
+                          {m.name[locale]}
+                        </p>
+                        <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                      </div>
                     </div>
-                  </div>
-                  <span className="mono-label text-[11px] text-[var(--color-vermilion)]">{m.adRef}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
+                    <span className="mono-label text-[11px] text-[var(--color-vermilion)]">{m.adRef}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
 
           <Link
             href={`/${locale}/mudras/`}

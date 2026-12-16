@@ -132,3 +132,55 @@ test("reduced motion freezes canvas and skips curtain", async ({ page }) => {
   const frozen = await page.evaluate(() => document.documentElement.dataset.motionFrozen === "true");
   expect(frozen).toBe(true);
 });
+
+test("keyboard focus is never obscured by fixed header or mobile dock", async ({ page }) => {
+  for (const route of ["", "/atlas", "/archive"]) {
+    await visit(page, route);
+    await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (main instanceof HTMLElement) {
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
+    });
+    const obscured: string[] = [];
+    for (let step = 0; step < 18; step++) {
+      await page.keyboard.press("Tab");
+      await page.evaluate(() => new Promise<void>((resolve) => {
+        let lastY = window.scrollY;
+        let stable = 0;
+        const start = performance.now();
+        const check = () => {
+          const y = window.scrollY;
+          if (Math.abs(y - lastY) < 0.5) stable += 1;
+          else {
+            stable = 0;
+            lastY = y;
+          }
+          if (stable >= 4 || performance.now() - start > 1000) resolve();
+          else requestAnimationFrame(check);
+        };
+        requestAnimationFrame(check);
+      }));
+      const issue = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLElement) || !el.closest("main")) return null;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1) return null;
+        const header = document.querySelector(".site-top-bar");
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        const dock = document.querySelector(".site-dock");
+        const dockRect = dock && getComputedStyle(dock).display !== "none" ? dock.getBoundingClientRect() : null;
+        if (r.top < headerBottom - 1) {
+          return `top ${Math.round(r.top)} < headerBottom ${Math.round(headerBottom)} on ${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 24)}"`;
+        }
+        if (dockRect && dockRect.height > 0 && r.bottom > dockRect.top + 1) {
+          return `bottom ${Math.round(r.bottom)} > dockTop ${Math.round(dockRect.top)} on ${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 24)}"`;
+        }
+        return null;
+      });
+      if (issue) obscured.push(`${route || "/"}: ${issue}`);
+    }
+    expect(obscured, "focused elements obscured by fixed chrome").toEqual([]);
+  }
+});

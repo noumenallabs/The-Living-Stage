@@ -1,8 +1,9 @@
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { pickStrings, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import type { TEmbed } from "@/lib/content/loader";
 import { parseYouTubeId } from "@/lib/embeds/youtube";
 import { pickText } from "@/lib/content/pick";
 import { EmbedFacade, type WatchForNote } from "@/components/islands/EmbedFacade";
+import { EMBED_FACADE_KEYS } from "@/lib/i18n/islandKeys";
 
 interface PerformanceEntryProps {
   locale: Locale;
@@ -38,7 +39,14 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
         </p>
       ) : null}
       {videoId ? (
-        <EmbedFacade locale={locale} strings={strings} videoId={videoId} label={label} watchFor={watchFor} priority={priority} />
+        <EmbedFacade
+          locale={locale}
+          strings={pickStrings(strings, EMBED_FACADE_KEYS)}
+          videoId={videoId}
+          label={label}
+          watchFor={watchFor}
+          priority={priority}
+        />
       ) : null}
       <div className="flex flex-col gap-3 text-sm text-[var(--color-paper)]/90">
         <p className="display-serif text-xl text-[var(--color-paper)]" lang={item.lang}>

@@ -107,7 +107,7 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
             <span className="touch-target inline-flex items-center justify-center rounded-full border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-deep)]/80 text-[var(--color-paper)]/70" aria-hidden="true">
               <Minus className="h-4 w-4" />
             </span>
-            <input type="range" disabled defaultValue={spec.defaultBpm} min={MIN_BPM} max={MAX_BPM} aria-label={strings.bpmLabel} className="tala-slider flex-1" />
+            <input type="range" disabled defaultValue={spec.defaultBpm} min={MIN_BPM} max={MAX_BPM} aria-label={strings.bpmLabel} aria-valuetext={`${spec.defaultBpm} BPM`} className="tala-slider flex-1" />
             <span className="touch-target inline-flex items-center justify-center rounded-full border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-deep)]/80 text-[var(--color-paper)]/70" aria-hidden="true">
               <Plus className="h-4 w-4" />
             </span>
@@ -194,7 +194,9 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
             </dl>
             <div className="flex flex-wrap gap-3">
               <Link href={`/${locale}/traditions/${active.traditionId}/`} className="hairline-btn text-sm" lang={locale}>
-                {strings.openTradition}
+                {locale === "te"
+                  ? `${active.traditionName.te} సంప్రదాయ వివరాలు`
+                  : `Open ${active.traditionName.en} Dossier`}
               </Link>
             </div>
           </div>

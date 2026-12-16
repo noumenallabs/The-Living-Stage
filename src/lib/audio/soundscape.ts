@@ -66,6 +66,14 @@ class SoundscapeEngine {
   private muted = readMuted();
   private muteListeners = new Set<() => void>();
 
+  constructor() {
+    if (typeof window !== "undefined") {
+      window.addEventListener("ls:video-play", () => {
+        if (this.droneActive) this.stopTanpura();
+      });
+    }
+  }
+
   /** Mute silences the drone and every tala stroke: all of them route through the master gain. */
   public setMuted = (on: boolean): void => {
     this.muted = on;

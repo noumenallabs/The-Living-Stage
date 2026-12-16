@@ -1,12 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Sparkles, PauseCircle } from "@/components/ui/icons";
+import { ModalDialog } from "@/components/ui/ModalDialog";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { dur, prefersReducedMotion } from "@/styles/motion";
+
+export const LOCALE_SWITCH_KEYS = [
+  "siteTitle",
+  "localeToggleLabel",
+  "motionReduced",
+  "motionActive",
+  "curtainSkip",
+  "curtainTitle",
+] as const;
+
+export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_KEYS)[number]>;
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (onChange: () => void) => {
@@ -21,7 +33,7 @@ type CurtainPhase = "dark" | "lit" | "lifting";
 
 interface LocaleSwitchProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: LocaleSwitchStrings;
 }
 
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
@@ -32,6 +44,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const reduced = reducedOverride ?? systemReduced;
   const [curtainDone, setCurtainDone] = useState(false);
   const [curtainPhase, setCurtainPhase] = useState<CurtainPhase>("dark");
+  const skipBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const otherLocale: Locale = locale === "en" ? "te" : "en";
   const targetPath = pathname.replace(/^\/(en|te)(?=\/|$)/, `/${otherLocale}`);
@@ -43,12 +56,15 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     () => isHome && !prefersReducedMotion() && !sessionStorage.getItem(CURTAIN_KEY),
     serverReducedMotion,
   );
-  const curtainOpen = curtainWanted && !curtainDone;
+  const curtainOpen = curtainWanted && !curtainDone && !reduced;
   // The curtain is portalled to <body>: the header's backdrop-filter would otherwise trap its fixed layout box.
   const isClient = useSyncExternalStore(subscribeNever, () => true, () => false);
 
   useEffect(() => {
-    document.documentElement.dataset.motionFrozen = prefersReducedMotion() ? "true" : "false";
+    const frozen = prefersReducedMotion() ? "true" : "false";
+    if (document.documentElement.dataset.motionFrozen !== frozen) {
+      document.documentElement.dataset.motionFrozen = frozen;
+    }
   }, []);
 
   const endCurtain = useCallback(() => {
@@ -58,15 +74,14 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   }, []);
 
   // Spec v11 9.4: the title paints in the first frame, the lamp lights in the second, the cloth lifts once the lamp
-  // has lit. Any key or press ends it at once.
+  // has lit. Pointer press, Skip button, or Escape (via ModalDialog) ends it at once; Tab stays trapped inside.
   useEffect(() => {
-    if (!curtainWanted || curtainDone) return undefined;
+    if (!curtainOpen) return undefined;
     let frame = 0;
     const timers: number[] = [];
     const skip = () => {
       timers.forEach((t) => window.clearTimeout(t));
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
       endCurtain();
     };
@@ -77,15 +92,13 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
         timers.push(window.setTimeout(skip, dur.d4 + dur.d16));
       });
     });
-    window.addEventListener("keydown", skip);
     window.addEventListener("pointerdown", skip);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
     };
-  }, [curtainWanted, curtainDone, endCurtain]);
+  }, [curtainOpen, endCurtain]);
 
   // The href stays pathname-only for the server render and crawlers. On click, keep the query and hash
   // (study, time, anchor) so the other locale opens the same place. Not useSearchParams: that forces a Suspense boundary.
@@ -100,6 +113,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     setReducedOverride(next);
     document.documentElement.dataset.reducedMotion = next ? "true" : "false";
     document.documentElement.dataset.motionFrozen = next ? "true" : "false";
+    window.dispatchEvent(new CustomEvent("ls:motion-change", { detail: { reduced: next } }));
     if (next) {
       setCurtainDone(true);
     }
@@ -112,11 +126,10 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
           type="button"
           onClick={handleToggleMotion}
           aria-pressed={reduced}
-          aria-label={strings.motionLabel}
           className="hairline-btn px-2.5 text-xs"
         >
           {reduced ? <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />}
-          <span className="hidden md:inline" lang={locale}>
+          <span className="sr-only md:not-sr-only" lang={locale}>
             {reduced ? strings.motionReduced : strings.motionActive}
           </span>
         </button>
@@ -124,6 +137,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
         <Link
           href={targetPath}
           hrefLang={otherLocale}
+          prefetch={false}
           onClick={handleLocaleClick}
           className="hairline-btn px-3 text-xs font-medium"
           lang={otherLocale}
@@ -132,9 +146,13 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
         </Link>
       </div>
 
-      {curtainOpen && !reduced && isClient
+      {curtainOpen && isClient
         ? createPortal(
-            <div
+            <ModalDialog
+              open={curtainOpen}
+              onClose={endCurtain}
+              labelledBy="opening-curtain-title"
+              initialFocusRef={skipBtnRef}
               data-opening-curtain=""
               data-moment="opening-curtain"
               className={`opening-curtain${curtainPhase === "dark" ? "" : " opening-curtain-lit"}${curtainPhase === "lifting" ? " opening-curtain-lift" : ""}`}
@@ -143,10 +161,11 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
               <p className="mono-label text-[var(--color-gold)]" lang={locale}>
                 {strings.curtainTitle}
               </p>
-              <p className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
+              <p id="opening-curtain-title" className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
                 {strings.siteTitle}
               </p>
               <button
+                ref={skipBtnRef}
                 type="button"
                 onClick={endCurtain}
                 className="hairline-btn touch-target px-5 text-sm"
@@ -154,7 +173,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
               >
                 {strings.curtainSkip}
               </button>
-            </div>,
+            </ModalDialog>,
             document.body,
           )
         : null}

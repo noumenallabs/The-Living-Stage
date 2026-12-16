@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
+import { LOCALES, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
+import { TALA_MANDALA_KEYS } from "@/lib/i18n/islandKeys";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
@@ -44,7 +45,7 @@ export default async function HomePage({
   return (
     <>
       {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
-      <LazyIsland island="atmosphere" locale={locale} strings={strings} />
+      <LazyIsland island="atmosphere" />
 
       <section className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
@@ -87,7 +88,7 @@ export default async function HomePage({
             </p>
 
             <div className="flex flex-wrap items-center gap-8 border-t border-[var(--color-line-stage)] pt-6 lg:max-w-xl">
-              <Link href={`/${locale}/kuchipudi/`} className="stage-trigger" lang={locale}>
+              <Link href={`/${locale}/traditions/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
               </Link>
               <Link href={`/${locale}/theatre/`} className="stage-trigger" lang={locale}>
@@ -204,7 +205,7 @@ export default async function HomePage({
               {strings.actFiveTitle}
             </h2>
           </div>
-          <LazyIsland island="tala" locale={locale} strings={strings}>
+          <LazyIsland island="tala" locale={locale} strings={pickStrings(strings, TALA_MANDALA_KEYS)}>
             <TalaResting locale={locale} strings={strings} />
           </LazyIsland>
           <Link href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>

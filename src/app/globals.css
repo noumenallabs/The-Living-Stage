@@ -17,6 +17,9 @@
   --color-line-stage: rgb(243 239 231 / 0.14);
   --color-line-stage-strong: rgb(196 155 99 / 0.42);
   --color-line-paper: rgb(37 34 29 / 0.16);
+  --color-control-border-paper: rgb(37 34 29 / 0.52);
+  --color-control-border-stage: rgb(196 155 99 / 0.6);
+  --color-control-border-paper-accent: rgb(161 72 53 / 0.75);
 
   /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
   --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
@@ -25,11 +28,25 @@
 }
 
 @layer base {
+  :root {
+    --top-h: calc(4.25rem + env(safe-area-inset-top, 0px));
+    --dock-h: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --top-h: calc(4.5rem + env(safe-area-inset-top, 0px));
+      --dock-h: 0px;
+    }
+  }
+
   html {
     background-color: var(--color-stage-deep);
     color: var(--color-paper);
     overflow-x: clip;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--top-h) + 0.75rem);
+    scroll-padding-bottom: calc(var(--dock-h) + 0.75rem);
     text-rendering: optimizelegibility;
   }
 
@@ -121,13 +138,13 @@
   outline-offset: 3px;
 }
 
-/* Spec v11 2.4: form fields on paper. Ink text, a hairline border, 44 px touch height. */
+/* Spec v11 2.4: form fields on paper. Ink text, accessible border contrast, 44 px touch height. */
 .paper-field {
   display: block;
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-line-paper);
+  border: 1px solid var(--color-control-border-paper);
   border-radius: 2px;
   background-color: var(--color-paper-warm);
   color: var(--color-ink);
@@ -231,6 +248,22 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   transition: clip-path var(--dur-6) var(--ease-nritta);
 }
 
+/* Surface-aware draft notice (spec v11 8.4) */
+.draft-notice,
+.draft-notice-paper {
+  border-left-color: var(--color-vermilion);
+  background-color: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+
+.surface-stage .draft-notice:not(.draft-notice-paper),
+.surface-stage-deep .draft-notice:not(.draft-notice-paper),
+.draft-notice-stage {
+  border-left-color: var(--color-gold);
+  background-color: var(--color-stage-elevated);
+  color: var(--color-paper);
+}
+
 /* Museum Hairline Stage Triggers (zero boxy chrome) */
 .stage-trigger {
   position: relative;
@@ -244,7 +277,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-paper);
-  border-bottom: 1px solid var(--color-line-stage-strong);
+  border-bottom: 1px solid var(--color-control-border-stage);
   transition:
     color var(--dur-2) var(--ease-abhinaya),
     transform var(--dur-2) var(--ease-abhinaya),
@@ -259,7 +292,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 .stage-trigger-paper {
   color: var(--color-ink);
-  border-bottom-color: rgb(161 72 53 / 0.45);
+  border-bottom-color: var(--color-control-border-paper-accent);
 }
 
 .stage-trigger-paper:hover {
@@ -284,7 +317,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
     min-height: 44px;
     min-width: 44px;
     padding: 0.45rem 0.9rem;
-    border-bottom: 1px solid var(--color-line-stage-strong);
+    border-bottom: 1px solid var(--color-control-border-stage);
     background-color: transparent;
     color: var(--color-paper);
     transition:
@@ -308,7 +341,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
     min-height: 44px;
     min-width: 44px;
     padding: 0.45rem 0.9rem;
-    border-bottom: 1px solid var(--color-line-paper);
+    border-bottom: 1px solid var(--color-control-border-paper);
     background-color: transparent;
     color: var(--color-ink);
     transition:
@@ -454,7 +487,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 }
 
 .ew-list[data-has-hover="true"] .ew-row {
-  opacity: 0.32;
+  opacity: 0.75;
 }
 
 .ew-list .ew-row[data-active="true"],
@@ -694,7 +727,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 }
 
 .mobile-dock-spacer {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0));
+  padding-bottom: var(--dock-h);
 }
 
 /* Spec v11 10.3: fixed chrome clears the notch and the home indicator. */
@@ -704,7 +737,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 /* Act anchors land below the fixed top bar. */
 [id^="act-"] {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: calc(var(--top-h) + 0.5rem);
 }
 
 @media (min-width: 1024px) {
@@ -800,11 +833,6 @@ h1:lang(te).hero-title {
 }
 
 /* E1 WP-C dossier */
-:root {
-  /* Height of the fixed top bar, used to clear it for sticky asides and anchor jumps. */
-  --top-h: 4.5rem;
-}
-
 @media (min-width: 960px) {
   .dossier-aside {
     position: sticky;
@@ -857,14 +885,15 @@ h1:lang(te).hero-title {
 
 .pin-paper-idle {
   fill: var(--color-indigo);
-  opacity: 0.5;
+  opacity: 0.65;
 }
 
 /* E1 WP-D mudra studio */
 
 /* No-JS class filter. Without :has() support every group simply shows. Filter changes never animate. */
 .mudra-studio:has(#mf-samyuta:checked) [data-mudra-group="asamyuta"],
-.mudra-studio:has(#mf-asamyuta:checked) [data-mudra-group="samyuta"] {
+.mudra-studio:has(#mf-asamyuta:checked) [data-mudra-group="samyuta"],
+.mudra-group[data-keyword-empty="true"] {
   display: none;
 }
 

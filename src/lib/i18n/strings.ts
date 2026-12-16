@@ -79,6 +79,27 @@ export interface UiStrings {
   dossierSources: string;
   footerColophon: string;
   navAtlas: string;
+  navSearch: string;
+  searchTitle: string;
+  searchPlaceholder: string;
+  searchAllTypes: string;
+  searchTypeTradition: string;
+  searchTypeMudra: string;
+  searchTypeTala: string;
+  searchTypeRasa: string;
+  searchTypePerformance: string;
+  searchTypeSource: string;
+  searchAllTiers: string;
+  searchAllTraditions: string;
+  searchResultsLabel: string;
+  searchNoResults: string;
+  searchClear: string;
+  searchNoJsHint: string;
+  atlasIdleHint: string;
+  archiveFilterLabel: string;
+  archiveFilterPlaceholder: string;
+  mudraFilterPlaceholder: string;
+  mudraShowingCount: string;
   atlasTitle: string;
   atlasSubtitle: string;
   atlasCompareHeading: string;
@@ -194,8 +215,29 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     dossierSources: "Sources",
     footerColophon: "The Living Stage · A bilingual museum of India's classical dance · Sources listed on every page.",
     navAtlas: "Atlas",
+    navSearch: "Search",
+    searchTitle: "Search the Museum",
+    searchPlaceholder: "Search traditions, mudras, talas, rasas, or sources...",
+    searchAllTypes: "All",
+    searchTypeTradition: "Traditions",
+    searchTypeMudra: "Mudras",
+    searchTypeTala: "Talas",
+    searchTypeRasa: "Navarasa",
+    searchTypePerformance: "Performances",
+    searchTypeSource: "Sources",
+    searchAllTiers: "All tiers",
+    searchAllTraditions: "All traditions",
+    searchResultsLabel: "results",
+    searchNoResults: "No matching entries found.",
+    searchClear: "Clear filters",
+    searchNoJsHint: "Interactive search loads when JavaScript is enabled. You can browse every room directly below.",
+    atlasIdleHint: "Hover or focus any tradition card to highlight its origin on the map.",
+    archiveFilterLabel: "Filter sources",
+    archiveFilterPlaceholder: "Filter by title, author, publisher...",
+    mudraFilterPlaceholder: "Filter mudras by name, IAST, or meaning...",
+    mudraShowingCount: "Showing",
     atlasTitle: "Atlas of the Eight Forms",
-    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and compare their dossiers side by side.",
+    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and open each dossier or theatre performance.",
     atlasCompareHeading: "Eight-Tradition Comparison Matrix",
     atlasTraditionCol: "Tradition",
     atlasRegionCol: "Region",
@@ -307,8 +349,29 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     dossierSources: "ఆధారాలు",
     footerColophon: "ది లివింగ్ స్టేజ్ · భారత శాస్త్రీయ నృత్యాల ద్విభాషా ప్రదర్శనశాల · ప్రతి పేజీలో ఆధారాలు ఇవ్వబడ్డాయి.",
     navAtlas: "పటం",
+    navSearch: "శోధన",
+    searchTitle: "మ్యూజియం శోధన",
+    searchPlaceholder: "సంప్రదాయాలు, ముద్రలు, తాళాలు, రసాలు లేదా ఆధారాలు వెతకండి...",
+    searchAllTypes: "అన్నీ",
+    searchTypeTradition: "సంప్రదాయాలు",
+    searchTypeMudra: "ముద్రలు",
+    searchTypeTala: "తాళాలు",
+    searchTypeRasa: "నవరసాలు",
+    searchTypePerformance: "ప్రదర్శనలు",
+    searchTypeSource: "ఆధారాలు",
+    searchAllTiers: "అన్ని స్థాయిలు",
+    searchAllTraditions: "అన్ని సంప్రదాయాలు",
+    searchResultsLabel: "ఫలితాలు",
+    searchNoResults: "సరిపోయే వివరాలు కనబడలేదు.",
+    searchClear: "ఫిల్టర్లు తొలగించు",
+    searchNoJsHint: "జావాస్క్రిప్ట్ ఉన్నప్పుడు శోధన పనిచేస్తుంది. మీరు కింది గదులను నేరుగా చూడవచ్చు.",
+    atlasIdleHint: "పటంలో దాని జన్మస్థలాన్ని చూడటానికి ఏదైనా సంప్రదాయ కార్డుపైకి వెళ్ళండి.",
+    archiveFilterLabel: "ఆధారాలను ఫిల్టర్ చేయండి",
+    archiveFilterPlaceholder: "శీర్షిక, రచయిత లేదా ప్రచురణకర్తతో వెతకండి...",
+    mudraFilterPlaceholder: "పేరు లేదా అర్థంతో ముద్రలను వెతకండి...",
+    mudraShowingCount: "చూపిస్తున్నవి",
     atlasTitle: "ఎనిమిది నాట్య రూపాల అట్లాస్",
-    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను, వివరాలను సరిపోల్చండి.",
+    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను, వివరాలను మరియు ప్రదర్శనలను చూడండి.",
     atlasCompareHeading: "ఎనిమిది సంప్రదాయాల తులనాత్మక పట్టిక",
     atlasTraditionCol: "సంప్రదాయం",
     atlasRegionCol: "ప్రాంతం",
@@ -354,4 +417,15 @@ export function normalizeLocale(value: string | undefined): Locale {
 
 export function getStrings(locale: Locale): UiStrings {
   return DICTIONARIES[locale];
+}
+
+export function pickStrings<K extends keyof UiStrings>(
+  strings: UiStrings,
+  keys: readonly K[],
+): Pick<UiStrings, K> {
+  const out = {} as Pick<UiStrings, K>;
+  for (const key of keys) {
+    out[key] = strings[key];
+  }
+  return out;
 }

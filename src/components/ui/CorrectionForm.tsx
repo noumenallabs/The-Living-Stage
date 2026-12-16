@@ -6,6 +6,21 @@ import { useState, type FormEvent } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { CORRECTION_LABEL, correctionIssueUrl, ISSUE_NEW_URL } from "@/lib/corrections/issue";
 
+export const CORRECTION_FORM_KEYS = [
+  "correctionMissing",
+  "correctionRoomOther",
+  "correctionRoomLabel",
+  "correctionAddressLabel",
+  "correctionWhatLabel",
+  "correctionSourceLabel",
+  "correctionSubmit",
+  "correctionIssueHelp",
+  "correctionOpenIssue",
+  "correctionNoJs",
+] as const;
+
+export type CorrectionFormStrings = Pick<UiStrings, (typeof CORRECTION_FORM_KEYS)[number]>;
+
 export interface CorrectionRoom {
   /** The room's route key, or "other". */
   value: string;
@@ -16,7 +31,7 @@ export interface CorrectionRoom {
 
 const OTHER = "other";
 
-export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; strings: UiStrings; rooms: CorrectionRoom[] }) {
+export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; strings: CorrectionFormStrings; rooms: CorrectionRoom[] }) {
   const [link, setLink] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
