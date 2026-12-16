@@ -9,10 +9,12 @@ interface PerformanceEntryProps {
   strings: UiStrings;
   embed: TEmbed;
   traditionName: string;
+  /** First performance on the page: its poster loads eagerly. */
+  priority?: boolean;
 }
 
 /** One performance in the theatre: heading, summary, the embed (or a credit card if it cannot play), credits. */
-export function PerformanceEntry({ locale, strings, embed, traditionName }: PerformanceEntryProps) {
+export function PerformanceEntry({ locale, strings, embed, traditionName, priority = false }: PerformanceEntryProps) {
   const item = pickText(embed.item, locale);
   const summary = embed.summary ? pickText(embed.summary, locale) : null;
   const videoId = parseYouTubeId(embed.url);
@@ -33,7 +35,7 @@ export function PerformanceEntry({ locale, strings, embed, traditionName }: Perf
         </p>
       ) : null}
       {videoId ? (
-        <EmbedFacade locale={locale} strings={strings} videoId={videoId} label={label} watchFor={watchFor} />
+        <EmbedFacade locale={locale} strings={strings} videoId={videoId} label={label} watchFor={watchFor} priority={priority} />
       ) : null}
       <div className="flex flex-col gap-3 text-sm text-[var(--color-paper)]/90">
         <p className="display-serif text-xl text-[var(--color-paper)]" lang={item.lang}>

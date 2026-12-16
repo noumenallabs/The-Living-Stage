@@ -72,6 +72,7 @@ export default async function TheatrePage({
         {TRADITION_ORDER.map((tid) => {
           const embed = embeds.get(tid);
           if (!embed) return null;
+          const first = tid === TRADITION_ORDER.find((t) => embeds.has(t));
           const tradition = traditions.get(tid);
           return (
             <Fragment key={tid}>
@@ -80,6 +81,7 @@ export default async function TheatrePage({
                 strings={strings}
                 embed={embed}
                 traditionName={tradition ? tradition.name[locale] : tid}
+                priority={first}
               />
               <VideoObjectData embed={embed} locale={locale} />
             </Fragment>
