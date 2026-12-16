@@ -1,0 +1,312 @@
+{
+  "id": "bharatanatyam",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": "ఇది ఎక్కడి నుంచి వచ్చింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Bharatanatyam took its present shape in Tanjavur, in what is now Tamil Nadu. Its early masters came from a dance lineage of the Brihadisvara temple and also served royal courts.",
+            "te": "భరతనాట్యం ఇప్పటి తమిళనాడులోని తంజావూరులో ప్రస్తుత రూపం పొందింది. దీని తొలి గురువులు బృహదీశ్వర ఆలయ నృత్య వంశానికి చెందినవారు; వారు రాజాస్థానాల్లోనూ సేవలందించారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, \"A Quartet Who Made History\", near the end"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Its older name was sadir (also called Desi Attam), the dance of the devadasis, women who were temple dancers, though not always bound to the temple. Sadir was later renamed Bharatanatyam after some changes. One Sahapedia account says the new name was meant to remove a stigma that had attached to the form under British rule.",
+            "te": "దీని పాత పేరు సదిర్ (దేశీ ఆట్టం అని కూడా అంటారు); ఇది దేవదాసీల నృత్యం. దేవదాసీలు ఆలయ నర్తకీమణులు, అయితే వారు ఎల్లప్పుడూ ఆలయానికి కట్టుబడి ఉండేవారు కాదు. కొన్ని మార్పుల తర్వాత సదిర్‌ను భరతనాట్యంగా పేరు మార్చారు. బ్రిటిష్ పాలనలో ఈ కళకు అంటుకున్న కళంకాన్ని తొలగించడానికే కొత్త పేరు పెట్టారని సహపీడియాలోని ఒక కథనం చెబుతోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Article intro, paragraph on Devadasis"
+            },
+            {
+              "sourceId": "sahapedia-yakshagana-bharatanritya",
+              "locator": "Article, section on Bharatanritya and sadir"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": "ఇది ఎలా ఎదిగింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "In the eighteenth century, four brothers from Tanjavur, the Tanjore Quartet, gave the dance its formal structure. Sahapedia names them Chinnayya, Ponnayya, Sivanandam and Vadivel, and spells the names slightly differently in a second article. They worked at the courts of Tanjavur, Tiruvananthapuram and Mysore. They codified the basic steps (adavus) and set the order of items in a performance, from the opening alarippu to the closing tillana.",
+            "te": "పద్దెనిమిదో శతాబ్దంలో తంజావూరుకు చెందిన నలుగురు సోదరులు, తంజావూరు చతుష్టయం, ఈ నృత్యానికి అధికారిక నిర్మాణాన్ని ఇచ్చారు. సహపీడియా వారి పేర్లను చిన్నయ్య, పొన్నయ్య, శివానందం, వడివేలు అని పేర్కొంది; రెండో వ్యాసంలో ఈ పేర్లను కొద్దిగా భిన్నంగా రాసింది. వారు తంజావూరు, తిరువనంతపురం, మైసూరు ఆస్థానాల్లో పనిచేశారు. ప్రాథమిక అడుగులను (అడవులు) క్రమబద్ధీకరించి, ప్రదర్శనలోని అంశాల వరుసను, తొలి అలరిప్పు నుంచి ముగింపు తిల్లానా వరకు, నిర్ణయించారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, paragraph on Gangaimuthu and Subbarayan"
+            },
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, second paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the twentieth century, Rukmini Devi Arundale carried the dance to a new audience. Born in Madurai, Tamil Nadu, in 1904, she was taken by her brothers in 1927 to see a sadir performance by two sisters, and resolved to learn it from specialists. Kalakshetra names Pandanallur Meenakshisundaram Pillai as her guru, while noting that some say Mylapore Gowriammal first initiated her. Orthodox opinion held that girls of \"upper caste families\" must not learn the art, and her first performance faced threats of a boycott. Kalakshetra's own pages date that performance to 1935 and the founding of the school to 1936.",
+            "te": "ఇరవయ్యో శతాబ్దంలో రుక్మిణీదేవి అరుండేల్ ఈ నృత్యాన్ని కొత్త ప్రేక్షకుల వద్దకు తీసుకెళ్లారు. 1904లో తమిళనాడులోని మదురైలో జన్మించిన ఆమెను, 1927లో ఇద్దరు అక్కాచెల్లెళ్ల సదిర్ ప్రదర్శనను చూపించడానికి ఆమె సోదరులు తీసుకెళ్లారు; ఆమె దాన్ని నిపుణుల వద్ద నేర్చుకోవాలని నిశ్చయించుకున్నారు. కళాక్షేత్ర పండనల్లూర్ మీనాక్షిసుందరం పిళ్లైని ఆమె గురువుగా పేర్కొంటోంది; అయితే మైలాపూర్ గౌరియమ్మాళ్ ముందుగా ఆమెకు దీక్ష ఇచ్చారని కొందరు చెబుతారని కూడా పేర్కొంటోంది. \"ఉన్నత కుల కుటుంబాల\" బాలికలు ఈ కళను నేర్చుకోకూడదని సనాతన అభిప్రాయం ఉండేది, ఆమె తొలి ప్రదర్శన బహిష్కరణ బెదిరింపులను ఎదుర్కొంది. కళాక్షేత్ర స్వంత పేజీలు ఆ ప్రదర్శనను 1935 నాటిదిగా, పాఠశాల స్థాపనను 1936గా పేర్కొంటున్నాయి."
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Opening paragraph"
+            },
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph beginning \"She began attend dance performances\""
+            },
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Same paragraph"
+            },
+            {
+              "sourceId": "sahapedia-herambanathan",
+              "locator": "Interview, Herambanathan on his father"
+            },
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph beginning \"Transcending orthodoxy\""
+            },
+            {
+              "sourceId": "kalakshetra-home",
+              "locator": "Home page, \"About\" text"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "At that first performance she seated the musicians at the side of the stage, where before they had followed the dancer back and forth, and used a plain backdrop.",
+            "te": "ఆ తొలి ప్రదర్శనలో ఆమె సంగీతకారులను వేదిక పక్కన కూర్చోబెట్టారు; అంతకుముందు వారు నర్తకి వెంట అటూ ఇటూ నడుస్తూ ఉండేవారు. సాదాసీదా తెరను కూడా ఆమె ఉపయోగించారు."
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph on the 1935 performance"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Today Bharatanatyam is a world form. The scholar Avanthi Meduri notes it is researched in the United Kingdom, Europe, the United States, Canada, Australia, India, Sri Lanka, Singapore and Malaysia.",
+            "te": "నేడు భరతనాట్యం ప్రపంచవ్యాప్త కళారూపం. యునైటెడ్ కింగ్‌డమ్, యూరప్, అమెరికా సంయుక్త రాష్ట్రాలు, కెనడా, ఆస్ట్రేలియా, భారతదేశం, శ్రీలంక, సింగపూర్, మలేషియాల్లో దీనిపై పరిశోధన జరుగుతోందని పండితురాలు అవంతి మేడూరి పేర్కొన్నారు."
+          },
+          "sources": [
+            {
+              "sourceId": "meduri-2004",
+              "locator": "Abstract, Part I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": "ఇది తనదైన రూపం, ధ్వనిని ఎలా పొందింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Training begins with adavus, the basic steps. Rukmini Devi classified them and refined many of the movements, giving them what Kalakshetra calls a geometric precision and grace. At Kalakshetra, students learn adavus through their first year and most of the second, and begin abhinaya pieces in the third.",
+            "te": "శిక్షణ ప్రాథమిక అడుగులైన అడవులతో మొదలవుతుంది. రుక్మిణీదేవి వాటిని వర్గీకరించి, అనేక కదలికలను మెరుగుపరిచి, కళాక్షేత్ర చెప్పినట్లు వాటికి రేఖాగణితం వంటి కచ్చితత్వాన్ని, లాలిత్యాన్ని ఇచ్చారు. కళాక్షేత్రలో విద్యార్థులు మొదటి సంవత్సరమంతా, రెండో సంవత్సరంలో చాలా భాగం అడవులు నేర్చుకుని, మూడో సంవత్సరంలో అభినయ అంశాలను మొదలుపెడతారు."
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-bharatnatyam-course",
+              "locator": "Courses - Bharatnatyam page"
+            },
+            {
+              "sourceId": "kalakshetra-prospectus-2026",
+              "locator": "Diploma in Bharatanatyam"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Footwork is made of complex movements of ankles, toes, heels, knees and thighs, set to intricate rhythm. Anklet bells (salangai in Tamil) accentuate it and help the dancer stay in rhythm. Alongside the feet is abhinaya (expression), seen in the eyes, torso and limbs. For a debut, the new anklets are offered to the deity in a ritual (salangai pooje), a custom popular in Bharatanatyam and Kuchipudi.",
+            "te": "పాదాల కదలికలు చీలమండలు, కాలి వేళ్లు, మడమలు, మోకాళ్లు, తొడల సంక్లిష్ట కదలికలతో, క్లిష్టమైన లయకు అనుగుణంగా ఉంటాయి. గజ్జెలు (తమిళంలో సలంగై) వాటిని ఉద్ఘాటించి, నర్తకి లయలో ఉండటానికి తోడ్పడతాయి. పాదాలతో పాటు అభినయం (భావప్రకటన) కళ్లలో, మొండెంలో, అవయవాల్లో కనిపిస్తుంది. రంగప్రవేశానికి ముందు కొత్త గజ్జెలను ఒక ఆచారంలో (సలంగై పూజ) దేవతకు సమర్పిస్తారు; ఈ ఆచారం భరతనాట్యంలో, కూచిపూడిలో ప్రచారంలో ఉంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-ghungroo",
+              "locator": "Article, section on significance of ghungroo"
+            },
+            {
+              "sourceId": "sahapedia-ghungroo",
+              "locator": "Article, section on names of anklets"
+            },
+            {
+              "sourceId": "sahapedia-ghungroo",
+              "locator": "Article, section on method of wearing ghungroos"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Tanjore Quartet composed jatiswarams, pieces in which the notes of a raga suit the steps of the dance. Their pieces were set to ragas and talas, and composed in Telugu.",
+            "te": "తంజావూరు చతుష్టయం జతిస్వరాలను రచించారు; వాటిలో రాగం స్వరాలు నృత్య అడుగులకు అనుగుణంగా ఉంటాయి. వారి రచనలు రాగాలకు, తాళాలకు అనుగుణంగా, తెలుగులో రూపొందాయి."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, paragraph on alarippu"
+            },
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, second paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": "వేషధారణ, సంగీతం"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kalakshetra says Rukmini Devi changed the costumes and jewellery then in use to ones inspired by those found in ancient sculpture.",
+            "te": "అప్పట్లో వాడుకలో ఉన్న వేషధారణను, ఆభరణాలను రుక్మిణీదేవి మార్చి, ప్రాచీన శిల్పాల్లో కనిపించే వాటి స్ఫూర్తితో రూపొందించారని కళాక్షేత్ర చెబుతోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-founder",
+              "locator": "Paragraph on the 1935 performance"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Tanjore Quartet trained in Carnatic music with Muttuswami Dikshitar for seven years. Kalakshetra teaches Bharatanatyam alongside Carnatic music, with vocal music and mridangam among its subjects. A nattuvanar conducts the dance with cymbals (nattuvangam). In the Tanjavur tradition, a small ensemble called chinnamelam includes the dancer, a nattuvanar who sings, and a flute player. A Tanjavur musician recalls that his father played mridangam for Bharatanatyam in Tanjavur and Pandanallur families.",
+            "te": "తంజావూరు చతుష్టయం ముత్తుస్వామి దీక్షితార్ వద్ద ఏడేళ్లు కర్ణాటక సంగీతంలో శిక్షణ పొందారు. కళాక్షేత్రలో భరతనాట్యంతో పాటు కర్ణాటక సంగీతం బోధిస్తారు; గాత్ర సంగీతం, మృదంగం అందులోని విషయాలు. నట్టువనార్ తాళాలతో (నట్టువాంగం) నృత్యాన్ని నడిపిస్తాడు. తంజావూరు సంప్రదాయంలో చిన్నమేళం అనే చిన్న వాద్యబృందంలో నర్తకి, పాడే నట్టువనార్, వేణువు వాద్యకారుడు ఉంటారు. తన తండ్రి తంజావూరు, పండనల్లూర్ కుటుంబాలకు భరతనాట్యం కోసం మృదంగం వాయించేవారని ఒక తంజావూరు సంగీతకారుడు గుర్తుచేసుకున్నారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, third paragraph"
+            },
+            {
+              "sourceId": "kalakshetra-prospectus-2026",
+              "locator": "Diploma in Bharatanatyam - Subjects"
+            },
+            {
+              "sourceId": "kalakshetra-prospectus-2026",
+              "locator": "Diploma courses offered"
+            },
+            {
+              "sourceId": "sahapedia-quartet-made-history",
+              "locator": "Article, opening paragraphs"
+            },
+            {
+              "sourceId": "sahapedia-herambanathan",
+              "locator": "Interview, answer on periyamelam and chinnamelam"
+            },
+            {
+              "sourceId": "sahapedia-herambanathan",
+              "locator": "Interview, Herambanathan on his father"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": "చూడటానికి ఒక ప్రదర్శన"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "This recital by Alarmel Valli comes from the Bengal Classical Music Festival 2012, on the Bengal Foundation's channel. A Bharatanatyam recital is a sequence of items, an order the Tanjore Quartet set in the eighteenth century, which Sahapedia lists as running from alarippu to tillana. Watch how one item gives way to the next.",
+            "te": "అలర్మేల్ వల్లి చేసిన ఈ ప్రదర్శన 2012 బెంగాల్ క్లాసికల్ మ్యూజిక్ ఫెస్టివల్‌కు చెందినది; బెంగాల్ ఫౌండేషన్ ఛానెల్‌లో ఉంది. భరతనాట్య ప్రదర్శన అంశాల వరుస; ఈ క్రమాన్ని పద్దెనిమిదో శతాబ్దంలో తంజావూరు చతుష్టయం నిర్ణయించారు, దీన్ని సహపీడియా అలరిప్పు నుంచి తిల్లానా వరకు ఉంటుందని పేర్కొంటోంది. ఒక అంశం తర్వాతి అంశంలోకి ఎలా మారుతుందో గమనించండి."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-tanjavur-quartet-intro",
+              "locator": "Overview, second paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": "ప్రత్యక్షంగా ఎక్కడ చూడవచ్చు"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The Music Academy, Madras holds an annual Dance Festival; its 19th edition ran from 3 to 9 January 2026. Its 100th annual concerts run from 15 December 2026 to 1 January 2027, part of Madras's December music festival, which the Academy calls one of the largest cultural events of the world. Check each year's programme for Bharatanatyam.",
+            "te": "మద్రాస్ మ్యూజిక్ అకాడెమీ ఏటా నృత్యోత్సవం నిర్వహిస్తుంది; దాని 19వ ఉత్సవం 2026 జనవరి 3 నుంచి 9 వరకు జరిగింది. దాని 100వ వార్షిక కచేరీలు 2026 డిసెంబర్ 15 నుంచి 2027 జనవరి 1 వరకు జరుగుతాయి; ఇవి మద్రాసు డిసెంబర్ సంగీతోత్సవంలో భాగం, దీన్ని అకాడెమీ ప్రపంచంలోని అతి పెద్ద సాంస్కృతిక కార్యక్రమాల్లో ఒకటిగా పేర్కొంటోంది. భరతనాట్యం కోసం ప్రతి ఏడాది కార్యక్రమ వివరాలను చూడండి."
+          },
+          "sources": [
+            {
+              "sourceId": "music-academy-madras",
+              "locator": "Home page, \"Events\" panel"
+            },
+            {
+              "sourceId": "music-academy-madras",
+              "locator": "Home page, announcements"
+            },
+            {
+              "sourceId": "music-academy-madras",
+              "locator": "Home page, \"About Music Academy\""
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kalakshetra Foundation, the school Rukmini Devi founded, holds an annual art festival; the 73rd runs from 18 to 27 December 2026. It describes itself as a vital centre for the study and performance of fine arts.",
+            "te": "రుక్మిణీదేవి స్థాపించిన పాఠశాల కళాక్షేత్ర ఫౌండేషన్ ఏటా కళా ఉత్సవం నిర్వహిస్తుంది; 73వ ఉత్సవం 2026 డిసెంబర్ 18 నుంచి 27 వరకు జరుగుతుంది. తనను తాను లలిత కళల అధ్యయనానికి, ప్రదర్శనకు కీలకమైన కేంద్రంగా అభివర్ణించుకుంటోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "kalakshetra-home",
+              "locator": "Home page, announcements"
+            },
+            {
+              "sourceId": "kalakshetra-home",
+              "locator": "Home page, \"About\" text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

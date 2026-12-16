@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { prefersReducedMotion } from "@/styles/motion";
 
@@ -21,6 +21,30 @@ const TRADITION_MOODS: Record<string, [number, number, number]> = {
   sattriya: [210, 156, 86],
 };
 
+type ConstrainedNavigator = Navigator & {
+  connection?: { saveData?: boolean; effectiveType?: string };
+  deviceMemory?: number;
+};
+
+/**
+ * Spec v11 10.3: the ember canvas stays off (renders nothing) on Save-Data, slow networks,
+ * low-memory or low-core devices, and under reduced motion. Only the canvas is gated; the
+ * reveal, hero scroll and tradition hover still run.
+ */
+export function canvasAllowed(): boolean {
+  if (typeof navigator === "undefined" || prefersReducedMotion()) return false;
+  const nav = navigator as ConstrainedNavigator;
+  const conn = nav.connection;
+  if (conn?.saveData) return false;
+  if (conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g" || conn?.effectiveType === "3g") return false;
+  if (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) return false;
+  if (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 2) return false;
+  return true;
+}
+
+const subscribeNever = () => () => undefined;
+const serverCanvasOff = () => false;
+
 interface Ember {
   x: number;
   y: number;
@@ -33,6 +57,8 @@ interface Ember {
 export function AtmosphericShader() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pathname = usePathname();
+  // Read after hydration; the server renders no canvas, so there is nothing to mismatch.
+  const canvasOn = useSyncExternalStore(subscribeNever, canvasAllowed, serverCanvasOff);
 
   // Re-observe [data-reveal] on every client-side route transition so elements never stay hidden.
   useEffect(() => {
@@ -59,11 +85,35 @@ export function AtmosphericShader() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Spec v11 9.4, act change: each act that opens with [data-act-wipe] is wiped in from its top edge as it arrives.
+  // Without JavaScript, or under reduced motion, the act is simply shown.
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
+    if (wipes.length === 0) return undefined;
+    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+      wipes.forEach((el) => {
+        el.dataset.wiped = "true";
+      });
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.wiped = "true";
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
+    );
+    wipes.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    const canvas = canvasOn ? canvasRef.current : null;
+    const ctx = canvas?.getContext("2d") ?? null;
 
     const currentRgb: [number, number, number] = [196, 155, 99];
     let targetRgb: [number, number, number] = [196, 155, 99];
@@ -71,6 +121,7 @@ export function AtmosphericShader() {
     let pointerY = 0.22;
     let beatEnergy = 0;
     let phase = 0;
+    let frameNo = 0;
     let rafId = 0;
     let activeTraditionId = "bharatanatyam";
 
@@ -91,12 +142,16 @@ export function AtmosphericShader() {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (!canvas) return;
+      // Backing store at most half a CSS pixel per side: the glow is soft and the embers are small, and every extra
+      // pixel is copied to the compositor each frame. This keeps the glow inside the 4x frame budget (spec v11 9.4).
+      const dpr = Math.min(window.devicePixelRatio || 1, 0.5);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
     };
 
     const drawFrame = (t: number) => {
+      if (!canvas || !ctx) return;
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -199,11 +254,13 @@ export function AtmosphericShader() {
     updateHeroScroll();
     drawFrame(0);
 
-    window.__seekMoment = (_id: string, fraction: number) => {
-      const clamped = Math.max(0, Math.min(1, fraction));
-      beatEnergy = Math.sin(clamped * Math.PI) * 0.5;
-      drawFrame(clamped * Math.PI * 2);
-    };
+    if (ctx) {
+      window.__seekMoment = (_id: string, fraction: number) => {
+        const clamped = Math.max(0, Math.min(1, fraction));
+        beatEnergy = Math.sin(clamped * Math.PI) * 0.5;
+        drawFrame(clamped * Math.PI * 2);
+      };
+    }
 
     const onMood = (ev: Event) => {
       const detail = (ev as CustomEvent<[number, number, number]>).detail;
@@ -217,8 +274,10 @@ export function AtmosphericShader() {
       beatEnergy = Math.min(1, Math.max(0.25, Number(intensity) || 0.6));
     };
 
+    // The loop runs only while the tab is visible and the canvas is on screen (spec 10.4).
+    let onScreen = true;
     const tick = () => {
-      if (document.hidden || applyMotionFlag()) {
+      if (!ctx || document.hidden || !onScreen || applyMotionFlag()) {
         rafId = 0;
         return;
       }
@@ -231,15 +290,29 @@ export function AtmosphericShader() {
         if (e.x < 0) e.x = 1;
         if (e.x > 1) e.x = 0;
       }
-      drawFrame(phase);
+      // The glow drifts slowly, so it is painted on every other frame. The paint is most of this loop's cost;
+      // halving it keeps the entrance inside the 4x frame budget (spec v11 9.4) without changing the drift.
+      frameNo += 1;
+      if (frameNo % 2 === 0) drawFrame(phase);
       rafId = window.requestAnimationFrame(tick);
     };
 
-    const onVisibility = () => {
-      if (!document.hidden && !applyMotionFlag() && rafId === 0) {
+    const resumeLoop = () => {
+      if (ctx && rafId === 0 && onScreen && !document.hidden && !applyMotionFlag()) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
+
+    const onVisibility = () => resumeLoop();
+
+    const observer =
+      canvas && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver((entries) => {
+            onScreen = entries.some((entry) => entry.isIntersecting);
+            if (onScreen) resumeLoop();
+          })
+        : null;
+    if (canvas) observer?.observe(canvas);
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMotionChange = () => {
@@ -252,12 +325,12 @@ export function AtmosphericShader() {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
         }
-      } else if (rafId === 0) {
-        rafId = window.requestAnimationFrame(tick);
+      } else {
+        resumeLoop();
       }
     };
 
-    if (!frozen) {
+    if (ctx && !frozen) {
       rafId = window.requestAnimationFrame(tick);
     }
 
@@ -274,6 +347,7 @@ export function AtmosphericShader() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", updateHeroScroll);
       window.removeEventListener("pointermove", onPointerMove);
@@ -285,7 +359,8 @@ export function AtmosphericShader() {
       document.removeEventListener("visibilitychange", onVisibility);
       mediaQuery.removeEventListener("change", onMotionChange);
     };
-  }, []);
+  }, [canvasOn]);
 
+  if (!canvasOn) return null;
   return <canvas ref={canvasRef} className="shader-backdrop" aria-hidden="true" />;
 }

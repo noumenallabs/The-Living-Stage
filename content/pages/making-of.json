@@ -1,0 +1,100 @@
+{
+  "title": {
+    "en": "How this was made",
+    "te": "ఇది ఎలా రూపొందింది"
+  },
+  "intro": {
+    "en": "The Living Stage is a museum of India's eight classical dance forms. This page says why it exists, how the text was researched, how it was designed, and which parts are made by machines.",
+    "te": "ది లివింగ్ స్టేజ్ భారతదేశంలోని ఎనిమిది శాస్త్రీయ నృత్య రూపాల మ్యూజియం. ఇది ఎందుకు ఉందో, పాఠ్యాన్ని ఎలా పరిశోధించారో, ఎలా రూపొందించారో, ఏ భాగాలు యంత్రాలతో తయారయ్యాయో ఈ పేజీ చెబుతుంది."
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "heading": { "en": "The idea", "te": "ఆలోచన" },
+      "paragraphs": [
+        {
+          "en": "Someone with no background should finish a visit wanting to watch a live performance. So each form starts with a dancer. Its room has one performance from the dancer's own channel, or an institution's, embedded where it was published and credited beside the video. A short note says what to watch for, with timestamps.",
+          "te": "ఏ నేపథ్యం లేని వ్యక్తి కూడా సందర్శన ముగిసేసరికి ప్రత్యక్ష ప్రదర్శన చూడాలనే కోరికతో వెళ్లాలి. అందుకే ప్రతి నృత్య రూపం ఒక నర్తకితో మొదలవుతుంది. ఆ గదిలో నర్తకి లేదా సంస్థ తన స్వంత ఛానల్‌లో ప్రచురించిన ఒక ప్రదర్శన ఉంటుంది; దాని పక్కన క్రెడిట్ ఉంటుంది. ఏమి గమనించాలో చెప్పే చిన్న గమనికలు, సమయ సూచికలతో ఉంటాయి."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "heading": { "en": "How the research was done", "te": "పరిశోధన ఎలా జరిగింది" },
+      "paragraphs": [
+        {
+          "en": "Each form room begins with a fact sheet. It lists every date, name, place, item title, raga and tala the room states, and beside each one its source and the page or section it comes from.",
+          "te": "ప్రతి నృత్య గది ఒక వాస్తవ పట్టికతో మొదలవుతుంది. గది పేర్కొనే ప్రతి తేదీ, పేరు, ప్రదేశం, అంశం పేరు, రాగం, తాళం అందులో ఉంటాయి. ప్రతి దానికీ దాని ఆధారం, ఏ పేజీ లేదా విభాగం నుండి వచ్చిందో కూడా ఉంటుంది."
+        },
+        {
+          "en": "Dates, founders, claims of a first or oldest, and revival stories need two independent sources. Where sources disagree, the room says so in one line. An encyclopedia or a popular website can point to a fact, but it never counts as one of the two.",
+          "te": "తేదీలు, స్థాపకులు, 'మొదటిది' లేదా 'పురాతనమైనది' అనే వాదనలు, పునరుద్ధరణ కథలకు రెండు స్వతంత్ర ఆధారాలు కావాలి. ఆధారాలు భిన్నంగా ఉంటే, గది దాన్ని ఒక్క వాక్యంలో చెబుతుంది. ఎన్సైక్లోపీడియా లేదా ప్రజాదరణ పొందిన వెబ్‌సైట్ ఒక వాస్తవానికి దారి చూపగలవు, కానీ రెండింటిలో ఒకటిగా లెక్కించబడవు."
+        },
+        {
+          "en": "Every source is listed on the credits page, with a link where one exists and a full reference where it does not. Each room's sources are also listed at its foot.",
+          "te": "ప్రతి ఆధారం క్రెడిట్స్ పేజీలో ఉంటుంది; లింక్ ఉంటే లింక్‌తో, లేకపోతే పూర్తి ప్రస్తావనతో. ప్రతి గది ఆధారాలు దాని చివరన కూడా ఉంటాయి."
+        },
+        {
+          "en": "Nothing is marked as checked until a person has checked it. The advisor reads each room, and a Telugu reader reads the Telugu. Until then, the room says it is a draft.",
+          "te": "ఒక వ్యక్తి తనిఖీ చేసే వరకు ఏదీ 'తనిఖీ చేయబడింది' అని గుర్తించబడదు. సలహాదారు ప్రతి గదినీ చదువుతారు; తెలుగు పాఠ్యాన్ని తెలుగు పాఠకులు చదువుతారు. అప్పటివరకు గది తాను ముసాయిదా అని చెబుతుంది."
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "heading": { "en": "The design", "te": "రూపకల్పన" },
+      "paragraphs": [
+        {
+          "en": "The site is a stage in a dark room. The stage is dark and the paper is light, and the seams between acts are hard, like the edges of a curtain. Light falls from one source, and nothing glows without a reason.",
+          "te": "ఈ సైట్ చీకటి గదిలో ఒక వేదిక లాంటిది. వేదిక చీకటిగా, కాగితం తేలికగా ఉంటాయి; అంకాల మధ్య గీతలు తెర అంచుల్లా స్పష్టంగా ఉంటాయి. కాంతి ఒకే మూలం నుండి పడుతుంది; కారణం లేకుండా ఏదీ మెరవదు."
+        },
+        {
+          "en": "The type is Cormorant Garamond for headings, Inter for labels and body text, and Noto Serif Telugu for Telugu, cut to the characters the site uses. Every room is designed for a phone first, in both languages.",
+          "te": "అక్షరరూపాలు: శీర్షికలకు Cormorant Garamond, లేబుళ్లకు, సాధారణ పాఠ్యానికి Inter, తెలుగుకు Noto Serif Telugu. సైట్ వాడే అక్షరాలకు మాత్రమే కత్తిరించారు. ప్రతి గది మొదట ఫోన్‌కు, తర్వాత పెద్ద తెరకు, రెండు భాషల్లోనూ రూపొందించబడింది."
+        },
+        {
+          "en": "Motion is timed in matra, the beat unit of 100 milliseconds. Grouped entrances step in tala, travel no more than 24 pixels and do not overshoot. Reduced motion is respected: the curtain is skipped and the moving stage holds still.",
+          "te": "చలనం మాత్ర అనే లయ ప్రమాణంలో కొలవబడుతుంది; ఒక మాత్ర 100 మిల్లీసెకన్లు. సమూహ ప్రవేశాలు తాళం ప్రకారం అడుగులు వేస్తాయి, 24 పిక్సెల్స్ కంటే ఎక్కువ కదలవు, దాటి ఊగవు. చలనం తగ్గించమని కోరినవారికి తెర ఎత్తడం దాటవేయబడుతుంది, కదిలే వేదిక నిశ్చలంగా ఉంటుంది."
+        }
+      ]
+    },
+    {
+      "id": "made-by-machines",
+      "heading": { "en": "What is made by machines", "te": "యంత్రాలతో చేసినవి" },
+      "paragraphs": [
+        {
+          "en": "The picture behind the entrance is AI-made mood art: a lit lamp, a curtain and a paper texture, with no person, costume or instrument in it. It is labelled as a concept atmosphere plate wherever it appears.",
+          "te": "ప్రవేశ ద్వారం వెనుక ఉన్న చిత్రం AI తో రూపొందించిన మూడ్ చిత్రం: వెలిగిన దీపం, తెర, కాగిత ఆకృతి. అందులో వ్యక్తి, వస్త్రం, వాద్యం లేవు. ఎక్కడ కనిపించినా దాన్ని భావనాత్మక వాతావరణ చిత్రంగా గుర్తిస్తారు."
+        },
+        {
+          "en": "No AI-made dancers, hands, mudras or costumes appear anywhere on the site. The performances are recordings by the dancers and institutions who published them.",
+          "te": "సైట్‌లో ఎక్కడా AI తో చేసిన నర్తకులు, చేతులు, ముద్రలు, వస్త్రాలు లేవు. ప్రదర్శనలు వాటిని ప్రచురించిన నర్తకులు, సంస్థల రికార్డింగులే."
+        },
+        {
+          "en": "The sound in the tala instrument and the drone is synthesized in your browser. It is labelled synthesized, it can be muted, and it stops while a performance video plays. It is not a recording of musicians.",
+          "te": "తాళ వాయిద్యంలోనూ, తంబురా స్వరంలోనూ వినిపించే ధ్వని మీ బ్రౌజర్‌లోనే సింథసైజ్ చేయబడుతుంది. దానిపై 'సింథసైజ్డ్' అని ఉంటుంది, ఆపవచ్చు, ప్రదర్శన వీడియో ప్లే అవుతున్నప్పుడు అది ఆగిపోతుంది. ఇది సంగీతకారుల రికార్డింగ్ కాదు."
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "heading": { "en": "Who made it", "te": "ఎవరు రూపొందించారు" },
+      "paragraphs": [
+        {
+          "en": "The Living Stage is made by Noumenal Labs. The advisor who checks the rooms and the Telugu reader who checks the Telugu will be named here once they have finished.",
+          "te": "ది లివింగ్ స్టేజ్‌ను నూమెనల్ ల్యాబ్స్ రూపొందించింది. గదులను పరిశీలించే సలహాదారు, తెలుగు పాఠ్యాన్ని పరిశీలించే తెలుగు పాఠకులు తమ పని పూర్తయ్యాక ఇక్కడ పేర్కొనబడతారు."
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "heading": { "en": "Where things stand", "te": "ప్రస్తుత స్థితి" },
+      "paragraphs": [
+        {
+          "en": "The museum is still in draft. The room texts stay drafts until the advisor has checked them, and the Telugu waits for a Telugu reader. Corrections are welcome at any time, through the form on the credits page, and a fix goes live within a week.",
+          "te": "మ్యూజియం ఇంకా ముసాయిదా దశలోనే ఉంది. సలహాదారు తనిఖీ చేసే వరకు గది పాఠ్యాలు ముసాయిదాలుగానే ఉంటాయి; తెలుగు పాఠ్యం తెలుగు పాఠకుడి తనిఖీ కోసం వేచి ఉంది. క్రెడిట్స్ పేజీలోని ఫారం ద్వారా సవరణలను ఎప్పుడైనా సూచించవచ్చు; ఒక వారంలో సవరణ ప్రత్యక్షమవుతుంది."
+        }
+      ]
+    }
+  ]
+}

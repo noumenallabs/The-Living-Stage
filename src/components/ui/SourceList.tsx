@@ -1,7 +1,10 @@
-import type { DossierSourceEntry } from "@/lib/content/dossier";
+import type { SourceEntry } from "@/lib/content/loader";
+import { getStrings, type Locale } from "@/lib/i18n/strings";
 
-// Source names are English registry data, so each entry is marked lang="en" on every page.
-export function SourceList({ entries }: { entries: readonly DossierSourceEntry[] }) {
+// The numbered sources a room or mudra page cites, with the locators cited for each (spec v11 2.2).
+// Source names are English registry data, so each entry is marked lang="en".
+export function SourceList({ entries, locale }: { entries: readonly SourceEntry[]; locale: Locale }) {
+  const citedAt = getStrings(locale).sourceCitedAt;
   return (
     <ol className="list-none divide-y divide-[var(--color-line-paper)] border-y border-[var(--color-line-paper)]">
       {entries.map(({ number, source, locators }) => {
@@ -12,21 +15,21 @@ export function SourceList({ entries }: { entries: readonly DossierSourceEntry[]
           <a
             href={source.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             data-source-link=""
-            className="inline-flex min-h-[44px] items-center font-serif text-lg italic text-[var(--color-indigo)] underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center font-serif text-lg text-[var(--color-indigo)] underline underline-offset-4"
           >
             {source.title}
           </a>
         ) : (
-          <span data-source-link="" className="font-serif text-lg italic text-[var(--color-ink)]">
+          <span data-source-link="" className="font-serif text-lg text-[var(--color-ink)]">
             {source.title}
           </span>
         );
         return (
           <li
             key={source.id}
-            id={`src-${source.id}`}
+            id={`src-${number}`}
             lang="en"
             className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 py-5"
           >
@@ -40,11 +43,12 @@ export function SourceList({ entries }: { entries: readonly DossierSourceEntry[]
                 </span>
               </p>
               {locators.length > 0 ? (
-                <ul className="mt-1 flex flex-col gap-0.5 font-mono text-[0.8rem] text-[var(--color-indigo)]">
-                  {locators.map((loc) => (
-                    <li key={loc}>{loc}</li>
-                  ))}
-                </ul>
+                <p className="mt-1 text-[0.8rem] text-[var(--color-indigo)]">
+                  <span className="mono-label mr-2" lang={locale}>
+                    {citedAt}:
+                  </span>
+                  <span className="font-sans">{locators.join(" · ")}</span>
+                </p>
               ) : null}
             </div>
           </li>

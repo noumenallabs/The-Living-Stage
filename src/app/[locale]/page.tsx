@@ -1,17 +1,30 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import {
-  getMediaById,
-  loadAllMudras,
-  loadAllTraditions,
-  type TMedia,
-} from "@/lib/content/loader";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
-import { TalaMandala } from "@/components/islands/TalaMandala";
+import { LazyIsland } from "@/components/islands/LazyIsland";
+import { TalaResting } from "@/components/islands/RestingStates";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return {
+    alternates: roomAlternates(locale, ""),
+    ...roomSocial(locale, "", strings.siteTitle),
+  };
 }
 
 export default async function HomePage({
@@ -25,36 +38,28 @@ export default async function HomePage({
 
   const traditions = loadAllTraditions();
   const mudras = loadAllMudras();
-  const heroDesktop = getMediaById("hero-desktop");
-  const heroMobile = getMediaById("hero-mobile");
-  const patakaPhoto = getMediaById("pataka-photo");
-  const theatrePlate = getMediaById("stage-theatre");
-
-  const mediaByTradition: Record<string, TMedia | undefined> = {};
-  for (const tr of traditions) {
-    mediaByTradition[tr.id] = getMediaById(`plate-${tr.id}`);
-  }
+  // Spec v11 3.2-3.3: the only picture on the home page is the mood plate (no person in it).
+  const stagePlate = getMediaById("stage-plate");
 
   return (
     <>
+      {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
+      <LazyIsland island="atmosphere" locale={locale} strings={strings} />
+
       <section className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
-          {heroDesktop ? (
+          {stagePlate ? (
             <figure className="hero-backdrop-figure">
-              <picture>
-                {heroMobile ? (
-                  <source media="(max-width: 959px)" srcSet={`/${heroMobile.path}`} />
-                ) : null}
-                <img
-                  src={`/${heroDesktop.path}`}
-                  alt={heroDesktop.alt[locale]}
-                  data-origin={heroDesktop.origin}
-                  width={heroDesktop.width ?? 1600}
-                  height={heroDesktop.height ?? 900}
-                  fetchPriority="high"
-                  className="hero-backdrop-img"
-                />
-              </picture>
+              <ResponsiveImage
+                path={stagePlate.path}
+                alt={stagePlate.alt[locale]}
+                origin={stagePlate.origin}
+                width={stagePlate.width ?? 1600}
+                height={stagePlate.height ?? 900}
+                sizes="100vw"
+                eager
+                className="hero-backdrop-img"
+              />
               <figcaption
                 data-concept-label=""
                 className="concept-badge absolute bottom-5 right-5 z-10"
@@ -77,7 +82,7 @@ export default async function HomePage({
               <span className="hero-monumental-italic">{strings.heroTitle}</span>
             </h1>
 
-            <p className="display-serif max-w-xl text-xl italic text-[var(--color-paper)]/80 sm:text-2xl" lang={locale}>
+            <p className="display-serif max-w-xl text-xl text-[var(--color-paper)]/80 sm:text-2xl" lang={locale}>
               {strings.heroSubtitle}
             </p>
 
@@ -89,6 +94,25 @@ export default async function HomePage({
                 {strings.heroCtaSecondary} <span aria-hidden="true">→</span>
               </Link>
             </div>
+
+            {/* Spec v11 10.3: on a phone the entrance shows an index of the acts; each act's piece loads as it nears the screen. */}
+            <nav className="flex flex-col gap-1 lg:hidden">
+              {[
+                { href: "#act-2", label: strings.actTwoEyebrow },
+                { href: "#act-3", label: strings.actThreeEyebrow },
+                { href: "#act-4", label: strings.actFourEyebrow },
+                { href: "#act-5", label: strings.actFiveEyebrow },
+              ].map((act) => (
+                <a
+                  key={act.href}
+                  href={act.href}
+                  lang={locale}
+                  className="touch-target mono-label inline-flex items-center justify-between border-b border-[var(--color-line-stage)] text-[var(--color-paper)]/85"
+                >
+                  {act.label} <span aria-hidden="true">↓</span>
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
       </section>
@@ -120,32 +144,25 @@ export default async function HomePage({
         </div>
       </div>
 
-      <EightWorldsSection
-        locale={locale}
-        strings={strings}
-        traditions={traditions}
-        mediaByTradition={mediaByTradition}
-      />
+      <EightWorldsSection locale={locale} strings={strings} traditions={traditions} />
 
-      <MudraConstellationSection
-        locale={locale}
-        strings={strings}
-        mudras={mudras}
-        plate={patakaPhoto}
-      />
+      <MudraConstellationSection locale={locale} strings={strings} mudras={mudras} />
 
-      <section id="act-4" className="cinema-proscenium border-t border-[var(--color-line-stage)]">
-        {theatrePlate ? (
+      <section
+        id="act-4"
+        data-moment="act-change"
+        data-act-wipe=""
+        className="cinema-proscenium border-t border-[var(--color-line-stage)]"
+      >
+        {stagePlate ? (
           <figure className="hero-backdrop-figure">
-            <img
-              src={`/${theatrePlate.path}`}
-              alt={theatrePlate.alt[locale]}
-              data-origin={theatrePlate.origin}
-              width={theatrePlate.width ?? 1400}
-              height={theatrePlate.height ?? 900}
-              loading="eager"
-              decoding="async"
-              fetchPriority="low"
+            <ResponsiveImage
+              path={stagePlate.path}
+              alt={stagePlate.alt[locale]}
+              origin={stagePlate.origin}
+              width={stagePlate.width ?? 1400}
+              height={stagePlate.height ?? 900}
+              sizes="100vw"
               className="h-full w-full object-cover object-top"
             />
             <figcaption
@@ -175,6 +192,7 @@ export default async function HomePage({
 
       <section
         id="act-5"
+        data-act-wipe=""
         className="surface-stage-deep border-t border-[var(--color-line-stage)] px-6 py-24 sm:px-12 lg:py-32"
       >
         <div data-reveal="" className="mx-auto max-w-[1400px]">
@@ -186,7 +204,12 @@ export default async function HomePage({
               {strings.actFiveTitle}
             </h2>
           </div>
-          <TalaMandala locale={locale} strings={strings} />
+          <LazyIsland island="tala" locale={locale} strings={strings}>
+            <TalaResting locale={locale} strings={strings} />
+          </LazyIsland>
+          <Link href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>
+            {strings.talaRoomCta} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </>

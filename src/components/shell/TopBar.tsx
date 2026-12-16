@@ -14,11 +14,12 @@ export function TopBar({ locale, strings }: TopBarProps) {
     { href: `/${locale}/mudras/`, label: strings.navMudras },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa },
     { href: `/${locale}/theatre/`, label: strings.navStudy },
+    { href: `/${locale}/tala/`, label: strings.navTala },
     { href: `/${locale}/archive/`, label: strings.navArchive },
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/80 backdrop-blur-lg">
+    <header className="site-top-bar fixed inset-x-0 top-0 z-40 border-b border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/80 backdrop-blur-lg">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-1.5 sm:px-8">
         <Link
           href={`/${locale}/`}

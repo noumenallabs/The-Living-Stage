@@ -1,0 +1,348 @@
+{
+  "id": "odissi",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": "ఇది ఎక్కడి నుంచి వచ్చింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Odissi is a dance from Odisha, on India's east coast, and is counted among the eight classical dance forms of India. Its story centres on four towns: Puri, Bhubaneswar, Cuttack and Konark.",
+            "te": "ఒడిస్సీ భారతదేశ తూర్పు తీరంలోని ఒడిశాకు చెందిన నృత్యం; భారతదేశంలోని ఎనిమిది శాస్త్రీయ నృత్య రూపాల్లో ఒకటిగా లెక్కిస్తారు. దీని కథ పూరీ, భువనేశ్వర్, కటక్, కోణార్క్ అనే నాలుగు పట్టణాల చుట్టూ తిరుగుతుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "Opening paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "Paragraph 2"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Dance in this region is very old. Carvings in the Jain cave-temples of Udayagiri and Khandagiri near Bhubaneswar, dated to the second century BC, show scenes of music and dance. An inscription in the Hathigumpha cave mentions \"a performance of tandava and abhinaya\" arranged by King Kharavela. The Natya Shastra (the ancient treatise on performance) mentions an Odra-Magadhi style of dance, which many scholars consider a forerunner of Odissi.",
+            "te": "ఈ ప్రాంతంలో నృత్యం చాలా పురాతనమైనది. భువనేశ్వర్ సమీపంలోని ఉదయగిరి, ఖండగిరి జైన గుహాలయాల్లోని క్రీస్తుపూర్వం రెండో శతాబ్దానికి చెందిన శిల్పాలు సంగీత, నృత్య దృశ్యాలను చూపుతాయి. హాథీగుంఫా గుహలోని శాసనం ఖారవేల రాజు ఏర్పాటు చేసిన \"తాండవ, అభినయ ప్రదర్శన\"ను పేర్కొంటోంది. నాట్యశాస్త్రం (ప్రదర్శనపై ప్రాచీన గ్రంథం) ఓడ్ర-మాగధి అనే నృత్య శైలిని పేర్కొంటోంది; దీన్ని ఒడిస్సీకి పూర్వరూపంగా చాలామంది పండితులు భావిస్తారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, paragraph 2"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, paragraph 1"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sources differ on how old Odissi is as a classical form. Nrityagram, an Odissi centre, calls it \"a 2000-year-old classical dance\". Sahapedia notes that dancers claim it is the oldest classical form, but says that artists of the mid-twentieth century also shaped it as a 'classical' dance.",
+            "te": "శాస్త్రీయ రూపంగా ఒడిస్సీ ఎంత పురాతనమనే విషయంలో ఆధారాలు భిన్నంగా ఉన్నాయి. ఒడిస్సీ కేంద్రమైన నృత్యగ్రామ్ దీన్ని \"2000 ఏళ్ల శాస్త్రీయ నృత్యం\"గా పేర్కొంటోంది. ఇది అత్యంత పురాతన శాస్త్రీయ రూపమని నర్తకులు చెబుతారని సహపీడియా పేర్కొంటూనే, ఇరవయ్యో శతాబ్ద మధ్యలోని కళాకారులు కూడా దీనికి 'శాస్త్రీయ' నృత్యంగా రూపునిచ్చారని చెబుతోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "nrityagram-about",
+              "locator": "'About Us' page, first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "Opening paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": "ఇది ఎలా ఎదిగింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Women called maharis sang and danced as part of worship at the Jagannath temple in Puri, a tradition that lasted until the mid-twentieth century. Boys called gotipuas, who trained in acrobatics, singing and dancing, danced outside the temple dressed as women, to songs of devotion to Krishna.",
+            "te": "పూరీలోని జగన్నాథ ఆలయంలో ఆరాధనలో భాగంగా మహారీలు అనే స్త్రీలు పాడి, నృత్యం చేసేవారు; ఈ సంప్రదాయం ఇరవయ్యో శతాబ్ద మధ్య వరకు కొనసాగింది. విన్యాసాలు, గానం, నృత్యంలో శిక్షణ పొందిన గోటిపువాలు అనే బాలురు స్త్రీల వేషంలో ఆలయం వెలుపల కృష్ణ భక్తి గీతాలకు నృత్యం చేసేవారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, mahari paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, gotipua paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the 1930s to 1950s, Odia theatre companies in Puri and Cuttack presented dance between the acts of plays, and the gurus who became known as Odissi's architects trained there. Kala Vikash Kendra, opened in Cuttack in 1952, was the first centre for teaching Odissi.",
+            "te": "1930ల నుంచి 1950ల వరకు పూరీ, కటక్‌లలోని ఒడియా నాటక సంస్థలు నాటకాల అంకాల మధ్య నృత్యాన్ని ప్రదర్శించేవి; ఒడిస్సీ రూపశిల్పులుగా పేరుపొందిన గురువులు అక్కడే శిక్షణ పొందారు. 1952లో కటక్‌లో ప్రారంభమైన కళా వికాశ్ కేంద్రం ఒడిస్సీ బోధనకు తొలి కేంద్రం."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Developments within Odisha'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Developments within Odisha', second paragraph"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer about early life"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the late 1950s, a group of gurus, scholars and writers in Cuttack formed an association called Jayantika to fix the dance's grammar and repertoire. Guru Mayadhar Raut recalls that dancers did the same hand gesture (mudra) differently, so they turned to the text Abhinaya Chandrika to standardise poses and mudras. Sources differ on the year: Sahapedia's history dates the first meeting to 1958, while Raut's own interview says Jayantika was formed in 1959.",
+            "te": "1950ల చివర్లో కటక్‌లోని గురువులు, పండితులు, రచయితల బృందం నృత్య వ్యాకరణాన్ని, కచేరీ కూర్పును నిర్ణయించడానికి జయంతిక అనే సంఘాన్ని ఏర్పాటు చేసింది. నర్తకులు ఒకే చేతి భంగిమను (ముద్ర) వేర్వేరుగా చేసేవారని గురు మాయాధర్ రౌత్ గుర్తుచేసుకున్నారు; అందుకే భంగిమలను, ముద్రలను ప్రామాణీకరించడానికి వారు అభినయ చంద్రిక గ్రంథం వైపు మళ్లారు. సంవత్సరం విషయంలో ఆధారాలు భిన్నంగా ఉన్నాయి: సహపీడియా చరిత్ర తొలి సమావేశాన్ని 1958గా పేర్కొంటే, జయంతిక 1959లో ఏర్పడిందని రౌత్ స్వంత ఇంటర్వ్యూ చెబుతోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation, ruptures, and a codified dance', first paragraph"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer on Jayantika"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer on 'whose idea' (and intro)"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Interview introduction"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "From the 1960s, the five-part repertoire the group developed became the most widely practised: mangalacharan (an opening offering), batu or sthai (pure dance), pallavi (pure dance with melody and rhythm elaborated), abhinaya (dance that tells a text) and moksha (a closing dance of liberation).",
+            "te": "1960ల నుంచి ఆ బృందం రూపొందించిన ఐదు భాగాల కచేరీ క్రమం అత్యంత విస్తృతంగా ఆచరణలోకి వచ్చింది: మంగళాచరణ (ప్రారంభ సమర్పణ), బటు లేదా స్థాయి (శుద్ధ నృత్యం), పల్లవి (రాగం, లయ విస్తరణతో కూడిన శుద్ధ నృత్యం), అభినయం (పాఠాన్ని చెప్పే నృత్యం), మోక్షం (విముక్తి సూచించే ముగింపు నృత్యం)."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "same section, repertoire list"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": "ఇది తనదైన రూపం, ధ్వనిని ఎలా పొందింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Odissi movement grows from two stances. In chowk (square), the body is symmetrical and square, said to reflect the image of Jagannath. In tribhang (three bends), the body makes an S-shaped curve through the knee, torso and neck. Both come from the gotipua tradition, and were refined by studying the temple sculptures of Bhubaneswar and Konark.",
+            "te": "ఒడిస్సీ కదలిక రెండు భంగిమల నుంచి పెరుగుతుంది. చౌక్ (చతురస్రం)లో శరీరం సౌష్ఠవంగా, చతురస్రాకారంగా ఉంటుంది; ఇది జగన్నాథుడి రూపాన్ని ప్రతిబింబిస్తుందని చెబుతారు. త్రిభంగ (మూడు వంపులు)లో శరీరం మోకాలు, మొండెం, మెడ ద్వారా S ఆకారపు వంపును ఏర్పరుస్తుంది. రెండూ గోటిపువా సంప్రదాయం నుంచి వచ్చాయి; భువనేశ్వర్, కోణార్క్ ఆలయ శిల్పాల అధ్యయనంతో మెరుగుపడ్డాయి."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section, gotipua paragraph"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "same"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Odissi also tells stories. In abhinaya (expressive dance), the songs of the Gita Govinda, a twelfth-century poem by Jayadeva about Radha and Krishna, have long been central; the Indira Gandhi National Centre for the Arts (IGNCA) says it was composed for dance in the worship of Jagannath. Odia poets of the sixteenth to eighteenth centuries, such as Upendra Bhanja, are also danced.",
+            "te": "ఒడిస్సీ కథలను కూడా చెబుతుంది. అభినయం (భావ ప్రకటన నృత్యం)లో రాధాకృష్ణుల గురించి జయదేవుడు రాసిన పన్నెండో శతాబ్దపు కావ్యం గీతగోవిందంలోని గీతాలు చాలాకాలంగా ప్రధానంగా ఉన్నాయి; అది జగన్నాథ ఆరాధనలో నృత్యం కోసం రచించబడిందని ఇందిరా గాంధీ నేషనల్ సెంటర్ ఫర్ ది ఆర్ట్స్ (IGNCA) చెబుతోంది. ఉపేంద్ర భంజ వంటి పదహారు నుంచి పద్దెనిమిదో శతాబ్దాల ఒడియా కవుల రచనలకు కూడా నృత్యం చేస్తారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section, repertoire list"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Historical Evidence' section, mahari paragraph"
+            },
+            {
+              "sourceId": "ignca-gita-govinda",
+              "locator": "Gita Govinda overview page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": "వేషధారణ, సంగీతం"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Odissi is unusual among classical forms for its silver. Dancers wear silver from head to waist, including a three-tiered silver belt (bengapatiya). The hair is tied in a bun crowned with a headpiece (pushpachuda) of shola pith, a pale plant stalk. Its tall part (tahiya) represents the spire of the Jagannath temple or Krishna's flute.",
+            "te": "శాస్త్రీయ రూపాల్లో ఒడిస్సీ వెండి ఆభరణాలకు ప్రత్యేకమైనది. నర్తకులు తల నుంచి నడుము వరకు వెండి ధరిస్తారు; అందులో మూడు అంచెల వెండి వడ్డాణం (బెంగపటియా) ఉంటుంది. జుట్టును ముడిగా కట్టి, షోలా పిత్ (లేత రంగు మొక్క కాండం)తో చేసిన శిరోభూషణం (పుష్పచూడ)తో అలంకరిస్తారు. దీని ఎత్తైన భాగం (తహియా) జగన్నాథ ఆలయ శిఖరాన్ని లేదా కృష్ణుడి వేణువును సూచిస్తుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Odissi Jewellery' section"
+            },
+            {
+              "sourceId": "lowen-aharya-odissi",
+              "locator": "'addition from editor'"
+            },
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Ornaments' item 5"
+            },
+            {
+              "sourceId": "sahapedia-raut-interview",
+              "locator": "Answer on costumes"
+            },
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Odissi Hair-styling' section"
+            },
+            {
+              "sourceId": "lowen-aharya-odissi",
+              "locator": "paragraph on shola pith"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The sari comes from Odisha's weaving traditions, notably Sambalpur, Berhampur and Cuttack. Guru Kelucharan Mohapatra designed a tailored costume whose pleated end-piece (pallu) fans out when the dancer sits in the chauka (square) position.",
+            "te": "చీర ఒడిశా నేత సంప్రదాయాల నుంచి, ముఖ్యంగా సంబల్‌పూర్, బరంపురం, కటక్ నుంచి వస్తుంది. గురు కేలుచరణ్ మహాపాత్ర కుట్టిన వేషధారణను రూపొందించారు; నర్తకి చౌక (చతురస్ర) భంగిమలో కూర్చున్నప్పుడు దాని కుచ్చుల చెంగు (పల్లు) విచ్చుకుంటుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Material' section"
+            },
+            {
+              "sourceId": "akademi-aharyabhinaya-odissi",
+              "locator": "'Styles of tailoring'"
+            },
+            {
+              "sourceId": "lowen-aharya-odissi",
+              "locator": "paragraph on costume tailoring"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Odisha had its own music tradition. Scholar Jiwan Pani lists music treatises from the sixteenth to eighteenth centuries, such as Geeta Prakasha and Sangeeta Narayana, which describe ragas (melodic frameworks). He writes that today's Odissi music is often under Hindustani influence, and that only a few talas (rhythm cycles), such as Athatali, Nihsari and Jhula, set it apart.",
+            "te": "ఒడిశాకు తనదైన సంగీత సంప్రదాయం ఉండేది. పండితుడు జీవన్ పాణి పదహారు నుంచి పద్దెనిమిదో శతాబ్దాల సంగీత గ్రంథాలను, గీత ప్రకాశ, సంగీత నారాయణ వంటివాటిని, పేర్కొన్నారు; అవి రాగాలను (స్వర చట్రాలు) వివరిస్తాయి. నేటి ఒడిస్సీ సంగీతం తరచూ హిందుస్థానీ ప్రభావంలో ఉందని, అథతాలి, నిహ్సరి, ఝులా వంటి కొన్ని తాళాలు (లయ చక్రాలు) మాత్రమే దాన్ని వేరుగా నిలుపుతాయని ఆయన రాశారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-pani-odissi-music",
+              "locator": "p. 31"
+            },
+            {
+              "sourceId": "sahapedia-pani-odissi-music",
+              "locator": "p. 31, opening paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Odissi has its own style of playing the drum called the mardala. Ratikant Mohapatra, artistic director of Srjan, writes that Guru Banamali Maharana developed the grammar of Odissi mardala playing and established it as a solo instrument.",
+            "te": "ఒడిస్సీకి మర్దళ అనే డోలును వాయించే తనదైన శైలి ఉంది. గురు బనమాలి మహారాణా ఒడిస్సీ మర్దళ వాదన వ్యాకరణాన్ని అభివృద్ధి చేసి, దాన్ని ఏకవాద్యంగా నిలబెట్టారని సృజన్ కళా దర్శకుడు రతికాంత్ మహాపాత్ర రాశారు."
+          },
+          "sources": [
+            {
+              "sourceId": "narthaki-banamali-maharana",
+              "locator": "Obituary, second paragraph"
+            },
+            {
+              "sourceId": "narthaki-banamali-maharana",
+              "locator": "end of article"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": "చూడటానికి ఒక ప్రదర్శన"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Start with \"Ardhanariswara\", performed by Srjan and posted on Srjan's own channel. Srjan is listed by Sahapedia among the touring Odissi ensembles now active, and Kelucharan Mohapatra, who established the school in Bhubaneswar, was known as a choreographer and a percussionist. In any Odissi item, chowk and tribhang are the stances the movement is built from.",
+            "te": "సృజన్ ప్రదర్శించి, సృజన్ స్వంత ఛానెల్‌లో పోస్ట్ చేసిన \"Ardhanariswara\"తో మొదలుపెట్టండి. ఇప్పుడు చురుకుగా ఉన్న పర్యటక ఒడిస్సీ బృందాల్లో సృజన్‌ను సహపీడియా జాబితా చేసింది; భువనేశ్వర్‌లో ఆ పాఠశాలను స్థాపించిన కేలుచరణ్ మహాపాత్ర నృత్య దర్శకుడిగా, వాద్యకారుడిగా ప్రసిద్ధి చెందారు. ఏ ఒడిస్సీ అంశంలోనైనా కదలికలు నిర్మితమయ్యే భంగిమలు చౌక్, త్రిభంగ."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Odissi in the Twenty-First Century'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Important figures'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Consolidation…' section"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": "ప్రత్యక్షంగా ఎక్కడ చూడవచ్చు"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Nrityagram, a dance village near Bangalore devoted to Odissi, opens to visitors on Fridays, Saturdays and Sundays, from 10 am to 2 pm, and holds an Odissi 'informance' (a short performance with a talk) on selected weekends. Booking in advance is required.",
+            "te": "బెంగళూరు సమీపంలో ఒడిస్సీకి అంకితమైన నృత్య గ్రామమైన నృత్యగ్రామ్ శుక్ర, శని, ఆదివారాల్లో ఉదయం 10 నుంచి మధ్యాహ్నం 2 వరకు సందర్శకులకు తెరిచి ఉంటుంది; ఎంపిక చేసిన వారాంతాల్లో ఒడిస్సీ 'ఇన్ఫర్మాన్స్' (ప్రసంగంతో కూడిన చిన్న ప్రదర్శన) నిర్వహిస్తుంది. ముందుగా బుక్ చేసుకోవడం తప్పనిసరి."
+          },
+          "sources": [
+            {
+              "sourceId": "nrityagram-about",
+              "locator": "Page footer"
+            },
+            {
+              "sourceId": "nrityagram-visit",
+              "locator": "'Attend an Informance'"
+            },
+            {
+              "sourceId": "nrityagram-visit",
+              "locator": "'Watch a Private Performance'"
+            },
+            {
+              "sourceId": "sahapedia-odissi-history",
+              "locator": "'Odissi in the Twenty-First Century'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

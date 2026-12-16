@@ -1,0 +1,244 @@
+{
+  "id": "kathak",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": "ఇది ఎక్కడి నుంచి వచ్చింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathak is a dance of North India. People often say its name comes from kathavachan, the telling of stories. But the word had earlier named a community of hereditary musicians and dancers, who taught and accompanied dancing women. Only in the twentieth century did it become the name of a dance.",
+            "te": "కథక్ ఉత్తర భారతదేశ నృత్యం. దీని పేరు కథావచనం, అంటే కథలు చెప్పడం, నుంచి వచ్చిందని తరచూ అంటారు. కానీ ఆ పదం ముందు నృత్యకారిణులకు నేర్పి, వారికి వాద్య సహకారం ఇచ్చిన వంశపారంపర్య సంగీతకారులు, నర్తకుల సముదాయానికి పేరుగా ఉండేది. ఇరవయ్యో శతాబ్దంలోనే అది ఒక నృత్యం పేరుగా మారింది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph beginning 'It is often quoted that Kathak comes from Kathavachan'"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Introduction, paragraph beginning 'The association of the word Kathak with the present day dance form'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Many accounts place Kathak's roots in ancient temples. Sahapedia's scholar finds that temple sculptures show bent-knee poses, while Kathak is the one classical form danced with straight legs. Its recognisable ancestors appear only about 300 to 400 years ago.",
+            "te": "కథక్ మూలాలను ప్రాచీన ఆలయాల్లో ఉన్నాయని చాలా కథనాలు చెబుతాయి. ఆలయ శిల్పాలు వంగిన మోకాళ్ల భంగిమలను చూపుతాయని, కథక్ మాత్రం నిటారైన కాళ్లతో చేసే ఏకైక శాస్త్రీయ కళ అని సహపీడియా పండితుడు గుర్తించారు. దీని గుర్తించదగిన పూర్వరూపాలు కేవలం 300 నుంచి 400 ఏళ్ల క్రితమే కనిపిస్తాయి."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 1 (sculpture and straight legs)"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Introduction, paragraph 'Although it is commonly accepted that Kathak originated in the temples'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": "ఇది ఎలా ఎదిగింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "In paintings of the 16th and 17th centuries we begin to see postures like Kathak's, along with the sarangi and pakhavaj, ankle bells (ghunghrus) and churidar, lehenga and dupatta. The tabla joins the picture around the 17th to 18th century.",
+            "te": "16, 17 శతాబ్దాల చిత్రాల్లో కథక్ వంటి భంగిమలు, సారంగి, పఖావజ్, గజ్జెలు (ఘుంగ్రూలు), చూడీదార్, లెహంగా, దుపట్టా కనిపించడం మొదలవుతుంది. తబలా దాదాపు 17వ నుంచి 18వ శతాబ్దంలో ఆ చిత్రంలోకి వస్తుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 2"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A Persian account from 1775, the Tuhfat al-Hind, describes four dance styles of the 17th century. It also describes a performance of a singer, a dancer, a cymbal player and a drummer, with the singer reciting rhythm syllables aloud first. Kathak dancers still speak their rhythms before dancing them.",
+            "te": "1775 నాటి పర్షియన్ రచన తుహ్‌ఫత్ అల్-హింద్ 17వ శతాబ్దపు నాలుగు నృత్య శైలులను వివరిస్తుంది. ఒక గాయకుడు, ఒక నర్తకి, ఒక తాళం వాద్యకారుడు, ఒక డోలు వాద్యకారుడు చేసిన ప్రదర్శనను కూడా అది వివరిస్తుంది; అందులో గాయకుడు ముందుగా లయ అక్షరాలను బిగ్గరగా పలుకుతాడు. కథక్ నర్తకులు ఇప్పటికీ తమ లయలను నృత్యం చేసే ముందు పలుకుతారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Section on Tuhfat al-Hind, list of four styles and performance description; paragraph 'He then adds that the dancers recite these syllables themselves'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kathak grew in courts. Lucknow, Benaras, Rampur, Murshidabad, Jaipur and Raigarh became major patrons. In the 19th century, in Awadh, the form came closer to its present shape, shaped by Kathak families and by the courtesans (tawaifs) who worked alongside them. Sahapedia calls it a fusion of folk dance, Persian influence, Bhakti and Sufi feeling, and the courtesans' repertoire.",
+            "te": "కథక్ ఆస్థానాల్లో ఎదిగింది. లక్నో, బెనారస్, రాంపూర్, ముర్షిదాబాద్, జైపూర్, రాయ్‌గఢ్ ప్రధాన పోషక కేంద్రాలయ్యాయి. 19వ శతాబ్దంలో అవధ్‌లో ఈ కళ ప్రస్తుత రూపానికి దగ్గరైంది; కథక్ కుటుంబాలు, వారితో కలిసి పనిచేసిన ఆస్థాన నర్తకీమణులు (తవాయఫ్‌లు) దీనికి రూపునిచ్చారు. జానపద నృత్యం, పర్షియన్ ప్రభావం, భక్తి, సూఫీ భావన, తవాయఫ్‌ల ప్రదర్శన సంపద కలయికగా సహపీడియా దీన్ని పేర్కొంటోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "Overview (first paragraph); 'Locating the history of Kathak', paragraph 3"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Introduction, paragraph 1"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Three family schools (gharanas) are named: Lucknow, Jaipur and Benaras. Lucknow is known for a great variety of rhythmic syllables (bols) and deep expressive work. Benaras favours forceful, Shiva-like tandava footwork and is the one school with acrobatic touches. Jaipur dancers are skilled at long, slow elaboration of pure dance.",
+            "te": "లక్నో, జైపూర్, బెనారస్ అనే మూడు కుటుంబ పాఠశాలలు (ఘరానాలు) పేర్కొనబడ్డాయి. లక్నో అనేక రకాల లయ అక్షరాలకు (బోల్‌లు), లోతైన భావ ప్రకటనకు ప్రసిద్ధి. బెనారస్ శక్తివంతమైన, శివుడి తాండవం వంటి పాదకదలికలను ఇష్టపడుతుంది; విన్యాసాల వంటి అంశాలున్న ఏకైక పాఠశాల ఇదే. జైపూర్ నర్తకులు శుద్ధ నృత్యాన్ని దీర్ఘంగా, నెమ్మదిగా విస్తరించడంలో నిపుణులు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Kathak Gharanas', 'Lucknow Gharana', 'Benaras Gharana'; 'Kathak today', paragraph 2"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Kathak Kendra, the national institute of Kathak in New Delhi, was established in 1964. In 1982 it began holding two national Kathak festivals a year.",
+            "te": "న్యూఢిల్లీలోని కథక్ జాతీయ సంస్థ కథక్ కేంద్రం 1964లో స్థాపించబడింది. 1982లో అది ఏటా రెండు జాతీయ కథక్ ఉత్సవాలు నిర్వహించడం ప్రారంభించింది."
+          },
+          "sources": [
+            {
+              "sourceId": "sna-kathak-kendra",
+              "locator": "Page text on Kathak Kendra, opening and festivals paragraphs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": "ఇది తనదైన రూపం, ధ్వనిని ఎలా పొందింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathak is known by its upright posture, straight knees, spins (chakkars), fast footwork and expressive storytelling (abhinaya). The dancer looks the audience in the eye and invites them in, a courtly habit from performing close to patrons rather than to a deity.",
+            "te": "కథక్ నిటారైన భంగిమ, నిటారైన మోకాళ్లు, గిరగిరా తిరగడం (చక్కర్లు), వేగవంతమైన పాదకదలికలు, భావయుక్తమైన కథాకథనం (అభినయం)తో గుర్తింపు పొందింది. నర్తకి ప్రేక్షకుల కళ్లలోకి చూసి వారిని ఆహ్వానిస్తుంది; ఇది దేవుడి ముందు కాక పోషకుల సమీపంలో ప్రదర్శించడం వల్ల వచ్చిన ఆస్థాన అలవాటు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "Overview, last sentences; 'Patron and audience'; 'The performance site and setting'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The foundation is the footwork pattern tatkar, built on the syllables ta ta thai thai. A recital often opens with an invocation, then sets the time cycle (tal) and begins in slow tempo (vilambit laya) before moving into fast tempo (drut laya). Pure dance pieces such as tukra, paran and tihai fill the fast section. A friendly contest between dancer and drummer (jugalbandi) is popular. An expressive piece, such as a thumri, dadra or bhajan, comes midway or near the end.",
+            "te": "పునాది తత్కార్ అనే పాద కదలిక; ఇది త త థై థై అక్షరాలపై ఆధారపడి ఉంటుంది. ప్రదర్శన తరచూ ప్రార్థనతో మొదలై, తాళ చక్రాన్ని (తాల్) నిర్ణయించి, నెమ్మదైన వేగంతో (విలంబిత లయ) ప్రారంభించి, వేగవంతమైన లయ (ద్రుత లయ)లోకి వెళ్తుంది. తుక్రా, పరన్, తిహాయి వంటి శుద్ధ నృత్య అంశాలు వేగవంతమైన భాగాన్ని నింపుతాయి. నర్తకి, డోలు వాద్యకారుడి మధ్య స్నేహపూర్వక పోటీ (జుగల్‌బందీ) ప్రాచుర్యం పొందింది. ఠుమ్రీ, దాద్రా, భజన్ వంటి భావ ప్రకటన అంశం మధ్యలో లేదా చివర్లో వస్తుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Paragraph beginning 'We also find mention of Ta ta thai thai'"
+            },
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Kathak today', paragraphs 1 to 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": "వేషధారణ, సంగీతం"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Women's dress seen in old paintings, with churidar, lehenga and dupatta, resembles what dancers wear today. Kathak uses more ankle bells than any other classical form, up to 200 on each foot, because its footwork is so central.",
+            "te": "పాత చిత్రాల్లో కనిపించే స్త్రీల వేషం, చూడీదార్, లెహంగా, దుపట్టాలతో, నేటి నర్తకులు ధరించే దాన్ని పోలి ఉంటుంది. కథక్‌లో పాదకదలికలు అంత కీలకం కాబట్టి ఇతర శాస్త్రీయ కళల కంటే ఎక్కువ గజ్జెలు, ప్రతి కాలికి 200 వరకు, వాడతారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 2"
+            },
+            {
+              "sourceId": "sahapedia-kathak-origins",
+              "locator": "Paragraph beginning 'Kathak uses the most number of ghunghroos'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The sarangi and pakhavaj have long accompanied Kathak, and the tabla came later. Common time cycles are teental (16 beats), jhaptal (10), dhamar (14) and ashtamangal (11).",
+            "te": "సారంగి, పఖావజ్ చాలాకాలంగా కథక్‌కు వాద్య సహకారం ఇస్తున్నాయి; తబలా తర్వాత వచ్చింది. సాధారణ తాళ చక్రాలు తీన్‌తాల్ (16 మాత్రలు), ఝప్‌తాల్ (10), ధమార్ (14), అష్టమంగళ్ (11)."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Locating the history of Kathak', paragraph 2; 'Kathak today', paragraph 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": "చూడటానికి ఒక ప్రదర్శన"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Start with \"Aardhang\", performed by Pt. Birju Maharaj and Durga Arya at the 7th Parampara Festival and shared on Durga Arya's own channel. Sahapedia describes Birju Maharaj as the senior-most exponent of the Lucknow gharana, and notes that Kathak is danced close to its audience. As you watch, notice how the performers face and speak to the people in front of them.",
+            "te": "7వ పరంపర ఉత్సవంలో పండిట్ బిర్జు మహారాజ్, దుర్గా ఆర్య ప్రదర్శించిన, దుర్గా ఆర్య స్వంత ఛానెల్‌లో పంచుకున్న \"Aardhang\"తో మొదలుపెట్టండి. బిర్జు మహారాజ్‌ను లక్నో ఘరానా అత్యంత సీనియర్ కళాకారుడిగా సహపీడియా వర్ణిస్తుంది; కథక్ ప్రేక్షకులకు దగ్గరగా చేసే నృత్యమని కూడా పేర్కొంటుంది. చూస్తున్నప్పుడు కళాకారులు తమ ఎదుట ఉన్నవారి వైపు ఎలా తిరిగి, వారితో ఎలా మాట్లాడుతున్నారో గమనించండి."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'The Lucknow Gharana', paragraphs 1 and 'Lucknow Gharana boasts'; 'The performance site and setting', last paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": "ప్రత్యక్షంగా ఎక్కడ చూడవచ్చు"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kathak Kendra in New Delhi, a unit of the Sangeet Natak Akademi, runs the Kathak Mahotsav. The 37th edition in March 2025 had a literary festival on 21 to 23 March and a seminar on 24 to 26 March, with dance concerts, at its Swami Vivekanand Sabhagaar. Sahapedia notes that Kathak is a part of every major dance festival in India.",
+            "te": "సంగీత నాటక అకాడెమీ విభాగమైన న్యూఢిల్లీలోని కథక్ కేంద్రం కథక్ మహోత్సవ్ నిర్వహిస్తుంది. 2025 మార్చిలో జరిగిన 37వ ఉత్సవంలో స్వామి వివేకానంద్ సభాగార్‌లో మార్చి 21 నుంచి 23 వరకు సాహిత్య ఉత్సవం, మార్చి 24 నుంచి 26 వరకు సదస్సు, నృత్య కచేరీలతో పాటు జరిగాయి. భారతదేశంలోని ప్రతి ప్రధాన నృత్యోత్సవంలో కథక్ ఒక భాగమని సహపీడియా పేర్కొంటోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "kathak-kendra-mahotsav-2025",
+              "locator": "Festival page: '37th Kathak Mahotsav 2025'; programme list and dates"
+            },
+            {
+              "sourceId": "sna-kathak-kendra",
+              "locator": "Page text on Kathak Kendra"
+            },
+            {
+              "sourceId": "sahapedia-kathak-aesthetics",
+              "locator": "'Kathak today', last paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

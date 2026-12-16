@@ -10,9 +10,24 @@ export interface UiStrings {
   navMudras: string;
   navNavarasa: string;
   navStudy: string;
+  embedPlay: string;
+  embedWatchOnYouTube: string;
+  embedPerformedBy: string;
+  embedAccompanists: string;
+  embedChannel: string;
+  embedWatchFor: string;
+  theatreIntro: string;
+  kuchipudiShortLink: string;
   navArchive: string;
   localeToggleLabel: string;
   tanpuraLabel: string;
+  synthMute: string;
+  synthUnmute: string;
+  synthNote: string;
+  draftNotice: string;
+  teMachineNotice: string;
+  practitionerPending: string;
+  sourceCitedAt: string;
   motionLabel: string;
   motionReduced: string;
   motionActive: string;
@@ -43,36 +58,6 @@ export interface UiStrings {
   samLabel: string;
   khaliLabel: string;
   taliLabel: string;
-  studyPlay: string;
-  studyPause: string;
-  studyStepForward: string;
-  studyStepBack: string;
-  studyRevokedTitle: string;
-  studyRevokedBody: string;
-  studyTranscriptHeading: string;
-  studyCuesHeading: string;
-  studySourcesHeading: string;
-  theatreRepertoireLabel: string;
-  theatreRightsToggle: string;
-  theatreRightsRestore: string;
-  theatreSpeedLabel: string;
-  theatreCaptionLabel: string;
-  theatreCaptionOff: string;
-  theatreNoteLabel: string;
-  theatreKeysHint: string;
-  theatreChaptersLabel: string;
-  theatreTimelineLabel: string;
-  layerLyric: string;
-  layerMudra: string;
-  layerRasa: string;
-  layerTala: string;
-  layerContext: string;
-  layerAdavu: string;
-  handLeft: string;
-  handRight: string;
-  handBoth: string;
-  rasaSthayi: string;
-  rasaVyabhichari: string;
   mudraAll: string;
   mudraAsamyuta: string;
   mudraSamyuta: string;
@@ -80,41 +65,49 @@ export interface UiStrings {
   navarasaHint: string;
   sthayibhavaLabel: string;
   deityLabel: string;
-  abhinayaLabel: string;
   openTradition: string;
   archiveTitle: string;
-  archiveLicences: string;
   archiveSources: string;
+  archivePerformances: string;
   archiveCorrections: string;
   dossierOverview: string;
-  dossierTexts: string;
-  dossierInstruments: string;
-  dossierRepertoire: string;
-  dossierLineage: string;
   dossierSources: string;
-  statusDraft: string;
-  statusPublished: string;
   footerColophon: string;
   navAtlas: string;
-  navSongbook: string;
-  navLineage: string;
-  navSearch: string;
   atlasTitle: string;
   atlasSubtitle: string;
   atlasCompareHeading: string;
   atlasTraditionCol: string;
   atlasRegionCol: string;
   atlasActionsCol: string;
-  songbookTitle: string;
-  songbookSubtitle: string;
-  jumpToCue: string;
-  lineageTitle: string;
-  lineageSubtitle: string;
-  lineageMastersHeading: string;
-  searchTitle: string;
-  searchSubtitle: string;
-  licenceActive: string;
-  licenceRevoked: string;
+  navTala: string;
+  talaRoomTitle: string;
+  talaRoomIntro: string;
+  talaExplainTitle: string;
+  talaSamExplain: string;
+  talaTaliExplain: string;
+  talaKhaliExplain: string;
+  talaRoomCta: string;
+  footerMakingOf: string;
+  makingOfTitle: string;
+  notFoundTitle: string;
+  notFoundBody: string;
+  notFoundHome: string;
+  correctionTitle: string;
+  correctionIntro: string;
+  correctionRoomLabel: string;
+  correctionRoomOther: string;
+  correctionAddressLabel: string;
+  correctionWhatLabel: string;
+  correctionSourceLabel: string;
+  correctionSubmit: string;
+  correctionOpenIssue: string;
+  correctionIssueHelp: string;
+  correctionNoJs: string;
+  correctionWeek: string;
+  correctionLastLabel: string;
+  correctionNone: string;
+  correctionMissing: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -127,29 +120,44 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     navMudras: "Mudras",
     navNavarasa: "Navarasa",
     navStudy: "Theatre",
+    embedPlay: "Play",
+    embedWatchOnYouTube: "Watch on YouTube",
+    embedPerformedBy: "Performed by",
+    embedAccompanists: "Accompanists",
+    embedChannel: "Channel",
+    embedWatchFor: "What to watch for",
+    theatreIntro: "One performance for each of the eight forms, from the dancer's or an institution's own channel. The player loads only when you press play.",
+    kuchipudiShortLink: "Kuchipudi has its own room in the museum.",
     navArchive: "Archive",
     localeToggleLabel: "తెలుగు",
-    tanpuraLabel: "Tanpura",
+    tanpuraLabel: "Tanpura (synthesized)",
+    synthMute: "Mute synthesized sound",
+    synthUnmute: "Unmute synthesized sound",
+    synthNote: "Synthesized in your browser, not a recording of musicians. It stops while a performance video plays.",
+    draftNotice: "Draft: this room has not yet been checked by the museum's advisor.",
+    teMachineNotice: "The Telugu version of this site is a machine-assisted draft. No Telugu reader has checked it yet.",
+    practitionerPending: "Practitioner check pending",
+    sourceCitedAt: "cited at",
     motionLabel: "Motion",
     motionReduced: "Motion: Calm",
     motionActive: "Motion: Full",
     curtainSkip: "Enter Stage",
     curtainTitle: "Yavanika",
-    indiaMapLabel: "Survey-of-India Classical Dance Origins Map",
+    indiaMapLabel: "Map of where the eight forms come from",
     heroEyebrow: "ACT I · PROSCENIUM",
     heroTitle: "Eight Living Classical Traditions",
-    heroSubtitle: "A bilingual digital museum of gesture, rhythm, emotion, and verified lineage.",
+    heroSubtitle: "A bilingual museum of India's eight classical dance forms: gesture, rhythm and feeling.",
     heroCtaPrimary: "Explore Kuchipudi",
-    heroCtaSecondary: "Open Theatre Study",
+    heroCtaSecondary: "Enter the Theatre",
     conceptPlateCaption: "Concept atmosphere plate",
     actTwoEyebrow: "ACT II · EIGHT WORLDS",
     actTwoTitle: "Sacred Geographies of Movement",
-    actTwoHint: "Select any tradition to inspect its Survey-of-India origin and dossier.",
+    actTwoHint: "Choose a form to see where it comes from and open its room.",
     actThreeEyebrow: "ACT III · HASTA ABHINAYA",
     actThreeTitle: "Mudra Constellation",
     actThreeCta: "Open 16-Hasta Studio",
     actFourEyebrow: "ACT IV · SCREENING ROOM",
-    actFourTitle: "Annotated Performance Studies",
+    actFourTitle: "Eight Performances",
     actFourCta: "Enter Screening Room",
     actFiveEyebrow: "ACT V · CYMATIC LAYA",
     actFiveTitle: "Tala Mandala & Drone",
@@ -160,36 +168,6 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     samLabel: "Sam",
     khaliLabel: "Khali",
     taliLabel: "Tali",
-    studyPlay: "Play Study",
-    studyPause: "Pause Study",
-    studyStepForward: "Next Cue",
-    studyStepBack: "Prev Cue",
-    studyRevokedTitle: "Media Playback Withdrawn",
-    studyRevokedBody: "Rights for this recording have been revoked. Bilingual transcripts, cue notes, and citations remain archived below.",
-    studyTranscriptHeading: "Bilingual Transcript",
-    studyCuesHeading: "Active Moment Cues",
-    studySourcesHeading: "Audited Sources",
-    theatreRepertoireLabel: "8 Classical Dance Performance Studies",
-    theatreRightsToggle: "Rights Revocation",
-    theatreRightsRestore: "Restore Media",
-    theatreSpeedLabel: "Spd",
-    theatreCaptionLabel: "Cap",
-    theatreCaptionOff: "Off",
-    theatreNoteLabel: "Note",
-    theatreKeysHint: "Keys: Space Play/Pause · ←/→ ±5s · C Captions",
-    theatreChaptersLabel: "Performance Chapters",
-    theatreTimelineLabel: "Acoustic Performance Timeline",
-    layerLyric: "Lyric",
-    layerMudra: "Mudra",
-    layerRasa: "Rasa",
-    layerTala: "Tala",
-    layerContext: "Context",
-    layerAdavu: "Adavu",
-    handLeft: "Left Hand",
-    handRight: "Right Hand",
-    handBoth: "Both Hands",
-    rasaSthayi: "Sthayibhava",
-    rasaVyabhichari: "Vyabhichari",
     mudraAll: "All 16",
     mudraAsamyuta: "Asamyuta",
     mudraSamyuta: "Samyuta",
@@ -197,41 +175,49 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     navarasaHint: "Use keys 1–9 or arrow keys to move across the nine rasas.",
     sthayibhavaLabel: "Sthayibhava",
     deityLabel: "Presiding Deity",
-    abhinayaLabel: "Abhinaya Cue",
     openTradition: "Open Tradition Dossier",
     archiveTitle: "Archive, Rights & Provenance",
-    archiveLicences: "Active & Revoked Licences",
-    archiveSources: "Audited Source Registry",
+    archiveSources: "Sources",
+    archivePerformances: "Performances",
     archiveCorrections: "Corrections Ledger",
     dossierOverview: "Overview",
-    dossierTexts: "Canonical Treatises",
-    dossierInstruments: "Musical Ensemble",
-    dossierRepertoire: "Signature Repertoire",
-    dossierLineage: "Documented Lineage",
-    dossierSources: "Verified Citations",
-    statusDraft: "Draft",
-    statusPublished: "Published",
-    footerColophon: "The Living Stage · Bilingual Museum Exhibition · Claims grounded in T1–T4 registries.",
+    dossierSources: "Sources",
+    footerColophon: "The Living Stage · A bilingual museum of India's classical dance · Sources listed on every page.",
     navAtlas: "Atlas",
-    navSongbook: "Songbook",
-    navLineage: "Lineage",
-    navSearch: "Index",
-    atlasTitle: "Survey-of-India Classical Dance Atlas",
+    atlasTitle: "Atlas of the Eight Forms",
     atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and compare their dossiers side by side.",
     atlasCompareHeading: "Eight-Tradition Comparison Matrix",
     atlasTraditionCol: "Tradition",
     atlasRegionCol: "Region",
     atlasActionsCol: "Explore",
-    songbookTitle: "Bilingual Repertoire & Songbook",
-    songbookSubtitle: "Verified verses from all eight performance studies with direct cue links into the Screening Room.",
-    jumpToCue: "Jump to Theatre Cue",
-    lineageTitle: "Documented Masters & Oral Lineage",
-    lineageSubtitle: "Recorded guru-shishya lineages with source-backed confidence badges across all eight traditions.",
-    lineageMastersHeading: "Recorded Lineage Registry",
-    searchTitle: "Bilingual Exhibition Index",
-    searchSubtitle: "Direct directory across all eight traditions, sixteen mudras, nine rasas, and eight performance studies.",
-    licenceActive: "Active Licence",
-    licenceRevoked: "Revoked Licence",
+    navTala: "Tala",
+    talaRoomTitle: "Tala, the beat cycle",
+    talaRoomIntro: "A tala is a cycle of beats that repeats. Each form keeps its own talas: Kathakali, Odissi, Manipuri and Sattriya count in their own, not in these. Below are four Carnatic talas, played on a synthesized mridangam, and the Hindustani teentaal, on a synthesized tabla. Press Start to hear a cycle, or tap the ring to strike a beat yourself.",
+    talaExplainTitle: "Three marks in a cycle",
+    talaSamExplain: "The first beat of the cycle, where the count returns to the start. It is the strongest point in the cycle.",
+    talaTaliExplain: "A clapped beat. Groups of beats (anga, or vibhag in Hindustani) open with one, except where a group opens with an empty beat.",
+    talaKhaliExplain: "An empty beat, marked by a wave of the hand instead of a clap. It belongs to Hindustani talas: teentaal has one, on its ninth beat.",
+    talaRoomCta: "Open the tala room",
+    footerMakingOf: "How this was made",
+    makingOfTitle: "How this was made",
+    notFoundTitle: "This room is not in the museum",
+    notFoundBody: "The address may be out of date, or the page may have moved. The stage is still open.",
+    notFoundHome: "Back to the stage",
+    correctionTitle: "Report a correction or ask for removal",
+    correctionIntro: "Tell us what is wrong, with a source if you have one. We check each report and fix the page, then record the date below.",
+    correctionRoomLabel: "Room",
+    correctionRoomOther: "Another page (give its address)",
+    correctionAddressLabel: "Page address (optional)",
+    correctionWhatLabel: "What is wrong, and what it should say",
+    correctionSourceLabel: "Source (optional)",
+    correctionSubmit: "Prepare the report",
+    correctionOpenIssue: "Open the report on GitHub",
+    correctionIssueHelp: "The report opens as a public issue on GitHub, pre-filled with what you wrote. Do not include anything personal.",
+    correctionNoJs: "Report a correction on GitHub",
+    correctionWeek: "A fix goes live within a week.",
+    correctionLastLabel: "Last corrected",
+    correctionNone: "No corrections yet",
+    correctionMissing: "Please fill in the room and what is wrong.",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -242,29 +228,44 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     navMudras: "ముద్రలు",
     navNavarasa: "నవరసాలు",
     navStudy: "రంగస్థలం",
+    embedPlay: "ప్లే చేయండి",
+    embedWatchOnYouTube: "యూట్యూబ్‌లో చూడండి",
+    embedPerformedBy: "ప్రదర్శన",
+    embedAccompanists: "సహవాద్యకారులు",
+    embedChannel: "ఛానల్",
+    embedWatchFor: "గమనించవలసినవి",
+    theatreIntro: "ఎనిమిది నాట్య రూపాలలో ప్రతి దానికి ఒక ప్రదర్శన, నర్తకి లేదా సంస్థ స్వంత ఛానల్ నుండి. మీరు ప్లే నొక్కినప్పుడే ప్లేయర్ లోడ్ అవుతుంది.",
+    kuchipudiShortLink: "మ్యూజియంలో కూచిపూడికి ప్రత్యేక గది ఉంది.",
     navArchive: "ఆర్కైవ్",
     localeToggleLabel: "English",
-    tanpuraLabel: "తంబురా",
+    tanpuraLabel: "తంబురా (సింథసైజ్డ్)",
+    synthMute: "సింథసైజ్డ్ ధ్వనిని ఆపు",
+    synthUnmute: "సింథసైజ్డ్ ధ్వనిని ప్రారంభించు",
+    synthNote: "ఈ ధ్వని మీ బ్రౌజర్‌లో సింథసైజ్ చేయబడింది, కళాకారుల రికార్డింగ్ కాదు. ప్రదర్శన వీడియో ప్లే అవుతున్నప్పుడు ఇది ఆగిపోతుంది.",
+    draftNotice: "ముసాయిదా: ఈ గదిని మ్యూజియం సలహాదారు ఇంకా పరిశీలించలేదు.",
+    teMachineNotice: "ఈ సైట్‌లోని తెలుగు పాఠం యంత్ర సహాయంతో రాసిన ముసాయిదా. తెలుగు పాఠకులు ఎవరూ దీన్ని ఇంకా సరిచూడలేదు.",
+    practitionerPending: "అభ్యాసకుల పరిశీలన పెండింగ్‌లో ఉంది",
+    sourceCitedAt: "ఉదహరించిన చోటు",
     motionLabel: "చలనం",
     motionReduced: "చలనం: నిశ్చలం",
     motionActive: "చలనం: పూర్తి",
     curtainSkip: "వేదికపైకి రండి",
     curtainTitle: "యవనిక",
-    indiaMapLabel: "భారత నాట్య క్షేత్రాల పటం",
+    indiaMapLabel: "ఎనిమిది నాట్య రూపాల జన్మస్థలాల పటం",
     heroEyebrow: "అంకం I · రంగస్థలం",
     heroTitle: "ఎనిమిది శాస్త్రీయ నృత్య సంప్రదాయాలు",
-    heroSubtitle: "ముద్రలు, తాళం, రసం, ప్రామాణిక పరంపరల ద్విభాషా ప్రదర్శనశాల.",
+    heroSubtitle: "భారతదేశ ఎనిమిది శాస్త్రీయ నృత్య రూపాల ద్విభాషా ప్రదర్శనశాల: ముద్ర, తాళం, రసం.",
     heroCtaPrimary: "కూచిపూడి చూడండి",
-    heroCtaSecondary: "ప్రదర్శన అధ్యయనం",
+    heroCtaSecondary: "నాట్య శాలలోకి వెళ్ళండి",
     conceptPlateCaption: "భావనాత్మక వాతావరణ చిత్రం",
     actTwoEyebrow: "అంకం II · ఎనిమిది లోకాలు",
     actTwoTitle: "భారత నాట్య క్షేత్రాలు",
-    actTwoHint: "ప్రతి సంప్రదాయ మూల క్షేత్రాన్ని, వివరాలను పరిశీలించండి.",
+    actTwoHint: "ఒక నాట్య రూపాన్ని ఎంచుకుని, అది ఎక్కడి నుండి వచ్చిందో చూసి, దాని గదిని తెరవండి.",
     actThreeEyebrow: "అంకం III · హస్త అభినయం",
     actThreeTitle: "ముద్రా నక్షత్రమండలం",
     actThreeCta: "16 ముద్రల స్టూడియో",
     actFourEyebrow: "అంకం IV · నాట్య శాల",
-    actFourTitle: "వ్యాఖ్యాన సహిత ప్రదర్శన అధ్యయనాలు",
+    actFourTitle: "ఎనిమిది ప్రదర్శనలు",
     actFourCta: "నాట్య శాలలోకి వెళ్ళండి",
     actFiveEyebrow: "అంకం V · లయ మండలం",
     actFiveTitle: "తాళ మండలం & తంబురా",
@@ -275,36 +276,6 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     samLabel: "సమం",
     khaliLabel: "ఖాలీ",
     taliLabel: "తాలి",
-    studyPlay: "ప్రారంభించు",
-    studyPause: "నిలుపు",
-    studyStepForward: "తదుపరి సూచన",
-    studyStepBack: "మునుపటి సూచన",
-    studyRevokedTitle: "ప్రదర్శన మీడియా ఉపసంహరించబడింది",
-    studyRevokedBody: "ఈ రికార్డింగ్ హక్కులు ఉపసంహరించబడ్డాయి. ద్విభాషా సాహిత్యం, సూచనలు, ఆధారాలు దిగువన అందుబాటులో ఉన్నాయి.",
-    studyTranscriptHeading: "ద్విభాషా సాహిత్యం",
-    studyCuesHeading: "ప్రస్తుత వ్యాఖ్యాన సూచనలు",
-    studySourcesHeading: "ధృవీకరించిన ఆధారాలు",
-    theatreRepertoireLabel: "ఎనిమిది శాస్త్రీయ నృత్య ప్రదర్శన అధ్యయనాలు",
-    theatreRightsToggle: "హక్కుల ఉపసంహరణ",
-    theatreRightsRestore: "మీడియా పునరుద్ధరించు",
-    theatreSpeedLabel: "వేగం",
-    theatreCaptionLabel: "ఉపశీర్షిక",
-    theatreCaptionOff: "ఆఫ్",
-    theatreNoteLabel: "వ్యాఖ్యానం",
-    theatreKeysHint: "కీలు: Space ప్రారంభం/నిలుపు · ←/→ ±5సె · C ఉపశీర్షికలు",
-    theatreChaptersLabel: "ప్రదర్శన భాగాలు",
-    theatreTimelineLabel: "శ్రవణ కాలరేఖ",
-    layerLyric: "సాహిత్యం",
-    layerMudra: "ముద్ర",
-    layerRasa: "రసం",
-    layerTala: "తాళం",
-    layerContext: "సందర్భం",
-    layerAdavu: "అడవు",
-    handLeft: "ఎడమ చేయి",
-    handRight: "కుడి చేయి",
-    handBoth: "రెండు చేతులు",
-    rasaSthayi: "స్థాయిభావం",
-    rasaVyabhichari: "వ్యభిచారిభావం",
     mudraAll: "మొత్తం 16",
     mudraAsamyuta: "అసంయుత",
     mudraSamyuta: "సంయుత",
@@ -312,41 +283,49 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     navarasaHint: "1–9 కీలు లేదా బాణం గుర్తులతో తొమ్మిది రసాలను చూడండి.",
     sthayibhavaLabel: "స్థాయిభావం",
     deityLabel: "అధిదేవత",
-    abhinayaLabel: "అభినయ సూచన",
     openTradition: "సంప్రదాయ వివరాలు",
     archiveTitle: "ఆర్కైవ్, హక్కులు & ఆధారాలు",
-    archiveLicences: "అనుమతులు & హక్కుల స్థితి",
-    archiveSources: "ధృవీకరించిన గ్రంథాలు",
+    archiveSources: "ఆధారాలు",
+    archivePerformances: "ప్రదర్శనలు",
     archiveCorrections: "సవరణల పట్టిక",
     dossierOverview: "పరిచయం",
-    dossierTexts: "మూల గ్రంథాలు",
-    dossierInstruments: "సంగీత వాద్యాలు",
-    dossierRepertoire: "ప్రధాన అంశాలు",
-    dossierLineage: "గురు పరంపర",
-    dossierSources: "ప్రామాణిక ఆధారాలు",
-    statusDraft: "ముసాయిదా",
-    statusPublished: "ప్రచురితం",
-    footerColophon: "ది లివింగ్ స్టేజ్ · ద్విభాషా ప్రదర్శనశాల · T1–T4 ఆధారాలతో రూపొందించబడింది.",
+    dossierSources: "ఆధారాలు",
+    footerColophon: "ది లివింగ్ స్టేజ్ · భారత శాస్త్రీయ నృత్యాల ద్విభాషా ప్రదర్శనశాల · ప్రతి పేజీలో ఆధారాలు ఇవ్వబడ్డాయి.",
     navAtlas: "పటం",
-    navSongbook: "సాహిత్యం",
-    navLineage: "పరంపర",
-    navSearch: "సూచిక",
-    atlasTitle: "భారత శాస్త్రీయ నృత్య క్షేత్ర పటం",
+    atlasTitle: "ఎనిమిది నాట్య రూపాల అట్లాస్",
     atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను, వివరాలను సరిపోల్చండి.",
     atlasCompareHeading: "ఎనిమిది సంప్రదాయాల తులనాత్మక పట్టిక",
     atlasTraditionCol: "సంప్రదాయం",
     atlasRegionCol: "ప్రాంతం",
     atlasActionsCol: "చూడండి",
-    songbookTitle: "ద్విభాషా ప్రదర్శన సాహిత్య సంకలనం",
-    songbookSubtitle: "ఎనిమిది ప్రదర్శన అధ్యయనాల పద్యాలను నేరుగా నాట్య శాల సమయ సూచనలతో పరిశీలించండి.",
-    jumpToCue: "నాట్య శాల సూచనకు వెళ్ళండి",
-    lineageTitle: "ప్రామాణిక గురు పరంపర",
-    lineageSubtitle: "ఎనిమిది సంప్రదాయాల గురు-శిష్య పరంపరలు మరియు ఆధార స్థాయి సూచికలు.",
-    lineageMastersHeading: "నమోదైన గురువుల పట్టిక",
-    searchTitle: "ద్విభాషా ప్రదర్శన సూచిక",
-    searchSubtitle: "ఎనిమిది సంప్రదాయాలు, పదహారు ముద్రలు, తొమ్మిది రసాలు, ప్రదర్శన అధ్యయనాల సమగ్ర సూచిక.",
-    licenceActive: "అనుమతి సక్రియం",
-    licenceRevoked: "అనుమతి ఉపసంహరించబడింది",
+    navTala: "తాళం",
+    talaRoomTitle: "తాళం: లయ చక్రం",
+    talaRoomIntro: "తాళం అనేది మళ్లీ మళ్లీ వచ్చే బీట్ల చక్రం. ప్రతి నృత్య రూపానికి దాని సొంత తాళాలు ఉన్నాయి: కథకళి, ఒడిస్సీ, మణిపురి, సత్రియా వాటి సొంత తాళాలలో లెక్కిస్తాయి, ఇక్కడి తాళాలలో కాదు. కింద నాలుగు కర్ణాటక తాళాలు సింథసైజ్డ్ మృదంగంపై, హిందుస్తానీ తీన్‌తాల్ సింథసైజ్డ్ తబలాపై వినిపిస్తాయి. ఒక చక్రాన్ని వినడానికి ప్రారంభించు నొక్కండి, లేదా ఒక బీట్‌ను మీరే వినడానికి వలయాన్ని తాకండి.",
+    talaExplainTitle: "చక్రంలో మూడు గుర్తులు",
+    talaSamExplain: "చక్రంలో మొదటి బీట్; లెక్కింపు మళ్లీ ప్రారంభానికి వచ్చే చోటు. చక్రంలో అత్యంత బలమైన బిందువు ఇదే.",
+    talaTaliExplain: "చప్పట్లతో వేసే బీట్. బీట్ సమూహాలు (అంగం, హిందుస్తానీలో విభాగ్) తాలితో మొదలవుతాయి, ఖాళీ బీట్‌తో మొదలయ్యే సమూహం తప్ప.",
+    talaKhaliExplain: "ఖాళీ బీట్; చప్పట్లకు బదులు చేతిని ఊపడం ద్వారా సూచిస్తారు. ఇది హిందుస్తానీ తాళాలకు చెందినది: తీన్‌తాల్‌లో తొమ్మిదో బీట్‌లో ఇది ఉంటుంది.",
+    talaRoomCta: "తాళ గదిని తెరవండి",
+    footerMakingOf: "ఇది ఎలా రూపొందింది",
+    makingOfTitle: "ఇది ఎలా రూపొందింది",
+    notFoundTitle: "ఈ గది మ్యూజియంలో లేదు",
+    notFoundBody: "చిరునామా పాతది కావచ్చు, లేదా పేజీ మరో చోటికి మారి ఉండవచ్చు. వేదిక ఇంకా తెరిచే ఉంది.",
+    notFoundHome: "వేదికకు తిరిగి వెళ్ళండి",
+    correctionTitle: "సవరణ నివేదించండి లేదా తొలగింపు కోరండి",
+    correctionIntro: "ఏది తప్పో చెప్పండి, మీ వద్ద ఆధారం ఉంటే దానితో. ప్రతి నివేదికను పరిశీలించి పేజీని సరిచేస్తాము, ఆ తేదీని కింద నమోదు చేస్తాము.",
+    correctionRoomLabel: "గది",
+    correctionRoomOther: "వేరొక పేజీ (దాని చిరునామా ఇవ్వండి)",
+    correctionAddressLabel: "పేజీ చిరునామా (ఐచ్ఛికం)",
+    correctionWhatLabel: "ఏది తప్పు, అది ఏమని ఉండాలి",
+    correctionSourceLabel: "ఆధారం (ఐచ్ఛికం)",
+    correctionSubmit: "నివేదికను సిద్ధం చేయండి",
+    correctionOpenIssue: "గిట్‌హబ్‌లో నివేదికను తెరవండి",
+    correctionIssueHelp: "మీరు రాసినదితో నింపిన నివేదిక గిట్‌హబ్‌లో బహిరంగ సమస్యగా తెరుచుకుంటుంది. వ్యక్తిగత వివరాలు ఏవీ చేర్చవద్దు.",
+    correctionNoJs: "గిట్‌హబ్‌లో సవరణను నివేదించండి",
+    correctionWeek: "ఒక వారంలో సవరణ ప్రత్యక్షమవుతుంది.",
+    correctionLastLabel: "చివరిగా సవరించిన తేదీ",
+    correctionNone: "ఇంకా సవరణలు లేవు",
+    correctionMissing: "దయచేసి గది, ఏది తప్పో నింపండి.",
   },
 };
 

@@ -1,8 +1,28 @@
+import type { Metadata } from "next";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
+import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getSourceById } from "@/lib/content/loader";
-import { NavarasaChamber } from "@/components/islands/NavarasaChamber";
+import { LazyIsland } from "@/components/islands/LazyIsland";
+import { NavarasaResting } from "@/components/islands/RestingStates";
+import { DraftNotice } from "@/components/ui/DraftNotice";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
 const NAVARASA_SOURCE_IDS = ["natya-shastra-ghosh", "abhinavabharati"] as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = normalizeLocale(raw);
+  const strings = getStrings(locale);
+  return {
+    title: pageTitle(strings.navarasaTitle, strings),
+    alternates: roomAlternates(locale, "/navarasa"),
+    ...roomSocial(locale, "/navarasa", strings.navNavarasa),
+  };
+}
 
 export default async function NavarasaPage({
   params,
@@ -28,7 +48,12 @@ export default async function NavarasaPage({
           </p>
         </header>
 
-        <NavarasaChamber locale={locale} strings={strings} />
+        {/* The navarasa text has no status field yet, so it is shown as a draft (spec v11 8.4). */}
+        <DraftNotice locale={locale} />
+
+        <LazyIsland island="navarasa" locale={locale} strings={strings}>
+          <NavarasaResting locale={locale} strings={strings} />
+        </LazyIsland>
 
         <section className="mt-14 border-t border-[var(--color-line-stage)] pt-8">
           <h2 className="mono-label mb-4 text-[var(--color-gold)]" lang={locale}>
@@ -44,7 +69,7 @@ export default async function NavarasaPage({
                 <p className="mono-label text-xs text-[var(--color-gold-bright)]">
                   {src.tier} · {src.publisher}{src.year ? ` (${src.year})` : ""}
                 </p>
-                <p className="mt-1 font-serif text-lg italic text-[var(--color-paper)]" data-source-link="">
+                <p className="mt-1 font-serif text-lg text-[var(--color-paper)]" data-source-link="">
                   {src.title}
                 </p>
                 {src.author ? (

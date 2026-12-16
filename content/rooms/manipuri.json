@@ -1,0 +1,248 @@
+{
+  "id": "manipuri",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": "ఇది ఎక్కడి నుంచి వచ్చింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Manipuri dance comes from Manipur, in India's north-east, where the Meitei people live and where dance is described as an integral part of socio-religious life. Manipuri tradition links the origin of dance to Shiva and Parvati and to the creator figures Guru Shidaba and Shidabi. In Manipur, the saying goes, a festival is incomplete without dance.",
+            "te": "మణిపురి నృత్యం భారతదేశ ఈశాన్యంలోని మణిపూర్ నుంచి వచ్చింది. అక్కడ మైతేయి ప్రజలు నివసిస్తారు, నృత్యం సామాజిక-మతపరమైన జీవితంలో విడదీయరాని భాగమని చెబుతారు. మణిపురి సంప్రదాయం నృత్య మూలాన్ని శివుడు, పార్వతితో, అలాగే సృష్టికర్తలైన గురు శిదబా, శిదబిలతో ముడిపెడుతుంది. మణిపూర్‌లో నృత్యం లేని పండుగ అసంపూర్ణమని సామెత."
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Dance section, opening paragraph"
+            },
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction, first paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A deeper root is the Lai Haraoba (festival of the gods), held at neighbourhood shrines for local deities known as umanglai. Sahapedia says its ritual dances were the source of the Manipuri dance form and inspired the Ras Lila. Even the Meitei word for dance, jagoi, is believed to come from chat-koi, the circling dance of the festival.",
+            "te": "లై హరౌబా (దేవతల పండుగ) ఒక లోతైన మూలం; ఇది ఉమంగ్లై అని పిలిచే స్థానిక దేవతల కోసం ఇరుగుపొరుగు ఆలయాల్లో జరుగుతుంది. దీని ఆచార నృత్యాలే మణిపురి నృత్య రూపానికి మూలమని, రాసలీలకు స్ఫూర్తినిచ్చాయని సహపీడియా చెబుతోంది. నృత్యానికి మైతేయి పదం జాగోయ్ కూడా ఈ పండుగలోని వృత్తాకార నృత్యమైన చత్-కోయ్ నుంచి వచ్చిందని నమ్ముతారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction; 'The Umanglai Deities and the Lai Haraoba Festival'"
+            },
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Lai-Haraoba paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": "ఇది ఎలా ఎదిగింది"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Vaishnavism, the worship of Vishnu and Krishna, was first adopted by the king and a few nobles. Sahapedia notes that the kings were great patrons of music and dance, and encouraged different forms of Ras Lila, a dance-drama of Krishna and Radha, and of sankirtana, a music-and-dance recital on the same love story.",
+            "te": "విష్ణువు, కృష్ణుడి ఆరాధన అయిన వైష్ణవాన్ని మొదట రాజు, కొందరు ప్రభువులు స్వీకరించారు. రాజులు సంగీతం, నృత్యాలకు గొప్ప పోషకులని, కృష్ణుడు, రాధల నృత్య-నాటకమైన రాసలీల వివిధ రూపాలను, అదే ప్రేమకథపై సంగీత-నృత్య ప్రదర్శన అయిన సంకీర్తనను ప్రోత్సహించారని సహపీడియా పేర్కొంటోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-vaishnava-temples",
+              "locator": "Introduction to the history of Vaishnavism; King Bhagyachandra paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sources differ on how the old and new traditions relate. Sahapedia says Hindu myths explaining the origin of Lai Haraoba are not readily accepted by most Meiteis today, while IGNCA's account weaves Shiva, Parvati and Krishna's Ras into Manipur's beginnings.",
+            "te": "పాత, కొత్త సంప్రదాయాలు ఒకదానికొకటి ఎలా సంబంధించి ఉన్నాయన్న విషయంలో మూలాలు ఏకీభవించవు. లై హరౌబా పుట్టుకను వివరించే హిందూ పురాణ కథలను నేటి మైతేయిలలో చాలామంది సులభంగా అంగీకరించరని సహపీడియా చెబుతుండగా, ఐజీఎన్‌సీఏ కథనం శివుడు, పార్వతి, కృష్ణుడి రాసలీలలను మణిపూర్ ఆరంభాలతో అల్లుతుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction to the Lai Haraoba, 'Hence, it is significant...' passage"
+            },
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Introduction, Manipur legend paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sankirtana, the ritual singing, drumming and dancing of the Vaishnava people of the Manipur plains, was inscribed by UNESCO in 2013. Today the Jawaharlal Nehru Manipur Dance Academy, a unit of the Sangeet Natak Akademi, is described as the premier institution for teaching Manipuri dance and music.",
+            "te": "మణిపూర్ మైదానాల వైష్ణవుల ఆచార గానం, డప్పు వాయిద్యం, నృత్యమైన సంకీర్తనను 2013లో యునెస్కో నమోదు చేసింది. నేడు సంగీత నాటక అకాడమీలో భాగమైన జవహర్‌లాల్ నెహ్రూ మణిపూర్ డ్యాన్స్ అకాడమీని మణిపురి నృత్యం, సంగీతం నేర్పే అగ్రశ్రేణి సంస్థగా వర్ణిస్తారు."
+          },
+          "sources": [
+            {
+              "sourceId": "unesco-sankirtana-2013",
+              "locator": "Description"
+            },
+            {
+              "sourceId": "sna-jnmda",
+              "locator": "Academy profile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": "దీనికే ప్రత్యేకమైన రూపం, ధ్వని"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The Ras Lila is a seasonal dance-drama, performed in the temple enclosure at Vasant Purnima, Sarat Purnima and Kartika Purnima. Its movements are described as graceful and highly stylized.",
+            "te": "రాసలీల రుతుసంబంధమైన నృత్య-నాటకం; వసంత పూర్ణిమ, శరత్ పూర్ణిమ, కార్తీక పూర్ణిమ నాడు ఆలయ ప్రాంగణంలో ప్రదర్శిస్తారు. దీని కదలికలను సొగసైనవిగా, అత్యంత శైలీకృతమైనవిగా వర్ణిస్తారు."
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Rasa Lila paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Pung Cholom is a different thing. In this male group performance the pung, a drum, hangs around the dancer's neck, and dancer and drummer are one person. They start with soft, graceful movements, gather momentum, then bend and turn sharply, never losing the rhythm.",
+            "te": "పుంగ్ చోలమ్ వేరే విషయం. పురుషుల బృంద ప్రదర్శన అయిన ఇందులో పుంగ్ అనే డప్పు నృత్యకారుడి మెడలో వేలాడుతుంది; నృత్యకారుడు, డప్పు వాయించేవాడు ఒకరే. వారు మృదువైన, సొగసైన కదలికలతో మొదలుపెట్టి, వేగం పుంజుకుని, తాళం ఎన్నడూ తప్పకుండా వంగి, గిరుక్కున తిరుగుతారు."
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Pung Cholam entry"
+            },
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Pung Cholom paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the Lai Haraoba the maibis, women who serve as spirit mediums, lead a dance joined by the community. One communal dance, the Lairen Mathek, traces a circle said to represent the python Pakhangba.",
+            "te": "లై హరౌబాలో ఆత్మల మాధ్యమాలుగా సేవ చేసే మహిళలైన మైబీలు, సముదాయం కలిసే నృత్యానికి నాయకత్వం వహిస్తారు. సామూహిక నృత్యాలలో ఒకటైన లైరెన్ మతెక్ ఒక వృత్తాన్ని గీస్తుంది; అది పాము పఖంగ్బాను సూచిస్తుందని అంటారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Ritual section, thougal jagoi passage"
+            },
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Lai-Haraoba list, Lairen Mathek"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": "వేషధారణ, సంగీతం"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "For the Ras Lila, costume-maker Laishram Sharat Kumar Singh describes the potloi, the skirt, and the poswan, a pleated cloth worn over it. He says the potloi evolved in three stages, from a heavy A-line skirt, and that its triangles and mirrors follow the pattern of the serpent god Pakhangba. Gopis in the three main Ras at the Govindaji temple wear a koktumbi headpiece with a veil, which he says signifies devotion (bhakti). Krishna's costume is called Natavaravesh and has a silk dhoti.",
+            "te": "రాసలీల కోసం, వేషాల తయారీదారు లైశ్రామ్ శరత్ కుమార్ సింగ్ పోట్లోయి అనే లంగాను, దానిపై ధరించే మడతల వస్త్రమైన పోస్వాన్‌ను వివరిస్తారు. పోట్లోయి బరువైన ఏ-లైన్ లంగా నుంచి మూడు దశల్లో రూపొందిందని, దాని త్రిభుజాలు, అద్దాలు సర్ప దైవం పఖంగ్బా నమూనాను అనుసరిస్తాయని ఆయన చెబుతారు. గోవిందజీ ఆలయంలోని మూడు ప్రధాన రాసలీలల్లో గోపికలు ముసుగుతో కూడిన కోక్తుంబి శిరోభూషణాన్ని ధరిస్తారు; అది భక్తిని సూచిస్తుందని ఆయన అంటారు. కృష్ణుడి వేషధారణను నటవరవేశ్ అంటారు; అందులో పట్టు ధోతి ఉంటుంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-raas-leela-costume",
+              "locator": "Interview, answers on potloi, poswan, koktumbi and Krishna's costume"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In Lai Haraoba the pena, a fiddle, can accompany a dance alone; the dance to draw out the deities is traditionally accompanied only by it, with no song. In sankirtana there are usually two drummers.",
+            "te": "లై హరౌబాలో పేనా అనే ఫిడేలు ఒక్కటే నృత్యానికి తోడుగా ఉండగలదు; దేవతలను ఆహ్వానించే నృత్యానికి సంప్రదాయంగా పాట లేకుండా అదొక్కటే వాద్యంగా ఉంటుంది. సంకీర్తనలో సాధారణంగా ఇద్దరు డప్పు వాయించేవారు ఉంటారు."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Ritual section, laiching jagoi passage"
+            },
+            {
+              "sourceId": "unesco-sankirtana-2013",
+              "locator": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": "మొదట చూడదగిన ప్రదర్శన"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "This is a Manipuri dance performance by the Jawaharlal Nehru Manipur Dance Academy, published on the High Commission of India in Mauritius channel. The academy is a constituent unit of the Sangeet Natak Akademi, and its own profile calls it the premier institution for teaching Manipuri dance and music. This room keeps the Ras Lila, the Pung Cholom and the Lai Haraoba apart, so use those distinctions as a guide to what you are watching.",
+            "te": "ఇది జవహర్‌లాల్ నెహ్రూ మణిపూర్ డ్యాన్స్ అకాడమీ చేసిన మణిపురి నృత్య ప్రదర్శన; మారిషస్‌లోని భారత హైకమిషన్ ఛానెల్‌లో ప్రచురితమైంది. ఈ అకాడమీ సంగీత నాటక అకాడమీలో భాగమైన సంస్థ, మణిపురి నృత్యం, సంగీతం బోధించే అగ్రశ్రేణి సంస్థగా దాని సొంత పరిచయమే చెబుతోంది. ఈ గది రాసలీల, పుంగ్ చోలమ్, లై హరౌబాలను వేర్వేరుగా ఉంచుతుంది, కాబట్టి మీరు ఏమి చూస్తున్నారో తెలుసుకోవడానికి ఆ భేదాలను మార్గదర్శకంగా వాడండి."
+          },
+          "sources": [
+            {
+              "sourceId": "sna-jnmda",
+              "locator": "Academy profile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": "ప్రత్యక్షంగా ఎక్కడ చూడవచ్చు"
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Lai Haraoba itself is held at local shrines, so dates vary. Sahapedia places it between February and May-June, while IGNCA gives the Manipuri month of Kalen (April-May).",
+            "te": "లై హరౌబా స్థానిక ఆలయాల్లో జరుగుతుంది, కాబట్టి తేదీలు మారుతుంటాయి. సహపీడియా దీనిని ఫిబ్రవరి నుంచి మే-జూన్ మధ్య ఉంచగా, ఐజీఎన్‌సీఏ మణిపురి మాసం కాలెన్ (ఏప్రిల్-మే) అని చెబుతోంది."
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-lai-haraoba",
+              "locator": "Introduction"
+            },
+            {
+              "sourceId": "ignca-manipur-arts",
+              "locator": "Lai-Haraoba paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Ras Lila is performed at the Govindajee temple, beside the former royal palace, in the full-moon seasons named above.",
+            "te": "రాసలీల పైన పేర్కొన్న పౌర్ణమి కాలాల్లో, పూర్వపు రాజభవనం పక్కనే ఉన్న గోవిందజీ ఆలయంలో ప్రదర్శిస్తారు."
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-manipur-intro",
+              "locator": "Rasa Lila and Places of Interest paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

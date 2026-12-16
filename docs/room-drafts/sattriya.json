@@ -1,0 +1,358 @@
+{
+  "id": "sattriya",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Sattriya is the classical dance of Assam. It was born in the Vaishnava monasteries called sattras, out of the ankiya bhaona, a way of presenting one-act plays (ankiya naat). The saint-reformer Sankardeva conceived the plays to spread the bhakti (devotion) movement in Assam.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "paragraph beginning 'The multiple genealogies of Sattriya Nritya'"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-sociocultural-dynamics",
+              "locator": "opening paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The sattra is, in the words of the national heritage inventory, a monastic institution of Vaishnavite faith and learning. Sankardeva and his disciple Madhavdeva, who worked in the 15th and 16th centuries, are the two great figures behind the tradition. Dance, drama, music and acting come together in it, and the aim is to awaken devotion in the audience.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-ich-sattriya",
+              "locator": "Brief Description"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-sociocultural-dynamics",
+              "locator": "opening paragraph"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "paragraph beginning 'The multiple genealogies of Sattriya Nritya'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Its songs are devotional compositions in Brajavali and in Assamese. The tradition is mostly group work, and its performance text was handed down orally.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-ich-sattriya",
+              "locator": "Brief Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "For a long time Sattriya stayed inside the sattras. It was performed only by celibate monks (keuliya bhakats), as part of daily ritual or to mark the monastery's festivities.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-sociocultural-dynamics",
+              "locator": "paragraph beginning 'Traditionally, Sattriya Nritya was restricted'"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "section 'Inclusion of Women'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Change came through people. Rasheswar Saikia Barbayan, from Purani Kamalabari Sattra on the river island of Majuli, helped open the dance to women and brought it closer to ordinary audiences. After he moved from Majuli to Guwahati, Sattriya passed from the sacred space of the sattra into the public domain.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "section 'Inclusion of Women' and following paragraphs"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The river played a part too. Floods and soil erosion forced many Majuli monks to leave, and some took teaching jobs elsewhere. As these teachers travelled, more people across regions were drawn to the dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "paragraph beginning 'The sattras in Majuli remained unstable'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sattriya was recognised as one of India's eight classical dances on 15 November 2000. In Majuli's sattras it is still a ritual practice of worship.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-sociocultural-dynamics",
+              "locator": "opening paragraph"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "final paragraphs"
+            },
+            {
+              "sourceId": "narthaki-nrityaparva-2025",
+              "locator": "introduction: 'recognition by the Ministry of Culture ... in 2000'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Sattriya has two streams: the repertoire tied to bhaona plays, and dance numbers that stand apart from them. Both follow set codes for hand gestures (hasta), music and footwork. Every character in a dance-drama has a particular dance, even the stage manager (sutradhar). Entry (pravesa naach), exit (prasthanar naach) and warrior (yuddhar naach) dances are among the numbers.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "paragraph beginning 'The Sattriya tradition has two distinctively separate streams'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Ground exercises called mati akhara are the foundation of the dance. There are two styles. The masculine style (purushor naach) is vigorous, with energetic jumps and acrobatics. The feminine style (prakritir naach) uses delicate, graceful movement (lasya).",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-sociocultural-dynamics",
+              "locator": "paragraphs beginning 'Mati akharas' and 'Sattriya has two performative styles'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Its music and dance are described as distinct from the major schools of North and South Indian music and dance.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-ich-sattriya",
+              "locator": "Brief Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The sound of Sattriya is made by song and two instruments. Singers are called gayan and instrument players bayan. The bayan play the khol, a drum, and the bhortal (cymbals). The khol has a hollow body and is played with the palms and fingers. It is the most significant instrument of Vaishnava music and dance in Assam. Concert reports name Sattriya talas such as thukoni and suta.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattras-of-assam",
+              "locator": "section on gayan-bayan"
+            },
+            {
+              "sourceId": "sahapedia-jatin-goswami-sattriya",
+              "locator": "footnote on bayan and khol"
+            },
+            {
+              "sourceId": "narthaki-nrityaparva-2025",
+              "locator": "Day report on Suddha Chali nach"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Men wear a dhoti and a turban (paguri). Women wear a skirt (ghuri), a waist cloth (kanchi) and a head mantle (uroni). The cloth was traditionally raw silk in white, blue and yellow, depending on the dance. Today it is often paat or muga silk, patterned with Assamese motifs such as kingkhap, kalka, miri and gasa. In worship inside the sattra, costume was simpler than on the stage.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattriya-sociocultural-dynamics",
+              "locator": "paragraph beginning 'The costumes used in Sattriya Nritya'"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "paragraph beginning 'The sattras were envisioned'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Chali nach is a pure-dance item in the Sattriya repertoire. Here it is danced by Dipjyoti Dipankar, on his own channel. Concert reports often show a chali nach followed by an expressive abhinaya piece, so watch the footwork and the rhythm first.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "narthaki-nrityaparva-2025",
+              "locator": "day reports naming chali nach"
+            },
+            {
+              "sourceId": "sahapedia-sattriya-monasteries-stage",
+              "locator": "paragraph beginning 'The Sattriya tradition has two distinctively separate streams'"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Listen for the khol and cymbals. Sattriya is performed to the accompaniment of drums and cymbals.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "ignca-ich-sattriya",
+              "locator": "Brief Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The sattras of Majuli are especially crowded during festivals such as Raas Utsav and the anniversaries of the gurus, when they present Sattriya and bhaona.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-sattras-of-assam",
+              "locator": "paragraph on tourism and festivals"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In Guwahati, the Sattriya Kendra of the Sangeet Natak Akademi presents festivals. It staged a 13th Ankiya Bhaona Festival on 2 to 7 March 2022. Its annual festival Nrityaparva presents Sattriya dances in Guwahati; the 25th edition was held in 2025.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sna-ankiya-bhaona-festival-2022",
+              "locator": "event listing"
+            },
+            {
+              "sourceId": "narthaki-nrityaparva-2022",
+              "locator": "Introduction"
+            },
+            {
+              "sourceId": "narthaki-nrityaparva-2025",
+              "locator": "Introduction"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "newSources": [
+    {
+      "id": "sahapedia-sattriya-monasteries-stage",
+      "tier": "T2",
+      "title": "From the Monasteries to the Stage: The Journey of Sattriya Nritya",
+      "publisher": "Sahapedia",
+      "author": "Nilakshi Goswami",
+      "url": "https://www.sahapedia.org/monasteries-stage-journey-sattriya-nritya-0"
+    },
+    {
+      "id": "sahapedia-sattriya-sociocultural-dynamics",
+      "tier": "T2",
+      "title": "Sociocultural Dynamics of Sattriya Nritya",
+      "publisher": "Sahapedia",
+      "author": "Nilakshi Goswami",
+      "url": "http://www.sahapedia.org/sociocultural-dynamics-sattriya-nritya-0"
+    },
+    {
+      "id": "sahapedia-jatin-goswami-sattriya",
+      "tier": "T2",
+      "title": "In Conversation with Jatin Goswami on Sattriya Nritya",
+      "publisher": "Sahapedia",
+      "url": "http://www.sahapedia.org/conversation-jatin-goswami-sattriya-nritya"
+    },
+    {
+      "id": "sahapedia-sattras-of-assam",
+      "tier": "T2",
+      "title": "Sattras of Assam",
+      "publisher": "Sahapedia",
+      "author": "Abismrita Chakravarty",
+      "url": "http://www.sahapedia.org/sattras-assam"
+    },
+    {
+      "id": "sna-ankiya-bhaona-festival-2022",
+      "tier": "T1",
+      "title": "13th Ankiya Bhaona (event listing)",
+      "publisher": "Sangeet Natak Akademi, Ministry of Culture, Government of India",
+      "year": "2022",
+      "url": "https://www.sangeetnatak.gov.in/events-programmes/25"
+    },
+    {
+      "id": "narthaki-nrityaparva-2022",
+      "tier": "T3",
+      "title": "Review - Nrityaparva: Festival of Sattriya Dances",
+      "publisher": "Narthaki.com",
+      "author": "Sruti Bandopadhay",
+      "url": "https://narthaki.com/info/rev22/rev2815.html"
+    },
+    {
+      "id": "narthaki-nrityaparva-2025",
+      "tier": "T3",
+      "title": "Review/Report - Nritya Parva 2025: Celebrating Silver Jubilee of Sattriya recognition",
+      "publisher": "Narthaki.com",
+      "author": "Jintu Sarma",
+      "year": "2025",
+      "url": "https://narthaki.com/info/rev25/rev3575.html"
+    }
+  ]
+}

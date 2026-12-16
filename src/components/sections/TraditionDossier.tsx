@@ -1,11 +1,20 @@
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { loadAllTraditions, type TTradition } from "@/lib/content/loader";
-import { buildDossier, type ChapterKey } from "@/lib/content/dossier";
+import {
+  collectSourcesForRoom,
+  loadAllTraditions,
+  type TEmbed,
+  type TRoom,
+  type TTradition,
+} from "@/lib/content/loader";
+import { roomIsDraft } from "@/lib/content/draft";
+import { pickText } from "@/lib/content/pick";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 import { SourceList } from "@/components/ui/SourceList";
 import { DossierHeader } from "./DossierHeader";
 import { DossierSection } from "./DossierSection";
 import { DossierNav } from "./DossierNav";
 import { DossierPager } from "./DossierPager";
+import { PerformanceEntry } from "./PerformanceEntry";
 import { IndiaOriginMap } from "./IndiaOriginMap";
 import { OriginList } from "./OriginList";
 
@@ -13,21 +22,18 @@ interface TraditionDossierProps {
   locale: Locale;
   strings: UiStrings;
   tradition: TTradition;
+  room: TRoom;
+  embed: TEmbed | undefined;
 }
 
-const NUMERALS = ["I", "II", "III", "IV", "V"] as const;
+const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"] as const;
 
-const CHAPTER_TITLE: Record<ChapterKey, (s: UiStrings) => string> = {
-  overview: (s) => s.dossierOverview,
-  texts: (s) => s.dossierTexts,
-  instruments: (s) => s.dossierInstruments,
-  repertoire: (s) => s.dossierRepertoire,
-  lineage: (s) => s.dossierLineage,
-};
-
-export function TraditionDossier({ locale, strings, tradition }: TraditionDossierProps) {
+// A form room (spec v11 4.4): sections of sourced paragraphs, the featured performance in "start-here",
+// and the numbered sources at the foot.
+export function TraditionDossier({ locale, strings, tradition, room, embed }: TraditionDossierProps) {
   const otherLocale: Locale = locale === "en" ? "te" : "en";
-  const dossier = buildDossier(tradition);
+  const sources = collectSourcesForRoom(room);
+  const index = new Map(sources.map((entry) => [entry.source.id, entry]));
 
   // Alphabetical by id, wrapping around, for the origin list and the previous/next pager.
   const traditions = loadAllTraditions().sort((a, b) => a.id.localeCompare(b.id));
@@ -35,16 +41,21 @@ export function TraditionDossier({ locale, strings, tradition }: TraditionDossie
   const previous = traditions[(position - 1 + traditions.length) % traditions.length] ?? tradition;
   const next = traditions[(position + 1) % traditions.length] ?? tradition;
 
-  const chapters = dossier.chapters.map((chapter, i) => ({
-    ...chapter,
-    numeral: NUMERALS[i] ?? "",
-    title: CHAPTER_TITLE[chapter.key](strings),
-  }));
+  const navItems = room.sections.map((section, i) => {
+    const heading = pickText(section.heading, locale);
+    return { id: section.id, numeral: NUMERALS[i] ?? "", title: heading.text, lang: heading.lang };
+  });
 
   return (
     <article className="surface-paper px-4 pb-16 pt-24 sm:px-6 lg:pb-20 lg:pt-28">
       <div className="mx-auto max-w-6xl">
+        {roomIsDraft(room) ? <DraftNotice locale={locale} /> : null}
         <DossierHeader locale={locale} otherLocale={otherLocale} strings={strings} tradition={tradition} />
+        {room.practitioner ? null : (
+          <p lang={locale} className="mt-6 text-sm text-[var(--color-indigo)]">
+            {strings.practitionerPending}
+          </p>
+        )}
 
         <div className="mt-10 grid gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">
           <aside className="dossier-aside order-last flex flex-col gap-8 min-[960px]:order-none min-[960px]:col-span-4 min-[960px]:col-start-9 min-[960px]:row-start-1">
@@ -60,26 +71,27 @@ export function TraditionDossier({ locale, strings, tradition }: TraditionDossie
           </aside>
 
           <div className="flex min-w-0 flex-col gap-12 min-[960px]:col-span-8 min-[960px]:col-start-1 min-[960px]:row-start-1">
-            <DossierNav
-              items={chapters.map((c) => ({ id: c.id, numeral: c.numeral, title: c.title }))}
-              locale={locale}
-            />
-            {chapters.map((chapter) => (
+            <DossierNav items={navItems} />
+            {room.sections.map((section, i) => (
               <DossierSection
-                key={chapter.id}
-                id={chapter.id}
-                numeral={chapter.numeral}
-                title={chapter.title}
+                key={section.id}
+                section={section}
+                numeral={NUMERALS[i] ?? ""}
                 locale={locale}
-                claims={chapter.claims}
-                index={dossier.index}
-              />
+                index={index}
+              >
+                {section.id === "start-here" && embed ? (
+                  <div className="surface-stage mt-10 px-4 sm:px-6">
+                    <PerformanceEntry locale={locale} strings={strings} embed={embed} traditionName={tradition.name[locale]} />
+                  </div>
+                ) : null}
+              </DossierSection>
             ))}
             <section id="dossier-sources" className="dossier-chapter border-t border-[var(--color-line-paper)] pt-8">
               <h2 lang={locale} className="mono-label mb-4 text-[var(--color-indigo)]">
                 {strings.dossierSources}
               </h2>
-              <SourceList entries={dossier.sources} />
+              <SourceList entries={sources} locale={locale} />
             </section>
           </div>
         </div>

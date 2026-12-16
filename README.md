@@ -12,11 +12,11 @@ Every pull request runs `.github/workflows/gate.yml`:
 | Speed report | Lighthouse on the mobile preset against the §10.4 budgets (LCP 1.8 s, CLS 0.05, TBT 150 ms, 100 KB JS, 400 KB first screen, 3 fonts). Warns for now; switch `warn` to `error` in `lighthouserc.json` once the section 10 mobile work lands | `lighthouserc.json` |
 | Nightly | Every source URL answers, and every embed is still public and embeddable | `scripts/check-links.ts` |
 
-Run them locally with `npm run check`.
+Run them locally with `pnpm run check`.
 
 The JavaScript ceiling (190 KB) stops pages from growing. The launch budget is 100 KB; lower `ceilingKb` to `targetKb` when the pages get there.
 
 The rest of the launch list is checked by hand: see §6.2 of the spec.
 
 ## Visual baselines (G12)
-When a signature moment looks right to you, record its baseline yourself: `npx playwright test tests/motion.spec.ts --update-snapshots`, then commit it. From then on, any pixel drift over 0.1% fails CI until you approve a new baseline.
+When a signature moment looks right to you, record its baseline yourself: `pnpm exec playwright test tests/motion.spec.ts --update-snapshots`, then commit it. From then on, any pixel drift over 0.1% fails CI until you approve a new baseline.

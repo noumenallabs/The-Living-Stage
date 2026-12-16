@@ -5,11 +5,12 @@ import { getStrings } from "@/lib/i18n/strings";
 interface IndiaOriginMapProps {
   locale: Locale;
   activeTraditionId?: string;
-  compact?: boolean;
+  /** Fill the width of the surrounding column (Act II, desktop). */
+  fill?: boolean;
   tone?: "stage" | "paper";
 }
 
-export function IndiaOriginMap({ locale, activeTraditionId, compact, tone = "stage" }: IndiaOriginMapProps) {
+export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage" }: IndiaOriginMapProps) {
   const strings = getStrings(locale);
   const geo = getIndiaMapGeometry();
   const pins = getTraditionPins();
@@ -18,12 +19,12 @@ export function IndiaOriginMap({ locale, activeTraditionId, compact, tone = "sta
   // Each page that shows the map provides a list of tradition links beside it instead.
 
   return (
-    <div className="flex flex-col items-center">
+    <div className={fill ? "flex w-full flex-col items-center" : "flex flex-col items-center"}>
       <svg
         viewBox={geo.viewBox}
         role="img"
         aria-label={strings.indiaMapLabel}
-        className={compact ? "h-44 w-auto" : "max-h-[460px] w-full max-w-[360px]"}
+        className={fill ? "h-auto max-h-[70svh] w-full" : "max-h-[460px] w-full max-w-[360px]"}
       >
         <title>{strings.indiaMapLabel}</title>
         <path

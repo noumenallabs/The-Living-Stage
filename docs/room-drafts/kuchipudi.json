@@ -1,0 +1,334 @@
+{
+  "id": "kuchipudi",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "origins",
+      "heading": {
+        "en": "Where it comes from",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kuchipudi is a dance-drama tradition from Andhra, named for the village of Kuchipudi. Its performers were traditionally Brahmin men, known as Bhagavatulu, who also played the female roles.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Introduction, paragraph 1; paragraph 2"
+            },
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "The Historical Background, pages 3-4"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Tradition credits a saint, Siddhendra Yogi, with giving the form its shape. He is said to have built a distinctive style on the Natya Shastra (the ancient Sanskrit treatise on drama and dance) and on Nandikeshwara's Bharatarnava, and to have trained Brahmin boys at Kuchelapuram, the present-day Kuchipudi village, to perform it as an offering to Krishna.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Introduction, paragraph 2"
+            },
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "The Historical Background, pages 3-4"
+            },
+            {
+              "sourceId": "ignca-kuchipudi",
+              "locator": "Bhagavatars, Bhagavata Mela Natakam and Kuchipudi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "How it grew",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kothari identifies the earliest reference to such a performance as the Machupalli Kaifiyat of 1502, which describes a troupe entertaining the Vijayanagara ruler Immadi Narasa Nayaka with a dance-drama. He reads it as showing that the tradition was already flourishing in the fifteenth century.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "The Historical Background, page 3"
+            },
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Introduction, paragraph 3"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Sources do not agree on a date for Siddhendra Yogi. One Sahapedia article places his work in the seventeenth century; Kothari calls him founder only \"according to a legend\". Sources also differ on the year a ruler granted the land of Kuchipudi village to its Brahmin artists: Sahapedia gives 1675, Kothari 1678.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-kalapams",
+              "locator": "Kuchipudi, paragraph 1"
+            },
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "The Historical Background, page 3 and page 4"
+            },
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Introduction, paragraph 3"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The stories performed were kalapams, lyrical pieces such as the Bhama Kalapam, about Satyabhama, and the Golla Kalapam, about a milkmaid and a Brahmin. Kalapams became established as stage performances only in the late nineteenth century.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Kuchipudi Yakshagana"
+            },
+            {
+              "sourceId": "sahapedia-kuchipudi-kalapams",
+              "locator": "Most famous kalapams; Golla Kalapam"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the twentieth century gurus including Vedantam Lakshminarayana Sastri and Tadepalli Perayya enriched the repertoire and brought women into the form. Vedantam Lakshminarayana Sastri also reshaped it from one connected story into separate items. Vempati Chinna Satyam, born in 1929, founded the Kuchipudi Art Academy in Madras in 1963 and received the Sangeet Natak Akademi Award for Kuchipudi for 1981. He codified the basic steps (adavu), step patterns (cari), hand gestures (hasta) and poses (karana).",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "A Historical Overview; The Emergence of Solo Repertoire"
+            },
+            {
+              "sourceId": "sna-vc-satyam-citation",
+              "locator": "Citation, paragraph 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-and-sound",
+      "heading": {
+        "en": "What makes it look and sound like itself",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "Kuchipudi joins dance, song and speech. Traditionally the dancer was trained to sing and deliver dialogues as well as to move. Hand gestures carry meaning, and the body postures are often sculpture-like, showing a character's state of mind.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "The Emergence of Solo Repertoire"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A distinctive feature is the tarangam, an interlude in which the dancer balances on the rim of a brass plate while performing complex rhythmic patterns (tala). Kothari adds that the dancer may also carry a pitcher of water on the head.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "The Emergence of Solo Repertoire"
+            },
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "article page 7, tarangam passage"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In a dance-drama a curtain is held by two dancers, and a young boy in a Ganapati mask dances before the story begins. A solo recital traditionally opens with prayers and ends with a tillana and a closing song of blessing (mangalam).",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Bhagavata Mela Nataka; The Emergence of Solo Repertoire"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The acting is both stylised (natyadharmi) and realistic (lokadharmi). In dialogues between Satyabhama and her friend Madhavi it is realistic, with comic emphasis.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "article page 7, abhinaya and music paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costume-and-music",
+      "heading": {
+        "en": "Costume and music",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The music is classical Carnatic, and Kothari names Mohana as the most common raga in Kuchipudi dance-dramas. The accompaniment he lists includes the mridangam (double-headed drum), violin, flute, cymbals and harmonium. The word daruvu, for a type of song, originally meant drumming.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "article page 7, abhinaya and music paragraph"
+            },
+            {
+              "sourceId": "sahapedia-kuchipudi-overview",
+              "locator": "Kuchipudi Yakshagana"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "For dance-dramas, ornaments are made of a light wood given a gold-coloured coating. Royal characters wear crowns and chest and shoulder ornaments. Women wear Conjeevaram saris and ornaments for the head, hands, nose and waist, with ankle-bells. The narrator (sutradhara) wears a turban and rudraksha necklaces.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "kothari-kuchipudi-dance-dramas",
+              "locator": "article page 7, costume paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "heading": {
+        "en": "One performance to start with",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "\"Satyabhama\" is danced by Vempati Lakshmi Kameswari and published on the channel of the Kuchipudi Art Academy, Chennai, which Vempati Chinna Satyam founded in 1963. Satyabhama is also the proud heroine of the Bhama Kalapam, one of Kuchipudi's most famous kalapams, which tells of her quarrel with Krishna. Kuchipudi is known for a dancer drawing out a single role at length, so this is a good way to meet the form.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "sna-vc-satyam-citation",
+              "locator": "Citation, paragraph 1"
+            },
+            {
+              "sourceId": "sahapedia-kuchipudi-kalapams",
+              "locator": "Bhama Kalapam; Golla Kalapam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "see-it-live",
+      "heading": {
+        "en": "Where to see it live",
+        "te": ""
+      },
+      "paragraphs": [
+        {
+          "text": {
+            "en": "The Siddhendra Yogi Mahotsav has been held in Kuchipudi village, with seminars by day and performances in the evening. Its 2007 edition ran from 26 February to 4 March and was organised by the Kuchipudi Art Academy, Chennai and the Akhila Bharata Kuchipudi Natya Kalamandali.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "narthaki-siddhendra-yogi-mahotsav-2007",
+              "locator": "opening paragraphs; closing paragraph"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The Music Academy, Madras lists a Kuchipudi group, Shivamohanam, in its 20th Annual Dance Festival, held from 3 to 9 January 2027.",
+            "te": ""
+          },
+          "sources": [
+            {
+              "sourceId": "music-academy-madras-dance-festival-20",
+              "locator": "Programme Schedule, 06.01.2027"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "newSources": [
+    {
+      "id": "sahapedia-kuchipudi-overview",
+      "tier": "T2",
+      "title": "Kuchipudi: An Overview",
+      "publisher": "Sahapedia",
+      "author": "Veena Murthy Vijay",
+      "url": "https://www.sahapedia.org/kuchipudi-0"
+    },
+    {
+      "id": "sahapedia-kuchipudi-kalapams",
+      "tier": "T2",
+      "title": "Kuchipudi Kalapams: Origin and Comparison",
+      "publisher": "Sahapedia",
+      "author": "Srivani Vokkarane",
+      "url": "https://www.sahapedia.org/kuchipudi-kalapams-origin-and-comparison"
+    },
+    {
+      "id": "kothari-kuchipudi-dance-dramas",
+      "tier": "T2",
+      "title": "The Tradition of Kuchipudi Dance-dramas",
+      "publisher": "Sahapedia (library artifact)",
+      "author": "Sunil Kothari",
+      "url": "https://www.sahapedia.org/sites/default/files/2019-03/The%20Tradition%20of%20Kuchipudi%20Dance-dramas%20-%20Sunil%20Kothari.pdf"
+    },
+    {
+      "id": "sna-vc-satyam-citation",
+      "tier": "T1",
+      "title": "Sangeet Natak Akademi Award citation: Vempati Chinna Satyam",
+      "publisher": "Sangeet Natak Akademi, Ministry of Culture, Government of India",
+      "url": "https://sangeetnatak.gov.in/public/uploads/awardees/docs/V.%20C.%20Satyam.pdf"
+    },
+    {
+      "id": "music-academy-madras-dance-festival-20",
+      "tier": "T1",
+      "title": "20th Annual Dance Festival",
+      "publisher": "The Music Academy, Madras",
+      "year": "2027",
+      "url": "https://musicacademymadras.in/20th-annual-dance-festival/"
+    },
+    {
+      "id": "narthaki-siddhendra-yogi-mahotsav-2007",
+      "tier": "T3",
+      "title": "Siddhendra Yogi Mahotsav 2007 at Natya Kshetram Kuchipudi",
+      "publisher": "Narthaki",
+      "author": "Sree Kriti Chapa",
+      "year": "2007",
+      "url": "https://narthaki.com/info/rev07/rev472.html"
+    }
+  ]
+}

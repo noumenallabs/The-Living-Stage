@@ -19,9 +19,8 @@
   --color-line-paper: rgb(37 34 29 / 0.16);
 
   /* Every Latin stack falls back to Noto Serif Telugu, so Telugu glyphs never hit an unshaped system font. */
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-inter), var(--font-noto-telugu), "Iowan Old Style", georgia, serif;
   --font-sans: var(--font-inter), "Inter", var(--font-noto-telugu), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", var(--font-noto-telugu), ui-monospace, monospace;
   --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
 
@@ -54,9 +53,15 @@
       radial-gradient(ellipse 110% 98% at 50% 50%, transparent 58%, rgb(8 7 6 / 0.56) 100%);
   }
 
+  /* Spec v11 9.6: a designed focus ring. Gold on the stage; the ring sits 3 px off the control so it never sits on a seam. */
   :focus-visible {
     outline: 2px solid var(--color-gold-bright);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-stage-deep);
   }
 }
 
@@ -101,9 +106,34 @@
   color: var(--color-ink);
 }
 
+/* Spec v11 9.6: on paper the ring is ink, and the selection is ink with paper text. */
 .surface-paper :focus-visible {
-  outline: 2px solid var(--color-indigo);
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Spec v11 2.4: form fields on paper. Ink text, a hairline border, 44 px touch height. */
+.paper-field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-line-paper);
+  border-radius: 2px;
+  background-color: var(--color-paper-warm);
+  color: var(--color-ink);
+  font: inherit;
+  line-height: 1.6;
+}
+
+.paper-field:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+.surface-paper ::selection {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .display-serif {
@@ -113,7 +143,7 @@
 }
 
 .mono-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -181,6 +211,17 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   transform: translate3d(0, 0, 0);
 }
 
+/* Spec v11 9.4, act change: a vertical clip-path wipe from the top edge over dur-6, with no flash of the act
+   before it. Only shown when JavaScript has set motion-ready, so the act is always readable without it. */
+html[data-motion-ready="true"] [data-act-wipe] {
+  clip-path: inset(0 0 100% 0);
+}
+
+html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-6) var(--ease-nritta);
+}
+
 /* Museum Hairline Stage Triggers (zero boxy chrome) */
 .stage-trigger {
   position: relative;
@@ -189,7 +230,7 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   gap: 0.65rem;
   min-height: 46px;
   padding: 0 2px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -322,7 +363,6 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 
 .hero-monumental-italic {
   display: block;
-  font-style: italic;
   color: var(--color-gold-bright);
   transform: translate3d(calc(var(--hero-p, 0) * 22px), 0, 0);
   will-change: transform;
@@ -381,16 +421,10 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 }
 
 .jati-marquee-accent {
-  font-style: italic;
   color: var(--color-gold-bright);
 }
 
 /* Act II — 100svh Split-Stage Eight Worlds Exhibition */
-.ew-desktop-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .ew-row {
   border-bottom: 1px solid var(--color-line-stage);
   transition: opacity var(--dur-4) var(--ease-abhinaya);
@@ -420,91 +454,34 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   color: var(--color-gold-bright);
 }
 
-.ew-stage {
-  position: relative;
-  min-height: 68svh;
-  overflow: hidden;
-  background-color: var(--color-stage-deep);
-}
-
-.ew-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-  clip-path: inset(100% 0 0 0);
-  pointer-events: none;
-}
-
-.ew-layer[data-under="true"] {
-  z-index: 1;
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-}
-
-.ew-layer[data-active="true"] {
-  z-index: 2;
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-  pointer-events: auto;
-  transition:
-    clip-path var(--dur-8) var(--ease-nritta),
-    opacity var(--dur-3) var(--ease-abhinaya);
-}
-
-.ew-layer-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-  transform: scale(1.08);
-  transition: transform var(--dur-8) var(--ease-abhinaya);
-}
-
-.ew-layer[data-under="true"] .ew-layer-img,
-.ew-layer[data-active="true"] .ew-layer-img {
-  transform: scale(1);
-}
-
-.ew-stage-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(to top, rgb(13 12 10 / 0.94) 0%, rgb(13 12 10 / 0.45) 36%, transparent 72%);
-}
-
-@media (min-width: 1024px) {
-  .ew-desktop-grid {
-    grid-template-columns: 50fr 50fr;
-    min-height: 100svh;
-  }
-
-  .ew-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-}
-
-/* Act III — Mudra Constellation Hotspots */
+/* Act III — Mudra Constellation Hotspots.
+   Each glyph is centred on its node position (--node-x, --node-y). The dot sits 4.25rem below that
+   point, clear of the 6rem glyph, and the name label sits under the dot (spec v11 9.4: labels never cover a hand). */
 .constellation-node {
   position: absolute;
   left: var(--node-x, 50%);
-  top: var(--node-y, 50%);
+  top: calc(var(--node-y, 50%) + 4.25rem);
   transform: translate(-50%, -50%);
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 0.55rem;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   color: var(--color-paper);
-  font-family: var(--font-mono);
+  transition: transform var(--dur-2) var(--ease-abhinaya);
+}
+
+.constellation-label {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.6rem);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-shadow: 0 1px 6px rgb(13 12 10 / 0.95);
-  transition: transform var(--dur-2) var(--ease-abhinaya);
 }
 
 .constellation-node:hover {
@@ -520,6 +497,24 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   animation: constellation-pulse var(--dur-16) var(--ease-abhinaya) infinite;
 }
 
+/* Act III: drawn mudra glyphs sit where the constellation nodes are (spec v11 3.2). */
+.constellation-field {
+  min-height: 18rem;
+}
+
+.constellation-glyph {
+  position: absolute;
+  left: var(--node-x, 50%);
+  top: var(--node-y, 50%);
+  width: 6rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  stroke: var(--color-gold-bright);
+  stroke-width: 3.2;
+  opacity: 0.55;
+}
+
 .specimen-row {
   border-bottom: 1px solid var(--color-line-paper);
   transition:
@@ -530,6 +525,12 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 .specimen-row:hover {
   border-bottom-color: var(--color-vermilion);
   transform: translateX(6px);
+}
+
+/* Act III: the radio sits over its label, so the label shows keyboard focus */
+.act3-option:has(> input:focus-visible) {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 2px;
 }
 
 /* Act IV — Full-Bleed Cinema Proscenium */
@@ -550,7 +551,8 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   background: linear-gradient(180deg, rgb(17 16 14 / 0.2) 0%, rgb(17 16 14 / 0.55) 52%, #11100E 96%);
 }
 
-/* Opening Curtain */
+/* Opening Curtain (spec v11 9.4). The cloth is the whole screen; the lamp lights, then the cloth lifts off the top.
+   Only transform and opacity animate, so the lift runs on the compositor while the page loads. */
 .opening-curtain {
   position: fixed;
   inset: 0;
@@ -560,16 +562,28 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  background: radial-gradient(ellipse 70% 55% at 50% 45%, #1A1713 0%, #0D0C0A 75%);
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, var(--color-stage-elevated) 0%, var(--color-stage-deep) 75%);
   color: var(--color-paper);
-  transition:
-    opacity var(--dur-6) var(--ease-abhinaya),
-    transform var(--dur-6) var(--ease-abhinaya);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-16) var(--ease-abhinaya);
 }
 
-.opening-curtain-exit {
+.opening-curtain-lamp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 42% at 50% 0%, rgb(232 199 148 / 0.3) 0%, rgb(232 199 148 / 0) 70%);
   opacity: 0;
-  transform: translateY(calc(var(--travel-max) * -1));
+  transition: opacity var(--dur-4) var(--ease-abhinaya);
+}
+
+.opening-curtain-lit .opening-curtain-lamp {
+  opacity: 1;
+}
+
+.opening-curtain-lift {
+  transform: translate3d(0, -100%, 0);
   pointer-events: none;
 }
 
@@ -609,13 +623,39 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
   border: 2px solid var(--color-stage-deep);
 }
 
+/* Spec v11 9.4, navarasa aura. The colour lives in layers behind the text. A new rasa fades its layer in over dur-8
+   on top of the last one, so the colour moves with no jump and no banding (only opacity animates). The panel's own
+   labels use gold-bright, which keeps AA on every rasa's paler centre (see catalog contrast check in the PR). */
 .aura-panel {
+  position: relative;
+  isolation: isolate;
+  background-color: rgb(13 12 10 / 0.96);
+}
+
+.aura-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: radial-gradient(
     circle at 50% 28%,
     rgb(var(--rasa-rgb, 196 155 99) / 0.34),
     rgb(13 12 10 / 0.96) 72%
   );
-  transition: opacity var(--dur-8) var(--ease-abhinaya);
+}
+
+@keyframes aura-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.aura-layer-in {
+  animation: aura-in var(--dur-8) var(--ease-abhinaya) both;
 }
 
 /* Volumetric temple-lamp canvas ABOVE stage content (z-30, pointer-events: none, screen blend) */
@@ -631,7 +671,21 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 }
 
 .mobile-dock-spacer {
-  padding-bottom: 5.5rem;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0));
+}
+
+/* Spec v11 10.3: fixed chrome clears the notch and the home indicator. */
+.site-top-bar {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.site-dock {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Act anchors land below the fixed top bar. */
+[id^="act-"] {
+  scroll-margin-top: 4.5rem;
 }
 
 @media (min-width: 960px) {
@@ -641,7 +695,7 @@ html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
 }
 
 .concept-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -725,7 +779,7 @@ h1:lang(te).hero-title {
   min-width: 44px;
   min-height: 44px;
   margin: -14px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   color: var(--color-indigo);
   text-decoration: none;
@@ -925,257 +979,80 @@ h1:lang(te).hero-title {
   line-height: 1.85;
 }
 
-/* Performance Theatre Screening Room */
-@keyframes theatre-breathe {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.85;
-    transform: scale(1.06);
-  }
-}
-
-.theatre-repertoire-bar {
-  border-bottom: 1px solid var(--color-line-stage);
-  padding-bottom: 0.45rem;
-}
-
-.theatre-repertoire-track {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.theatre-repertoire-track::-webkit-scrollbar {
-  display: none;
-}
-
-.theatre-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--color-gold);
-  opacity: 0.4;
-}
-
-.theatre-dot[data-active="true"] {
-  background-color: var(--color-gold-bright);
-  opacity: 1;
-}
-
-.theatre-viewport {
-  height: clamp(200px, 29vh, 285px);
-}
-
-.theatre-stage-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  transform: scale(1);
-  transition: transform calc(var(--dur-16) * 2) var(--ease-abhinaya);
-}
-
-.theatre-viewport[data-playing="true"] .theatre-stage-img {
-  transform: scale(1.05);
-}
-
-.theatre-spotlight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 68% 58% at 50% 24%, rgb(232 199 148 / 0.22), transparent 70%);
-  opacity: 0.4;
-}
-
-.theatre-viewport[data-playing="true"] .theatre-spotlight {
-  animation: theatre-breathe calc(var(--dur-16) * 3) var(--ease-abhinaya) infinite;
-}
-
-.theatre-stage-badge {
-  position: absolute;
-  left: 0.85rem;
-  top: 0.85rem;
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.25rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background-color: rgb(13 12 10 / 0.78);
-  color: var(--color-gold-bright);
-  border-bottom: 1px solid var(--color-line-stage-strong);
-}
-
-.theatre-stage-pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background-color: var(--color-gold);
-  opacity: 0.55;
-}
-
-.theatre-viewport[data-playing="true"] .theatre-stage-pulse {
-  background-color: var(--color-gold-bright);
-  animation: constellation-pulse var(--dur-16) var(--ease-abhinaya) infinite;
-}
-
-.theatre-timeline {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 64px;
-  padding-top: 14px;
-  cursor: pointer;
-}
-
-.theatre-wave-canvas {
-  display: block;
-  width: 100%;
-  height: 56px;
-}
-
-.theatre-cues {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.theatre-cues .theatre-diamond {
-  pointer-events: auto;
-}
-
-.theatre-diamond {
-  position: absolute;
-  left: var(--cue-x, 50%);
-  top: 0;
-  transform: translateX(-50%);
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 44px;
-  min-height: 44px;
-  background: transparent;
-  color: var(--color-gold-bright);
-  cursor: pointer;
-}
-
-.theatre-diamond-tag {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  color: var(--color-gold-bright);
-}
-
-.theatre-diamond-gem {
-  width: 9px;
-  height: 9px;
-  transform: rotate(45deg);
-  border: 1px solid var(--color-gold-bright);
-  background-color: var(--color-stage-deep);
-  transition: transform var(--dur-2) var(--ease-abhinaya), background-color var(--dur-2) var(--ease-abhinaya);
-}
-
-.theatre-diamond[data-active="true"] .theatre-diamond-gem,
-.theatre-diamond:hover .theatre-diamond-gem {
-  background-color: var(--color-gold-bright);
-  transform: rotate(45deg) scale(1.22);
-}
-
-.theatre-chapters {
-  display: flex;
-  gap: 0.45rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
-}
-
-.theatre-chapters::-webkit-scrollbar {
-  display: none;
-}
-
 .theatre-iast {
   font-family: var(--font-serif);
-  font-style: italic;
   letter-spacing: 0.01em;
   text-transform: none;
 }
 
-.theatre-word-active {
-  color: var(--color-gold-bright);
-  background-color: rgb(196 155 99 / 0.22);
-  border-radius: 2px;
-  padding-inline: 2px;
+/* Embed facade (spec v11 4.2): a 16:9 box holding the poster, replaced by the player on press. */
+.embed-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-line-stage);
+  background-color: var(--color-stage-deep);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .theatre-viewport[data-playing="true"] .theatre-spotlight,
-  .theatre-viewport[data-playing="true"] .theatre-stage-pulse {
-    animation: none;
-  }
-
-  .theatre-viewport[data-playing="true"] .theatre-stage-img {
-    transform: none;
-  }
-}
-
-html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre-spotlight,
-html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre-stage-pulse {
-  animation: none;
-}
-
-html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre-stage-img {
-  transform: none;
-}
-
-/* Act II mobile horizontal snap-deck */
-.ew-mobile-deck {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  padding-bottom: 0.5rem;
-}
-
-.ew-mobile-deck::-webkit-scrollbar {
-  display: none;
-}
-
-.ew-mobile-card {
-  flex: 0 0 82%;
-  scroll-snap-align: start;
-}
-
-/* Active Mudra Visual Inset on Theatre Stage */
-.theatre-mudra-inset {
+.embed-frame-media {
   position: absolute;
-  left: 0.85rem;
-  bottom: 0.85rem;
-  z-index: 10;
-  display: inline-flex;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.embed-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 4px;
-  border: 1px solid var(--color-line-stage-strong);
-  background-color: rgb(13 12 10 / 0.84);
-  backdrop-filter: blur(8px);
+  justify-content: center;
+  color: var(--color-gold-bright);
+  background-color: rgb(13 12 10 / 0.35);
+  cursor: pointer;
 }
 
 /* Act III Pure-CSS Active Mudra Specimen Switcher */
 .constellation-preview {
   display: none;
+}
+
+/* Spec v11 9.4, mudra constellation. The glyphs draw in with a clip-path wipe on the Adi stagger; each glyph's delay
+   is set by --draw-delay from talaDelay(). Gated on motion-ready, so without JavaScript every glyph shows at once. */
+@keyframes constellation-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-motion-ready="true"] .constellation-glyph {
+  clip-path: inset(0 100% 0 0);
+  animation: constellation-draw var(--dur-6) var(--ease-nritta) both;
+  animation-delay: var(--draw-delay, 0);
+}
+
+/* The selected mudra opens large: it scales up from its thumbnail over dur-3 when its specimen is shown. */
+@keyframes constellation-open {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.constellation-open {
+  animation: constellation-open var(--dur-3) var(--ease-abhinaya) both;
 }
 
 .constellation-root:has(#act3-m-pataka:checked) [data-constellation-preview="pataka"],
@@ -1195,4 +1072,47 @@ html[data-reduced-motion="true"] .theatre-viewport[data-playing="true"] .theatre
 .constellation-root:has(#act3-m-anjali:checked) [data-constellation-node="anjali"] .constellation-dot {
   transform: scale(1.45);
   box-shadow: 0 0 0 8px rgb(232 199 148 / 0.55);
+}
+
+/* Spec v11 10.4: each picture shows its average colour until the file arrives (ResponsiveImage sets --media-placeholder). */
+picture img {
+  background-color: var(--media-placeholder, transparent);
+}
+
+/* Spec v11 9.4, into a form room: the entrance's form name morphs into the room's heading over dur-8 with the
+   browser's cross-document View Transitions; Back reverses it. Durations come from the tokens, so reduced motion
+   (matra 0.01 ms) leaves no morph. Browsers without the feature just navigate. */
+@view-transition {
+  navigation: auto;
+}
+[data-vt="bharatanatyam"] {
+  view-transition-name: form-bharatanatyam;
+}
+[data-vt="kathak"] {
+  view-transition-name: form-kathak;
+}
+[data-vt="kathakali"] {
+  view-transition-name: form-kathakali;
+}
+[data-vt="kuchipudi"] {
+  view-transition-name: form-kuchipudi;
+}
+[data-vt="manipuri"] {
+  view-transition-name: form-manipuri;
+}
+[data-vt="mohiniyattam"] {
+  view-transition-name: form-mohiniyattam;
+}
+[data-vt="odissi"] {
+  view-transition-name: form-odissi;
+}
+[data-vt="sattriya"] {
+  view-transition-name: form-sattriya;
+}
+::view-transition-group(*) {
+  animation-duration: var(--dur-8);
+  animation-timing-function: var(--ease-abhinaya);
+}
+::view-transition-group(root) {
+  animation-duration: var(--dur-3);
 }

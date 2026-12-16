@@ -1,27 +1,29 @@
-import type { TClaim } from "@/lib/content/loader";
-import type { DossierSourceEntry } from "@/lib/content/dossier";
+import type { SourceEntry, TSourceRef } from "@/lib/content/loader";
 
 interface CitationMarksProps {
-  citations: TClaim["citations"];
-  index: ReadonlyMap<string, DossierSourceEntry>;
+  refs: readonly TSourceRef[];
+  index: ReadonlyMap<string, SourceEntry>;
 }
 
-// Superscript marks that jump to the matching SourceList entry. The visible glyph is the
-// source number; the accessible name is the source (author, title) plus the locator.
-export function CitationMarks({ citations, index }: CitationMarksProps) {
+// Small numbered marks that jump to the matching entry in the sources list. One mark per distinct source.
+// The accessible name is the source (author, title) plus the locator cited for it.
+export function CitationMarks({ refs, index }: CitationMarksProps) {
+  const seen = new Set<string>();
   return (
     <>
-      {citations.map((c, i) => {
-        const entry = index.get(c.sourceId);
+      {refs.map((ref) => {
+        if (seen.has(ref.sourceId)) return null;
+        seen.add(ref.sourceId);
+        const entry = index.get(ref.sourceId);
         if (!entry) return null;
         const { source, number } = entry;
         const name = [source.author, source.title].filter(Boolean).join(", ");
         return (
           <a
-            key={`${c.sourceId}-${i}`}
-            href={`#src-${source.id}`}
+            key={ref.sourceId}
+            href={`#src-${number}`}
             className="cite-mark"
-            aria-label={`${name}, ${c.locator}`}
+            aria-label={`${name}, ${ref.locator}`}
           >
             <span aria-hidden="true">{number}</span>
           </a>

@@ -19,8 +19,22 @@ for (const route of routes as string[]) {
   test.describe(`route ${route}`, () => {
     test("zero runtime errors, broken media, overflow, duplicate ids", async ({ page }) => {
       const errors = await visit(page, route);
+      // Spec 10.4 lazy-loads every image below the first screen, so bring each one into view and let it settle
+      // before checking it. An image that fails to load still fails the check below.
+      await page.$$eval("img", async (imgs) => {
+        for (const img of imgs) {
+          if (img.complete) continue;
+          img.scrollIntoView({ block: "center" });
+          await new Promise((r) => {
+            img.addEventListener("load", r, { once: true });
+            img.addEventListener("error", r, { once: true });
+            setTimeout(r, 10000); // never loaded: left incomplete, so it is reported as broken below
+          });
+        }
+        scrollTo(0, 0);
+      });
       expect(errors, "runtime errors").toEqual([]);
-      const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.src));
+      const broken =await page.$$eval("img", (imgs) => imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.src));
       expect(broken, "broken images").toEqual([]);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, "horizontal overflow px").toBeLessThanOrEqual(0);
@@ -52,6 +66,21 @@ for (const route of routes as string[]) {
         return out;
       }));
       expect(bad).toEqual([]);
+    });
+
+    test("text and links show with JavaScript off (spec 9.3)", async ({ browser }) => {
+      // A fresh context with scripting disabled. The page's own heading and a paragraph must still be visible.
+      const { viewport, deviceScaleFactor, isMobile, hasTouch, reducedMotion } = test.info().project.use;
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport, deviceScaleFactor, isMobile, hasTouch, reducedMotion });
+      const page = await context.newPage();
+      try {
+        await page.goto(`/${locale()}${route}`, { waitUntil: "load" });
+        await expect(page.locator("h1").first()).toBeVisible();
+        await expect(page.locator("main p").first()).toBeVisible();
+        await expect(page.getByRole("link").filter({ visible: true }).first()).toBeVisible();
+      } finally {
+        await context.close();
+      }
     });
 
     test("axe WCAG 2.2 AA: 0 serious/critical", async ({ page }) => {

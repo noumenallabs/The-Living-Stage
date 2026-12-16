@@ -1,21 +1,20 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import type { TMedia, TMudra } from "@/lib/content/loader";
+import type { TMudra } from "@/lib/content/loader";
 import { MUDRA_CALLIGRAPHY } from "@/lib/mudras/svgPaths";
+import { angas, talaDelay } from "@/styles/motion";
 
 interface MudraConstellationSectionProps {
   locale: Locale;
   strings: UiStrings;
   mudras: readonly TMudra[];
-  plate: TMedia | undefined;
 }
 
 export function MudraConstellationSection({
   locale,
   strings,
   mudras,
-  plate,
 }: MudraConstellationSectionProps) {
   const featured = mudras.filter((m) => Boolean(MUDRA_CALLIGRAPHY[m.id]?.constellation));
 
@@ -25,57 +24,57 @@ export function MudraConstellationSection({
       data-moment="mudra-constellation"
       className="constellation-root surface-paper border-t border-[var(--color-line-paper)] px-6 py-20 sm:px-12 lg:py-28"
     >
-      {featured.map((m, idx) => (
-        <input
-          key={m.id}
-          type="radio"
-          name="act3-mudra"
-          id={`act3-m-${m.id}`}
-          defaultChecked={idx === 0}
-          className="sr-only"
-        />
-      ))}
-
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-7">
-          {plate ? (
-            <figure className="relative overflow-hidden bg-[var(--color-ink)]">
-              <img
-                src={`/${plate.path}`}
-                alt={plate.alt[locale]}
-                data-origin={plate.origin}
-                width={plate.width ?? 1200}
-                height={plate.height ?? 800}
-                loading="eager"
-                decoding="async"
-                fetchPriority="low"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <div className="absolute inset-0">
-                {featured.map((m) => {
-                  const pos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
-                  if (!pos) return null;
-                  const nodeStyle = {
-                    "--node-x": `${pos.x}%`,
-                    "--node-y": `${pos.y}%`,
-                  } as CSSProperties;
-                  return (
-                    <label
-                      key={m.id}
-                      htmlFor={`act3-m-${m.id}`}
-                      data-constellation-node={m.id}
-                      style={nodeStyle}
-                      className="constellation-node cursor-pointer"
-                      lang={locale}
-                    >
-                      <span className="constellation-dot" aria-hidden="true" />
-                      <span className="hidden sm:inline">{m.name[locale]}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </figure>
-          ) : null}
+          {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
+          <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
+          <div className="absolute inset-0">
+            {featured.map((m, idx) => {
+              const glyph = MUDRA_CALLIGRAPHY[m.id]?.path;
+              const glyphPos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
+              if (!glyph || !glyphPos) return null;
+              // Spec v11 9.4: the glyphs draw in on the Adi stagger (4+2+2), with the delays from the motion tokens.
+              const glyphStyle = {
+                "--node-x": `${glyphPos.x}%`,
+                "--node-y": `${glyphPos.y}%`,
+                "--draw-delay": `${talaDelay(idx, angas.adi)}ms`,
+              } as CSSProperties;
+              return (
+                <svg
+                  key={`glyph-${m.id}`}
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  focusable="false"
+                  style={glyphStyle}
+                  className="constellation-glyph"
+                >
+                  <path d={glyph} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              );
+            })}
+            {featured.map((m) => {
+              const pos = MUDRA_CALLIGRAPHY[m.id]?.constellation;
+              if (!pos) return null;
+              const nodeStyle = {
+                "--node-x": `${pos.x}%`,
+                "--node-y": `${pos.y}%`,
+              } as CSSProperties;
+              return (
+                <label
+                  key={m.id}
+                  htmlFor={`act3-m-${m.id}`}
+                  data-constellation-node={m.id}
+                  style={nodeStyle}
+                  className="constellation-node cursor-pointer"
+                  lang={locale}
+                >
+                  <span className="constellation-dot" aria-hidden="true" />
+                  <span className="constellation-label hidden sm:block">{m.name[locale]}</span>
+                </label>
+              );
+            })}
+          </div>
+          </div>
 
           {/* Active Mudra Visual Preview Card — updates immediately when selecting any mudra */}
           <div className="rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4">
@@ -83,12 +82,13 @@ export function MudraConstellationSection({
               <div
                 key={m.id}
                 data-constellation-preview={m.id}
-                className="constellation-preview items-center justify-between gap-4"
+                className="constellation-preview flex-wrap items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4">
+                  {/* Spec v11 9.4: selecting or focusing a mudra opens it large (300 ms, see constellation-open). */}
                   <svg
                     viewBox="0 0 100 100"
-                    className="h-16 w-16 shrink-0 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper)] p-1.5 text-[var(--color-ink)]"
+                    className="constellation-open h-32 w-32 shrink-0 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper)] p-1.5 text-[var(--color-ink)]"
                     aria-hidden="true"
                   >
                     <path
@@ -105,7 +105,7 @@ export function MudraConstellationSection({
                     <p className="display-serif text-2xl text-[var(--color-ink)]" lang={locale}>
                       {m.name[locale]}
                     </p>
-                    <p className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                    <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
                   </div>
                 </div>
                 <Link
@@ -131,12 +131,19 @@ export function MudraConstellationSection({
           </div>
 
           <ul className="border-t border-[var(--color-line-paper)]">
-            {featured.map((m) => (
+            {featured.map((m, idx) => (
               <li key={m.id} className="specimen-row">
                 <label
                   htmlFor={`act3-m-${m.id}`}
-                  className="touch-target flex cursor-pointer items-center justify-between gap-4 py-3.5"
+                  className="act3-option touch-target relative flex cursor-pointer items-center justify-between gap-4 py-3.5"
                 >
+                  <input
+                    type="radio"
+                    name="act3-mudra"
+                    id={`act3-m-${m.id}`}
+                    defaultChecked={idx === 0}
+                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+                  />
                   <div className="flex items-center gap-3">
                     <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-[var(--color-indigo)]" aria-hidden="true">
                       <path
@@ -152,7 +159,7 @@ export function MudraConstellationSection({
                       <p className="display-serif text-xl text-[var(--color-ink)]" lang={locale}>
                         {m.name[locale]}
                       </p>
-                      <p className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                      <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
                     </div>
                   </div>
                   <span className="mono-label text-[11px] text-[var(--color-vermilion)]">{m.adRef}</span>

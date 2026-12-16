@@ -7,24 +7,5 @@
   "region": {
     "en": "Andhra Pradesh",
     "te": "ఆంధ్రప్రదేశ్"
-  },
-  "overview": [
-    "kuchipudi-overview",
-    "kuchipudi-vachikabhinaya"
-  ],
-  "texts": [
-    "kuchipudi-texts"
-  ],
-  "instruments": [
-    "kuchipudi-instruments"
-  ],
-  "repertoire": [
-    "kuchipudi-repertoire",
-    "kuchipudi-tarangini-repertoire"
-  ],
-  "lineage": [
-    "kuchipudi-lineage",
-    "kuchipudi-bhagavatulu-revival"
-  ],
-  "status": "draft"
+  }
 }
