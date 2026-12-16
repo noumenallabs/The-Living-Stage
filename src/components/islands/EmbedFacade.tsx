@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { soundscape } from "@/lib/audio/soundscape";
-import { embedSrc, formatTimecode, posterUrl } from "@/lib/embeds/youtube";
+import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
 
 export interface WatchForNote {
   atSec: number;
@@ -21,6 +21,8 @@ interface EmbedFacadeProps {
   label: string;
   /** Notes already in the visitor's language. Empty means no list is shown. */
   watchFor: readonly WatchForNote[];
+  /** The poster is the page's largest first-screen image (the theatre's first performance): load it at once. */
+  priority?: boolean;
 }
 
 /**
@@ -28,9 +30,26 @@ interface EmbedFacadeProps {
  * player is added to the page only when the visitor presses play, or a watch-for note.
  * Playing a performance silences the synthesized sound (spec 3.4).
  */
-export function EmbedFacade({ locale, strings, videoId, label, watchFor }: EmbedFacadeProps) {
+export function EmbedFacade({ locale, strings, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
   // startSec: where to start, or null for the start. nonce remounts the iframe so a repeat press reloads it.
   const [request, setRequest] = useState<{ startSec: number | null; nonce: number } | null>(null);
+  // A later poster is fetched only once its frame is within half a screen. The browser's own lazy margin is wider and
+  // started every poster on the theatre page during load, taking bandwidth from the first one (spec v11 10.4 LCP).
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(priority);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (near || !frame) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "50% 0px" });
+    io.observe(frame);
+    return () => io.disconnect();
+  }, [near]);
 
   const begin = (startSec: number | null) => {
     if (soundscape.isDroneActive()) soundscape.stopTanpura();
@@ -40,7 +59,7 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor }: Embed
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="embed-frame">
+      <div ref={frameRef} className="embed-frame">
         {request ? (
           <iframe
             key={request.nonce}
@@ -54,15 +73,21 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor }: Embed
           />
         ) : (
           <>
-            <img
-              src={posterUrl(videoId)}
-              width={480}
-              height={360}
-              loading="lazy"
-              decoding="async"
-              alt=""
-              className="embed-frame-media"
-            />
+            {near ? (
+              <picture>
+                <source media="(max-width: 640px)" srcSet={posterUrlSmall(videoId)} width={320} height={180} />
+                <img
+                  src={posterUrl(videoId)}
+                  width={480}
+                  height={360}
+                  loading="eager"
+                  fetchPriority={priority ? "high" : "auto"}
+                  decoding="async"
+                  alt=""
+                  className="embed-frame-media"
+                />
+              </picture>
+            ) : null}
             <button
               type="button"
               aria-label={label}

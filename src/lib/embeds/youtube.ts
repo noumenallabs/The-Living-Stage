@@ -26,9 +26,14 @@ export function parseYouTubeId(url: string): string | null {
   return id !== null && VIDEO_ID.test(id) ? id : null;
 }
 
-/** The poster frame shown before the visitor presses play. */
+/** The poster frame shown before the visitor presses play (480 × 360, the picture letterboxed to 16:9 inside). */
 export function posterUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+}
+
+/** The phone poster: 320 × 180, already 16:9, about a third of the bytes (spec v11 10.4 first-screen budget). */
+export function posterUrlSmall(videoId: string): string {
+  return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
 }
 
 /** The privacy-enhanced player address. Loaded only after the visitor presses play. */

@@ -2,9 +2,9 @@
 """Spec v11 10.4: cut the three self-hosted font files, as WOFF2, into src/fonts/.
 
 Outputs (exactly three WOFF2 files, plus each font's SIL OFL licence text in src/fonts/licenses/):
-  src/fonts/Inter-Latin.woff2              Inter variable (wght axis, opsz pinned to 14), Latin + IAST
+  src/fonts/Inter-Latin.woff2              Inter variable (wght 400-600, opsz pinned to 14), Latin + IAST
   src/fonts/CormorantGaramond-400.woff2    Cormorant Garamond Regular (static instance of the variable font), Latin + IAST
-  src/fonts/NotoSerifTelugu-Subset.woff2   Noto Serif Telugu variable (wght 400-600), Telugu in use + Basic Latin
+  src/fonts/NotoSerifTelugu-Subset.woff2   Noto Serif Telugu, Regular (wght pinned to 400), Telugu in use + Basic Latin
 
 Character sets are collected from the site's own text, so re-running after a content change keeps the files exact:
   - content/**/*.json, src/lib/i18n/strings.ts and src/**/*.{ts,tsx} are scanned.
@@ -136,9 +136,9 @@ def main() -> int:
     LICENCE_DIR.mkdir(parents=True, exist_ok=True)
 
     jobs = [
-        ("inter", "Inter-Latin.woff2", latin_set(text), lambda f: instancer.instantiateVariableFont(f, {"opsz": 14})),
+        ("inter", "Inter-Latin.woff2", latin_set(text), lambda f: instancer.instantiateVariableFont(f, {"opsz": 14, "wght": (400, 600)})),
         ("cormorant", "CormorantGaramond-400.woff2", latin_set(text), lambda f: instancer.instantiateVariableFont(f, {"wght": 400})),
-        ("telugu", "NotoSerifTelugu-Subset.woff2", telugu_set(text), lambda f: instancer.instantiateVariableFont(f, {"wght": (400, 600)})),
+        ("telugu", "NotoSerifTelugu-Subset.woff2", telugu_set(text), lambda f: instancer.instantiateVariableFont(f, {"wght": 400})),
     ]
     for key, out_name, chars, prepare in jobs:
         font = TTFont(SRC_DIR / LOCAL_NAMES[key])
