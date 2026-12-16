@@ -5,7 +5,7 @@ import moments from "../policy/moments.json" with { type: "json" };
 
 type M = { id: string; route: string; trigger: string; ms: number };
 type MomentWindow = Window & {
-  __m: { frames: number[]; long: number[]; cls: number };
+  __m: { frames: number[]; long: number[]; cls: number; done?: boolean };
   __seekMoment?: (id: string, fraction: number) => void;
 };
 const locale = () => (test.info().project.metadata.locale as string) ?? "en";
@@ -13,7 +13,7 @@ const locale = () => (test.info().project.metadata.locale as string) ?? "en";
 async function fire(page: Page, trigger: string) {
   const [kind, arg] = [trigger.split(":")[0], trigger.slice(trigger.indexOf(":") + 1)];
   if (kind === "hover") await page.hover(arg);
-  else if (kind === "click") await page.click(arg);
+  else if (kind === "click" || kind === "nav") await page.click(arg);
   else if (kind === "key") await page.keyboard.press(arg);
   else if (kind === "scroll") await page.locator(arg).scrollIntoViewIfNeeded();
 }
@@ -24,6 +24,15 @@ async function arm(page: Page) {
     w.__m = { frames: [], long: [], cls: 0 };
     new PerformanceObserver((l) => l.getEntries().forEach((e) => w.__m.long.push(e.duration))).observe({ type: "longtask", buffered: true });
     new PerformanceObserver((l) => l.getEntries().forEach((e) => { const s = e as PerformanceEntry & { value: number; hadRecentInput: boolean }; if (!s.hadRecentInput) w.__m.cls += s.value; })).observe({ type: "layout-shift", buffered: true });
+    // A "nav:" moment (a cross-document View Transition) plays on the page it navigates to, so that page samples
+    // its own frames from the start, for the moment's duration + 20% tail.
+    const navMs = Number(sessionStorage.getItem("__navMomentMs") ?? 0);
+    if (navMs > 0) {
+      sessionStorage.removeItem("__navMomentMs");
+      const end = performance.now() + navMs * 1.2;
+      const tick = (t: number) => { w.__m.frames.push(t); if (t < end) requestAnimationFrame(tick); else w.__m.done = true; };
+      requestAnimationFrame(tick);
+    }
   });
 }
 
@@ -37,13 +46,20 @@ for (const m of moments as M[]) {
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
       await page.goto(`/${locale()}${m.route}`, { waitUntil: m.trigger === "load" ? "commit" : "networkidle" });
       await page.evaluate(() => { const w = window as unknown as MomentWindow; w.__m.long = []; w.__m.cls = 0; w.__m.frames = []; });
+      if (m.trigger.startsWith("nav:")) {
+        const from = page.url();
+        await page.evaluate((ms) => sessionStorage.setItem("__navMomentMs", String(ms)), m.ms);
+        await fire(page, m.trigger);
+        await page.waitForURL((u) => u.toString() !== from);
+        await page.waitForFunction(() => (window as unknown as MomentWindow).__m.done === true);
+      }
       // record rAF timestamps for the moment's duration + 20% tail
-      const sampler = page.evaluate((ms) => new Promise<void>((res) => {
+      const sampler = m.trigger.startsWith("nav:") ? Promise.resolve() : page.evaluate((ms) => new Promise<void>((res) => {
         const w = window as unknown as MomentWindow, end = performance.now() + ms * 1.2;
         const tick = (t: number) => { w.__m.frames.push(t); if (t < end) requestAnimationFrame(tick); else res(); };
         requestAnimationFrame(tick);
       }), m.ms);
-      if (m.trigger !== "load") await fire(page, m.trigger);
+      if (m.trigger !== "load" && !m.trigger.startsWith("nav:")) await fire(page, m.trigger);
       await sampler;
       const r = await page.evaluate(() => (window as unknown as MomentWindow).__m);
       const gaps = r.frames.slice(1).map((t, i) => t - r.frames.at(i)!);
