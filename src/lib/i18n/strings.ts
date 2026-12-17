@@ -340,3 +340,9 @@ export function normalizeLocale(value: string | undefined): Locale {
 export function getStrings(locale: Locale): UiStrings {
   return DICTIONARIES[locale];
 }
+
+export function formatOpenTradition(locale: Locale, traditionName: string): string {
+  return locale === "te"
+    ? `${traditionName} ${DICTIONARIES.te.openTradition}`
+    : `Open ${traditionName} Dossier`;
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { formatOpenTradition, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import {
   NAVARASA_CATALOG,
   getRasaByKey,
@@ -149,7 +149,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
                 className="hairline-btn text-sm"
                 lang={locale}
               >
-                {strings.openTradition}
+                {formatOpenTradition(locale, active.traditionName[locale])} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

@@ -1,19 +1,23 @@
 import { getStrings, type Locale } from "@/lib/i18n/strings";
 
+export type DraftNoticeSurface = "auto" | "stage" | "paper";
+
 interface DraftNoticeProps {
   locale: Locale;
+  surface?: DraftNoticeSurface;
 }
 
 /**
- * Visible notice that a room's text has not been checked (spec v11 8.4). The panel carries its own paper
- * background and ink text, so it reads the same on the stage and paper surfaces.
+ * Visible notice that a room's text has not been checked (spec v11 8.4). Adapts automatically to
+ * .surface-stage / .surface-stage-deep and .surface-paper ancestors unless overridden via `surface`.
  */
-export function DraftNotice({ locale }: DraftNoticeProps) {
+export function DraftNotice({ locale, surface = "auto" }: DraftNoticeProps) {
   return (
     <p
       role="note"
       lang={locale}
-      className="mb-8 rounded border-l-4 border-[var(--color-vermilion)] bg-[var(--color-paper-warm)] px-4 py-3 text-sm leading-loose text-[var(--color-ink)]"
+      data-surface={surface === "auto" ? undefined : surface}
+      className="draft-notice mb-8 rounded px-4 py-3 text-sm leading-loose"
     >
       {getStrings(locale).draftNotice}
       {locale === "te" ? ` ${getStrings(locale).teMachineNotice}` : null}

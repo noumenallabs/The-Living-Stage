@@ -3,7 +3,7 @@
 // the controls are shown as text until the island arrives.
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { formatOpenTradition, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import { TALA_CONFIGS, MIN_BPM, MAX_BPM, type TalaId } from "@/lib/tala/rhythmEngine";
 import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
 import { Play, VolumeX, Ear } from "@/components/ui/icons";
@@ -142,7 +142,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
             </dl>
             <div className="flex flex-wrap gap-3">
               <Link href={`/${locale}/traditions/${active.traditionId}/`} className="hairline-btn text-sm" lang={locale}>
-                {strings.openTradition}
+                {formatOpenTradition(locale, active.traditionName[locale])} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
