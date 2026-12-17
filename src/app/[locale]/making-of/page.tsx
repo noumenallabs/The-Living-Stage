@@ -42,7 +42,7 @@ export default async function MakingOfPage({ params }: { params: Promise<{ local
           </section>
         ))}
 
-        <DesignSpecimen locale={locale} />
+        <DesignSpecimen locale={locale} specimen={page.specimen} />
       </div>
     </section>
   );

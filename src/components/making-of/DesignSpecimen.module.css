@@ -1,0 +1,65 @@
+/* Zero-JS Design Specimen on /[locale]/making-of (token swatches and CSS-only motion bars). */
+.swatchStage {
+  background-color: var(--color-stage);
+}
+.swatchStageElevated {
+  background-color: var(--color-stage-elevated);
+}
+.swatchGold {
+  background-color: var(--color-gold);
+}
+.swatchGoldBright {
+  background-color: var(--color-gold-bright);
+}
+.swatchPaper {
+  background-color: var(--color-paper);
+}
+.swatchInk {
+  background-color: var(--color-ink);
+}
+.swatchVermilion {
+  background-color: var(--color-vermilion);
+}
+.swatchIndigo {
+  background-color: var(--color-indigo);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.motionTrack {
+  height: 0.625rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--color-stage-elevated);
+  border: 1px solid var(--color-line-stage);
+}
+.motionBar {
+  height: 100%;
+  border-radius: 9999px;
+  transform-origin: left center;
+}
+.motionBar1600 {
+  transform: scaleX(0.88);
+  background-color: var(--color-vermilion);
+  transition: transform var(--dur-16) var(--ease-abhinaya);
+}
+.motionBar800 {
+  transform: scaleX(0.58);
+  background-color: var(--color-gold);
+  transition: transform var(--dur-8) var(--ease-abhinaya);
+}
+.motionBar600 {
+  transform: scaleX(0.42);
+  background-color: var(--color-gold-bright);
+  transition: transform var(--dur-6) var(--ease-nritta);
+}
+.motionRow:hover .motionBar {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionRow:hover .motionBar {
+    transform: none;
+  }
+}
