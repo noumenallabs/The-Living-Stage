@@ -2,8 +2,8 @@
 // sitemap and the social previews need one. The origin comes from SITE_URL at build time. Hosting is still to be
 // chosen (spec 10.2), so the fallback is a placeholder that cannot resolve; set SITE_URL before launch.
 import type { Metadata } from "next";
-import { pageTitle } from "../i18n/pageTitle.ts";
 import { getStrings, normalizeLocale, type Locale, type UiStrings } from "../i18n/strings.ts";
+import { pageTitle } from "../i18n/pageTitle.ts";
 import { SHARE_IMAGE_SIZE } from "../share/tokens.ts";
 
 export const SITE_ORIGIN = (process.env.SITE_URL ?? "https://living-stage.invalid").replace(/\/+$/, "");
@@ -39,26 +39,24 @@ export function roomSocial(locale: Locale, route: RouteKey, alt: string): Pick<M
   };
 }
 
-export interface RoomMetadataOptions {
+export interface RoomMetadataSpec {
   route: RouteKey;
-  titleKey?: keyof UiStrings;
-  socialTitleKey: keyof UiStrings;
+  /** Optional page-name selector; omit for the entrance route which uses the layout default title. */
+  title?: (strings: UiStrings) => string;
+  /** Accessible alt text selector for the room's Open Graph / Twitter share card. */
+  socialAlt: (strings: UiStrings) => string;
 }
 
-/** Builds a Next.js generateMetadata handler for a static locale room. */
-export function createRoomMetadata({ route, titleKey, socialTitleKey }: RoomMetadataOptions) {
-  return async function generateMetadata({
-    params,
-  }: {
-    params: Promise<{ locale: string }>;
-  }): Promise<Metadata> {
+/** Factory for Next.js `generateMetadata` on static locale rooms. */
+export function createRoomMetadata(spec: RoomMetadataSpec) {
+  return async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale: raw } = await params;
     const locale = normalizeLocale(raw);
     const strings = getStrings(locale);
     return {
-      ...(titleKey ? { title: pageTitle(strings[titleKey], strings) } : {}),
-      alternates: roomAlternates(locale, route),
-      ...roomSocial(locale, route, strings[socialTitleKey]),
+      ...(spec.title ? { title: pageTitle(spec.title(strings), strings) } : {}),
+      alternates: roomAlternates(locale, spec.route),
+      ...roomSocial(locale, spec.route, spec.socialAlt(strings)),
     };
   };
 }

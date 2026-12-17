@@ -24,15 +24,11 @@ const TRADITION_ORDER = [
 
 export const generateMetadata = createRoomMetadata({
   route: "/theatre",
-  titleKey: "navStudy",
-  socialTitleKey: "navStudy",
+  title: (s) => s.navStudy,
+  socialAlt: (s) => s.navStudy,
 });
 
-export default async function TheatrePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function TheatrePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -47,10 +43,10 @@ export default async function TheatrePage({
     <section className="surface-stage px-4 pb-12 pt-24 sm:px-6 lg:pb-16 lg:pt-28">
       <div className="mx-auto flex max-w-4xl flex-col">
         <header className="flex flex-col gap-3 pb-4">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
             {strings.navStudy}
           </h1>
-          <p className="text-base text-[var(--color-paper)]/85" lang={locale}>
+          <p className="text-base text-paper/85" lang={locale}>
             {strings.theatreIntro}
           </p>
         </header>

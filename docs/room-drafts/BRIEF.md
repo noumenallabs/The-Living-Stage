@@ -37,6 +37,7 @@ The Living Stage is a bilingual (English and Telugu) online museum of India's ei
 ## Output (two files, written only under the folder given in your task; do not touch the repository)
 
 1. **`<id>.json`**, exactly this shape:
+
 ```json
 {
   "id": "<form id>",
@@ -46,20 +47,33 @@ The Living Stage is a bilingual (English and Telugu) online museum of India's ei
       "id": "origins",
       "heading": { "en": "Where it comes from", "te": "" },
       "paragraphs": [
-        { "text": { "en": "…", "te": "" }, "sources": [ { "sourceId": "<id>", "locator": "<page, section heading or paragraph>" } ] }
+        {
+          "text": { "en": "…", "te": "" },
+          "sources": [{ "sourceId": "<id>", "locator": "<page, section heading or paragraph>" }]
+        }
       ]
     }
   ],
   "newSources": [
-    { "id": "<kebab-id>", "tier": "T1|T2|T3", "title": "…", "publisher": "…", "author": "… (omit if none)", "year": "… (omit if none)", "url": "https://…" }
+    {
+      "id": "<kebab-id>",
+      "tier": "T1|T2|T3",
+      "title": "…",
+      "publisher": "…",
+      "author": "… (omit if none)",
+      "year": "… (omit if none)",
+      "url": "https://…"
+    }
   ]
 }
 ```
-   - `sourceId` is either an id from the existing source list (`/home/user/The-Living-Stage/content/sources.json`) or an id you add to `newSources`.
-   - Tiers:
-     - T1: primary texts, government or institutional pages of the form's own institutions, UNESCO
-     - T2: scholarly books and articles, Sahapedia
-     - T3: reputable journalism or practitioner writing
+
+- `sourceId` is either an id from the existing source list (`/home/user/The-Living-Stage/content/sources.json`) or an id you add to `newSources`.
+- Tiers:
+  - T1: primary texts, government or institutional pages of the form's own institutions, UNESCO
+  - T2: scholarly books and articles, Sahapedia
+  - T3: reputable journalism or practitioner writing
+
 2. **`<id>.facts.md`**, the fact sheet. One row per fact: the fact as stated in the room, the source id, the locator, and a short exact quote (25 words at most) from the source that supports it. For risky facts, give both sources and both quotes. List any fact you dropped for lack of a source in a final section "Dropped", with the reason.
 
 ## Before you finish

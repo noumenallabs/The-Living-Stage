@@ -7,15 +7,11 @@ import { createRoomMetadata } from "@/lib/seo/site";
 
 export const generateMetadata = createRoomMetadata({
   route: "/mudras",
-  titleKey: "navMudras",
-  socialTitleKey: "navMudras",
+  title: (s) => s.navMudras,
+  socialAlt: (s) => s.navMudras,
 });
 
-export default async function MudrasPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function MudrasPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -27,26 +23,21 @@ export default async function MudrasPage({
   return (
     <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-10 border-b border-[var(--color-line-paper)] pb-6">
-          <p className="mono-label text-[var(--color-vermilion)]" lang={locale}>
+        <header className="mb-10 border-b border-line-paper pb-6">
+          <p className="mono-label text-vermilion" lang={locale}>
             {strings.actThreeEyebrow}
           </p>
-          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-[var(--color-ink)]" lang={locale}>
+          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-ink" lang={locale}>
             {strings.navMudras}
           </h1>
         </header>
 
         {mudras.some((m) => m.status === "draft") ? <DraftNotice locale={locale} /> : null}
 
-        <MudraStudio
-          locale={locale}
-          strings={strings}
-          mudras={mudras}
-          index={index}
-        />
+        <MudraStudio locale={locale} strings={strings} mudras={mudras} index={index} />
 
-        <section id="mudra-sources" className="mt-16 border-t border-[var(--color-line-paper)] pt-8">
-          <h2 lang={locale} className="mono-label mb-4 text-[var(--color-indigo)]">
+        <section id="mudra-sources" className="mt-16 border-t border-line-paper pt-8">
+          <h2 lang={locale} className="mono-label mb-4 text-indigo">
             {strings.dossierSources}
           </h2>
           <SourceList entries={sources} locale={locale} />

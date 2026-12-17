@@ -7,7 +7,7 @@ import path from "node:path";
 import { SHARE_TOKENS, SHARE_IMAGE_SIZE } from "../../src/lib/share/tokens.ts";
 import { roomRoutes } from "../../src/lib/seo/routes.ts";
 import { createRoomMetadata, pageUrl, roomAlternates, roomSocial } from "../../src/lib/seo/site.ts";
-import { getStrings } from "../../src/lib/i18n/strings.ts";
+import { getStrings, type UiStrings } from "../../src/lib/i18n/strings.ts";
 import { pageTitle } from "../../src/lib/i18n/pageTitle.ts";
 
 const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
@@ -51,11 +51,11 @@ describe("sitemap and hreflang (spec v11 9.3)", () => {
   });
 });
 
-describe("createRoomMetadata", () => {
-  it("omits title for the root route and returns alternates and social metadata for en and te", async () => {
+describe("createRoomMetadata helper", () => {
+  it("omits title for the entrance route and returns alternates and social metadata for en and te", async () => {
     const generateMetadata = createRoomMetadata({
       route: "",
-      socialTitleKey: "siteTitle",
+      socialAlt: (s) => s.siteTitle,
     });
 
     for (const locale of ["en", "te"] as const) {
@@ -72,15 +72,20 @@ describe("createRoomMetadata", () => {
   });
 
   it("sets formatted pageTitle, alternates, and social metadata for non-root static rooms across en and te", async () => {
-    const rooms = [
-      { route: "/archive", titleKey: "archiveTitle", socialTitleKey: "navArchive" },
-      { route: "/atlas", titleKey: "atlasTitle", socialTitleKey: "navAtlas" },
-      { route: "/making-of", titleKey: "makingOfTitle", socialTitleKey: "makingOfTitle" },
-      { route: "/mudras", titleKey: "navMudras", socialTitleKey: "navMudras" },
-      { route: "/navarasa", titleKey: "navarasaTitle", socialTitleKey: "navNavarasa" },
-      { route: "/tala", titleKey: "navTala", socialTitleKey: "navTala" },
-      { route: "/theatre", titleKey: "navStudy", socialTitleKey: "navStudy" },
-    ] as const;
+    const rooms: ReadonlyArray<{
+      route: string;
+      title: (s: UiStrings) => string;
+      socialAlt: (s: UiStrings) => string;
+    }> = [
+      { route: "/archive", title: (s) => s.archiveTitle, socialAlt: (s) => s.navArchive },
+      { route: "/atlas", title: (s) => s.atlasTitle, socialAlt: (s) => s.navAtlas },
+      { route: "/making-of", title: (s) => s.makingOfTitle, socialAlt: (s) => s.makingOfTitle },
+      { route: "/mudras", title: (s) => s.navMudras, socialAlt: (s) => s.navMudras },
+      { route: "/navarasa", title: (s) => s.navarasaTitle, socialAlt: (s) => s.navNavarasa },
+      { route: "/search", title: (s) => s.searchTitle, socialAlt: (s) => s.navSearch },
+      { route: "/tala", title: (s) => s.navTala, socialAlt: (s) => s.navTala },
+      { route: "/theatre", title: (s) => s.navStudy, socialAlt: (s) => s.navStudy },
+    ];
 
     for (const room of rooms) {
       const generateMetadata = createRoomMetadata(room);
@@ -88,11 +93,11 @@ describe("createRoomMetadata", () => {
         const metadata = await generateMetadata({ params: Promise.resolve({ locale }) });
         const strings = getStrings(locale);
 
-        assert.equal(metadata.title, pageTitle(strings[room.titleKey], strings));
+        assert.equal(metadata.title, pageTitle(room.title(strings), strings));
         assert.deepEqual(metadata.alternates, roomAlternates(locale, room.route));
         assert.deepEqual(
           { openGraph: metadata.openGraph, twitter: metadata.twitter },
-          roomSocial(locale, room.route, strings[room.socialTitleKey]),
+          roomSocial(locale, room.route, room.socialAlt(strings)),
         );
       }
     }
@@ -101,8 +106,8 @@ describe("createRoomMetadata", () => {
   it("normalizes unknown locales to English", async () => {
     const generateMetadata = createRoomMetadata({
       route: "/tala",
-      titleKey: "navTala",
-      socialTitleKey: "navTala",
+      title: (s) => s.navTala,
+      socialAlt: (s) => s.navTala,
     });
 
     const metadata = await generateMetadata({ params: Promise.resolve({ locale: "fr" }) });
