@@ -6,6 +6,9 @@ export const NAVARASA_KEYS = [
   "deityLabel",
   "islandLoadError",
   "retryLabel",
+  "shareLabel",
+  "shareCopied",
+  "shareFailed",
 ] as const;
 export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
 
@@ -92,6 +95,9 @@ export const TALA_MANDALA_KEYS = [
   "retryLabel",
   "talaAudioUnsupported",
   "talaCycleLoadError",
+  "shareLabel",
+  "shareCopied",
+  "shareFailed",
 ] as const;
 export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
 

@@ -5,6 +5,8 @@ import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { NAVARASA_CATALOG, getRasaByKey, stepRasaIndex } from "@/lib/navarasa/catalog";
 import { dur } from "@/styles/motion";
 import { NavarasaView } from "@/components/islands/NavarasaView";
+import { ShareButton } from "@/components/islands/ShareButton";
+import { parseRasaParam, updateStudyParams } from "@/lib/url/studyState";
 
 export const NAVARASA_KEYS = [
   "navarasaTitle",
@@ -12,6 +14,9 @@ export const NAVARASA_KEYS = [
   "deityLabel",
   "islandLoadError",
   "retryLabel",
+  "shareLabel",
+  "shareCopied",
+  "shareFailed",
 ] as const;
 
 export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
@@ -23,10 +28,7 @@ interface NavarasaChamberProps {
 
 function readInitialRasaIndex(): number {
   if (typeof window === "undefined") return 0;
-  const rawRasa = new URLSearchParams(window.location.search).get("rasa");
-  if (!rawRasa) return 0;
-  const idx = NAVARASA_CATALOG.findIndex((r) => r.id === rawRasa);
-  return idx >= 0 ? idx : 0;
+  return parseRasaParam(window.location.search) ?? 0;
 }
 
 export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
@@ -40,11 +42,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
   const selectRasaIndex = (nextIndex: number) => {
     setActiveIndex(nextIndex);
     const chosen = NAVARASA_CATALOG[nextIndex];
-    if (!chosen || typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    params.set("rasa", chosen.id);
-    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-    window.history.replaceState(null, "", nextUrl);
+    if (chosen) updateStudyParams({ rasa: chosen.id });
   };
 
   useEffect(() => {
@@ -91,6 +89,16 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
       onSelectIndex={selectRasaIndex}
       onTablistKeyDown={handleTablistKeyDown}
       onChamberKeyDown={handleChamberKeyDown}
+      share={
+        <ShareButton
+          locale={locale}
+          shareLabel={strings.shareLabel}
+          shareCopied={strings.shareCopied}
+          shareFailed={strings.shareFailed}
+          title={active.name[locale]}
+          params={{ rasa: active.id }}
+        />
+      }
     />
   );
 }

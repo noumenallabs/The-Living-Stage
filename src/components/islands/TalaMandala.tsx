@@ -18,6 +18,8 @@ import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
 import { prefersReducedMotion, subscribeReducedMotion } from "@/styles/motion";
+import { ShareButton } from "@/components/islands/ShareButton";
+import { parseTalaParams, updateStudyParams } from "@/lib/url/studyState";
 import { TalaView } from "@/components/islands/TalaView";
 
 export const TALA_MANDALA_KEYS = [
@@ -40,6 +42,9 @@ export const TALA_MANDALA_KEYS = [
   "retryLabel",
   "talaAudioUnsupported",
   "talaCycleLoadError",
+  "shareLabel",
+  "shareCopied",
+  "shareFailed",
 ] as const;
 
 export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
@@ -81,23 +86,20 @@ function markStrikeDone(): void {
   document.documentElement.dataset.momentDone = "tala-strike";
 }
 
-function readInitialTalaState(defaultId: TalaId): { talaId: TalaId; bpm: number } {
+function readInitialTalaState(defaultId: TalaId): { talaId: TalaId; bpm: number; fromUrl: boolean } {
   if (typeof window === "undefined") {
-    return { talaId: defaultId, bpm: TALA_CONFIGS[defaultId].defaultBpm };
+    return { talaId: defaultId, bpm: TALA_CONFIGS[defaultId].defaultBpm, fromUrl: false };
   }
-  const params = new URLSearchParams(window.location.search);
-  const rawTala = params.get("tala");
-  const talaId: TalaId = rawTala && (TALA_IDS as readonly string[]).includes(rawTala) ? (rawTala as TalaId) : defaultId;
-  const rawBpm = params.get("bpm");
-  const parsedBpm = rawBpm !== null ? Number(rawBpm) : Number.NaN;
-  const bpm = Number.isFinite(parsedBpm) ? clampBpm(parsedBpm) : TALA_CONFIGS[talaId].defaultBpm;
-  return { talaId, bpm };
+  const parsed = parseTalaParams(window.location.search);
+  const talaId = parsed.talaId ?? defaultId;
+  return { talaId, bpm: parsed.bpm ?? TALA_CONFIGS[talaId].defaultBpm, fromUrl: parsed.hasAny };
 }
 
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const defaultId = TALA_IDS[0]!;
-  const [talaId, setTalaId] = useState<TalaId>(() => readInitialTalaState(defaultId).talaId);
-  const [bpm, setBpm] = useState<number>(() => readInitialTalaState(defaultId).bpm);
+  const [initial] = useState(() => readInitialTalaState(defaultId));
+  const [talaId, setTalaId] = useState<TalaId>(initial.talaId);
+  const [bpm, setBpm] = useState<number>(initial.bpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
@@ -115,13 +117,13 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const spec = TALA_CONFIGS[talaId];
 
   const syncUrlParams = useCallback((nextTala: TalaId, nextBpm: number) => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    params.set("tala", nextTala);
-    params.set("bpm", String(nextBpm));
-    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-    window.history.replaceState(null, "", nextUrl);
+    updateStudyParams({ tala: nextTala, bpm: String(nextBpm) });
   }, []);
+
+  // A shared link opens in canonical form: an unknown tala falls back and an out-of-range tempo is clamped.
+  useEffect(() => {
+    if (initial.fromUrl) syncUrlParams(initial.talaId, initial.bpm);
+  }, [initial, syncUrlParams]);
 
   const roleText = (r: BeatRole) =>
     r === "sam" ? strings.samLabel : r === "khali" ? strings.khaliLabel : r === "tali" ? strings.taliLabel : "";
@@ -343,6 +345,16 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
       }}
       onToggleMute={() => soundscape.setMuted(!muted)}
       onChangeBpm={handleBpm}
+      share={
+        <ShareButton
+          locale={locale}
+          shareLabel={strings.shareLabel}
+          shareCopied={strings.shareCopied}
+          shareFailed={strings.shareFailed}
+          title={spec.name[locale]}
+          params={{ tala: talaId, bpm: String(bpm) }}
+        />
+      }
       notice={
         audioNotice === "unsupported"
           ? strings.talaAudioUnsupported

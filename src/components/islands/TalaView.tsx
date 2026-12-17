@@ -1,8 +1,9 @@
 // Server-safe presentational layout for the Tala Mandala instrument.
 // Shared between the static TalaResting fallback and the hydrated TalaMandala island so layout geometry is identical (CLS = 0).
-import type { KeyboardEvent, MouseEvent, RefObject } from "react";
+import type { KeyboardEvent, MouseEvent, ReactNode, RefObject } from "react";
 import { Play, Pause, Volume2, VolumeX, Ear, EarOff, Minus, Plus } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { StatusNotice } from "@/components/ui/StatusNotice";
 import {
   TALA_CONFIGS,
   TALA_IDS,
@@ -55,6 +56,8 @@ export interface TalaViewProps {
   onChangeBpm?: (next: number) => void;
   /** A recovery message (no Web Audio, or the rhythm engine failed to load), shown as a live status. */
   notice?: string;
+  /** The share control: a live button in the island, a still placeholder in the resting state. */
+  share?: ReactNode;
 }
 
 export function TalaView({
@@ -78,6 +81,7 @@ export function TalaView({
   onToggleDrone,
   onToggleMute,
   notice,
+  share,
   onChangeBpm,
 }: TalaViewProps) {
   const spec = TALA_CONFIGS[talaId];
@@ -303,7 +307,7 @@ export function TalaView({
               </span>
             </>
           )}
-
+          {share}
           <span className="mono-label ml-auto text-gold-bright">{bpm} BPM</span>
         </div>
 
@@ -375,17 +379,7 @@ export function TalaView({
         </div>
 
         <div className="flex flex-col gap-1.5 border-t border-line-stage pt-3">
-          {notice ? (
-            <p
-              role="status"
-              aria-live="polite"
-              data-tala-notice=""
-              className="border border-line-stage-strong bg-stage-elevated px-4 py-3 text-sm text-paper"
-              lang={locale}
-            >
-              {notice}
-            </p>
-          ) : null}
+          {notice ? <StatusNotice locale={locale} text={notice} /> : null}
           <p
             role={interactive && muted ? "status" : undefined}
             className={`min-h-[2.25rem] text-xs leading-relaxed ${muted ? "text-gold-bright" : "text-paper/80"}`}

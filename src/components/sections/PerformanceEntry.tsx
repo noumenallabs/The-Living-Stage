@@ -4,6 +4,7 @@ import { parseYouTubeId } from "@/lib/embeds/youtube";
 import { pickText } from "@/lib/content/pick";
 import { EmbedFacade, type WatchForNote } from "@/components/islands/EmbedFacade";
 import { EMBED_FACADE_KEYS } from "@/lib/i18n/islandKeys";
+import { ShareButton } from "@/components/islands/ShareButton";
 
 interface PerformanceEntryProps {
   locale: Locale;
@@ -12,10 +13,19 @@ interface PerformanceEntryProps {
   traditionName: string;
   /** First performance on the page: its poster loads eagerly. */
   priority?: boolean;
+  /** True when multiple performances render on the same route (e.g. /theatre/). */
+  multiPerformance?: boolean;
 }
 
 /** One performance in the theatre: heading, summary, the embed (or a credit card if it cannot play), credits. */
-export function PerformanceEntry({ locale, strings, embed, traditionName, priority = false }: PerformanceEntryProps) {
+export function PerformanceEntry({
+  locale,
+  strings,
+  embed,
+  traditionName,
+  priority = false,
+  multiPerformance = false,
+}: PerformanceEntryProps) {
   const item = pickText(embed.item, locale);
   const summary = embed.summary ? pickText(embed.summary, locale) : null;
   const videoId = parseYouTubeId(embed.url);
@@ -46,6 +56,7 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
           label={label}
           watchFor={watchFor}
           priority={priority}
+          urlPerfId={multiPerformance ? embed.tradition : undefined}
         />
       ) : null}
       <div className="flex flex-col gap-3 text-sm text-paper/90">
@@ -79,11 +90,20 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
             </a>
           </dd>
         </dl>
-        <p>
+        <div className="flex flex-wrap items-center gap-3">
           <a href={embed.url} target="_blank" rel="noopener" className="hairline-btn text-sm" lang={locale}>
             {strings.embedWatchOnYouTube}
           </a>
-        </p>
+          <ShareButton
+            locale={locale}
+            shareLabel={strings.shareLabel}
+            shareCopied={strings.shareCopied}
+            shareFailed={strings.shareFailed}
+            title={`${traditionName} — ${item.text}`}
+            perfId={multiPerformance ? embed.tradition : undefined}
+            hash={multiPerformance ? `perf-${embed.tradition}` : undefined}
+          />
+        </div>
       </div>
     </article>
   );

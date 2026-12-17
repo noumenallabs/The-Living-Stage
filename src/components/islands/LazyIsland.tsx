@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 
 import type { Locale } from "@/lib/i18n/strings";
 import type { TalaMandalaStrings } from "@/components/islands/TalaMandala";
 import type { NavarasaStrings } from "@/components/islands/NavarasaChamber";
+import { hasDeepLinkForIsland } from "@/lib/url/studyState";
 
 export type IslandKind = "tala" | "navarasa" | "atmosphere";
 
@@ -55,7 +56,11 @@ export function LazyIsland(props: LazyIslandProps) {
         });
     };
 
-    if (attempt > 0 || typeof IntersectionObserver === "undefined") {
+    if (
+      attempt > 0 ||
+      typeof IntersectionObserver === "undefined" ||
+      hasDeepLinkForIsland(island, window.location.search)
+    ) {
       load();
     } else {
       observer = new IntersectionObserver(

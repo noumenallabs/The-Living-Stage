@@ -151,6 +151,9 @@ export interface UiStrings {
   embedReturnPoster: string;
   talaAudioUnsupported: string;
   talaCycleLoadError: string;
+  shareLabel: string;
+  shareCopied: string;
+  shareFailed: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -314,6 +317,9 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     embedReturnPoster: "Return to poster",
     talaAudioUnsupported: "Synthesized audio is unavailable in this browser. Visual beat pulses remain active.",
     talaCycleLoadError: "The rhythm cycle could not load. Please try again.",
+    shareLabel: "Share",
+    shareCopied: "Link copied",
+    shareFailed: "Could not copy link",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -466,6 +472,9 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     embedReturnPoster: "పోస్టర్‌కు తిరిగి వెళ్ళండి",
     talaAudioUnsupported: "ఈ బ్రౌజర్‌లో సింథసైజ్డ్ ధ్వని అందుబాటులో లేదు. దృశ్య బీట్ స్పందనలు కొనసాగుతాయి.",
     talaCycleLoadError: "తాళ చక్రం లోడ్ కాలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి.",
+    shareLabel: "పంచుకోండి",
+    shareCopied: "లింక్ కాపీ అయింది",
+    shareFailed: "లింక్ కాపీ కాలేదు",
   },
 };
 

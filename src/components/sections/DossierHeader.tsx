@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TTradition } from "@/lib/content/loader";
+import { ShareButton } from "@/components/islands/ShareButton";
 
 interface DossierHeaderProps {
   locale: Locale;
@@ -36,6 +37,14 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
         <Link href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>
           {strings.navMudras}
         </Link>
+        <ShareButton
+          locale={locale}
+          shareLabel={strings.shareLabel}
+          shareCopied={strings.shareCopied}
+          shareFailed={strings.shareFailed}
+          title={tradition.name[locale]}
+          tone="paper"
+        />
       </div>
     </header>
   );
