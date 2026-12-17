@@ -309,3 +309,75 @@ test("TalaMandala shows unsupported-audio notice while keeping visual beats acti
   await expect(notice).toHaveAttribute("aria-live", "polite");
   await expect(ringBtn).toContainText("2 / 8");
 });
+
+test("manual reduced-motion toggle reveals acts, disables smooth scroll, persists on reload, and restores live", async ({
+  page,
+}) => {
+  test.skip(test.info().project.use.reducedMotion === "reduce");
+  await visit(page, "");
+
+  const toggle = page.locator("header button[aria-pressed]").first();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+  // Enable reduced motion live
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+  const reducedState = await page.evaluate(() => {
+    const html = document.documentElement;
+    const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
+    return {
+      stored: localStorage.getItem("ls-reduced-motion"),
+      reducedMotion: html.dataset.reducedMotion,
+      motionFrozen: html.dataset.motionFrozen,
+      motionReady: html.dataset.motionReady,
+      scrollBehavior: getComputedStyle(html).scrollBehavior,
+      canvasCount: document.querySelectorAll("canvas.shader-backdrop").length,
+      allRevealed: reveals.length > 0 && reveals.every((el) => el.dataset.revealed === "true"),
+      allUnclipped:
+        wipes.length > 0 &&
+        wipes.every((el) => {
+          const clip = getComputedStyle(el).clipPath;
+          return el.dataset.wiped === "true" && (clip === "none" || clip === "inset(0px)");
+        }),
+    };
+  });
+
+  expect(reducedState.stored).toBe("true");
+  expect(reducedState.reducedMotion).toBe("true");
+  expect(reducedState.motionFrozen).toBe("true");
+  expect(reducedState.motionReady).toBe("false");
+  expect(reducedState.scrollBehavior).toBe("auto");
+  expect(reducedState.canvasCount).toBe(0);
+  expect(reducedState.allRevealed).toBe(true);
+  expect(reducedState.allUnclipped).toBe(true);
+
+  // Reload and confirm persistence
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const afterReload = await page.evaluate(() => ({
+    reducedMotion: document.documentElement.dataset.reducedMotion,
+    motionFrozen: document.documentElement.dataset.motionFrozen,
+    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+  }));
+  expect(afterReload.reducedMotion).toBe("true");
+  expect(afterReload.motionFrozen).toBe("true");
+  expect(afterReload.scrollBehavior).toBe("auto");
+
+  // Re-enable motion without reload
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  const restored = await page.evaluate(() => ({
+    stored: localStorage.getItem("ls-reduced-motion"),
+    reducedMotion: document.documentElement.dataset.reducedMotion,
+    motionFrozen: document.documentElement.dataset.motionFrozen,
+    motionReady: document.documentElement.dataset.motionReady,
+    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+  }));
+  expect(restored.stored).toBe("false");
+  expect(restored.reducedMotion).toBe("false");
+  expect(restored.motionFrozen).toBe("false");
+  expect(restored.motionReady).toBe("true");
+  expect(restored.scrollBehavior).toBe("smooth");
+});

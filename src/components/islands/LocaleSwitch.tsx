@@ -1,23 +1,21 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Sparkles, PauseCircle } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { prefersReducedMotion } from "@/styles/motion";
+import {
+  getServerReducedMotion,
+  prefersReducedMotion,
+  setReducedMotion,
+  subscribeReducedMotion,
+  syncMotionAttributes,
+} from "@/styles/motion";
 
 export const LOCALE_SWITCH_KEYS = ["siteTitle", "localeToggleLabel", "motionReduced", "motionActive"] as const;
 
 export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_KEYS)[number]>;
-
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-const subscribeReducedMotion = (onChange: () => void) => {
-  const mq = window.matchMedia(REDUCED_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-};
-const serverReducedMotion = () => false;
 
 interface LocaleSwitchProps {
   locale: Locale;
@@ -27,18 +25,13 @@ interface LocaleSwitchProps {
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const pathname = usePathname() || `/${locale}/`;
   const router = useRouter();
-  const systemReduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, serverReducedMotion);
-  const [reducedOverride, setReducedOverride] = useState<boolean | null>(null);
-  const reduced = reducedOverride ?? systemReduced;
+  const reduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, getServerReducedMotion);
 
   const otherLocale: Locale = locale === "en" ? "te" : "en";
   const targetPath = pathname.replace(/^\/(en|te)(?=\/|$)/, `/${otherLocale}`);
 
   useEffect(() => {
-    const frozen = prefersReducedMotion() ? "true" : "false";
-    if (document.documentElement.dataset.motionFrozen !== frozen) {
-      document.documentElement.dataset.motionFrozen = frozen;
-    }
+    syncMotionAttributes();
   }, []);
 
   // The href stays pathname-only for the server render and crawlers. On click, keep the query and hash
@@ -50,11 +43,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   };
 
   const handleToggleMotion = () => {
-    const next = !reduced;
-    setReducedOverride(next);
-    document.documentElement.dataset.reducedMotion = next ? "true" : "false";
-    document.documentElement.dataset.motionFrozen = next ? "true" : "false";
-    window.dispatchEvent(new CustomEvent("ls:motion-change", { detail: { reduced: next } }));
+    setReducedMotion(!reduced);
   };
 
   return (
