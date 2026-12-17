@@ -26,9 +26,13 @@ describe("correction issue URL (spec v11 2.4)", () => {
   });
 
   it("says no source when none is given, and keeps the body within a safe length", () => {
-    const short = new URL(correctionIssueUrl({ room: "Tala", pageUrl: "https://x.invalid/en/tala/", what: "x", source: " " }));
+    const short = new URL(
+      correctionIssueUrl({ room: "Tala", pageUrl: "https://x.invalid/en/tala/", what: "x", source: " " }),
+    );
     assert.ok((short.searchParams.get("body") ?? "").includes("None given."));
-    const long = new URL(correctionIssueUrl({ room: "Tala", pageUrl: "https://x.invalid/en/tala/", what: "y".repeat(9000), source: "" }));
+    const long = new URL(
+      correctionIssueUrl({ room: "Tala", pageUrl: "https://x.invalid/en/tala/", what: "y".repeat(9000), source: "" }),
+    );
     assert.ok((long.searchParams.get("body") ?? "").length <= 3000);
   });
 });

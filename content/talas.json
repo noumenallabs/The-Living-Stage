@@ -7,11 +7,7 @@
     },
     "system": "carnatic",
     "beats": 8,
-    "angas": [
-      4,
-      2,
-      2
-    ],
+    "angas": [4, 2, 2],
     "status": "draft"
   },
   {
@@ -22,10 +18,7 @@
     },
     "system": "carnatic",
     "beats": 6,
-    "angas": [
-      2,
-      4
-    ],
+    "angas": [2, 4],
     "status": "draft"
   },
   {
@@ -36,10 +29,7 @@
     },
     "system": "carnatic",
     "beats": 7,
-    "angas": [
-      3,
-      4
-    ],
+    "angas": [3, 2, 2],
     "status": "draft"
   },
   {
@@ -50,10 +40,7 @@
     },
     "system": "carnatic",
     "beats": 5,
-    "angas": [
-      2,
-      3
-    ],
+    "angas": [2, 3],
     "status": "draft"
   },
   {
@@ -64,12 +51,7 @@
     },
     "system": "hindustani",
     "beats": 16,
-    "angas": [
-      4,
-      4,
-      4,
-      4
-    ],
+    "angas": [4, 4, 4, 4],
     "status": "draft"
   }
 ]

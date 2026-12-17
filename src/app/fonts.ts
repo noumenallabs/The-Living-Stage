@@ -33,8 +33,4 @@ const notoTelugu = localFont({
   variable: "--font-noto-telugu",
 });
 
-export const fontClasses = [
-  cormorant.variable,
-  inter.variable,
-  notoTelugu.variable,
-].join(" ");
+export const fontClasses = [cormorant.variable, inter.variable, notoTelugu.variable].join(" ");
