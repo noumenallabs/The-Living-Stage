@@ -63,6 +63,13 @@ const themeInitScript = `(()=>{var d=document.documentElement,m=matchMedia("(pre
 
 const motionInitScript = `(()=>{var d=document.documentElement.dataset,s=null;try{s=localStorage.getItem("ls-reduced-motion")}catch{}var r=s==="true"||(s!=="false"&&matchMedia("(prefers-reduced-motion: reduce)").matches);d.reducedMotion=r?"true":"false";d.motionFrozen=r?"true":"false"})();`;
 
+// Vercel Web Analytics: first-party and cookieless (spec v11 §10.4). Added only to builds that run on Vercel,
+// and loaded after the page's load event so it stays off the critical path.
+const analyticsScript =
+  process.env.VERCEL === "1"
+    ? `window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};addEventListener("load",()=>{var s=document.createElement("script");s.src="/_vercel/insights/script.js";s.defer=true;document.head.appendChild(s)});`
+    : null;
+
 const swRegisterScript = `if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));`;
 
 export default async function LocaleLayout({
@@ -82,6 +89,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: swRegisterScript }} />
+        {analyticsScript ? <script dangerouslySetInnerHTML={{ __html: analyticsScript }} /> : null}
       </head>
       <body className="mobile-dock-spacer">
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(speculationRules) }} />
