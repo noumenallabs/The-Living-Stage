@@ -53,7 +53,7 @@ function writeMuted(on: boolean): void {
  * - Shared drone subscriber store so TopBar, Theatre, and Act V buttons stay 100% synced
  * - Distinct Carnatic Mridangam vs. Hindustani Tabla percussion timbres + brass Manjira
  */
-class SoundscapeEngine {
+export class SoundscapeEngine {
   private ctx: AudioContext | null = null;
   private dryBus: GainNode | null = null;
   private reverbSend: GainNode | null = null;
@@ -65,6 +65,21 @@ class SoundscapeEngine {
   private master: GainNode | null = null;
   private muted = readMuted();
   private muteListeners = new Set<() => void>();
+  private videoPlayListenerAttached = false;
+
+  constructor() {
+    this.ensureVideoPlayListener();
+  }
+
+  private readonly onVideoPlay = (): void => {
+    if (this.droneActive) this.stopTanpura();
+  };
+
+  private ensureVideoPlayListener(): void {
+    if (this.videoPlayListenerAttached || typeof window === "undefined") return;
+    window.addEventListener("ls:video-play", this.onVideoPlay);
+    this.videoPlayListenerAttached = true;
+  }
 
   /** Mute silences the drone and every tala stroke: all of them route through the master gain. */
   public setMuted = (on: boolean): void => {
@@ -238,6 +253,7 @@ class SoundscapeEngine {
     }
     const ctx = this.ensureContext();
     if (!ctx || !this.dryBus || !this.reverbSend) return false;
+    this.ensureVideoPlayListener();
 
     const t = ctx.currentTime;
     const saLow = this.shrutiHz;

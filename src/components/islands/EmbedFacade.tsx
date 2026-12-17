@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { soundscape } from "@/lib/audio/soundscape";
 import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
 
 export interface WatchForNote {
@@ -52,7 +51,6 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
   }, [near]);
 
   const begin = (startSec: number | null) => {
-    if (soundscape.isDroneActive()) soundscape.stopTanpura();
     window.dispatchEvent(new CustomEvent("ls:video-play"));
     setRequest((prev) => ({ startSec, nonce: (prev?.nonce ?? 0) + 1 }));
   };

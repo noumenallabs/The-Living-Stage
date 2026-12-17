@@ -74,4 +74,41 @@ describe("Static Export Output & Governance Verification (out/)", () => {
       assert.ok(navarasa.includes('data-moment="navarasa-aura"'));
     }
   });
+
+  it("excludes Web Audio soundscape synthesis chunks from the 18 video-only routes", () => {
+    const videoOnlyRoutes = [
+      "/theatre",
+      "/traditions/kuchipudi",
+      "/traditions/bharatanatyam",
+      "/traditions/kathak",
+      "/traditions/odissi",
+      "/traditions/kathakali",
+      "/traditions/mohiniyattam",
+      "/traditions/manipuri",
+      "/traditions/sattriya",
+    ];
+    const forbiddenSymbols = ["SoundscapeEngine", "createHallImpulse", "pluckTanpuraString"];
+    const chunkCache = new Map<string, string>();
+
+    for (const locale of ["en", "te"] as const) {
+      for (const route of videoOnlyRoutes) {
+        const html = readRouteHtml(locale, route);
+        const scripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]!);
+        for (const src of scripts) {
+          let code = chunkCache.get(src);
+          if (code === undefined) {
+            const diskPath = path.join(OUT_DIR, src);
+            code = fs.existsSync(diskPath) ? fs.readFileSync(diskPath, "utf8") : "";
+            chunkCache.set(src, code);
+          }
+          for (const sym of forbiddenSymbols) {
+            assert.ok(
+              !code.includes(sym),
+              `/${locale}${route} chunk ${src} must not bundle soundscape symbol ${sym}`,
+            );
+          }
+        }
+      }
+    }
+  });
 });
