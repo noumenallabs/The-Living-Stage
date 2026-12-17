@@ -200,20 +200,14 @@ export function AtmosphericShader() {
 
     // Scroll reveals are managed per-route by the pathname effect above.
 
-    // Delegated Act II Eight Worlds bidirectional shutter-wipe + map pin sync
+    // Delegated Act II Eight Worlds active tradition + map pin sync
     const setActiveTradition = (tradId: string) => {
       const root = document.getElementById("act-2");
       if (!root || tradId === activeTraditionId) return;
-      const prevId = activeTraditionId;
       activeTraditionId = tradId;
 
       root.querySelectorAll<HTMLElement>("[data-tradition]").forEach((el) => {
         el.dataset.active = el.dataset.tradition === tradId ? "true" : "false";
-      });
-      root.querySelectorAll<HTMLElement>("[data-stage-plate]").forEach((el) => {
-        const id = el.dataset.stagePlate;
-        el.dataset.under = id === prevId ? "true" : "false";
-        el.dataset.active = id === tradId ? "true" : "false";
       });
       root.querySelectorAll<SVGElement>("[data-map-pin]").forEach((el) => {
         const active = el.dataset.mapPin === tradId;

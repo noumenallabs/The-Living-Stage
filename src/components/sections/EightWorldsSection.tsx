@@ -21,7 +21,6 @@ export function EightWorldsSection({
   return (
     <section
       id="act-2"
-      data-moment="shutter-wipe"
       className="surface-stage border-t border-[var(--color-line-stage)]"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-12 sm:px-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
@@ -54,7 +53,7 @@ export function EightWorldsSection({
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="touch-target grid w-full grid-cols-[2.2rem_1fr_auto] items-baseline gap-3 py-4"
                   >
-                    <span className="mono-label text-xs text-[var(--color-paper)]/70">
+                    <span className="mono-label tabular-nums text-xs text-[var(--color-paper)]/70" lang="en">
                       0{idx + 1}
                     </span>
                     <span className="ew-name text-[var(--color-paper)]" lang={locale} data-vt={tr.id}>

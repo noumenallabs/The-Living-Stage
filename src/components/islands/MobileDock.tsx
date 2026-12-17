@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Hand, Theater, Sparkles, Flame, Archive, Metronome } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { isRouteActive } from "@/lib/i18n/nav";
 
 interface MobileDockProps {
   locale: Locale;
@@ -37,7 +38,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
     >
       <ul className="mx-auto grid max-w-lg grid-cols-7">
         {items.map(({ href, label, Icon }) => {
-          const active = pathname === href || (href !== `/${locale}/` && pathname.startsWith(href));
+          const active = isRouteActive(pathname, href, locale);
           return (
             <li key={href}>
               <Link

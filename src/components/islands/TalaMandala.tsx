@@ -223,7 +223,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
         >
           <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
           <span className="pointer-events-none absolute flex flex-col items-center text-center">
-            <span className="mono-label text-[11px] text-[var(--color-gold)]">
+            <span className="mono-label tabular-nums text-[11px] text-[var(--color-gold)]" lang="en">
               {activeBeat + 1} / {spec.beats}
             </span>
             <span className="display-serif text-4xl text-[var(--color-paper)]">
@@ -309,7 +309,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             {muted ? strings.synthUnmute : strings.synthMute}
           </button>
 
-          <span className="mono-label text-[var(--color-gold-bright)]">{bpm} BPM</span>
+          <span className="mono-label tabular-nums text-[var(--color-gold-bright)]" lang="en">{bpm} BPM</span>
         </div>
 
         <label className="flex flex-col gap-1 text-sm text-[var(--color-paper)]/85" lang={locale}>

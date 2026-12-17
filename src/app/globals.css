@@ -42,7 +42,18 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body::after {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  body:not(:has(main > .surface-paper:first-child))::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -140,11 +151,13 @@
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .mono-label {
   font-family: var(--font-sans);
   font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -361,8 +374,10 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   will-change: transform;
 }
 
-.hero-monumental-italic {
+/* Intentionally upright gold display line (keeps the 3-font-file budget in src/app/fonts.ts). */
+.hero-monumental-accent {
   display: block;
+  font-style: normal;
   color: var(--color-gold-bright);
   transform: translate3d(calc(var(--hero-p, 0) * 22px), 0, 0);
   will-change: transform;
@@ -389,7 +404,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
       linear-gradient(180deg, rgb(17 16 14 / 0.45) 0%, transparent 22%, transparent 74%, #11100E 100%);
   }
 
-  .hero-monumental-italic {
+  .hero-monumental-accent {
     padding-left: clamp(1.5rem, 5vw, 4.5rem);
   }
 }
@@ -726,9 +741,30 @@ html[data-reduced-motion="true"] .constellation-dot {
   animation: none;
 }
 
+.topbar-link {
+  color: rgb(243 239 231 / 0.8);
+  transition: color var(--dur-2) var(--ease-abhinaya);
+}
+
+.topbar-link:hover,
+.topbar-link[aria-current="page"] {
+  color: var(--color-gold-bright);
+}
+
+.topbar-link-label {
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-2) var(--ease-abhinaya);
+}
+
+.topbar-link[aria-current="page"] .topbar-link-label {
+  border-bottom-color: var(--color-gold-bright);
+}
+
 /* Telugu overrides for Latin typographic classes (E1 WP-A, F5/F6).
-   These sit at the end of the file so they win over the component classes above. */
-:lang(te) * {
+   These sit at the end of the file so they win over the component classes above.
+   Explicit Latin/numeric spans (lang="en", lang="und-Latn") keep their tracking. */
+:lang(te) *:not(:lang(en), :lang(und-Latn)) {
   letter-spacing: 0;
   text-transform: none;
 }
@@ -888,7 +924,9 @@ h1:lang(te).hero-title {
   color: var(--color-vermilion);
 }
 
-/* Catalogue grid: hairlines on the paper, no filled cards. */
+/* Catalogue grid: hairlines on the paper, no filled cards.
+   Below 40rem cards stack in one column; from 40rem up each card spans five subgrid tracks
+   (meta, glyph, name, IAST, claim) so headings, IAST labels, and claim hairlines align across rows. */
 .mudra-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -899,21 +937,10 @@ h1:lang(te).hero-title {
   border-left: 1px solid var(--color-line-paper);
 }
 
-@media (min-width: 40rem) {
-  .mudra-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .mudra-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .mudra-cell {
   display: flex;
   min-width: 0;
+  container-type: inline-size;
   padding: 1.5rem 1.25rem 1.75rem;
   border-right: 1px solid var(--color-line-paper);
   border-bottom: 1px solid var(--color-line-paper);
@@ -925,6 +952,44 @@ h1:lang(te).hero-title {
   flex-direction: column;
   gap: 0.75rem;
   min-width: 0;
+}
+
+@media (min-width: 40rem) {
+  .mudra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mudra-cell {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0.75rem;
+    container-type: normal;
+  }
+
+  .mudra-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .mudra-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 17rem) {
+  .mudra-glyph {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .mudra-name {
+    font-size: 1.45rem;
+  }
 }
 
 .mudra-card-meta {
@@ -965,6 +1030,13 @@ h1:lang(te).hero-title {
   margin-top: auto;
   padding-top: 0.875rem;
   border-top: 1px solid var(--color-line-paper);
+}
+
+@media (min-width: 40rem) {
+  .mudra-claim {
+    justify-content: space-between;
+    margin-top: 0;
+  }
 }
 
 .mudra-claim p {

@@ -63,7 +63,7 @@ describe("Static Export Output & Governance Verification (out/)", () => {
     for (const locale of ["en", "te"] as const) {
       const home = readRouteHtml(locale, "");
       assert.ok(home.includes('data-concept-label'), `/${locale}/ must visibly label concept images`);
-      assert.ok(home.includes('data-moment="shutter-wipe"'));
+      assert.ok(home.includes('data-moment="room-morph"'));
       assert.ok(home.includes('data-tradition="kathakali"'));
       assert.ok(home.includes('id="act-3"'));
       assert.ok(home.includes('data-moment="mudra-constellation"'));

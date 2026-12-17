@@ -43,4 +43,12 @@ describe("font subsets cover the site's text (spec v11 10.4)", () => {
     assert.deepEqual(missing(need, covered("Inter-Latin.chars.txt")), [], "re-run scripts/subset-fonts.py");
     assert.deepEqual(missing(need, covered("CormorantGaramond-400.chars.txt")), [], "re-run scripts/subset-fonts.py");
   });
+
+  it("keeps self-hosted font file count within policy/budgets.json", () => {
+    const budgets = JSON.parse(fs.readFileSync(path.join(root, "policy/budgets.json"), "utf8")) as {
+      speed: { fontFiles: number };
+    };
+    const woff2Files = fs.readdirSync(path.join(root, "src/fonts")).filter((f) => f.endsWith(".woff2"));
+    assert.equal(woff2Files.length, budgets.speed.fontFiles);
+  });
 });

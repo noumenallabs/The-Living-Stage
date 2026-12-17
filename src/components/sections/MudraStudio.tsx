@@ -77,7 +77,7 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
               <span lang={locale} className="display-serif">
                 {CLASS_LABEL[cls](strings)}
               </span>
-              <span className="mono-label mudra-group-count">{items.length}</span>
+              <span className="mono-label tabular-nums mudra-group-count" lang="en">{items.length}</span>
             </h2>
             <ul className="mudra-grid">
               {items.map((m) => (
@@ -112,7 +112,7 @@ function MudraCard({ mudra, locale, index }: MudraCardProps) {
   return (
     <article className="mudra-card">
       <div className="mudra-card-meta">
-        <span className="mono-label mudra-card-ref">{mudra.adRef}</span>
+        <span className="mono-label tabular-nums mudra-card-ref" lang="en">{mudra.adRef}</span>
       </div>
       <svg viewBox="0 0 100 100" role="img" aria-label={name} className="mudra-glyph">
         <path
