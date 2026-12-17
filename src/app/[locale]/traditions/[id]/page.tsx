@@ -26,11 +26,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function TraditionPage({
-  params,
-}: {
-  params: Promise<{ locale: string; id: string }>;
-}) {
+export default async function TraditionPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale: raw, id } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -39,7 +35,5 @@ export default async function TraditionPage({
   if (!tradition || !room) notFound();
 
   const embed = loadAllEmbeds().find((e) => e.tradition === id);
-  return (
-    <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />
-  );
+  return <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />;
 }

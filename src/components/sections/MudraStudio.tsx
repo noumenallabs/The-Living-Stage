@@ -1,7 +1,10 @@
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { pickStrings, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import type { SourceEntry, TMudra } from "@/lib/content/loader";
 import { pickText } from "@/lib/content/pick";
 import { MUDRA_CALLIGRAPHY } from "@/lib/mudras/svgPaths";
+import { StatusAnnouncer } from "@/components/islands/StatusAnnouncer";
+import { MudraKeywordFilter } from "@/components/islands/MudraKeywordFilter";
+import { MUDRA_FILTER_KEYS } from "@/lib/i18n/islandKeys";
 
 type MudraClass = TMudra["class"];
 type FilterKey = "all" | MudraClass;
@@ -43,12 +46,7 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
         </legend>
         <div className="mudra-filter-options">
           {FILTER_ORDER.map((key) => (
-            <label
-              key={key}
-              htmlFor={FILTER_ID[key]}
-              lang={locale}
-              className="mudra-filter-option mono-label"
-            >
+            <label key={key} htmlFor={FILTER_ID[key]} lang={locale} className="mudra-filter-option mono-label">
               <input
                 id={FILTER_ID[key]}
                 type="radio"
@@ -63,16 +61,18 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
         </div>
       </fieldset>
 
+      <StatusAnnouncer radioName="mudra-filter" />
+      <MudraKeywordFilter
+        locale={locale}
+        strings={pickStrings(strings, MUDRA_FILTER_KEYS)}
+        totalCount={mudras.length}
+      />
+
       {CLASS_ORDER.map((cls) => {
         const items = mudras.filter((m) => m.class === cls);
         const headingId = `mudra-group-${cls}`;
         return (
-          <section
-            key={cls}
-            data-mudra-group={cls}
-            aria-labelledby={headingId}
-            className="mudra-group"
-          >
+          <section key={cls} data-mudra-group={cls} aria-labelledby={headingId} className="mudra-group">
             <h2 id={headingId} className="mudra-group-heading">
               <span lang={locale} className="display-serif">
                 {CLASS_LABEL[cls](strings)}
@@ -80,16 +80,25 @@ export function MudraStudio({ locale, strings, mudras, index }: MudraStudioProps
               <span className="mono-label mudra-group-count">{items.length}</span>
             </h2>
             <ul className="mudra-grid">
-              {items.map((m) => (
-                <li key={m.id} id={`mudra-${m.id}`} className="mudra-cell dossier-chapter">
-                  <MudraCard
-                    mudra={m}
-                    locale={locale}
-                    strings={strings}
-                    index={index}
-                  />
-                </li>
-              ))}
+              {items.map((m) => {
+                const searchBlob = [m.name.en, m.name.te, m.iast, m.meaning.en, m.meaning.te, m.adRef]
+                  .join(" ")
+                  .normalize("NFD")
+                  .replace(/[\u0300-\u036f]/g, "")
+                  .toLowerCase();
+                return (
+                  <li
+                    key={m.id}
+                    id={`mudra-${m.id}`}
+                    data-mudra-card=""
+                    data-mudra-class={m.class}
+                    data-mudra-search={searchBlob}
+                    className="mudra-cell dossier-chapter"
+                  >
+                    <MudraCard mudra={m} locale={locale} strings={strings} index={index} />
+                  </li>
+                );
+              })}
             </ul>
           </section>
         );
@@ -127,10 +136,12 @@ function MudraCard({ mudra, locale, index }: MudraCardProps) {
       <h3 lang={locale} className="display-serif mudra-name">
         {name}
       </h3>
-      <p lang="und-Latn" translate="no" className="theatre-iast mudra-iast">{mudra.iast}</p>
+      <p lang="und-Latn" translate="no" className="theatre-iast mudra-iast">
+        {mudra.iast}
+      </p>
       <div className="mudra-claim">
         <p lang={meaning.lang}>{meaning.text}</p>
-        <ul className="flex flex-col gap-1 text-[0.8rem] text-[var(--color-indigo)]">
+        <ul className="flex flex-col gap-1 text-[0.8rem] text-indigo">
           {mudra.sources.map((ref, i) => {
             const entry = index.get(ref.sourceId);
             return (

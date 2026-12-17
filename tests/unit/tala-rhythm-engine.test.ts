@@ -1,12 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  TALA_CONFIGS,
-  clampBpm,
-  beatIntervalMs,
-  advanceBeat,
-  classifyBeat,
-} from "../../src/lib/tala/rhythmEngine.ts";
+import { TALA_CONFIGS, clampBpm, beatIntervalMs, advanceBeat, classifyBeat } from "../../src/lib/tala/rhythmEngine.ts";
 import { angas, dur, talaDelay } from "../../src/styles/motion.ts";
 
 describe("Tala Rhythm Engine & Motion Timing", () => {

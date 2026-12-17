@@ -1,12 +1,10 @@
 import { Fragment } from "react";
-import type { Metadata } from "next";
-import { pageTitle } from "@/lib/i18n/pageTitle";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllEmbeds, loadAllTraditions, type TEmbed } from "@/lib/content/loader";
 import { PerformanceEntry } from "@/components/sections/PerformanceEntry";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { VideoObjectData } from "@/components/ui/VideoObjectData";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { createRoomMetadata } from "@/lib/seo/site";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -24,26 +22,13 @@ const TRADITION_ORDER = [
   "sattriya",
 ] as const;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    title: pageTitle(strings.navStudy, strings),
-    alternates: roomAlternates(locale, "/theatre"),
-    ...roomSocial(locale, "/theatre", strings.navStudy),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "/theatre",
+  title: (s) => s.navStudy,
+  socialAlt: (s) => s.navStudy,
+});
 
-export default async function TheatrePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function TheatrePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -58,10 +43,10 @@ export default async function TheatrePage({
     <section className="surface-stage px-4 pb-12 pt-24 sm:px-6 lg:pb-16 lg:pt-28">
       <div className="mx-auto flex max-w-4xl flex-col">
         <header className="flex flex-col gap-3 pb-4">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
             {strings.navStudy}
           </h1>
-          <p className="text-base text-[var(--color-paper)]/85" lang={locale}>
+          <p className="text-base text-paper/85" lang={locale}>
             {strings.theatreIntro}
           </p>
         </header>

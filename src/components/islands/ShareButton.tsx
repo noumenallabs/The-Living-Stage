@@ -18,6 +18,8 @@ interface ShareButtonProps {
   perfId?: string;
   /** Optional fragment identifier (without '#') to include when sharing a specific section. */
   hash?: string;
+  /** Optional custom button class override (defaults to hairline-btn / hairline-btn-paper). */
+  className?: string;
 }
 
 type ShareStatus = "idle" | "copied" | "failed";
@@ -32,6 +34,7 @@ export function ShareButton({
   params,
   perfId,
   hash,
+  className,
 }: ShareButtonProps) {
   const [status, setStatus] = useState<ShareStatus>("idle");
   const timerRef = useRef<number>(0);
@@ -84,19 +87,12 @@ export function ShareButton({
     }
   };
 
-  const btnClass = tone === "paper" ? "hairline-btn-paper text-sm" : "hairline-btn text-sm";
-  const visibleLabel =
-    status === "copied" ? shareCopied : status === "failed" ? shareFailed : shareLabel;
+  const btnClass = className ?? (tone === "paper" ? "hairline-btn-paper text-sm" : "hairline-btn text-sm");
+  const visibleLabel = status === "copied" ? shareCopied : status === "failed" ? shareFailed : shareLabel;
 
   return (
     <span className="inline-flex items-center">
-      <button
-        type="button"
-        onClick={() => void handleShare()}
-        className={btnClass}
-        lang={locale}
-        data-share-button=""
-      >
+      <button type="button" onClick={() => void handleShare()} className={btnClass} lang={locale} data-share-button="">
         {status === "copied" ? (
           <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
         ) : (

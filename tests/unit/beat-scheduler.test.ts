@@ -26,7 +26,10 @@ describe("BeatScheduler", () => {
     sched.start(0);
     ctx.currentTime = 0.45;
     await wait(60);
-    assert.deepEqual(beats.map(([i]) => i), [0, 1]);
+    assert.deepEqual(
+      beats.map(([i]) => i),
+      [0, 1],
+    );
     assert.equal(beats[1]?.[1], 0.5);
 
     sched.setInterval(0.25);

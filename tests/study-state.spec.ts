@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("URL-state sync and bilingual Share button", () => {
-  test("Navarasa deep link selects Karuna, updates URL via replaceState, and survives LocaleSwitch", async ({ page }) => {
+  test("Navarasa deep link selects Karuna, updates URL via replaceState, and survives LocaleSwitch", async ({
+    page,
+  }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
 
@@ -25,7 +27,9 @@ test.describe("URL-state sync and bilingual Share button", () => {
     expect(errors).toEqual([]);
   });
 
-  test("Tala deep link initializes Teentaal at 120 BPM without autoplay and updates URL on interaction", async ({ page }) => {
+  test("Tala deep link initializes Teentaal at 120 BPM without autoplay and updates URL on interaction", async ({
+    page,
+  }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
 
@@ -43,9 +47,9 @@ test.describe("URL-state sync and bilingual Share button", () => {
     await expect(page).toHaveURL(/bpm=132/);
     expect(await page.evaluate(() => window.history.length)).toBe(historyBefore);
 
-    await page.getByRole("button", { name: "Rupaka (3)" }).click();
+    await page.getByRole("button", { name: "Rupaka (6)" }).click();
     await expect(page).toHaveURL(/tala=rupaka/);
-    await expect(page).toHaveURL(/bpm=88/);
+    await expect(page).toHaveURL(/bpm=96/);
     expect(errors).toEqual([]);
   });
 

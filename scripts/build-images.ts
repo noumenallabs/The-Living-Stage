@@ -52,7 +52,10 @@ async function buildOne(file: string): Promise<[string, ImageEntry]> {
 
 async function main(): Promise<void> {
   fs.mkdirSync(OUT, { recursive: true });
-  const jpgs = fs.readdirSync(MEDIA).filter((f) => /\.jpe?g$/i.test(f)).sort();
+  const jpgs = fs
+    .readdirSync(MEDIA)
+    .filter((f) => /\.jpe?g$/i.test(f))
+    .sort();
   const manifest: Record<string, ImageEntry> = {};
   for (const name of jpgs) {
     const [key, entry] = await buildOne(path.join(MEDIA, name));

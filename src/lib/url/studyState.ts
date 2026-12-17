@@ -14,13 +14,7 @@ export const RASA_IDS = [
 ] as const;
 
 /** Canonical tala IDs matching TALA_CONFIGS. */
-export const TALA_IDS: readonly TalaId[] = [
-  "adi",
-  "rupaka",
-  "misra-chapu",
-  "khanda-chapu",
-  "teentaal",
-] as const;
+export const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"] as const;
 
 export const URL_STATE_EVENT = "ls:url-state";
 
@@ -40,9 +34,7 @@ export interface ParsedTalaParams {
 export function parseTalaParams(search: string): ParsedTalaParams {
   const params = new URLSearchParams(search);
   const rawTala = params.get("tala")?.trim().toLowerCase() ?? "";
-  const talaId = (TALA_IDS as readonly string[]).includes(rawTala)
-    ? (rawTala as TalaId)
-    : null;
+  const talaId = (TALA_IDS as readonly string[]).includes(rawTala) ? (rawTala as TalaId) : null;
 
   const rawBpm = params.get("bpm")?.trim() ?? "";
   let bpm: number | null = null;
@@ -96,10 +88,7 @@ export function resolveVideoTimecode(search: string, perfId?: string): number | 
   return t;
 }
 
-export function hasDeepLinkForIsland(
-  island: "tala" | "navarasa" | "atmosphere",
-  search: string,
-): boolean {
+export function hasDeepLinkForIsland(island: "tala" | "navarasa" | "atmosphere", search: string): boolean {
   if (!search || search === "?") return false;
   if (island === "navarasa") return parseRasaParam(search) !== null;
   if (island === "tala") return parseTalaParams(search).hasAny;
@@ -134,11 +123,7 @@ export function updateStudyParams(
   const next = buildUpdatedUrl(current, updates, options?.hash);
   if (next === current) return;
   const nextUrl = new URL(next);
-  window.history.replaceState(
-    window.history.state,
-    "",
-    nextUrl.pathname + nextUrl.search + nextUrl.hash,
-  );
+  window.history.replaceState(window.history.state, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
   window.dispatchEvent(new Event(URL_STATE_EVENT));
 }
 
