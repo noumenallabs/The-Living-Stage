@@ -1,16 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  NAVARASA_CATALOG,
-  getRasaByKey,
-  stepRasaIndex,
-} from "../../src/lib/navarasa/catalog.ts";
-import {
-  LOCALES,
-  isValidLocale,
-  normalizeLocale,
-  getStrings,
-} from "../../src/lib/i18n/strings.ts";
+import { NAVARASA_CATALOG, getRasaByKey, stepRasaIndex } from "../../src/lib/navarasa/catalog.ts";
+import { LOCALES, isValidLocale, normalizeLocale, getStrings } from "../../src/lib/i18n/strings.ts";
 
 describe("Navarasa Catalog & Bilingual i18n Parity", () => {
   it("contains all 9 canonical Natya Shastra rasas with valid keyboard 1–9 mapping", () => {
@@ -46,8 +37,23 @@ describe("Navarasa Catalog & Bilingual i18n Parity", () => {
     const en = getStrings("en");
     const te = getStrings("te");
     assert.deepEqual(Object.keys(en).sort(), Object.keys(te).sort());
+    for (const [k, v] of Object.entries(en)) {
+      assert.ok(v.trim().length > 0, `English dictionary key "${k}" must be non-empty`);
+    }
     for (const [k, v] of Object.entries(te)) {
       assert.ok(v.trim().length > 0, `Telugu dictionary key "${k}" must be non-empty`);
+    }
+    for (const key of [
+      "islandLoadError",
+      "retryLabel",
+      "embedLoadError",
+      "embedReturnPoster",
+      "talaAudioUnsupported",
+      "talaCycleLoadError",
+      "talaMutedHint",
+    ] as const) {
+      assert.ok(en[key].trim().length > 0, `en.${key} must be defined`);
+      assert.ok(te[key].trim().length > 0, `te.${key} must be defined`);
     }
     assert.ok(te.tanpuraLabel.includes("తంబురా"), "Telugu tanpura label must use తంబురా");
     assert.ok(te.motionLabel.includes("చలనం"), "Telugu motion label must use చలనం");

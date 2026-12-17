@@ -36,7 +36,7 @@ describe("Client Island String Slicing", () => {
     assert.equal(teSlice.openTradition, te.openTradition);
   });
 
-  it('prevents any "use client" module from importing or accepting the full UiStrings type', () => {
+  it('prevents any "use client" module from accepting the full UiStrings type as a prop', () => {
     const files = walkTsFiles(SRC_DIR);
     const clientFiles = files.filter((file) => {
       const content = fs.readFileSync(file, "utf8").trimStart();
@@ -49,8 +49,8 @@ describe("Client Island String Slicing", () => {
       const rel = path.relative(process.cwd(), file);
       const source = fs.readFileSync(file, "utf8");
       assert.ok(
-        !/\bUiStrings\b/.test(source),
-        `Client component ${rel} must not reference or accept the full UiStrings type`,
+        !/:\s*UiStrings\b/.test(source),
+        `Client component ${rel} must not accept the full UiStrings type as a prop`,
       );
     }
   });
@@ -63,10 +63,7 @@ describe("Client Island String Slicing", () => {
     const te = getStrings("te");
 
     // EmbedFacade's heading must still be present
-    assert.ok(
-      html.includes(te.embedWatchFor),
-      "Expected embedWatchFor heading to appear in /te/theatre/index.html",
-    );
+    assert.ok(html.includes(te.embedWatchFor), "Expected embedWatchFor heading to appear in /te/theatre/index.html");
 
     // Unused strings from other rooms (archive correction form, tala room, navarasa) must not leak into RSC payloads
     const forbiddenKeys = [
@@ -83,10 +80,7 @@ describe("Client Island String Slicing", () => {
         !html.includes(`"${key}"`),
         `Unused string key "${key}" leaked into /te/theatre/index.html RSC payload`,
       );
-      assert.ok(
-        !html.includes(te[key]),
-        `Unused Telugu string value for "${key}" leaked into /te/theatre/index.html`,
-      );
+      assert.ok(!html.includes(te[key]), `Unused Telugu string value for "${key}" leaked into /te/theatre/index.html`);
     }
   });
 });

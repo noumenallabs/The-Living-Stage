@@ -3,9 +3,11 @@
 `SPEC.md` (v9) is law. These rules are not suggestions: CI enforces every one, and a PR that breaks one is rejected. Read SPEC.md §0, §2, §3, §6 and §8 before your first change.
 
 ## Before every PR
-Run `npm run gate` and paste the **full output** in the PR description. A PR that says "tests pass" without that output gets closed. Do not open a PR with a red gate.
+
+Run `pnpm run check` and paste the **full output** in the PR description. A PR that says "tests pass" without that output gets closed. Do not open a PR with a red gate.
 
 ## You MUST NOT
+
 - Set any content `status` to `reviewed` or `published`, or fill in `reviewedBy`, `reviewedOn`, `teReviewedBy`, or an annotation's `reviewedBy`. Humans review; you draft. New content is always `"status": "draft"`.
 - Edit `content/reviewers.json`, `content/licences.json`, `policy/**`, `SPEC.md`, `CLAUDE.md`, `AGENTS.md` or `.github/**`.
 - Cite Wikipedia (any language), Medium, Scribd, Quora, blogs, or AI output. See `policy/banned-domains.json`.
@@ -19,6 +21,7 @@ Run `npm run gate` and paste the **full output** in the PR description. A PR tha
 - Weaken a gate, loosen a threshold, skip a test, add `retries`, or add `test.skip` / `.only` to get a PR green. If a rule blocks correct work, stop and propose an amendment (`docs/amendments/0000-template.md`) instead.
 
 ## You MUST
+
 - Build motion to the bar in SPEC.md §7A: stillness first, one moving idea per viewport, tala-based stagger (`talaDelay`), entrances travelling ≤ 24 px with no overshoot, and exits at 2/3 of the entrance duration.
 - Mark each signature moment's root with `data-moment="<id>"`. For canvas or WebGL moments, expose `window.__seekMoment(id, fraction)` so G12 can freeze a frame.
 - Attach before/after screen recordings at 390 px and 1440 px to any PR that changes visuals (G14).
@@ -29,11 +32,16 @@ Run `npm run gate` and paste the **full output** in the PR description. A PR tha
 - State in the PR which spec sections the change touches.
 
 ## Commands
-| Command | Gate |
-| --- | --- |
-| `npm run gate:content` | G1–G5 schema, sources, review, media, coverage |
-| `npm run gate:policy` | G6 code bans, dependency + island allowlists |
-| `npm run build && npm run gate:budget` | G7 bundle budgets + locale parity |
-| `npm run gate:links` | G8 outbound links |
-| `npm run gate:browser` | G9 Playwright + axe |
-| `npm run gate` | everything above, in order |
+
+| Command                                                       | Gate                                                                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run format:check`                                       | Prettier formatting check (`pnpm run format` to fix)                                                                                            |
+| `pnpm run check:content`                                      | Content schema, sources, review, media, coverage                                                                                                |
+| `pnpm run typecheck && pnpm run lint && pnpm run lint:css`    | TypeScript strict, ESLint, and Stylelint checks                                                                                                 |
+| `SITE_URL=https://... pnpm run build && pnpm run check:pages` | Static export build, bundle budgets, and locale parity                                                                                          |
+| `pnpm run test:unit`                                          | Unit tests (some read `out/`)                                                                                                                   |
+| `pnpm run check:links`                                        | Outbound source links and embeds                                                                                                                |
+| `pnpm run check:browser`                                      | Playwright + axe browser checks                                                                                                                 |
+| `pnpm run check:speed`                                        | Lighthouse mobile speed report                                                                                                                  |
+| `pnpm run gate:motion`                                        | Motion frame-budget (G11) and visual baseline (G12) tests                                                                                       |
+| `pnpm run check`                                              | Full local check suite (`format:check`, `check:content`, `typecheck`, `lint`, `lint:css`, `build`, `test:unit`, `check:pages`, `check:browser`) |

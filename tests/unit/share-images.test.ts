@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { SHARE_TOKENS, SHARE_IMAGE_SIZE } from "../../src/lib/share/tokens.ts";
 import { roomRoutes } from "../../src/lib/seo/routes.ts";
-import { pageUrl, roomAlternates } from "../../src/lib/seo/site.ts";
+import { createRoomMetadata, pageUrl, roomAlternates } from "../../src/lib/seo/site.ts";
+import { getStrings } from "../../src/lib/i18n/strings.ts";
 
 const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
 const token = (name: string) => {
@@ -46,5 +47,38 @@ describe("sitemap and hreflang (spec v11 9.3)", () => {
       assert.equal(languages.te, pageUrl("te", route));
       assert.equal(languages["x-default"], pageUrl("en", route));
     }
+  });
+});
+
+describe("createRoomMetadata helper", () => {
+  it("builds localized title, alternates, and share card metadata for a named room", async () => {
+    const generateMetadata = createRoomMetadata({
+      route: "/tala",
+      title: (s) => s.navTala,
+      socialAlt: (s) => s.navTala,
+    });
+    const enStrings = getStrings("en");
+    const teStrings = getStrings("te");
+
+    const enMeta = await generateMetadata({ params: Promise.resolve({ locale: "en" }) });
+    assert.equal(enMeta.title, `${enStrings.navTala} · ${enStrings.siteTitle}`);
+    assert.equal(enMeta.alternates?.canonical, pageUrl("en", "/tala"));
+    const enOgImages = enMeta.openGraph?.images as Array<{ url: string; width: number; height: number; alt: string }>;
+    assert.equal(enOgImages[0]?.url, `${pageUrl("en", "/tala")}share.png`);
+    assert.equal(enOgImages[0]?.alt, enStrings.navTala);
+
+    const teMeta = await generateMetadata({ params: Promise.resolve({ locale: "te" }) });
+    assert.equal(teMeta.title, `${teStrings.navTala} · ${teStrings.siteTitle}`);
+    assert.equal(teMeta.alternates?.canonical, pageUrl("te", "/tala"));
+  });
+
+  it("omits title for the entrance route and normalizes unknown locales to English", async () => {
+    const generateMetadata = createRoomMetadata({
+      route: "",
+      socialAlt: (s) => s.siteTitle,
+    });
+    const meta = await generateMetadata({ params: Promise.resolve({ locale: "fr" }) });
+    assert.equal("title" in meta, false);
+    assert.equal(meta.alternates?.canonical, pageUrl("en", ""));
   });
 });

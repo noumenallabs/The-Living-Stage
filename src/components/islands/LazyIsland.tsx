@@ -4,65 +4,63 @@
 // the island's static resting state (children), so the page has its shape before any island code arrives. Once the
 // placeholder is within 400 px of the viewport, the real island is imported and replaces the resting state.
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
-import type { Locale, NavarasaChamberStrings, TalaMandalaStrings } from "@/lib/i18n/strings";
+import type { Locale } from "@/lib/i18n/strings";
+import type { TalaMandalaStrings } from "@/components/islands/TalaMandala";
+import type { NavarasaStrings } from "@/components/islands/NavarasaChamber";
+import { hasDeepLinkForIsland } from "@/lib/url/studyState";
+
+export type IslandKind = "tala" | "navarasa" | "atmosphere";
 
 export type LazyIslandProps =
-  | {
-      island: "atmosphere";
-      /** The static resting state, rendered by the server. It must take the same space as the island. */
-      children?: ReactNode;
-    }
-  | {
-      island: "tala";
-      locale: Locale;
-      strings: TalaMandalaStrings;
-      /** The static resting state, rendered by the server. It must take the same space as the island. */
-      children?: ReactNode;
-    }
-  | {
-      island: "navarasa";
-      locale: Locale;
-      strings: NavarasaChamberStrings;
-      /** The static resting state, rendered by the server. It must take the same space as the island. */
-      children?: ReactNode;
-    };
+  | { island: "atmosphere"; children?: ReactNode }
+  | { island: "tala"; locale: Locale; strings: TalaMandalaStrings; children?: ReactNode }
+  | { island: "navarasa"; locale: Locale; strings: NavarasaStrings; children?: ReactNode };
 
-export type IslandKind = LazyIslandProps["island"];
+type LoadedComponent =
+  | ComponentType<Record<string, never>>
+  | ComponentType<{ locale: Locale; strings: TalaMandalaStrings }>
+  | ComponentType<{ locale: Locale; strings: NavarasaStrings }>;
 
-type LoadedIsland =
-  | { kind: "atmosphere"; Component: ComponentType }
-  | { kind: "tala"; Component: ComponentType<{ locale: Locale; strings: TalaMandalaStrings }> }
-  | { kind: "navarasa"; Component: ComponentType<{ locale: Locale; strings: NavarasaChamberStrings }> };
+// Each island is a separate import, so each one becomes its own chunk. Add a kind here, not in the page.
+const loaders: Record<IslandKind, () => Promise<LoadedComponent>> = {
+  tala: () => import("@/components/islands/TalaMandala").then((m) => m.TalaMandala),
+  navarasa: () => import("@/components/islands/NavarasaChamber").then((m) => m.NavarasaChamber),
+  atmosphere: () => import("@/components/islands/AtmosphericShader").then((m) => m.AtmosphericShader),
+};
 
 export function LazyIsland(props: LazyIslandProps) {
-  const { island } = props;
+  const { island, children } = props;
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const [loaded, setLoaded] = useState<LoadedIsland | null>(null);
+  const [Loaded, setLoaded] = useState<LoadedComponent | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || loaded) return undefined;
+    if (!host || Loaded) return undefined;
     let cancelled = false;
     let observer: IntersectionObserver | null = null;
 
-    // Each island is a separate import, so each one becomes its own chunk. Add a kind here, not in the page.
     const load = () => {
-      if (island === "tala") {
-        import("@/components/islands/TalaMandala").then((m) => {
-          if (!cancelled) setLoaded({ kind: "tala", Component: m.TalaMandala });
+      loaders[island]()
+        .then((component) => {
+          if (!cancelled) {
+            setLoadError(false);
+            setLoaded(() => component);
+          }
+        })
+        .catch(() => {
+          if (!cancelled && island !== "atmosphere") {
+            setLoadError(true);
+          }
         });
-      } else if (island === "navarasa") {
-        import("@/components/islands/NavarasaChamber").then((m) => {
-          if (!cancelled) setLoaded({ kind: "navarasa", Component: m.NavarasaChamber });
-        });
-      } else {
-        import("@/components/islands/AtmosphericShader").then((m) => {
-          if (!cancelled) setLoaded({ kind: "atmosphere", Component: m.AtmosphericShader });
-        });
-      }
     };
 
-    if (typeof IntersectionObserver === "undefined") {
+    if (
+      attempt > 0 ||
+      typeof IntersectionObserver === "undefined" ||
+      hasDeepLinkForIsland(island, window.location.search)
+    ) {
       load();
     } else {
       observer = new IntersectionObserver(
@@ -81,21 +79,44 @@ export function LazyIsland(props: LazyIslandProps) {
       cancelled = true;
       observer?.disconnect();
     };
-  }, [island, loaded]);
+  }, [island, Loaded, attempt]);
 
-  if (loaded) {
-    if (props.island === "tala" && loaded.kind === "tala") {
-      const Component = loaded.Component;
-      return <Component locale={props.locale} strings={props.strings} />;
+  if (Loaded) {
+    if (props.island === "atmosphere") {
+      const Comp = Loaded as ComponentType<Record<string, never>>;
+      return <Comp />;
     }
-    if (props.island === "navarasa" && loaded.kind === "navarasa") {
-      const Component = loaded.Component;
-      return <Component locale={props.locale} strings={props.strings} />;
+    if (props.island === "tala") {
+      const Comp = Loaded as ComponentType<{ locale: Locale; strings: TalaMandalaStrings }>;
+      return <Comp locale={props.locale} strings={props.strings} />;
     }
-    if (props.island === "atmosphere" && loaded.kind === "atmosphere") {
-      const Component = loaded.Component;
-      return <Component />;
-    }
+    const Comp = Loaded as ComponentType<{ locale: Locale; strings: NavarasaStrings }>;
+    return <Comp locale={props.locale} strings={props.strings} />;
   }
-  return <div ref={hostRef}>{props.children}</div>;
+  return (
+    <div ref={hostRef}>
+      {children}
+      {loadError && props.island !== "atmosphere" ? (
+        <div
+          role="status"
+          aria-live="polite"
+          data-island-error={props.island}
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-line-stage-strong bg-stage-elevated px-4 py-3 text-sm text-paper"
+        >
+          <span lang={props.locale}>{props.strings.islandLoadError}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setLoadError(false);
+              setAttempt((n) => n + 1);
+            }}
+            className="hairline-btn text-sm"
+            lang={props.locale}
+          >
+            {props.strings.retryLabel}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
 }
