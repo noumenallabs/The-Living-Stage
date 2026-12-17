@@ -99,7 +99,7 @@ for (const m of moments as M[]) {
           for (const a of document.getAnimations()) {
             const t = a.effect?.getComputedTiming();
             a.pause();
-            if (t && typeof t.endTime === "number") a.currentTime = (t.endTime * pct) / 100;
+            if (t && typeof t.endTime === "number" && Number.isFinite(t.endTime)) a.currentTime = (t.endTime * pct) / 100;
           }
         }, { pct, id: m.id });
         await expect(page).toHaveScreenshot(`${m.id}-${pct}.png`, { maxDiffPixelRatio: 0.001, animations: "allow", fullPage: false });

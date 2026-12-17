@@ -18,7 +18,7 @@ import { soundscape } from "@/lib/audio/soundscape";
 import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
-import { prefersReducedMotion } from "@/styles/motion";
+import { prefersReducedMotion, subscribeReducedMotion } from "@/styles/motion";
 
 interface TalaMandalaProps {
   locale: Locale;
@@ -79,6 +79,19 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   }, [activeBeat, spec, paintRing]);
 
   useEffect(() => () => window.cancelAnimationFrame(pulseFrame.current), []);
+
+  useEffect(() => {
+    return subscribeReducedMotion(() => {
+      if (prefersReducedMotion()) {
+        if (pulseFrame.current !== 0) {
+          window.cancelAnimationFrame(pulseFrame.current);
+          pulseFrame.current = 0;
+        }
+        pulseRef.current = 0;
+        paintRing();
+      }
+    });
+  }, [paintRing]);
 
   const stopCycle = useCallback(() => {
     cycleToken.current += 1;

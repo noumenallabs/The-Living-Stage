@@ -47,7 +47,7 @@ export default async function HomePage({
       <LazyIsland island="atmosphere" locale={locale} strings={strings} />
 
       <section className="hero-runway" data-hero-runway="">
-        <div className="hero-proscenium">
+        <div className="hero-proscenium" data-moment="hero-entrance">
           {stagePlate ? (
             <figure className="hero-backdrop-figure">
               <ResponsiveImage
@@ -71,6 +71,7 @@ export default async function HomePage({
           ) : null}
 
           <div className="hero-scrim" />
+          <div className="hero-lamp" aria-hidden="true" />
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-6 pb-16 pt-28 sm:px-12 lg:px-16 lg:pb-20">
             <p className="mono-label text-[var(--color-gold)]" lang={locale}>

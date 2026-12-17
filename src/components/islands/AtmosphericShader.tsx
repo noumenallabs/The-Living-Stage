@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { prefersReducedMotion } from "@/styles/motion";
+import {
+  getServerReducedMotion,
+  prefersReducedMotion,
+  subscribeReducedMotion,
+  syncMotionAttributes,
+} from "@/styles/motion";
 
 declare global {
   interface Window {
@@ -42,7 +47,6 @@ export function canvasAllowed(): boolean {
   return true;
 }
 
-const subscribeNever = () => () => undefined;
 const serverCanvasOff = () => false;
 
 interface Ember {
@@ -57,14 +61,15 @@ interface Ember {
 export function AtmosphericShader() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pathname = usePathname();
+  const reduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, getServerReducedMotion);
   // Read after hydration; the server renders no canvas, so there is nothing to mismatch.
-  const canvasOn = useSyncExternalStore(subscribeNever, canvasAllowed, serverCanvasOff);
+  const canvasOn = useSyncExternalStore(subscribeReducedMotion, canvasAllowed, serverCanvasOff);
 
-  // Re-observe [data-reveal] on every client-side route transition so elements never stay hidden.
+  // Re-observe [data-reveal] on every client-side route transition and motion toggle so elements never stay hidden.
   useEffect(() => {
     const revealEls = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (revealEls.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    if (reduced || typeof IntersectionObserver === "undefined") {
       revealEls.forEach((el) => {
         el.dataset.revealed = "true";
       });
@@ -83,14 +88,14 @@ export function AtmosphericShader() {
     );
     revealEls.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, reduced]);
 
   // Spec v11 9.4, act change: each act that opens with [data-act-wipe] is wiped in from its top edge as it arrives.
   // Without JavaScript, or under reduced motion, the act is simply shown.
   useEffect(() => {
     const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
     if (wipes.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    if (reduced || typeof IntersectionObserver === "undefined") {
       wipes.forEach((el) => {
         el.dataset.wiped = "true";
       });
@@ -109,7 +114,7 @@ export function AtmosphericShader() {
     );
     wipes.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, reduced]);
 
   useEffect(() => {
     const canvas = canvasOn ? canvasRef.current : null;
@@ -134,12 +139,7 @@ export function AtmosphericShader() {
       a: 0.22 + (i % 4) * 0.12,
     }));
 
-    const applyMotionFlag = () => {
-      const reduced = prefersReducedMotion();
-      document.documentElement.dataset.motionFrozen = reduced ? "true" : "false";
-      document.documentElement.dataset.motionReady = reduced ? "false" : "true";
-      return reduced;
-    };
+    const applyMotionFlag = () => syncMotionAttributes();
 
     const resize = () => {
       if (!canvas) return;
@@ -314,21 +314,18 @@ export function AtmosphericShader() {
         : null;
     if (canvas) observer?.observe(canvas);
 
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onMotionChange = () => {
+    const unsubscribeMotion = subscribeReducedMotion(() => {
       frozen = applyMotionFlag();
       if (frozen) {
-        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-          el.dataset.revealed = "true";
-        });
         if (rafId) {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
         }
       } else {
+        updateHeroScroll();
         resumeLoop();
       }
-    };
+    });
 
     if (ctx && !frozen) {
       rafId = window.requestAnimationFrame(tick);
@@ -343,11 +340,11 @@ export function AtmosphericShader() {
     document.addEventListener("pointerout", onPointerOut);
     document.addEventListener("focusin", onPointerOver);
     document.addEventListener("visibilitychange", onVisibility);
-    mediaQuery.addEventListener("change", onMotionChange);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
+      unsubscribeMotion();
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", updateHeroScroll);
       window.removeEventListener("pointermove", onPointerMove);
@@ -357,7 +354,6 @@ export function AtmosphericShader() {
       document.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("focusin", onPointerOver);
       document.removeEventListener("visibilitychange", onVisibility);
-      mediaQuery.removeEventListener("change", onMotionChange);
     };
   }, [canvasOn]);
 

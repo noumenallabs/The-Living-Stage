@@ -1,5 +1,5 @@
 [
-  { "id": "opening-curtain",     "route": "",          "trigger": "load",                                  "ms": 1600 },
+  { "id": "hero-entrance",       "route": "",          "trigger": "load",                                  "ms": 800 },
   { "id": "act-change",          "route": "",          "trigger": "scroll:#act-4",                         "ms": 600 },
   { "id": "room-morph",          "route": "",          "trigger": "nav:[data-tradition='kathakali'] a",    "ms": 800 },
   { "id": "mudra-constellation", "route": "",          "trigger": "scroll:#act-3",                         "ms": 800 },
