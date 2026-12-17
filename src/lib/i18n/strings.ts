@@ -113,10 +113,6 @@ export interface UiStrings {
   mudraShowingCount: string;
   atlasTitle: string;
   atlasSubtitle: string;
-  atlasCompareHeading: string;
-  atlasTraditionCol: string;
-  atlasRegionCol: string;
-  atlasActionsCol: string;
   navTala: string;
   talaRoomTitle: string;
   talaRoomIntro: string;
@@ -271,12 +267,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     mudraFilterPlaceholder: "Filter mudras by name, IAST, or meaning...",
     mudraShowingCount: "Showing",
     atlasTitle: "Atlas of the Eight Forms",
-    atlasSubtitle:
-      "Explore all eight Sangeet Natak Akademi traditions by sacred geography and open each dossier or theatre performance.",
-    atlasCompareHeading: "Eight-Tradition Comparison Matrix",
-    atlasTraditionCol: "Tradition",
-    atlasRegionCol: "Region",
-    atlasActionsCol: "Explore",
+    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and open each dossier.",
     navTala: "Tala",
     talaRoomTitle: "Tala, the beat cycle",
     talaRoomIntro:
@@ -432,11 +423,7 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     mudraFilterPlaceholder: "పేరు లేదా అర్థంతో ముద్రలను వెతకండి...",
     mudraShowingCount: "చూపిస్తున్నవి",
     atlasTitle: "ఎనిమిది నాట్య రూపాల అట్లాస్",
-    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను, వివరాలను మరియు ప్రదర్శనలను చూడండి.",
-    atlasCompareHeading: "ఎనిమిది సంప్రదాయాల తులనాత్మక పట్టిక",
-    atlasTraditionCol: "సంప్రదాయం",
-    atlasRegionCol: "ప్రాంతం",
-    atlasActionsCol: "చూడండి",
+    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను పరిశీలించి, ప్రతి సంప్రదాయ వివరాలను చూడండి.",
     navTala: "తాళం",
     talaRoomTitle: "తాళం: లయ చక్రం",
     talaRoomIntro:
