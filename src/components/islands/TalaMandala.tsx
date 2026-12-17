@@ -12,8 +12,11 @@ import {
   type TalaRuntimeSpec,
   beatIntervalMs,
   advanceBeat,
+  clampBpm,
   classifyBeat,
 } from "@/lib/tala/rhythmEngine";
+import { ShareButton } from "@/components/islands/ShareButton";
+import { parseTalaParams, updateStudyParams } from "@/lib/url/studyState";
 import { soundscape } from "@/lib/audio/soundscape";
 import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
@@ -35,9 +38,20 @@ const loadCycleEngine = () => (cycleEngine ??= import("@/lib/tala/cycleEngine"))
 
 function markStrikeDone(): void { document.documentElement.dataset.momentDone = "tala-strike"; }
 
+function readInitialTalaState(): { talaId: TalaId; bpm: number; hasAny: boolean } {
+  if (typeof window === "undefined") {
+    return { talaId: "adi", bpm: TALA_CONFIGS.adi.defaultBpm, hasAny: false };
+  }
+  const parsed = parseTalaParams(window.location.search);
+  const talaId: TalaId = parsed.talaId ?? "adi";
+  const bpm = parsed.bpm ?? TALA_CONFIGS[talaId].defaultBpm;
+  return { talaId, bpm, hasAny: parsed.hasAny };
+}
+
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
-  const [talaId, setTalaId] = useState<TalaId>("adi");
-  const [bpm, setBpm] = useState<number>(TALA_CONFIGS.adi.defaultBpm);
+  const [initial] = useState(readInitialTalaState);
+  const [talaId, setTalaId] = useState<TalaId>(initial.talaId);
+  const [bpm, setBpm] = useState<number>(initial.bpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
@@ -50,7 +64,13 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   // and a strike paints in the same handler that schedules its sound (spec v11 9.4: the ring starts on the same frame).
   const pulseRef = useRef(0);
   const pulseFrame = useRef(0);
-  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS.adi });
+  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS[initial.talaId] });
+
+  useEffect(() => {
+    if (initial.hasAny) {
+      updateStudyParams({ tala: initial.talaId, bpm: String(initial.bpm) });
+    }
+  }, [initial]);
 
   const spec = TALA_CONFIGS[talaId];
   const role = classifyBeat(spec, activeBeat);
@@ -157,13 +177,16 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     setTalaId(nextId);
     setBpm(nextSpec.defaultBpm);
     setActiveBeat(0);
+    updateStudyParams({ tala: nextId, bpm: String(nextSpec.defaultBpm) });
     if (playing) startCycle(nextSpec, nextSpec.defaultBpm);
   };
 
   // A tempo change keeps the cycle's phase; it does not restart from Sam.
   const handleBpm = (next: number) => {
-    setBpm(next);
-    cycleRef.current?.setInterval(beatIntervalMs(next) / 1000);
+    const clamped = clampBpm(next);
+    setBpm(clamped);
+    updateStudyParams({ tala: talaId, bpm: String(clamped) });
+    cycleRef.current?.setInterval(beatIntervalMs(clamped) / 1000);
   };
 
   const strikeManual = (beatIndex: number) => {
@@ -308,6 +331,15 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             {muted ? <EarOff className="h-4 w-4" aria-hidden="true" /> : <Ear className="h-4 w-4" aria-hidden="true" />}
             {muted ? strings.synthUnmute : strings.synthMute}
           </button>
+
+          <ShareButton
+            locale={locale}
+            shareLabel={strings.shareLabel}
+            shareCopied={strings.shareCopied}
+            shareFailed={strings.shareFailed}
+            title={spec.name[locale]}
+            params={{ tala: talaId, bpm: String(bpm) }}
+          />
 
           <span className="mono-label text-[var(--color-gold-bright)]">{bpm} BPM</span>
         </div>

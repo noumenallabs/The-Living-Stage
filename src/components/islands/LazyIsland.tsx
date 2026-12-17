@@ -5,6 +5,7 @@
 // placeholder is within 400 px of the viewport, the real island is imported and replaces the resting state.
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { hasDeepLinkForIsland } from "@/lib/url/studyState";
 
 export type IslandKind = "tala" | "navarasa" | "atmosphere";
 
@@ -44,7 +45,7 @@ export function LazyIsland({ island, locale, strings, children }: LazyIslandProp
       });
     };
 
-    if (typeof IntersectionObserver === "undefined") {
+    if (typeof IntersectionObserver === "undefined" || hasDeepLinkForIsland(island, window.location.search)) {
       load();
     } else {
       observer = new IntersectionObserver(

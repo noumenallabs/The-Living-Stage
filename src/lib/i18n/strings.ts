@@ -108,6 +108,9 @@ export interface UiStrings {
   correctionLastLabel: string;
   correctionNone: string;
   correctionMissing: string;
+  shareLabel: string;
+  shareCopied: string;
+  shareFailed: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -218,6 +221,9 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     correctionLastLabel: "Last corrected",
     correctionNone: "No corrections yet",
     correctionMissing: "Please fill in the room and what is wrong.",
+    shareLabel: "Share",
+    shareCopied: "Link copied",
+    shareFailed: "Could not copy link",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -326,6 +332,9 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     correctionLastLabel: "చివరిగా సవరించిన తేదీ",
     correctionNone: "ఇంకా సవరణలు లేవు",
     correctionMissing: "దయచేసి గది, ఏది తప్పో నింపండి.",
+    shareLabel: "పంచుకోండి",
+    shareCopied: "లింక్ కాపీ అయింది",
+    shareFailed: "లింక్ కాపీ కాలేదు",
   },
 };
 

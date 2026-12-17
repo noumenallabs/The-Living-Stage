@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { TALA_CONFIGS, MIN_BPM, MAX_BPM, type TalaId } from "@/lib/tala/rhythmEngine";
 import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
-import { Play, VolumeX, Ear } from "@/components/ui/icons";
+import { Play, VolumeX, Ear, Share2 } from "@/components/ui/icons";
 
 const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
 
@@ -60,6 +60,10 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
           <span className="hairline-btn text-sm" lang={locale}>
             <Ear className="h-4 w-4" aria-hidden="true" />
             {strings.synthMute}
+          </span>
+          <span className="hairline-btn text-sm" lang={locale}>
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+            {strings.shareLabel}
           </span>
           <span className="mono-label text-[var(--color-gold-bright)]">{spec.defaultBpm} BPM</span>
         </div>
@@ -144,6 +148,10 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
               <Link href={`/${locale}/traditions/${active.traditionId}/`} className="hairline-btn text-sm" lang={locale}>
                 {strings.openTradition}
               </Link>
+              <span className="hairline-btn text-sm" lang={locale}>
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+                {strings.shareLabel}
+              </span>
             </div>
           </div>
         </div>

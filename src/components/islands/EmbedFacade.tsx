@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { soundscape } from "@/lib/audio/soundscape";
 import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
+import { resolveVideoTimecode, subscribeStudyUrl, updateStudyParams } from "@/lib/url/studyState";
+
+const serverNullTimecode = (): number | null => null;
 
 export interface WatchForNote {
   atSec: number;
@@ -23,6 +26,8 @@ interface EmbedFacadeProps {
   watchFor: readonly WatchForNote[];
   /** The poster is the page's largest first-screen image (the theatre's first performance): load it at once. */
   priority?: boolean;
+  /** Performance identifier used to scope ?perf=<id>&t=<sec> on pages with multiple embeds. */
+  urlPerfId?: string;
 }
 
 /**
@@ -30,13 +35,27 @@ interface EmbedFacadeProps {
  * player is added to the page only when the visitor presses play, or a watch-for note.
  * Playing a performance silences the synthesized sound (spec 3.4).
  */
-export function EmbedFacade({ locale, strings, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
+export function EmbedFacade({
+  locale,
+  strings,
+  videoId,
+  label,
+  watchFor,
+  priority = false,
+  urlPerfId,
+}: EmbedFacadeProps) {
   // startSec: where to start, or null for the start. nonce remounts the iframe so a repeat press reloads it.
   const [request, setRequest] = useState<{ startSec: number | null; nonce: number } | null>(null);
+  const targetSec = useSyncExternalStore(
+    subscribeStudyUrl,
+    () => resolveVideoTimecode(window.location.search, urlPerfId),
+    serverNullTimecode,
+  );
   // A later poster is fetched only once its frame is within half a screen. The browser's own lazy margin is wider and
   // started every poster on the theatre page during load, taking bandwidth from the first one (spec v11 10.4 LCP).
   const frameRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(priority);
+  const showPoster = near || targetSec !== null;
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -57,6 +76,17 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
     setRequest((prev) => ({ startSec, nonce: (prev?.nonce ?? 0) + 1 }));
   };
 
+  const handleWatchFor = (atSec: number) => {
+    if (urlPerfId) {
+      updateStudyParams({ perf: urlPerfId, t: String(atSec) });
+    } else {
+      updateStudyParams({ t: String(atSec) });
+    }
+    begin(atSec);
+  };
+
+  const playLabel = targetSec !== null ? `${label} (${formatTimecode(targetSec)})` : label;
+
   return (
     <div className="flex flex-col gap-4">
       <div ref={frameRef} className="embed-frame">
@@ -73,7 +103,7 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
           />
         ) : (
           <>
-            {near ? (
+            {showPoster ? (
               <picture>
                 <source media="(max-width: 640px)" srcSet={posterUrlSmall(videoId)} width={320} height={180} />
                 <img
@@ -90,11 +120,16 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
             ) : null}
             <button
               type="button"
-              aria-label={label}
-              onClick={() => begin(null)}
+              aria-label={playLabel}
+              onClick={() => begin(targetSec)}
               className="embed-play"
             >
               <Play className="h-8 w-8" aria-hidden="true" />
+              {targetSec !== null ? (
+                <span className="mono-label ml-2 rounded bg-[var(--color-stage-deep)]/85 px-2 py-0.5 text-xs text-[var(--color-gold-bright)]">
+                  {formatTimecode(targetSec)}
+                </span>
+              ) : null}
             </button>
           </>
         )}
@@ -106,18 +141,25 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
             {strings.embedWatchFor}
           </h3>
           <ul className="flex flex-col gap-2">
-            {watchFor.map((w) => (
-              <li key={`${w.atSec}-${w.note}`}>
-                <button
-                  type="button"
-                  onClick={() => begin(w.atSec)}
-                  className="hairline-btn w-full justify-start gap-3 text-left text-sm"
-                >
-                  <span className="mono-label text-[var(--color-gold-bright)]">{formatTimecode(w.atSec)}</span>
-                  <span lang={w.lang}>{w.note}</span>
-                </button>
-              </li>
-            ))}
+            {watchFor.map((w) => {
+              const active = targetSec === w.atSec;
+              return (
+                <li key={`${w.atSec}-${w.note}`}>
+                  <button
+                    type="button"
+                    onClick={() => handleWatchFor(w.atSec)}
+                    aria-current={active ? "true" : undefined}
+                    data-active-timecode={active ? "true" : undefined}
+                    className={`hairline-btn w-full justify-start gap-3 text-left text-sm ${
+                      active ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""
+                    }`}
+                  >
+                    <span className="mono-label text-[var(--color-gold-bright)]">{formatTimecode(w.atSec)}</span>
+                    <span lang={w.lang}>{w.note}</span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : null}

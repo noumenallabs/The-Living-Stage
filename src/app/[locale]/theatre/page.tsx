@@ -82,6 +82,7 @@ export default async function TheatrePage({
                 embed={embed}
                 traditionName={tradition ? tradition.name[locale] : tid}
                 priority={first}
+                multiPerformance
               />
               <VideoObjectData embed={embed} locale={locale} />
             </Fragment>

@@ -8,7 +8,14 @@ import {
   getRasaByKey,
   stepRasaIndex,
 } from "@/lib/navarasa/catalog";
+import { ShareButton } from "@/components/islands/ShareButton";
+import { parseRasaParam, updateStudyParams } from "@/lib/url/studyState";
 import { dur } from "@/styles/motion";
+
+function readInitialRasaIndex(): number {
+  if (typeof window === "undefined") return 0;
+  return parseRasaParam(window.location.search) ?? 0;
+}
 
 interface NavarasaChamberProps {
   locale: Locale;
@@ -16,7 +23,7 @@ interface NavarasaChamberProps {
 }
 
 export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(readInitialRasaIndex);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
   // The last rasa's colour stays underneath while the new one fades in over dur-8 (spec v11 9.4).
@@ -37,6 +44,13 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
     return () => window.clearTimeout(timer);
   }, [active]);
 
+  const selectRasa = (nextIndex: number) => {
+    const entry = NAVARASA_CATALOG[nextIndex];
+    if (!entry) return;
+    setActiveIndex(nextIndex);
+    updateStudyParams({ rasa: entry.id });
+  };
+
   // ARIA tabs: arrows, Home and End move selection and focus together, wrapping at the ends.
   const handleTablistKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
     let nextIndex: number | null = null;
@@ -46,14 +60,14 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
     else if (ev.key === "End") nextIndex = NAVARASA_CATALOG.length - 1;
     if (nextIndex === null) return;
     ev.preventDefault();
-    setActiveIndex(nextIndex);
+    selectRasa(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
   // Digits 1-9 select a rasa only while focus is inside the chamber.
   const handleChamberKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
     const byNum = getRasaByKey(ev.key);
-    if (byNum) setActiveIndex(byNum.index - 1);
+    if (byNum) selectRasa(byNum.index - 1);
   };
 
   const auraStyle = {
@@ -82,7 +96,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
               aria-selected={selected}
               aria-controls="rasa-panel"
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => selectRasa(idx)}
               lang={locale}
               className={`hairline-btn flex-col gap-0.5 px-2 py-2 text-xs ${
                 selected ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""
@@ -151,6 +165,14 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
               >
                 {strings.openTradition}
               </Link>
+              <ShareButton
+                locale={locale}
+                shareLabel={strings.shareLabel}
+                shareCopied={strings.shareCopied}
+                shareFailed={strings.shareFailed}
+                title={active.name[locale]}
+                params={{ rasa: active.id }}
+              />
             </div>
           </div>
         </div>
