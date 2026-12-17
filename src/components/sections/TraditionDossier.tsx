@@ -47,25 +47,25 @@ export function TraditionDossier({ locale, strings, tradition, room, embed }: Tr
   });
 
   return (
-    <article className="surface-paper px-4 pb-16 pt-24 sm:px-6 lg:pb-20 lg:pt-28">
+    <article className="bg-canvas px-4 pb-16 pt-24 text-fg sm:px-6 lg:pb-20 lg:pt-28">
       <div className="mx-auto max-w-6xl">
         {roomIsDraft(room) ? <DraftNotice locale={locale} /> : null}
         <DossierHeader locale={locale} otherLocale={otherLocale} strings={strings} tradition={tradition} />
         {room.practitioner ? null : (
-          <p lang={locale} className="mt-6 text-sm text-indigo">
+          <p lang={locale} className="mt-6 text-sm text-accent-secondary">
             {strings.practitionerPending}
           </p>
         )}
 
-        <div className="mt-10 grid gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">
-          <aside className="dossier-aside order-last flex min-w-0 flex-col gap-6 rounded-2xl border border-line-paper bg-paper-warm p-5 min-[960px]:order-none min-[960px]:col-span-4 min-[960px]:col-start-9 min-[960px]:row-start-1 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-            <div className="mx-auto w-full max-w-[240px] text-indigo min-[960px]:max-w-[280px]">
-              <IndiaOriginMap locale={locale} activeTraditionId={tradition.id} tone="paper" />
+        <div data-tablet-split="dossier" className="mt-10 grid gap-8 md:grid-cols-12 md:gap-8 lg:gap-12">
+          <aside className="dossier-aside order-last flex min-w-0 flex-col gap-6 rounded-2xl border border-line bg-band p-5 md:order-none md:col-span-4 md:col-start-9 md:row-start-1 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+            <div className="mx-auto w-full max-w-[240px] text-accent-secondary md:max-w-[260px] lg:max-w-[280px]">
+              <IndiaOriginMap locale={locale} activeTraditionId={tradition.id} />
             </div>
             <OriginList locale={locale} label={strings.indiaMapLabel} traditions={traditions} activeId={tradition.id} />
           </aside>
 
-          <div className="flex min-w-0 flex-col gap-10 lg:gap-12 min-[960px]:col-span-8 min-[960px]:col-start-1 min-[960px]:row-start-1">
+          <div className="flex min-w-0 flex-col gap-10 md:col-span-8 md:col-start-1 md:row-start-1 lg:gap-12">
             <DossierNav items={navItems} />
             {room.sections.map((section, i) => (
               <DossierSection
@@ -76,7 +76,7 @@ export function TraditionDossier({ locale, strings, tradition, room, embed }: Tr
                 index={index}
               >
                 {section.id === "start-here" && embed ? (
-                  <div className="surface-stage mt-8 overflow-hidden rounded-2xl px-4 sm:px-6 lg:mt-10 lg:rounded-none">
+                  <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-band px-4 sm:px-6 lg:mt-10 lg:rounded-xl">
                     <PerformanceEntry
                       locale={locale}
                       strings={strings}
@@ -87,8 +87,8 @@ export function TraditionDossier({ locale, strings, tradition, room, embed }: Tr
                 ) : null}
               </DossierSection>
             ))}
-            <section id="dossier-sources" className="dossier-chapter border-t border-line-paper pt-8">
-              <h2 lang={locale} className="mono-label mb-4 text-indigo">
+            <section id="dossier-sources" className="dossier-chapter border-t border-line pt-8">
+              <h2 lang={locale} className="mono-label mb-4 text-accent-secondary">
                 {strings.dossierSources}
               </h2>
               <SourceList entries={sources} locale={locale} />

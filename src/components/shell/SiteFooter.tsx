@@ -24,20 +24,20 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
   ];
 
   return (
-    <footer className="surface-stage-deep border-t border-line-stage px-4 pt-12 pb-[calc(6rem_+_env(safe-area-inset-bottom))] sm:px-6 lg:py-14">
+    <footer className="surface-canvas border-t border-line px-4 pt-12 pb-[calc(6rem_+_env(safe-area-inset-bottom))] sm:px-6 lg:py-14">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-3 lg:col-span-5">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-gold-bright/70" aria-hidden="true" />
-            <p className="display-serif text-lg tracking-[0.16em] uppercase text-paper" lang={locale}>
+            <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
+            <p className="display-serif text-lg tracking-[0.16em] uppercase text-fg" lang={locale}>
               {strings.siteTitle}
             </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-paper/85" lang={locale}>
+          <p className="max-w-md text-sm leading-relaxed text-fg-muted" lang={locale}>
             {strings.footerColophon}
           </p>
           <p
-            className="max-w-md border-l border-line-stage-strong pl-3 text-xs leading-relaxed text-paper/75"
+            className="max-w-md border-l border-line-strong pl-3 text-xs leading-relaxed text-fg-muted"
             lang={locale}
             role="note"
           >
@@ -46,7 +46,7 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
         </div>
 
         <nav aria-label={strings.footerExploreHeading} className="flex flex-col gap-3 lg:col-span-4">
-          <p className="mono-label text-xs text-gold-bright" lang={locale}>
+          <p className="mono-label text-xs text-accent" lang={locale}>
             {strings.footerExploreHeading}
           </p>
           <ul className="flex flex-wrap gap-x-2 gap-y-1">
@@ -61,7 +61,7 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
         </nav>
 
         <nav aria-label={strings.footerReferenceHeading} className="flex flex-col gap-3 lg:col-span-3">
-          <p className="mono-label text-xs text-gold-bright" lang={locale}>
+          <p className="mono-label text-xs text-accent" lang={locale}>
             {strings.footerReferenceHeading}
           </p>
           <ul className="flex flex-wrap gap-x-2 gap-y-1 lg:flex-col lg:items-start">

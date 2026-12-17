@@ -150,6 +150,18 @@ export interface UiStrings {
   shareLabel: string;
   shareCopied: string;
   shareFailed: string;
+  themeLabel: string;
+  themeSystem: string;
+  themeLight: string;
+  themeDark: string;
+  navBack: string;
+  displayAndLanguage: string;
+  filtersLabel: string;
+  filtersDone: string;
+  audioStop: string;
+  openTalaRoom: string;
+  offlineTitle: string;
+  offlineBody: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -311,6 +323,18 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     shareLabel: "Share",
     shareCopied: "Link copied",
     shareFailed: "Could not copy link",
+    themeLabel: "Theme",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
+    navBack: "Back",
+    displayAndLanguage: "Display & Language",
+    filtersLabel: "Filters",
+    filtersDone: "Done",
+    audioStop: "Stop",
+    openTalaRoom: "Open Tala",
+    offlineTitle: "You are offline",
+    offlineBody: "Cached exhibition rooms remain available. Reconnect to visit new rooms or play performance videos.",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -462,6 +486,18 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     shareLabel: "పంచుకోండి",
     shareCopied: "లింక్ కాపీ అయింది",
     shareFailed: "లింక్ కాపీ కాలేదు",
+    themeLabel: "థీమ్",
+    themeSystem: "సిస్టమ్",
+    themeLight: "వెలుగు",
+    themeDark: "చీకటి",
+    navBack: "వెనుకకు",
+    displayAndLanguage: "ప్రదర్శన మరియు భాష",
+    filtersLabel: "ఫిల్టర్లు",
+    filtersDone: "పూర్తయింది",
+    audioStop: "ఆపండి",
+    openTalaRoom: "తాళం తెరవండి",
+    offlineTitle: "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు",
+    offlineBody: "ఇప్పటికే చూసిన ప్రదర్శన గదులు అందుబాటులో ఉన్నాయి. కొత్త గదులు చూడటానికి లేదా ప్రదర్శన వీడియోలు ప్లే చేయడానికి మళ్ళీ కనెక్ట్ అవ్వండి.",
   },
 };
 

@@ -4,7 +4,8 @@ import "../globals.css";
 import { fontClasses } from "../fonts";
 import { LOCALES, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
-import { MOBILE_DOCK_KEYS } from "@/lib/i18n/islandKeys";
+import { AudioMiniBar } from "@/components/islands/AudioMiniBar";
+import { AUDIO_MINI_BAR_KEYS, MOBILE_DOCK_KEYS } from "@/lib/i18n/islandKeys";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SITE_ORIGIN } from "@/lib/seo/site";
@@ -14,7 +15,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Spec v11 10.3: respect safe-area insets on the fixed top bar and bottom dock.
   viewportFit: "cover",
-  themeColor: "#0D0C0A",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3EFE7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0C0A" },
+  ],
 };
 
 // Spec v11 10.4: prerender the likely next room. Inert JSON, so it is not JavaScript. Same-origin room links only;
@@ -55,7 +59,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+const themeInitScript = `(()=>{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),p="system";try{p=localStorage.getItem("tls-theme")||"system"}catch{}var t=p==="light"||p==="dark"?p:m.matches?"dark":"light";d.dataset.theme=t;var c=t==="dark"?"#0D0C0A":"#F3EFE7";document.querySelectorAll('meta[name="theme-color"]').forEach(e=>e.setAttribute("content",c))})();`;
+
 const motionInitScript = `(()=>{var d=document.documentElement.dataset,s=null;try{s=localStorage.getItem("ls-reduced-motion")}catch{}var r=s==="true"||(s!=="false"&&matchMedia("(prefers-reduced-motion: reduce)").matches);d.reducedMotion=r?"true":"false";d.motionFrozen=r?"true":"false"})();`;
+
+const swRegisterScript = `if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));`;
 
 export default async function LocaleLayout({
   children,
@@ -71,7 +79,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={fontClasses} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: swRegisterScript }} />
       </head>
       <body className="mobile-dock-spacer">
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(speculationRules) }} />
@@ -80,10 +90,11 @@ export default async function LocaleLayout({
             {strings.skipToContent}
           </a>
           <TopBar locale={locale} strings={strings} />
-          <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">
+          <main id="main-content" tabIndex={-1} className="mobile-main-enter relative z-10 flex-1">
             {children}
           </main>
           <SiteFooter locale={locale} strings={strings} />
+          <AudioMiniBar locale={locale} strings={pickStrings(strings, AUDIO_MINI_BAR_KEYS)} />
           <MobileDock locale={locale} strings={pickStrings(strings, MOBILE_DOCK_KEYS)} />
         </div>
       </body>

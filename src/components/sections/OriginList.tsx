@@ -17,20 +17,20 @@ export function OriginList({ locale, label, traditions, activeId }: OriginListPr
         {traditions.map((t) => {
           const current = t.id === activeId;
           return (
-            <li key={t.id} className="border-b border-line-paper">
+            <li key={t.id} className="border-b border-line">
               <a
                 href={`/${locale}/traditions/${t.id}/`}
                 aria-current={current ? "page" : undefined}
-                className="flex min-h-[44px] flex-col justify-center py-2 hover:text-vermilion"
+                className="flex min-h-[44px] flex-col justify-center py-2 hover:text-accent"
               >
-                <span lang={locale} className="flex items-center gap-2 text-[1.0625rem] text-ink">
+                <span lang={locale} className="flex items-center gap-2 text-[1.0625rem] text-fg">
                   <span
                     aria-hidden="true"
-                    className={`inline-block size-2 shrink-0 rounded-full ${current ? "bg-vermilion" : "bg-indigo/65"}`}
+                    className={`inline-block size-2 shrink-0 rounded-full ${current ? "bg-accent" : "bg-accent-secondary/65"}`}
                   />
                   {t.name[locale]}
                 </span>
-                <span lang={locale} className="pl-4 text-xs text-indigo">
+                <span lang={locale} className="pl-4 text-xs text-accent-secondary">
                   {t.region[locale]}
                 </span>
               </a>

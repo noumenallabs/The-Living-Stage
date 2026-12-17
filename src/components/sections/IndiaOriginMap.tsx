@@ -11,12 +11,11 @@ interface IndiaOriginMapProps {
   activeTraditionId?: string;
   /** Fill the width of the surrounding column (Act II, desktop). */
   fill?: boolean;
-  tone?: "stage" | "paper";
   /** Accessible label for the SVG map (falls back to localized default). */
   mapLabel?: string;
 }
 
-export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage", mapLabel }: IndiaOriginMapProps) {
+export function IndiaOriginMap({ locale, activeTraditionId, fill, mapLabel }: IndiaOriginMapProps) {
   const ariaLabel = mapLabel ?? DEFAULT_MAP_LABELS[locale];
   const geo = getIndiaMapGeometry();
   const pins = getTraditionPins();
@@ -56,8 +55,6 @@ export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage"
         ))}
         {pins.map((pin) => {
           const isActive = pin.id === activeTraditionId;
-          const activeClass = tone === "paper" ? "pin-paper-active" : "pin-active";
-          const idleClass = tone === "paper" ? "pin-paper-idle" : "pin-idle";
           return (
             <g key={pin.id}>
               <circle
@@ -65,7 +62,7 @@ export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage"
                 cx={pin.x}
                 cy={pin.y}
                 r={isActive ? 7 : 4.5}
-                className={isActive ? activeClass : idleClass}
+                className={isActive ? "pin-active" : "pin-idle"}
               />
               <circle
                 cx={pin.x}

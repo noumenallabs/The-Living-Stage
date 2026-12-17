@@ -32,13 +32,13 @@ export default async function SearchPage({ params }: { params: Promise<{ locale:
   ];
 
   return (
-    <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
+    <section className="bg-canvas px-4 pb-16 pt-28 text-fg sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto flex max-w-5xl flex-col gap-10">
-        <header className="border-b border-line-paper pb-6">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-ink" lang={locale}>
+        <header className="border-b border-line pb-6">
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.searchTitle}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-body" lang={locale}>
+          <p className="mt-2 max-w-2xl text-sm text-fg-muted" lang={locale}>
             {strings.searchPlaceholder}
           </p>
         </header>
@@ -50,28 +50,23 @@ export default async function SearchPage({ params }: { params: Promise<{ locale:
         />
 
         <noscript>
-          <p className="text-sm text-body" lang={locale}>
+          <p className="text-sm text-fg-muted" lang={locale}>
             {strings.searchNoJsHint}
           </p>
         </noscript>
 
-        <section className="flex flex-col gap-4 border-t border-line-paper pt-8">
-          <h2 className="mono-label text-indigo" lang={locale}>
+        <section className="flex flex-col gap-4 border-t border-line pt-8">
+          <h2 className="mono-label text-accent-secondary" lang={locale}>
             {strings.navForms}
           </h2>
           <div className="flex flex-wrap gap-2">
             {rooms.map((r) => (
-              <Link key={r.href} href={r.href} className="hairline-btn-paper text-xs" lang={locale}>
+              <Link key={r.href} href={r.href} className="hairline-btn text-xs" lang={locale}>
                 {r.label}
               </Link>
             ))}
             {traditions.map((t) => (
-              <Link
-                key={t.id}
-                href={`/${locale}/traditions/${t.id}/`}
-                className="hairline-btn-paper text-xs"
-                lang={locale}
-              >
+              <Link key={t.id} href={`/${locale}/traditions/${t.id}/`} className="hairline-btn text-xs" lang={locale}>
                 {t.name[locale]}
               </Link>
             ))}

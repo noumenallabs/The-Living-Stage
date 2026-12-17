@@ -101,7 +101,7 @@ export function LazyIsland(props: LazyIslandProps) {
           role="status"
           aria-live="polite"
           data-island-error={props.island}
-          className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-line-stage-strong bg-stage-elevated px-4 py-3 text-sm text-paper"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-line-strong bg-surface px-4 py-3 text-sm text-fg"
         >
           <span lang={props.locale}>{props.strings.islandLoadError}</span>
           <button

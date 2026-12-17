@@ -39,7 +39,7 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
       className="flex flex-col gap-10 border-t border-[var(--color-line-stage-strong)] pt-12"
     >
       <header className="flex flex-col gap-3 border-b border-[var(--color-line-stage)] pb-6">
-        <span className="mono-label text-[var(--color-gold)]" lang={locale}>
+        <span className="mono-label text-accent-strong" lang={locale}>
           {specimen.eyebrow[locale]}
         </span>
         <h2
@@ -58,13 +58,13 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
 
       {/* 01 · Surface & Polarity */}
       <div id="specimen-tokens" className="flex flex-col gap-5">
-        <h3 className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
+        <h3 className="mono-label text-accent-strong" lang={locale}>
           {specimen.polarityHeading[locale]}
         </h3>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Paper Polarity Card */}
-          <article className="surface-paper flex flex-col justify-between gap-6 border border-[var(--color-line-paper)] p-6">
+          <article className="bg-[var(--color-paper)] text-[var(--color-ink)] flex flex-col justify-between gap-6 border border-[var(--color-line-paper)] p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <h4 className="display-serif text-2xl text-[var(--color-ink)]" lang={locale}>
@@ -110,7 +110,7 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
           </article>
 
           {/* Stage Polarity Card */}
-          <article className="surface-stage flex flex-col justify-between gap-6 border border-[var(--color-line-stage-strong)] p-6">
+          <article className="bg-[var(--color-stage)] text-[var(--color-paper)] flex flex-col justify-between gap-6 border border-[var(--color-line-stage-strong)] p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <h4 className="display-serif text-2xl text-[var(--color-paper)]" lang={locale}>
@@ -149,7 +149,7 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
               <span className="text-xs text-[var(--color-paper)]/80" lang={locale}>
                 {specimen.stageCard.focusLabel[locale]}
               </span>
-              <a href="#specimen-motion" className="hairline-btn text-xs" lang={locale}>
+              <a href="#specimen-motion" className="hairline-btn text-xs text-[var(--color-gold-bright)]" lang={locale}>
                 {specimen.stageCard.ctaLabel[locale]}
               </a>
             </div>
@@ -161,7 +161,7 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
       <div id="specimen-typography" className="flex flex-col gap-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-line-stage)] pb-3">
           <div className="flex flex-col gap-1">
-            <span className="mono-label text-[var(--color-gold)]" lang={locale}>
+            <span className="mono-label text-accent-strong" lang={locale}>
               {specimen.typography.eyebrow[locale]}
             </span>
             <h3 className="display-serif text-2xl sm:text-3xl text-[var(--color-paper)]" lang={locale}>
@@ -228,7 +228,7 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
       {/* 03 · Motion Moments (CSS-only bars tied to policy/moments.json) */}
       <div id="specimen-motion" className="flex flex-col gap-5">
         <div className="flex flex-col gap-1 border-b border-[var(--color-line-stage)] pb-3">
-          <span className="mono-label text-[var(--color-gold)]" lang={locale}>
+          <span className="mono-label text-accent-strong" lang={locale}>
             {specimen.motion.eyebrow[locale]}
           </span>
           <h3 className="display-serif text-2xl sm:text-3xl text-[var(--color-paper)]" lang={locale}>
@@ -270,7 +270,7 @@ export function DesignSpecimen({ locale, specimen }: { locale: Locale; specimen:
       {/* Specimen Footer Strip */}
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-line-stage)] pt-5 text-xs text-[var(--color-paper)]/80">
         <span lang={locale}>{specimen.footer.note[locale]}</span>
-        <span className={`${styles.tabular} text-[var(--color-gold-bright)]`} lang={locale}>
+        <span className={`${styles.tabular} text-accent-strong`} lang={locale}>
           {specimen.footer.jsBadge[locale]}
         </span>
       </footer>

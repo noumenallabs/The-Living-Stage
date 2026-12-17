@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Compass,
   Hand,
@@ -13,89 +13,89 @@ import {
   Metronome,
   LayoutGrid,
   Search,
-  X,
+  PauseCircle,
+  Sun,
+  Moon,
+  Monitor,
 } from "@/components/ui/icons";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import type { Locale } from "@/lib/i18n/strings";
+import type { MobileDockStrings } from "@/lib/i18n/islandKeys";
+import {
+  getServerThemePreference,
+  getThemePreference,
+  setThemePreference,
+  subscribeTheme,
+  type ThemePreference,
+} from "@/lib/theme/theme";
+import {
+  getServerReducedMotion,
+  prefersReducedMotion,
+  setReducedMotion,
+  subscribeReducedMotion,
+} from "@/styles/motion";
 
-export const MOBILE_DOCK_KEYS = [
-  "siteTitle",
-  "siteTagline",
-  "navHome",
-  "navForms",
-  "navStudy",
-  "navTala",
-  "navMore",
-  "navKuchipudi",
-  "navMudras",
-  "navNavarasa",
-  "navAtlas",
-  "navArchive",
-  "navSearch",
-  "footerMakingOf",
-  "closeLabel",
-] as const;
-
-export type MobileDockStrings = Pick<UiStrings, (typeof MOBILE_DOCK_KEYS)[number]>;
+export { MOBILE_DOCK_KEYS, type MobileDockStrings } from "@/lib/i18n/islandKeys";
 
 interface MobileDockProps {
   locale: Locale;
   strings: MobileDockStrings;
 }
 
+function isTextInputTarget(el: EventTarget | null): boolean {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
+  if (el.tagName === "INPUT") {
+    const t = (el as HTMLInputElement).type;
+    return t !== "radio" && t !== "checkbox" && t !== "range" && t !== "button" && t !== "submit";
+  }
+  return el.isContentEditable;
+}
+
 export function MobileDock({ locale, strings }: MobileDockProps) {
+  "use no memo";
   const pathname = usePathname() || `/${locale}/`;
-  // Store the pathname where the sheet was opened so navigation closes it automatically without an effect setState.
+  const router = useRouter();
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [dockHidden, setDockHidden] = useState(false);
   const moreOpen = openPath === pathname;
   const moreBtnRef = useRef<HTMLButtonElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const themePref = useSyncExternalStore(subscribeTheme, getThemePreference, getServerThemePreference);
+  const reduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, getServerReducedMotion);
 
   // Amendment 0004: the dock is on every page, so its first effect marks when the framework finished hydrating.
-  // G11 counts a load or navigation moment's frames and long tasks from this point on.
   useEffect(() => {
     document.documentElement.dataset.hydrated = String(Math.round(performance.now()));
   }, []);
 
+  // Keyboard-aware MobileDock: hide while typing in a form field or when the virtual keyboard shrinks visualViewport.
   useEffect(() => {
-    if (!moreOpen) return undefined;
-    closeBtnRef.current?.focus();
-    const onKeyDown = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape") {
-        setOpenPath(null);
-        moreBtnRef.current?.focus();
-        return;
-      }
-      if (ev.key !== "Tab") return;
-      const sheet = sheetRef.current;
-      if (!sheet) return;
-      const focusables = sheet.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-      if (focusables.length === 0) return;
-      const first = focusables[0]!;
-      const last = focusables[focusables.length - 1]!;
-      const active = document.activeElement;
-      if (ev.shiftKey) {
-        if (active === first || !sheet.contains(active)) {
-          ev.preventDefault();
-          last.focus();
-        }
-      } else if (active === last || !sheet.contains(active)) {
-        ev.preventDefault();
-        first.focus();
-      }
+    const updateForFocus = () => {
+      const vv = window.visualViewport;
+      const kbOpen = vv ? vv.height < window.innerHeight * 0.78 : false;
+      setDockHidden(isTextInputTarget(document.activeElement) || kbOpen);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [moreOpen]);
+    const onFocusIn = (ev: FocusEvent) => {
+      if (isTextInputTarget(ev.target)) setDockHidden(true);
+    };
+    const onFocusOut = () => {
+      window.setTimeout(updateForFocus, 40);
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    window.visualViewport?.addEventListener("resize", updateForFocus);
+    return () => {
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+      window.visualViewport?.removeEventListener("resize", updateForFocus);
+    };
+  }, []);
 
-  const closeSheet = () => {
-    setOpenPath(null);
-    moreBtnRef.current?.focus();
-  };
+  const closeSheet = () => setOpenPath(null);
 
   const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const otherLocale: Locale = locale === "en" ? "te" : "en";
+  const targetLocalePath = pathname.replace(/^\/(en|te)(?=\/|$)/, `/${otherLocale}`);
 
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const isForms =
@@ -128,68 +128,123 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
     { href: `/${locale}/making-of/`, label: strings.footerMakingOf, Icon: Theater },
   ];
 
+  const themeOptions: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
+    { value: "system", label: strings.themeSystem, Icon: Monitor },
+    { value: "light", label: strings.themeLight, Icon: Sun },
+    { value: "dark", label: strings.themeDark, Icon: Moon },
+  ];
+
+  const handlePrimaryTabClick = (ev: MouseEvent<HTMLAnchorElement>, href: string, active: boolean) => {
+    if (!active || normalizedPath !== href) return;
+    ev.preventDefault();
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+
+  const handleLocaleClick = (ev: MouseEvent<HTMLAnchorElement>) => {
+    if (ev.metaKey || ev.ctrlKey) return;
+    ev.preventDefault();
+    closeSheet();
+    router.push(targetLocalePath + location.search + location.hash);
+  };
+
   return (
     <>
-      {moreOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            aria-hidden="true"
-            onClick={closeSheet}
-            className="mobile-sheet-backdrop fixed inset-0 bg-stage-deep/75 backdrop-blur-xs"
-          />
-          <div
-            ref={sheetRef}
-            id="mobile-more-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={strings.navMore}
-            className="mobile-sheet site-dock fixed inset-x-0 bottom-0 z-50 mx-auto max-w-lg rounded-t-2xl border-t border-line-stage-strong bg-stage-elevated px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl md:bottom-4 md:rounded-2xl md:border md:pb-6"
-          >
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-paper/25" aria-hidden="true" />
-            <div className="mb-4 flex items-center justify-between border-b border-line-stage pb-3">
-              <span className="display-serif text-xl text-paper" lang={locale}>
-                {strings.siteTitle}
-              </span>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={closeSheet}
-                aria-label={strings.closeLabel}
-                className="native-press touch-target inline-flex items-center justify-center rounded-full border border-line-stage text-paper hover:text-gold-bright"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <ul className="grid grid-cols-2 gap-2.5">
-              {sheetItems.map(({ href, label, Icon }) => {
-                const active = normalizedPath === href || normalizedPath.startsWith(href);
-                return (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      onClick={() => setOpenPath(null)}
-                      aria-current={active ? "page" : undefined}
-                      lang={locale}
-                      className={`native-press flex min-h-[52px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm ${
-                        active
-                          ? "border-gold bg-gold/15 text-gold-bright"
-                          : "border-line-stage bg-stage-deep/65 text-paper/90"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4 shrink-0 text-gold-bright" aria-hidden="true" />
-                      <span className="leading-snug">{label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+      <BottomSheet
+        open={moreOpen}
+        onClose={closeSheet}
+        id="mobile-more-sheet"
+        title={strings.siteTitle}
+        closeLabel={strings.closeLabel}
+        locale={locale}
+        returnFocusRef={moreBtnRef}
+      >
+        <ul className="grid grid-cols-2 gap-2.5">
+          {sheetItems.map(({ href, label, Icon }) => {
+            const active = normalizedPath === href || normalizedPath.startsWith(href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  onClick={closeSheet}
+                  aria-current={active ? "page" : undefined}
+                  lang={locale}
+                  className={`native-press flex min-h-[52px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm ${
+                    active ? "border-accent bg-accent-soft text-accent-strong" : "border-line bg-canvas/75 text-fg"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <span className="leading-snug">{label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <section aria-label={strings.displayAndLanguage} className="mt-5 flex flex-col gap-3 border-t border-line pt-4">
+          <h2 className="mono-label text-[11px] text-accent-secondary" lang={locale}>
+            {strings.displayAndLanguage}
+          </h2>
+
+          <div className="grid grid-cols-3 gap-2" role="group" aria-label={strings.themeLabel}>
+            {themeOptions.map(({ value, label, Icon }) => {
+              const selected = themePref === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setThemePreference(value)}
+                  lang={locale}
+                  className={`native-press flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-medium ${
+                    selected ? "border-accent bg-accent-soft text-accent-strong" : "border-line bg-canvas/75 text-fg"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{label}</span>
+                </button>
+              );
+            })}
           </div>
-        </div>
-      ) : null}
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              data-mobile-motion-toggle=""
+              onClick={() => setReducedMotion(!reduced)}
+              aria-pressed={reduced}
+              lang={locale}
+              className={`native-press flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 text-xs font-medium ${
+                reduced ? "border-accent bg-accent-soft text-accent-strong" : "border-line bg-canvas/75 text-fg"
+              }`}
+            >
+              {reduced ? (
+                <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span className="truncate">{reduced ? strings.motionReduced : strings.motionActive}</span>
+            </button>
+
+            <Link
+              href={targetLocalePath}
+              hrefLang={otherLocale}
+              prefetch={false}
+              onClick={handleLocaleClick}
+              lang={otherLocale}
+              className="native-press flex min-h-[44px] items-center justify-center rounded-xl border border-line bg-canvas/75 px-3 text-xs font-medium text-fg hover:border-accent hover:text-accent-strong"
+            >
+              {strings.localeToggleLabel}
+            </Link>
+          </div>
+        </section>
+      </BottomSheet>
 
       <nav
         aria-label={strings.siteTagline}
-        className="site-dock fixed inset-x-0 bottom-0 z-40 border-t border-line-stage bg-stage-deep/92 backdrop-blur-xl md:inset-x-auto md:bottom-4 md:left-1/2 md:w-[min(92vw,34rem)] md:-translate-x-1/2 md:rounded-full md:border md:border-line-stage-strong md:bg-stage-deep/88 md:px-2 md:py-1 md:shadow-2xl lg:hidden"
+        data-dock-hidden={dockHidden ? "true" : "false"}
+        className={`site-dock fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/94 backdrop-blur-xl md:inset-x-auto md:bottom-4 md:left-1/2 md:w-[min(92vw,34rem)] md:-translate-x-1/2 md:rounded-full md:border md:border-line-strong md:bg-canvas/92 md:px-2 md:py-1 md:shadow-2xl lg:hidden ${
+          dockHidden ? "site-dock-hidden" : ""
+        }`}
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5 px-1.5 py-1 md:max-w-none md:px-0 md:py-0">
           {primaryTabs.map(({ href, label, Icon, active }) => (
@@ -197,9 +252,10 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
+                onClick={(ev) => handlePrimaryTabClick(ev, href, active)}
                 lang={locale}
                 className={`native-press flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[11px] font-medium ${
-                  active ? "bg-gold/15 text-gold-bright" : "text-paper/82"
+                  active ? "bg-accent-soft text-accent-strong" : "text-fg-muted"
                 }`}
               >
                 <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
@@ -216,7 +272,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
               onClick={() => setOpenPath(moreOpen ? null : pathname)}
               lang={locale}
               className={`native-press flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[11px] font-medium ${
-                moreOpen || isMoreRoute ? "bg-gold/15 text-gold-bright" : "text-paper/82"
+                moreOpen || isMoreRoute ? "bg-accent-soft text-accent-strong" : "text-fg-muted"
               }`}
             >
               <LayoutGrid className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
