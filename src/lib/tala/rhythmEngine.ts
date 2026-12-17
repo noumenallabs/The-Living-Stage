@@ -1,4 +1,5 @@
 export type TalaId = "adi" | "rupaka" | "misra-chapu" | "khanda-chapu" | "teentaal";
+export const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
 export type BeatRole = "sam" | "tali" | "khali" | "beat";
 
 export interface TalaRuntimeSpec {
@@ -17,8 +18,6 @@ export interface TalaRuntimeSpec {
 export const MIN_BPM = 36;
 export const MAX_BPM = 220;
 
-export const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
-
 export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
   adi: {
     id: "adi",
@@ -29,20 +28,20 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     beats: 8,
     angas: [4, 2, 2],
     khaliIndices: [],
-    bols: ["Tha", "Ki", "Ta", "Thom", "Dhi", "Mi", "Nam", "Jhom"],
+    bols: ["Tham", "Ki", "Ta", "Thom", "Dhi", "Mi", "Nam", "Jhom"],
     defaultBpm: 92,
   },
   rupaka: {
     id: "rupaka",
-    name: { en: "Rupaka (3)", te: "రూపక (3)" },
+    name: { en: "Rupaka (6)", te: "రూపక (6)" },
     system: "carnatic",
     systemLabel: { en: "Carnatic · Mridangam", te: "కర్ణాటక · మృదంగం" },
-    angaNotation: "O I₄ · 1 + 2",
-    beats: 3,
-    angas: [1, 2],
+    angaNotation: "O I₄ · 2 + 4",
+    beats: 6,
+    angas: [2, 4],
     khaliIndices: [],
-    bols: ["Tha", "Dhi", "Nam"],
-    defaultBpm: 88,
+    bols: ["Tham", "Ka", "Dhi", "Mi", "Tha", "Jhom"],
+    defaultBpm: 96,
   },
   "misra-chapu": {
     id: "misra-chapu",
@@ -78,10 +77,22 @@ export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
     angas: [4, 4, 4, 4],
     khaliIndices: [8],
     bols: [
-      "Dha", "Dhin", "Dhin", "Dha",
-      "Dha", "Dhin", "Dhin", "Dha",
-      "Dha", "Tin", "Tin", "Ta",
-      "Ta", "Dhin", "Dhin", "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Tin",
+      "Tin",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "Dhin",
+      "Dha",
     ],
     defaultBpm: 104,
   },

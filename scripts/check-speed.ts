@@ -11,7 +11,16 @@
 import fs from "node:fs";
 import path from "node:path";
 
-type Budgets = { speed: { lcpMs: number; cls: number; frameworkTbtMs: number; ownTbtMs: number; firstScreenKb: number; fontFiles: number } };
+type Budgets = {
+  speed: {
+    lcpMs: number;
+    cls: number;
+    frameworkTbtMs: number;
+    ownTbtMs: number;
+    firstScreenKb: number;
+    fontFiles: number;
+  };
+};
 type Request = { resourceType?: string; transferSize?: number; networkRequestTime?: number };
 type Lhr = {
   finalDisplayedUrl: string;
@@ -37,12 +46,16 @@ for (const f of files) {
   const lhr = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Lhr;
   const page = new URL(lhr.finalDisplayedUrl).pathname;
   if (lhr.configSettings.throttlingMethod !== "devtools" || lhr.configSettings.formFactor !== "mobile") {
-    errors.push(`${page}: measured with ${lhr.configSettings.throttlingMethod}/${lhr.configSettings.formFactor}, not devtools/mobile`);
+    errors.push(
+      `${page}: measured with ${lhr.configSettings.throttlingMethod}/${lhr.configSettings.formFactor}, not devtools/mobile`,
+    );
     continue;
   }
   const lcp = lhr.audits["largest-contentful-paint"].numericValue ?? Infinity;
   const requests = lhr.audits["network-requests"].details?.items ?? [];
-  const firstBytes = requests.filter((r) => (r.networkRequestTime ?? Infinity) < lcp).reduce((sum, r) => sum + (r.transferSize ?? 0), 0);
+  const firstBytes = requests
+    .filter((r) => (r.networkRequestTime ?? Infinity) < lcp)
+    .reduce((sum, r) => sum + (r.transferSize ?? 0), 0);
   const list = runs.get(page) ?? [];
   list.push({
     lcp,
@@ -63,11 +76,17 @@ for (const [page, list] of [...runs].sort(([a], [z]) => a.localeCompare(z))) {
     firstKb: median(list.map((r) => r.firstKb)),
     fonts: Math.max(...list.map((r) => r.fonts)),
   };
-  console.log(`${page.padEnd(32)}  ${String(Math.round(m.lcp)).padStart(6)}   ${m.cls.toFixed(3)}   ${String(Math.round(m.tbt)).padStart(6)}  ${m.firstKb.toFixed(0).padStart(15)}  ${String(m.fonts).padStart(5)}   (${list.length})`);
+  console.log(
+    `${page.padEnd(32)}  ${String(Math.round(m.lcp)).padStart(6)}   ${m.cls.toFixed(3)}   ${String(Math.round(m.tbt)).padStart(6)}  ${m.firstKb.toFixed(0).padStart(15)}  ${String(m.fonts).padStart(5)}   (${list.length})`,
+  );
   if (m.lcp > b.lcpMs) errors.push(`${page}: LCP ${Math.round(m.lcp)} ms > ${b.lcpMs} ms`);
   if (m.cls > b.cls) errors.push(`${page}: CLS ${m.cls.toFixed(3)} > ${b.cls}`);
-  if (m.tbt > tbtCeiling) errors.push(`${page}: TBT ${Math.round(m.tbt)} ms > ${tbtCeiling} ms (framework ${b.frameworkTbtMs} + own ${b.ownTbtMs})`);
-  if (m.firstKb > b.firstScreenKb) errors.push(`${page}: first screen ${m.firstKb.toFixed(0)} KB > ${b.firstScreenKb} KB`);
+  if (m.tbt > tbtCeiling)
+    errors.push(
+      `${page}: TBT ${Math.round(m.tbt)} ms > ${tbtCeiling} ms (framework ${b.frameworkTbtMs} + own ${b.ownTbtMs})`,
+    );
+  if (m.firstKb > b.firstScreenKb)
+    errors.push(`${page}: first screen ${m.firstKb.toFixed(0)} KB > ${b.firstScreenKb} KB`);
   if (m.fonts > b.fontFiles) errors.push(`${page}: ${m.fonts} font files > ${b.fontFiles}`);
 }
 
@@ -75,4 +94,6 @@ if (errors.length > 0) {
   errors.forEach((e) => console.error(`✗ ${e}`));
   process.exit(1);
 }
-console.log(`✓ speed budgets met on ${runs.size} pages (LCP ≤ ${b.lcpMs} ms, CLS ≤ ${b.cls}, TBT ≤ ${tbtCeiling} ms, first screen ≤ ${b.firstScreenKb} KB, ≤ ${b.fontFiles} fonts)`);
+console.log(
+  `✓ speed budgets met on ${runs.size} pages (LCP ≤ ${b.lcpMs} ms, CLS ≤ ${b.cls}, TBT ≤ ${tbtCeiling} ms, first screen ≤ ${b.firstScreenKb} KB, ≤ ${b.fontFiles} fonts)`,
+);
