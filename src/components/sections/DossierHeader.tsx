@@ -12,29 +12,29 @@ interface DossierHeaderProps {
 
 export function DossierHeader({ locale, otherLocale, strings, tradition }: DossierHeaderProps) {
   return (
-    <header className="flex flex-col gap-5 border-b border-line-paper pb-10">
-      <p lang={locale} className="mono-label text-vermilion">
+    <header className="flex flex-col gap-5 border-b border-line pb-10">
+      <p lang={locale} className="mono-label text-accent">
         {tradition.region[locale]}
       </p>
       <h1
         lang={locale}
         data-vt={tradition.id}
-        className="hero-title display-serif text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] text-ink"
+        className="hero-title display-serif text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] text-fg"
       >
         {tradition.name[locale]}
       </h1>
-      <p lang={otherLocale} className="display-serif text-[clamp(1.25rem,2.6vw,2rem)] text-indigo">
+      <p lang={otherLocale} className="display-serif text-[clamp(1.25rem,2.6vw,2rem)] text-accent-secondary">
         {tradition.name[otherLocale]}
       </p>
       <div className="flex flex-wrap gap-3">
         <Link
           href={`/${locale}/theatre/#perf-${tradition.id}`}
-          className="hairline-btn-paper text-sm font-medium"
+          className="hairline-btn text-sm font-medium"
           lang={locale}
         >
           {strings.heroCtaSecondary}
         </Link>
-        <Link href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>
+        <Link href={`/${locale}/mudras/`} className="hairline-btn text-sm" lang={locale}>
           {strings.navMudras}
         </Link>
         <ShareButton
@@ -43,7 +43,6 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
           shareCopied={strings.shareCopied}
           shareFailed={strings.shareFailed}
           title={tradition.name[locale]}
-          tone="paper"
         />
       </div>
     </header>

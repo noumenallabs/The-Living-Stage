@@ -36,16 +36,16 @@ export default async function AtlasPage({ params }: { params: Promise<{ locale: 
   }));
 
   return (
-    <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
+    <section className="bg-canvas px-4 pb-16 pt-28 text-fg sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto flex max-w-7xl flex-col gap-12">
-        <header className="border-b border-line-paper pb-6">
-          <p className="mono-label text-vermilion" lang={locale}>
+        <header className="border-b border-line pb-6">
+          <p className="mono-label text-accent" lang={locale}>
             {strings.actTwoEyebrow}
           </p>
-          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-ink" lang={locale}>
+          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.atlasTitle}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-body" lang={locale}>
+          <p className="mt-2 max-w-2xl text-sm text-fg-muted" lang={locale}>
             {strings.atlasSubtitle}
           </p>
         </header>
@@ -56,7 +56,7 @@ export default async function AtlasPage({ params }: { params: Promise<{ locale: 
           locale={locale}
           idleHint={strings.atlasIdleHint}
           traditions={traditionMeta}
-          mapSlot={<IndiaOriginMap locale={locale} tone="paper" mapLabel={strings.indiaMapLabel} />}
+          mapSlot={<IndiaOriginMap locale={locale} mapLabel={strings.indiaMapLabel} />}
         >
           <ul className="grid min-w-0 gap-4 sm:grid-cols-2">
             {traditions.map((tr) => {
@@ -65,28 +65,28 @@ export default async function AtlasPage({ params }: { params: Promise<{ locale: 
                 <li
                   key={tr.id}
                   data-atlas-tradition={tr.id}
-                  className="atlas-card flex flex-col justify-between gap-3 rounded border border-line-paper bg-paper-soft p-5 hover:border-vermilion focus-within:border-vermilion"
+                  className="atlas-card flex flex-col justify-between gap-3 rounded border border-line bg-surface p-5 hover:border-accent focus-within:border-accent"
                 >
                   <div>
-                    <p className="mono-label text-xs text-vermilion" lang={locale}>
+                    <p className="mono-label text-xs text-accent" lang={locale}>
                       {tr.region[locale]}
                     </p>
-                    <h2 className="display-serif mt-1 text-2xl text-ink" lang={locale}>
+                    <h2 className="display-serif mt-1 text-2xl text-fg" lang={locale}>
                       {tr.name[locale]}
                     </h2>
                     {overview ? (
-                      <p className="mt-2 text-sm text-body" lang={overview.lang}>
+                      <p className="mt-2 text-sm text-fg-muted" lang={overview.lang}>
                         {overview.text}
                       </p>
                     ) : null}
                   </div>
-                  <div className="flex flex-wrap gap-2 border-t border-line-paper pt-3">
-                    <Link href={`/${locale}/traditions/${tr.id}/`} className="hairline-btn-paper text-xs" lang={locale}>
+                  <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+                    <Link href={`/${locale}/traditions/${tr.id}/`} className="hairline-btn text-xs" lang={locale}>
                       {strings.openTradition}
                     </Link>
                     <Link
                       href={`/${locale}/theatre/#perf-${tr.id}`}
-                      className="hairline-btn-paper text-xs text-vermilion"
+                      className="hairline-btn text-xs text-accent"
                       lang={locale}
                     >
                       {strings.navStudy}

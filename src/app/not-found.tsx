@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { fontClasses } from "./fonts";
@@ -6,10 +6,19 @@ import { getStrings } from "@/lib/i18n/strings";
 
 // Spec v11 9.6: the 404 page in the museum's style. It sits outside the locale layout, so it shows both languages and
 // links home in both. The export writes it to out/404.html.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3EFE7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0C0A" },
+  ],
+};
+
 export const metadata: Metadata = {
   title: "The Living Stage",
   robots: { index: false, follow: true },
 };
+
+const themeInitScript = `(()=>{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),p="system";try{p=localStorage.getItem("tls-theme")||"system"}catch{}var t=p==="light"||p==="dark"?p:m.matches?"dark":"light";d.dataset.theme=t;var c=t==="dark"?"#0D0C0A":"#F3EFE7";document.querySelectorAll('meta[name="theme-color"]').forEach(e=>e.setAttribute("content",c))})();`;
 
 export default function NotFound() {
   const sections = [
@@ -18,17 +27,20 @@ export default function NotFound() {
   ];
 
   return (
-    <html lang="en" className={fontClasses}>
+    <html lang="en" className={fontClasses} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <main
           id="main-content"
-          className="surface-stage flex min-h-svh flex-col items-center justify-center px-6 py-20 sm:px-12"
+          className="surface-canvas flex min-h-svh flex-col items-center justify-center px-6 py-20 sm:px-12"
         >
           <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-10">
             <div className="flex flex-col items-center gap-5 text-center">
               <svg
                 aria-hidden="true"
-                className="h-16 w-16 text-gold-bright"
+                className="h-16 w-16 text-accent-strong"
                 fill="none"
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -49,14 +61,14 @@ export default function NotFound() {
                 <circle cx="32" cy="18" r="2.2" stroke="currentColor" strokeWidth="1.2" />
               </svg>
               <p
-                className="display-serif tabular-nums text-5xl tracking-[0.16em] text-gold-bright sm:text-6xl"
+                className="display-serif tabular-nums text-5xl tracking-[0.16em] text-accent-strong sm:text-6xl"
                 lang="en"
               >
                 404
               </p>
             </div>
 
-            <div className="grid w-full grid-cols-1 gap-10 border-t border-line-stage pt-10 md:grid-cols-[1fr_1px_1fr] md:gap-12">
+            <div className="grid w-full grid-cols-1 gap-10 border-t border-line pt-10 md:grid-cols-[1fr_1px_1fr] md:gap-12">
               {sections.map(({ locale, strings }, index) => {
                 const quickLinks = [
                   { href: `/${locale}/mudras/`, label: strings.navMudras },
@@ -66,29 +78,27 @@ export default function NotFound() {
 
                 return (
                   <div key={locale} className="contents">
-                    {index === 1 ? (
-                      <div aria-hidden="true" className="hidden self-stretch bg-line-stage md:block" />
-                    ) : null}
+                    {index === 1 ? <div aria-hidden="true" className="hidden self-stretch bg-line md:block" /> : null}
                     <section
                       lang={locale}
                       className={`flex flex-col items-start gap-5 ${
-                        index === 1 ? "border-t border-line-stage pt-10 md:border-t-0 md:pt-0" : ""
+                        index === 1 ? "border-t border-line pt-10 md:border-t-0 md:pt-0" : ""
                       }`}
                     >
                       {index === 0 ? (
-                        <h1 className="hero-title display-serif text-3xl text-paper sm:text-5xl">
+                        <h1 className="hero-title display-serif text-3xl text-fg sm:text-5xl">
                           {strings.notFoundTitle}
                         </h1>
                       ) : (
-                        <h2 className="hero-title display-serif text-2xl text-paper sm:text-4xl">
+                        <h2 className="hero-title display-serif text-2xl text-fg sm:text-4xl">
                           {strings.notFoundTitle}
                         </h2>
                       )}
-                      <p className="max-w-md text-base text-paper/80">{strings.notFoundBody}</p>
+                      <p className="max-w-md text-base text-fg-muted">{strings.notFoundBody}</p>
                       <div className="flex flex-col items-start gap-4 pt-2">
                         <Link
                           href={`/${locale}/`}
-                          className="touch-target mono-label inline-flex items-center gap-3 border border-line-stage-strong px-5 py-2.5 text-gold-bright hover:bg-gold/15"
+                          className="touch-target mono-label inline-flex items-center gap-3 border border-line-strong px-5 py-2.5 text-accent-strong hover:bg-accent-wash"
                           lang={locale}
                         >
                           {strings.notFoundHome} <span aria-hidden="true">→</span>

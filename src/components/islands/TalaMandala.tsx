@@ -14,10 +14,12 @@ import {
   classifyBeat,
 } from "@/lib/tala/rhythmEngine";
 import { soundscape } from "@/lib/audio/soundscape";
+import { setAudioSnapshot } from "@/lib/audio/audioState";
 import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
 import { prefersReducedMotion, subscribeReducedMotion } from "@/styles/motion";
+import { subscribeTheme } from "@/lib/theme/theme";
 import { ShareButton } from "@/components/islands/ShareButton";
 import { parseTalaParams, updateStudyParams } from "@/lib/url/studyState";
 import { TalaView } from "@/components/islands/TalaView";
@@ -153,6 +155,8 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   useEffect(() => () => window.cancelAnimationFrame(pulseFrame.current), []);
 
+  useEffect(() => subscribeTheme(paintRing), [paintRing]);
+
   useEffect(() => {
     return subscribeReducedMotion(() => {
       if (prefersReducedMotion()) {
@@ -192,12 +196,26 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   }, []);
 
   useEffect(() => {
-    const onVideoPlay = () => {
+    setAudioSnapshot({ talaPlaying: playing, talaLabel: playing ? spec.name[locale] : "" });
+  }, [playing, spec, locale]);
+
+  useEffect(() => {
+    return () => {
+      setAudioSnapshot({ talaPlaying: false, talaLabel: "" });
+    };
+  }, []);
+
+  useEffect(() => {
+    const onStop = () => {
       stopCycle();
       setPlaying(false);
     };
-    window.addEventListener("ls:video-play", onVideoPlay);
-    return () => window.removeEventListener("ls:video-play", onVideoPlay);
+    window.addEventListener("ls:video-play", onStop);
+    window.addEventListener("ls:audio-stop", onStop);
+    return () => {
+      window.removeEventListener("ls:video-play", onStop);
+      window.removeEventListener("ls:audio-stop", onStop);
+    };
   }, [stopCycle]);
 
   const landBeat = (beatIdx: number, beatRole: BeatRole, cycleSpec: TalaRuntimeSpec, manual: boolean) => {

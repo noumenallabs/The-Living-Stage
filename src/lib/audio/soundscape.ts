@@ -1,7 +1,14 @@
 import type { PercussionSystem } from "../tala/strokes.ts";
 import { createHallImpulse, fillHallChannel, createNoiseBuffer } from "./buffers.ts";
+import {
+  getAudioSnapshot,
+  registerAudioStop,
+  setAudioSnapshot,
+  subscribeAudio,
+  type AudioSnapshot,
+} from "./audioState.ts";
 
-export type { PercussionSystem };
+export type { AudioSnapshot, PercussionSystem };
 
 interface DronePluck {
   f: number;
@@ -70,8 +77,19 @@ class SoundscapeEngine {
       window.addEventListener("ls:video-play", () => {
         if (this.droneActive) this.stopTanpura();
       });
+      registerAudioStop(() => {
+        if (this.droneActive) this.stopTanpura();
+      });
     }
   }
+
+  public subscribe = (listener: () => void): (() => void) => {
+    return subscribeAudio(listener);
+  };
+
+  public getSnapshot = (): AudioSnapshot => {
+    return getAudioSnapshot();
+  };
 
   /** Mute silences the drone and every tala stroke: all of them route through the master gain. */
   public setMuted = (on: boolean): void => {
@@ -81,6 +99,7 @@ class SoundscapeEngine {
       this.master.gain.cancelScheduledValues(this.ctx.currentTime);
       this.master.gain.setValueAtTime(on ? 0 : MASTER_LEVEL, this.ctx.currentTime);
     }
+    setAudioSnapshot({ muted: on });
     for (const fn of this.muteListeners) fn();
   };
 
@@ -103,6 +122,7 @@ class SoundscapeEngine {
   };
 
   private emitDrone(): void {
+    setAudioSnapshot({ droneActive: this.droneActive, muted: this.muted });
     for (const fn of this.droneListeners) {
       fn();
     }

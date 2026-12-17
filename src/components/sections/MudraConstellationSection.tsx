@@ -19,12 +19,12 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
     <section
       id="act-3"
       data-moment="mudra-constellation"
-      className="constellation-root surface-paper border-t border-line-paper px-6 py-20 sm:px-12 lg:py-28"
+      className="constellation-root surface-canvas border-t border-line px-6 py-20 sm:px-12 lg:py-28"
     >
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
           {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
-          <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-ink">
+          <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden rounded border border-line bg-band">
             <div className="absolute inset-0">
               {featured.map((m, idx) => {
                 const glyph = MUDRA_CALLIGRAPHY[m.id]?.path;
@@ -74,7 +74,7 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
           </div>
 
           {/* Active Mudra Visual Preview Card — updates immediately when selecting any mudra */}
-          <div className="rounded border border-line-paper bg-paper-soft p-4">
+          <div className="rounded border border-line bg-surface p-4">
             {featured.map((m) => (
               <div
                 key={m.id}
@@ -85,7 +85,7 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
                   {/* Spec v11 9.4: selecting or focusing a mudra opens it large (300 ms, see constellation-open). */}
                   <svg
                     viewBox="0 0 100 100"
-                    className="constellation-open h-32 w-32 shrink-0 rounded border border-line-paper bg-paper p-1.5 text-ink"
+                    className="constellation-open h-32 w-32 shrink-0 rounded border border-line bg-canvas p-1.5 text-fg"
                     aria-hidden="true"
                   >
                     <path
@@ -98,20 +98,16 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
                     />
                   </svg>
                   <div>
-                    <p className="mono-label text-[10px] text-vermilion">{m.adRef}</p>
-                    <p className="display-serif text-2xl text-ink" lang={locale}>
+                    <p className="mono-label text-[10px] text-accent">{m.adRef}</p>
+                    <p className="display-serif text-2xl text-fg" lang={locale}>
                       {m.name[locale]}
                     </p>
-                    <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-indigo">
+                    <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-accent-secondary">
                       {m.iast}
                     </p>
                   </div>
                 </div>
-                <Link
-                  href={`/${locale}/mudras/#mudra-${m.id}`}
-                  className="hairline-btn-paper shrink-0 text-xs"
-                  lang={locale}
-                >
+                <Link href={`/${locale}/mudras/#mudra-${m.id}`} className="hairline-btn shrink-0 text-xs" lang={locale}>
                   {strings.actThreeCta} →
                 </Link>
               </div>
@@ -121,10 +117,10 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
 
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
           <div className="flex flex-col gap-2">
-            <p className="mono-label text-vermilion" lang={locale}>
+            <p className="mono-label text-accent" lang={locale}>
               {strings.actThreeEyebrow}
             </p>
-            <h2 className="display-serif text-4xl sm:text-5xl text-ink" lang={locale}>
+            <h2 className="display-serif text-4xl sm:text-5xl text-fg" lang={locale}>
               {strings.actThreeTitle}
             </h2>
           </div>
@@ -134,11 +130,11 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
               {strings.actThreeTitle}
             </legend>
             <StatusAnnouncer radioName="act3-mudra" />
-            <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:border-t lg:border-line-paper lg:pb-0">
+            <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:border-t lg:border-line lg:pb-0">
               {featured.map((m, idx) => (
                 <li
                   key={m.id}
-                  className="specimen-row w-[72vw] max-w-[260px] shrink-0 snap-start rounded-xl border border-line-paper bg-paper-warm sm:w-[42vw] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
+                  className="specimen-row w-[72vw] max-w-[260px] shrink-0 snap-start rounded-xl border border-line bg-surface sm:w-[42vw] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
                 >
                   <label
                     htmlFor={`act3-m-${m.id}`}
@@ -152,7 +148,7 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
                       className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
                     />
                     <div className="flex items-center gap-3">
-                      <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-indigo" aria-hidden="true">
+                      <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-accent-secondary" aria-hidden="true">
                         <path
                           d={MUDRA_CALLIGRAPHY[m.id]?.path ?? ""}
                           fill="none"
@@ -163,22 +159,22 @@ export function MudraConstellationSection({ locale, strings, mudras }: MudraCons
                         />
                       </svg>
                       <div>
-                        <p className="display-serif text-xl text-ink" lang={locale}>
+                        <p className="display-serif text-xl text-fg" lang={locale}>
                           {m.name[locale]}
                         </p>
-                        <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-indigo">
+                        <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-accent-secondary">
                           {m.iast}
                         </p>
                       </div>
                     </div>
-                    <span className="mono-label text-[11px] text-vermilion">{m.adRef}</span>
+                    <span className="mono-label text-[11px] text-accent">{m.adRef}</span>
                   </label>
                 </li>
               ))}
             </ul>
           </fieldset>
 
-          <Link href={`/${locale}/mudras/`} className="stage-trigger stage-trigger-paper w-fit" lang={locale}>
+          <Link href={`/${locale}/mudras/`} className="stage-trigger w-fit" lang={locale}>
             {strings.actThreeCta} <span aria-hidden="true">→</span>
           </Link>
         </div>

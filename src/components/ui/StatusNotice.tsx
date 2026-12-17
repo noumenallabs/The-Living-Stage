@@ -7,7 +7,7 @@ export function StatusNotice({ locale, text }: { locale: Locale; text: string })
       role="status"
       aria-live="polite"
       data-tala-notice=""
-      className="border border-line-stage-strong bg-stage-elevated px-4 py-3 text-sm text-paper"
+      className="border border-line-strong bg-surface px-4 py-3 text-sm text-fg"
       lang={locale}
     >
       {text}

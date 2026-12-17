@@ -11,7 +11,6 @@ interface ShareButtonProps {
   shareCopied: string;
   shareFailed: string;
   title?: string;
-  tone?: "stage" | "paper";
   /** Query parameters to ensure in the shared URL. */
   params?: Record<string, string | null | undefined>;
   /** Performance ID on multi-performance pages (/theatre/) so another entry's params are not copied. */
@@ -28,7 +27,6 @@ export function ShareButton({
   shareCopied,
   shareFailed,
   title,
-  tone = "stage",
   params,
   perfId,
   hash,
@@ -84,7 +82,7 @@ export function ShareButton({
     }
   };
 
-  const btnClass = tone === "paper" ? "hairline-btn-paper text-sm" : "hairline-btn text-sm";
+  const btnClass = "hairline-btn text-sm";
   const visibleLabel = status === "copied" ? shareCopied : status === "failed" ? shareFailed : shareLabel;
 
   return (

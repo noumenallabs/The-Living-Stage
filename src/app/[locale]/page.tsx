@@ -57,20 +57,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="hero-scrim" />
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-6 pb-16 pt-28 sm:px-12 lg:px-16 lg:pb-20">
-            <p className="mono-label text-gold" lang={locale}>
+            <p className="mono-label text-accent" lang={locale}>
               {strings.heroEyebrow}
             </p>
 
-            <h1 className="hero-title hero-monumental max-w-4xl text-paper" lang={locale}>
+            <h1 className="hero-title hero-monumental max-w-4xl text-fg" lang={locale}>
               <span className="hero-split-1">{strings.siteTitle}</span>
               <span className="hero-monumental-accent">{strings.heroTitle}</span>
             </h1>
 
-            <p className="display-serif max-w-xl text-xl text-paper/80 sm:text-2xl" lang={locale}>
+            <p className="display-serif max-w-xl text-xl text-fg-muted sm:text-2xl" lang={locale}>
               {strings.heroSubtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-8 border-t border-line-stage pt-6 lg:max-w-xl">
+            <div className="flex flex-wrap items-center gap-8 border-t border-line pt-6 lg:max-w-xl">
               <Link href={`/${locale}/traditions/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
               </Link>
@@ -91,7 +91,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   key={act.href}
                   href={act.href}
                   lang={locale}
-                  className="touch-target mono-label inline-flex items-center justify-between border-b border-line-stage text-paper/85"
+                  className="touch-target mono-label inline-flex items-center justify-between border-b border-line text-fg"
                 >
                   {act.label} <span aria-hidden="true">↓</span>
                 </a>
@@ -159,12 +159,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <MudraConstellationSection locale={locale} strings={strings} mudras={mudras} />
 
-      <section
-        id="act-4"
-        data-moment="act-change"
-        data-act-wipe=""
-        className="cinema-proscenium border-t border-line-stage"
-      >
+      <section id="act-4" data-moment="act-change" data-act-wipe="" className="cinema-proscenium border-t border-line">
         {stagePlate ? (
           <figure className="hero-backdrop-figure">
             <ResponsiveImage
@@ -188,10 +183,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           data-reveal=""
           className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-6 pb-16 pt-28 sm:px-12 lg:px-16"
         >
-          <p className="mono-label text-gold" lang={locale}>
+          <p className="mono-label text-accent" lang={locale}>
             {strings.actFourEyebrow}
           </p>
-          <h2 className="display-serif max-w-2xl text-4xl sm:text-6xl text-paper" lang={locale}>
+          <h2 className="display-serif max-w-2xl text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.actFourTitle}
           </h2>
           <Link href={`/${locale}/theatre/`} className="stage-trigger w-fit" lang={locale}>
@@ -200,17 +195,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section
-        id="act-5"
-        data-act-wipe=""
-        className="surface-stage-deep border-t border-line-stage px-6 py-24 sm:px-12 lg:py-32"
-      >
+      <section id="act-5" data-act-wipe="" className="surface-canvas border-t border-line px-6 py-24 sm:px-12 lg:py-32">
         <div data-reveal="" className="mx-auto max-w-[1400px]">
           <div className="mb-12 flex flex-col gap-2">
-            <p className="mono-label text-gold" lang={locale}>
+            <p className="mono-label text-accent" lang={locale}>
               {strings.actFiveEyebrow}
             </p>
-            <h2 className="display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
+            <h2 className="display-serif text-4xl sm:text-6xl text-fg" lang={locale}>
               {strings.actFiveTitle}
             </h2>
           </div>

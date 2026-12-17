@@ -47,7 +47,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   };
 
   return (
-    <div className="flex items-center gap-1.5 sm:gap-2">
+    <div className="hidden items-center gap-1.5 sm:gap-2 lg:flex">
       <button type="button" onClick={handleToggleMotion} aria-pressed={reduced} className="hairline-btn px-2.5 text-xs">
         {reduced ? (
           <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />

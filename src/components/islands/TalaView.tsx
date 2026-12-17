@@ -91,7 +91,7 @@ export function TalaView({
     r === "sam" ? strings.samLabel : r === "khali" ? strings.khaliLabel : r === "tali" ? strings.taliLabel : "";
 
   const ringClass =
-    "relative flex aspect-square w-full max-w-[300px] sm:max-w-[340px] items-center justify-center rounded-full border border-line-stage bg-stage-deep/65";
+    "relative flex aspect-square w-full max-w-[300px] sm:max-w-[340px] items-center justify-center rounded-full border border-line bg-surface";
 
   const ringReadout = (
     <span
@@ -101,11 +101,11 @@ export function TalaView({
           : "flex flex-col items-center text-center"
       }
     >
-      <span className="mono-label tabular-nums text-[11px] text-gold" lang="en">
+      <span className="mono-label tabular-nums text-[11px] text-accent" lang="en">
         {activeBeat + 1} / {spec.beats}
       </span>
-      <span className="display-serif text-4xl text-paper">{spec.bols[activeBeat]}</span>
-      <span className="mono-label text-[10px] text-gold-bright" lang={locale}>
+      <span className="display-serif text-4xl text-fg">{spec.bols[activeBeat]}</span>
+      <span className="mono-label text-[10px] text-accent-strong" lang={locale}>
         {roleText(role) || "\u00A0"}
       </span>
     </span>
@@ -115,25 +115,29 @@ export function TalaView({
     const base =
       "flex min-h-[48px] min-w-[46px] shrink-0 flex-col items-center justify-center rounded-lg border px-2 py-1 text-center";
     const state = isCurrent
-      ? "border-gold-bright bg-gold/25 text-paper"
+      ? "border-accent bg-accent-soft text-fg"
       : bRole === "sam"
-        ? "border-gold/55 bg-stage-elevated text-gold-bright"
+        ? "border-line-strong bg-surface text-accent-strong"
         : bRole === "khali"
-          ? "border-dashed border-line-stage-strong bg-stage-deep/80 text-paper/85"
-          : "border-line-stage bg-stage-deep/60 text-paper/80";
+          ? "border-dashed border-line-strong bg-band text-fg"
+          : "border-line bg-surface text-fg-muted";
     return interactive ? `native-press ${base} ${state}` : `${base} ${state}`;
   };
 
   const playClass =
-    "hairline-btn rounded-full border border-gold/60 bg-gold/15 px-5 text-sm font-medium text-gold-bright lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:text-paper";
+    "hairline-btn rounded-full border border-control-accent bg-accent-soft px-5 text-sm font-medium text-accent-strong lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:text-fg";
 
   const toggleClass = (active: boolean) =>
     `hairline-btn rounded-full border text-sm lg:rounded-none lg:border-0 lg:border-b ${
-      active ? "border-gold bg-gold/20 text-gold-bright" : "border-line-stage"
+      active ? "border-accent bg-accent-soft text-accent-strong" : "border-line"
     }`;
 
   return (
-    <div data-moment="tala-strike" className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-8">
+    <div
+      data-moment="tala-strike"
+      data-tablet-split="tala"
+      className="grid gap-6 md:grid-cols-2 md:items-center lg:gap-8"
+    >
       {interactive ? (
         <p className="sr-only" aria-live="polite">
           {announcement}
@@ -171,7 +175,7 @@ export function TalaView({
             const marker = bRole === "sam" ? "×" : bRole === "khali" ? "0" : bRole === "tali" ? "•" : "";
             const content = (
               <>
-                <span className="mono-label text-[10px] leading-none text-gold-bright">
+                <span className="mono-label text-[10px] leading-none text-accent-strong">
                   {idx + 1}
                   {marker ? <span aria-hidden="true"> {marker}</span> : null}
                   {interactive && bRoleLabel ? <span className="sr-only"> {bRoleLabel}</span> : null}
@@ -203,19 +207,19 @@ export function TalaView({
 
         <p
           id={interactive ? "tala-strike-hint" : undefined}
-          className="text-center text-sm text-paper/80"
+          className="text-center text-sm text-fg-muted"
           lang={locale}
         >
           {strings.talaStrikeHint}
         </p>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-5 rounded-2xl border border-line-stage bg-stage-elevated/65 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-        <div className="flex flex-wrap items-center gap-2 border-b border-line-stage pb-3">
-          <span className="mono-label text-xs text-gold" lang={locale}>
+      <div className="flex min-w-0 flex-col gap-5 rounded-2xl border border-line bg-surface/80 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
+          <span className="mono-label text-xs text-accent" lang={locale}>
             {spec.systemLabel[locale]}
           </span>
-          <span className="mono-label text-xs text-paper/75">· {spec.angaNotation}</span>
+          <span className="mono-label text-xs text-fg-muted">· {spec.angaNotation}</span>
         </div>
 
         <div
@@ -228,7 +232,7 @@ export function TalaView({
             const item = TALA_CONFIGS[id];
             const selected = id === talaId;
             const pillClass = `hairline-btn shrink-0 rounded-full border px-3.5 text-sm lg:rounded-none lg:border-0 lg:border-b ${
-              selected && interactive ? "border-gold bg-gold/20 text-gold-bright" : "border-line-stage"
+              selected && interactive ? "border-accent bg-accent-soft text-accent-strong" : "border-line"
             }`;
             return interactive ? (
               <button
@@ -308,12 +312,12 @@ export function TalaView({
             </>
           )}
           {share}
-          <span className="mono-label tabular-nums ml-auto text-gold-bright" lang="en">
+          <span className="mono-label tabular-nums ml-auto text-accent-strong" lang="en">
             {bpm} BPM
           </span>
         </div>
 
-        <div className="flex flex-col gap-1.5 text-sm text-paper/85">
+        <div className="flex flex-col gap-1.5 text-sm text-fg">
           {interactive ? (
             <label htmlFor="tala-bpm-slider" lang={locale}>
               {strings.bpmLabel}
@@ -328,7 +332,7 @@ export function TalaView({
                   type="button"
                   onClick={() => onChangeBpm?.(bpm - 4)}
                   aria-label={strings.bpmDecrease}
-                  className="native-press touch-target inline-flex items-center justify-center rounded-full border border-line-stage-strong bg-stage-deep/80 text-paper hover:border-gold-bright hover:text-gold-bright"
+                  className="native-press touch-target inline-flex items-center justify-center rounded-full border border-line-strong bg-surface text-fg hover:border-accent-strong hover:text-accent-strong"
                 >
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -346,7 +350,7 @@ export function TalaView({
                   type="button"
                   onClick={() => onChangeBpm?.(bpm + 4)}
                   aria-label={strings.bpmIncrease}
-                  className="native-press touch-target inline-flex items-center justify-center rounded-full border border-line-stage-strong bg-stage-deep/80 text-paper hover:border-gold-bright hover:text-gold-bright"
+                  className="native-press touch-target inline-flex items-center justify-center rounded-full border border-line-strong bg-surface text-fg hover:border-accent-strong hover:text-accent-strong"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -354,7 +358,7 @@ export function TalaView({
             ) : (
               <>
                 <span
-                  className="touch-target inline-flex items-center justify-center rounded-full border border-line-stage-strong bg-stage-deep/80 text-paper/70"
+                  className="touch-target inline-flex items-center justify-center rounded-full border border-line-strong bg-surface text-fg-muted"
                   aria-hidden="true"
                 >
                   <Minus className="h-4 w-4" />
@@ -370,7 +374,7 @@ export function TalaView({
                   className="tala-slider flex-1"
                 />
                 <span
-                  className="touch-target inline-flex items-center justify-center rounded-full border border-line-stage-strong bg-stage-deep/80 text-paper/70"
+                  className="touch-target inline-flex items-center justify-center rounded-full border border-line-strong bg-surface text-fg-muted"
                   aria-hidden="true"
                 >
                   <Plus className="h-4 w-4" />
@@ -380,16 +384,16 @@ export function TalaView({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5 border-t border-line-stage pt-3">
+        <div className="flex flex-col gap-1.5 border-t border-line pt-3">
           {notice ? <StatusNotice locale={locale} text={notice} /> : null}
           <p
             role={interactive && muted ? "status" : undefined}
-            className={`min-h-[2.25rem] text-xs leading-relaxed ${muted ? "text-gold-bright" : "text-paper/80"}`}
+            className={`min-h-[2.25rem] text-xs leading-relaxed ${muted ? "text-accent-strong" : "text-fg-muted"}`}
             lang={locale}
           >
             {muted ? strings.talaMutedHint : strings.talaOptInHint}
           </p>
-          <p className="text-xs text-paper/75" lang={locale}>
+          <p className="text-xs text-fg-muted" lang={locale}>
             {strings.synthNote}
           </p>
         </div>
