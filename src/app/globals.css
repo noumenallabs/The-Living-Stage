@@ -804,6 +804,10 @@ h1:lang(te).hero-title {
   opacity: 0.5;
 }
 
+.atlas-card {
+  transition: border-color var(--dur-2) var(--ease-abhinaya);
+}
+
 /* E1 WP-D mudra studio */
 
 /* No-JS class filter. Without :has() support every group simply shows. Filter changes never animate. */

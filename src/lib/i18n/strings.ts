@@ -76,10 +76,7 @@ export interface UiStrings {
   navAtlas: string;
   atlasTitle: string;
   atlasSubtitle: string;
-  atlasCompareHeading: string;
-  atlasTraditionCol: string;
-  atlasRegionCol: string;
-  atlasActionsCol: string;
+  atlasMapPrompt: string;
   navTala: string;
   talaRoomTitle: string;
   talaRoomIntro: string;
@@ -185,11 +182,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     footerColophon: "The Living Stage · A bilingual museum of India's classical dance · Sources listed on every page.",
     navAtlas: "Atlas",
     atlasTitle: "Atlas of the Eight Forms",
-    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and compare their dossiers side by side.",
-    atlasCompareHeading: "Eight-Tradition Comparison Matrix",
-    atlasTraditionCol: "Tradition",
-    atlasRegionCol: "Region",
-    atlasActionsCol: "Explore",
+    atlasSubtitle: "Explore all eight Sangeet Natak Akademi traditions by sacred geography and open each dossier.",
+    atlasMapPrompt: "Hover or focus a tradition to highlight its origin on the map.",
     navTala: "Tala",
     talaRoomTitle: "Tala, the beat cycle",
     talaRoomIntro: "A tala is a cycle of beats that repeats. Each form keeps its own talas: Kathakali, Odissi, Manipuri and Sattriya count in their own, not in these. Below are four Carnatic talas, played on a synthesized mridangam, and the Hindustani teentaal, on a synthesized tabla. Press Start to hear a cycle, or tap the ring to strike a beat yourself.",
@@ -293,11 +287,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     footerColophon: "ది లివింగ్ స్టేజ్ · భారత శాస్త్రీయ నృత్యాల ద్విభాషా ప్రదర్శనశాల · ప్రతి పేజీలో ఆధారాలు ఇవ్వబడ్డాయి.",
     navAtlas: "పటం",
     atlasTitle: "ఎనిమిది నాట్య రూపాల అట్లాస్",
-    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను, వివరాలను సరిపోల్చండి.",
-    atlasCompareHeading: "ఎనిమిది సంప్రదాయాల తులనాత్మక పట్టిక",
-    atlasTraditionCol: "సంప్రదాయం",
-    atlasRegionCol: "ప్రాంతం",
-    atlasActionsCol: "చూడండి",
+    atlasSubtitle: "ఎనిమిది సంగీత నాటక అకాడమీ శాస్త్రీయ నృత్య సంప్రదాయాల భౌగోళిక మూలాలను పరిశీలించి, ప్రతి సంప్రదాయ వివరాలను చూడండి.",
+    atlasMapPrompt: "పటంలో దాని మూలస్థానాన్ని చూడటానికి ఒక సంప్రదాయంపై కర్సర్ ఉంచండి లేదా ఎంచుకోండి.",
     navTala: "తాళం",
     talaRoomTitle: "తాళం: లయ చక్రం",
     talaRoomIntro: "తాళం అనేది మళ్లీ మళ్లీ వచ్చే బీట్ల చక్రం. ప్రతి నృత్య రూపానికి దాని సొంత తాళాలు ఉన్నాయి: కథకళి, ఒడిస్సీ, మణిపురి, సత్రియా వాటి సొంత తాళాలలో లెక్కిస్తాయి, ఇక్కడి తాళాలలో కాదు. కింద నాలుగు కర్ణాటక తాళాలు సింథసైజ్డ్ మృదంగంపై, హిందుస్తానీ తీన్‌తాల్ సింథసైజ్డ్ తబలాపై వినిపిస్తాయి. ఒక చక్రాన్ని వినడానికి ప్రారంభించు నొక్కండి, లేదా ఒక బీట్‌ను మీరే వినడానికి వలయాన్ని తాకండి.",
