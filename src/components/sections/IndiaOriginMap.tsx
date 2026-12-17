@@ -1,6 +1,10 @@
 import type { Locale } from "@/lib/i18n/strings";
 import { getIndiaMapGeometry, getTraditionPins } from "@/lib/geo/indiaProjection";
-import { getStrings } from "@/lib/i18n/strings";
+
+const DEFAULT_MAP_LABELS: Record<Locale, string> = {
+  en: "Map of where the eight forms come from",
+  te: "ఎనిమిది నాట్య రూపాల జన్మస్థలాల పటం",
+};
 
 interface IndiaOriginMapProps {
   locale: Locale;
@@ -8,10 +12,12 @@ interface IndiaOriginMapProps {
   /** Fill the width of the surrounding column (Act II, desktop). */
   fill?: boolean;
   tone?: "stage" | "paper";
+  /** Accessible label for the SVG map (falls back to localized default). */
+  mapLabel?: string;
 }
 
-export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage" }: IndiaOriginMapProps) {
-  const strings = getStrings(locale);
+export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage", mapLabel }: IndiaOriginMapProps) {
+  const ariaLabel = mapLabel ?? DEFAULT_MAP_LABELS[locale];
   const geo = getIndiaMapGeometry();
   const pins = getTraditionPins();
   // Pins are a picture, not navigation: at this map scale, 44 px touch targets for
@@ -23,10 +29,10 @@ export function IndiaOriginMap({ locale, activeTraditionId, fill, tone = "stage"
       <svg
         viewBox={geo.viewBox}
         role="img"
-        aria-label={strings.indiaMapLabel}
+        aria-label={ariaLabel}
         className={fill ? "h-auto max-h-[70svh] w-full" : "max-h-[460px] w-full max-w-[360px]"}
       >
-        <title>{strings.indiaMapLabel}</title>
+        <title>{ariaLabel}</title>
         <path
           d={geo.mainlandPath}
           fill="currentColor"

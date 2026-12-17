@@ -101,7 +101,7 @@ export function TalaView({
           : "flex flex-col items-center text-center"
       }
     >
-      <span className="mono-label text-[11px] text-gold">
+      <span className="mono-label tabular-nums text-[11px] text-gold" lang="en">
         {activeBeat + 1} / {spec.beats}
       </span>
       <span className="display-serif text-4xl text-paper">{spec.bols[activeBeat]}</span>
@@ -308,7 +308,9 @@ export function TalaView({
             </>
           )}
           {share}
-          <span className="mono-label ml-auto text-gold-bright">{bpm} BPM</span>
+          <span className="mono-label tabular-nums ml-auto text-gold-bright" lang="en">
+            {bpm} BPM
+          </span>
         </div>
 
         <div className="flex flex-col gap-1.5 text-sm text-paper/85">

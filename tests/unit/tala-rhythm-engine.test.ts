@@ -1,11 +1,20 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { TALA_CONFIGS, clampBpm, beatIntervalMs, advanceBeat, classifyBeat } from "../../src/lib/tala/rhythmEngine.ts";
+import {
+  TALA_IDS,
+  TALA_CONFIGS,
+  clampBpm,
+  beatIntervalMs,
+  advanceBeat,
+  classifyBeat,
+} from "../../src/lib/tala/rhythmEngine.ts";
 import { angas, dur, talaDelay } from "../../src/styles/motion.ts";
 
 describe("Tala Rhythm Engine & Motion Timing", () => {
   it("defines all 5 classical talas with matching angas and bol syllables", () => {
+    assert.deepEqual(TALA_IDS, ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"]);
     assert.equal(Object.keys(TALA_CONFIGS).length, 5);
+    assert.deepEqual(Object.keys(TALA_CONFIGS), [...TALA_IDS]);
     for (const [id, cfg] of Object.entries(TALA_CONFIGS)) {
       const sum = cfg.angas.reduce((a, b) => a + b, 0);
       assert.equal(sum, cfg.beats, `${id}: angas sum must equal beats`);
