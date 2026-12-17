@@ -33,7 +33,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
   return (
     <nav
       aria-label={strings.siteTagline}
-      className="site-dock fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/95 backdrop-blur-md lg:hidden"
+      className="site-dock fixed inset-x-0 bottom-0 z-40 border-t border-line-stage bg-stage-deep/95 backdrop-blur-md lg:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-7">
         {items.map(({ href, label, Icon }) => {
@@ -45,7 +45,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
                 aria-current={active ? "page" : undefined}
                 lang={locale}
                 className={`touch-target flex flex-col items-center justify-center gap-0.5 px-0.5 py-2 text-[10px] ${
-                  active ? "text-[var(--color-gold-bright)]" : "text-[var(--color-paper)]/80"
+                  active ? "text-gold-bright" : "text-paper/80"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

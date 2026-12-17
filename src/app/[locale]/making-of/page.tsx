@@ -34,11 +34,11 @@ export default async function MakingOfPage({
   return (
     <section className="surface-stage px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto flex max-w-3xl flex-col gap-14">
-        <header className="flex flex-col gap-5 border-b border-[var(--color-line-stage)] pb-8">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+        <header className="flex flex-col gap-5 border-b border-line-stage pb-8">
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
             {page.title[locale]}
           </h1>
-          <p className="text-lg text-[var(--color-paper)]/90" lang={locale}>
+          <p className="text-lg text-paper/90" lang={locale}>
             {page.intro[locale]}
           </p>
         </header>
@@ -47,13 +47,13 @@ export default async function MakingOfPage({
           <section key={section.id} aria-labelledby={`making-of-${section.id}`} className="flex flex-col gap-5">
             <h2
               id={`making-of-${section.id}`}
-              className="mono-label text-[var(--color-gold)]"
+              className="mono-label text-gold"
               lang={locale}
             >
               {section.heading[locale]}
             </h2>
             {section.paragraphs.map((p, idx) => (
-              <p key={idx} className="text-base leading-loose text-[var(--color-paper)]/90" lang={locale}>
+              <p key={idx} className="text-base leading-loose text-paper/90" lang={locale}>
                 {p[locale]}
               </p>
             ))}

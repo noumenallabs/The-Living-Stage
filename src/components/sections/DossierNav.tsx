@@ -14,9 +14,9 @@ export function DossierNav({ items }: { items: readonly DossierNavItem[] }) {
           <a
             href={`#${item.id}`}
             lang={item.lang}
-            className="mono-label inline-flex min-h-[44px] items-center gap-2 text-[var(--color-indigo)] hover:text-[var(--color-vermilion)]"
+            className="mono-label inline-flex min-h-[44px] items-center gap-2 text-indigo hover:text-vermilion"
           >
-            <span className="text-[var(--color-vermilion)]">{item.numeral}</span>
+            <span className="text-vermilion">{item.numeral}</span>
             {item.title}
           </a>
         </li>

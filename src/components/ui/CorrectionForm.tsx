@@ -55,8 +55,8 @@ export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; str
       >
         <input type="hidden" name="labels" value={CORRECTION_LABEL} />
 
-        <label className="flex flex-col gap-2 text-sm text-[var(--color-body)]">
-          <span className="mono-label text-xs text-[var(--color-indigo)]">{strings.correctionRoomLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-body">
+          <span className="mono-label text-xs text-indigo">{strings.correctionRoomLabel}</span>
           <select name="room" required defaultValue={rooms[0]?.value} className="paper-field">
             {rooms.map((r) => (
               <option key={r.value} value={r.value}>
@@ -67,18 +67,18 @@ export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; str
           </select>
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-[var(--color-body)]">
-          <span className="mono-label text-xs text-[var(--color-indigo)]">{strings.correctionAddressLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-body">
+          <span className="mono-label text-xs text-indigo">{strings.correctionAddressLabel}</span>
           <input type="url" name="address" inputMode="url" className="paper-field" />
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-[var(--color-body)]">
-          <span className="mono-label text-xs text-[var(--color-indigo)]">{strings.correctionWhatLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-body">
+          <span className="mono-label text-xs text-indigo">{strings.correctionWhatLabel}</span>
           <textarea name="what" required rows={5} className="paper-field" />
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-[var(--color-body)]">
-          <span className="mono-label text-xs text-[var(--color-indigo)]">{strings.correctionSourceLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-body">
+          <span className="mono-label text-xs text-indigo">{strings.correctionSourceLabel}</span>
           <input type="text" name="source" className="paper-field" />
         </label>
 
@@ -90,13 +90,13 @@ export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; str
       </form>
 
       {error ? (
-        <p role="alert" className="text-sm text-[var(--color-vermilion)]">
+        <p role="alert" className="text-sm text-vermilion">
           {error}
         </p>
       ) : null}
 
       {link ? (
-        <div role="status" className="flex flex-col gap-3 border-l-2 border-[var(--color-gold)] pl-4 text-sm text-[var(--color-body)]">
+        <div role="status" className="flex flex-col gap-3 border-l-2 border-gold pl-4 text-sm text-body">
           <p>{strings.correctionIssueHelp}</p>
           <a href={link} target="_blank" rel="noopener" className="stage-trigger-paper w-fit">
             {strings.correctionOpenIssue} <span aria-hidden="true">↗</span>
@@ -104,7 +104,7 @@ export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; str
         </div>
       ) : null}
 
-      <p className="text-sm text-[var(--color-body)]">
+      <p className="text-sm text-body">
         <a href={`${ISSUE_NEW_URL}?labels=${CORRECTION_LABEL}`} target="_blank" rel="noopener" className="stage-trigger-paper inline-flex min-h-[44px] items-center">
           {strings.correctionNoJs}
         </a>

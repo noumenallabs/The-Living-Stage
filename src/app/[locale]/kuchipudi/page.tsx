@@ -36,10 +36,10 @@ export default async function KuchipudiPage({
   return (
     <section className="surface-stage px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
-        <h1 className="hero-title display-serif text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+        <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
           {tradition.name[locale]}
         </h1>
-        <p className="text-lg text-[var(--color-paper)]/90" lang={locale}>
+        <p className="text-lg text-paper/90" lang={locale}>
           {strings.kuchipudiShortLink}
         </p>
         <Link href={`/${locale}/traditions/kuchipudi/`} className="stage-trigger w-fit" lang={locale}>

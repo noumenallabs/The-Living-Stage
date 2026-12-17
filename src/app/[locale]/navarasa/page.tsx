@@ -39,11 +39,11 @@ export default async function NavarasaPage({
   return (
     <section className="surface-stage px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-8 border-b border-[var(--color-line-stage)] pb-6">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
+        <header className="mb-8 border-b border-line-stage pb-6">
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
             {strings.navarasaTitle}
           </h1>
-          <p className="mt-2 text-sm text-[var(--color-paper)]/80" lang={locale}>
+          <p className="mt-2 text-sm text-paper/80" lang={locale}>
             {strings.navarasaHint}
           </p>
         </header>
@@ -55,8 +55,8 @@ export default async function NavarasaPage({
           <NavarasaResting locale={locale} strings={strings} />
         </LazyIsland>
 
-        <section className="mt-14 border-t border-[var(--color-line-stage)] pt-8">
-          <h2 className="mono-label mb-4 text-[var(--color-gold)]" lang={locale}>
+        <section className="mt-14 border-t border-line-stage pt-8">
+          <h2 className="mono-label mb-4 text-gold" lang={locale}>
             {strings.dossierSources}
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -64,16 +64,16 @@ export default async function NavarasaPage({
               <li
                 key={src.id}
                 lang="en"
-                className="rounded border border-[var(--color-line-stage)] bg-[var(--color-stage-elevated)] p-4 text-sm"
+                className="rounded border border-line-stage bg-stage-elevated p-4 text-sm"
               >
-                <p className="mono-label text-xs text-[var(--color-gold-bright)]">
+                <p className="mono-label text-xs text-gold-bright">
                   {src.tier} · {src.publisher}{src.year ? ` (${src.year})` : ""}
                 </p>
-                <p className="mt-1 font-serif text-lg text-[var(--color-paper)]" data-source-link="">
+                <p className="mt-1 font-serif text-lg text-paper" data-source-link="">
                   {src.title}
                 </p>
                 {src.author ? (
-                  <p className="mt-0.5 text-xs text-[var(--color-paper)]/75">{src.author}</p>
+                  <p className="mt-0.5 text-xs text-paper/75">{src.author}</p>
                 ) : null}
               </li>
             ))}

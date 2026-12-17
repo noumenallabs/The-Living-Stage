@@ -102,7 +102,7 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
 
       {watchFor.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <h3 className="mono-label text-[var(--color-gold)]" lang={locale}>
+          <h3 className="mono-label text-gold" lang={locale}>
             {strings.embedWatchFor}
           </h3>
           <ul className="flex flex-col gap-2">
@@ -113,7 +113,7 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                   onClick={() => begin(w.atSec)}
                   className="hairline-btn w-full justify-start gap-3 text-left text-sm"
                 >
-                  <span className="mono-label text-[var(--color-gold-bright)]">{formatTimecode(w.atSec)}</span>
+                  <span className="mono-label text-gold-bright">{formatTimecode(w.atSec)}</span>
                   <span lang={w.lang}>{w.note}</span>
                 </button>
               </li>

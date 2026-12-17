@@ -16,10 +16,10 @@ interface DossierSectionProps {
 export function DossierSection({ section, numeral, locale, index, children }: DossierSectionProps) {
   const heading = pickText(section.heading, locale);
   return (
-    <section id={section.id} className="dossier-chapter border-t border-[var(--color-line-paper)] pt-8">
+    <section id={section.id} className="dossier-chapter border-t border-line-paper pt-8">
       <h2 className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <span className="mono-label text-[var(--color-vermilion)]">{numeral}</span>
-        <span lang={heading.lang} className="mono-label text-[var(--color-indigo)]">
+        <span className="mono-label text-vermilion">{numeral}</span>
+        <span lang={heading.lang} className="mono-label text-indigo">
           {heading.text}
         </span>
       </h2>
@@ -30,7 +30,7 @@ export function DossierSection({ section, numeral, locale, index, children }: Do
             <p
               key={i}
               lang={text.lang}
-              className="max-w-[68ch] text-[1.0625rem] leading-[1.7] text-[var(--color-body)]"
+              className="max-w-[68ch] text-[1.0625rem] leading-[1.7] text-body"
             >
               {text.text}
               <CitationMarks refs={paragraph.sources} index={index} />

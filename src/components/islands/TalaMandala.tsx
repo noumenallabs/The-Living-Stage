@@ -219,17 +219,17 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
           data-tala-ring=""
           onClick={handleRingClick}
           aria-label={strings.talaStrikeHint}
-          className="relative flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
+          className="relative flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full border border-line-stage bg-stage-deep/65"
         >
           <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
           <span className="pointer-events-none absolute flex flex-col items-center text-center">
-            <span className="mono-label text-[11px] text-[var(--color-gold)]">
+            <span className="mono-label text-[11px] text-gold">
               {activeBeat + 1} / {spec.beats}
             </span>
-            <span className="display-serif text-4xl text-[var(--color-paper)]">
+            <span className="display-serif text-4xl text-paper">
               {spec.bols[activeBeat]}
             </span>
-            <span className="mono-label text-[10px] text-[var(--color-gold-bright)]" lang={locale}>
+            <span className="mono-label text-[10px] text-gold-bright" lang={locale}>
               {role === "sam"
                 ? strings.samLabel
                 : role === "khali"
@@ -240,17 +240,17 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             </span>
           </span>
         </button>
-        <p className="text-center text-sm text-[var(--color-paper)]/80" lang={locale}>
+        <p className="text-center text-sm text-paper/80" lang={locale}>
           {strings.talaStrikeHint}
         </p>
       </div>
 
       <div className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-line-stage)] pb-3">
-          <span className="mono-label text-xs text-[var(--color-gold)]" lang={locale}>
+        <div className="flex flex-wrap items-center gap-2 border-b border-line-stage pb-3">
+          <span className="mono-label text-xs text-gold" lang={locale}>
             {spec.systemLabel[locale]}
           </span>
-          <span className="mono-label text-xs text-[var(--color-paper)]/75">
+          <span className="mono-label text-xs text-paper/75">
             · {spec.angaNotation}
           </span>
         </div>
@@ -267,7 +267,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
                 onClick={() => handleSelectTala(id)}
                 lang={locale}
                 className={`hairline-btn text-sm ${
-                  selected ? "border-[var(--color-gold)] bg-[var(--color-gold)]/15 text-[var(--color-gold-bright)]" : ""
+                  selected ? "border-gold bg-gold/15 text-gold-bright" : ""
                 }`}
               >
                 {item.name[locale]}
@@ -291,7 +291,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             type="button"
             onClick={() => soundscape.toggleTanpura()}
             aria-pressed={droneOn}
-            className={`hairline-btn text-sm ${droneOn ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""}`}
+            className={`hairline-btn text-sm ${droneOn ? "border-gold bg-gold/20 text-gold-bright" : ""}`}
             lang={locale}
           >
             {droneOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
@@ -309,10 +309,10 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             {muted ? strings.synthUnmute : strings.synthMute}
           </button>
 
-          <span className="mono-label text-[var(--color-gold-bright)]">{bpm} BPM</span>
+          <span className="mono-label text-gold-bright">{bpm} BPM</span>
         </div>
 
-        <label className="flex flex-col gap-1 text-sm text-[var(--color-paper)]/85" lang={locale}>
+        <label className="flex flex-col gap-1 text-sm text-paper/85" lang={locale}>
           <span>{strings.bpmLabel}</span>
           <input
             type="range"
@@ -324,7 +324,7 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
           />
         </label>
 
-        <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
+        <p className="text-xs text-paper/75" lang={locale}>
           {strings.synthNote}
         </p>
       </div>

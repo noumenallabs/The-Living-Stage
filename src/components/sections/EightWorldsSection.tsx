@@ -22,23 +22,23 @@ export function EightWorldsSection({
     <section
       id="act-2"
       data-moment="shutter-wipe"
-      className="surface-stage border-t border-[var(--color-line-stage)]"
+      className="surface-stage border-t border-line-stage"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-12 sm:px-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+            <p className="mono-label text-gold" lang={locale}>
               {strings.actTwoEyebrow}
             </p>
-            <h2 className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
+            <h2 className="display-serif text-3xl sm:text-5xl text-paper" lang={locale}>
               {strings.actTwoTitle}
             </h2>
-            <p className="max-w-lg text-sm text-[var(--color-paper)]/75" lang={locale}>
+            <p className="max-w-lg text-sm text-paper/75" lang={locale}>
               {strings.actTwoHint}
             </p>
           </div>
 
-          <ol className="ew-list border-t border-[var(--color-line-stage)]" data-has-hover="false" data-moment="room-morph">
+          <ol className="ew-list border-t border-line-stage" data-has-hover="false" data-moment="room-morph">
             {traditions.map((tr, idx) => {
               const isDefault = tr.id === defaultId;
               return (
@@ -54,13 +54,13 @@ export function EightWorldsSection({
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="touch-target grid w-full grid-cols-[2.2rem_1fr_auto] items-baseline gap-3 py-4"
                   >
-                    <span className="mono-label text-xs text-[var(--color-paper)]/70">
+                    <span className="mono-label text-xs text-paper/70">
                       0{idx + 1}
                     </span>
-                    <span className="ew-name text-[var(--color-paper)]" lang={locale} data-vt={tr.id}>
+                    <span className="ew-name text-paper" lang={locale} data-vt={tr.id}>
                       {tr.name[locale]}
                     </span>
-                    <span className="mono-label text-[11px] text-[var(--color-gold)]" lang={locale}>
+                    <span className="mono-label text-[11px] text-gold" lang={locale}>
                       {tr.region[locale]}
                     </span>
                   </a>

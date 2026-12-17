@@ -8,13 +8,13 @@ interface SiteFooterProps {
 
 export function SiteFooter({ locale, strings }: SiteFooterProps) {
   return (
-    <footer className="surface-stage-deep border-t border-[var(--color-line-stage)] px-4 pt-10 pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] sm:px-6 lg:pb-10">
+    <footer className="surface-stage-deep border-t border-line-stage px-4 pt-10 pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] sm:px-6 lg:pb-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-2">
-          <p className="text-sm text-[var(--color-paper)]/80" lang={locale}>
+          <p className="text-sm text-paper/80" lang={locale}>
             {strings.footerColophon}
           </p>
-          <p className="text-xs text-[var(--color-paper)]/80" lang={locale} role="note">
+          <p className="text-xs text-paper/80" lang={locale} role="note">
             {strings.teMachineNotice}
           </p>
         </div>

@@ -140,10 +140,10 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
               className={`opening-curtain${curtainPhase === "dark" ? "" : " opening-curtain-lit"}${curtainPhase === "lifting" ? " opening-curtain-lift" : ""}`}
             >
               <span className="opening-curtain-lamp" aria-hidden="true" />
-              <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+              <p className="mono-label text-gold" lang={locale}>
                 {strings.curtainTitle}
               </p>
-              <p className="display-serif text-3xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
+              <p className="display-serif text-3xl sm:text-5xl text-paper" lang={locale}>
                 {strings.siteTitle}
               </p>
               <button

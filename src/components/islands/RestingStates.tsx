@@ -17,27 +17,27 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
       <div className="flex flex-col items-center gap-4">
         <div
           data-tala-ring=""
-          className="relative flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
+          className="relative flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full border border-line-stage bg-stage-deep/65"
         >
           <span className="flex flex-col items-center text-center">
-            <span className="mono-label text-[11px] text-[var(--color-gold)]">1 / {spec.beats}</span>
-            <span className="display-serif text-4xl text-[var(--color-paper)]">{spec.bols[0]}</span>
-            <span className="mono-label text-[10px] text-[var(--color-gold-bright)]" lang={locale}>
+            <span className="mono-label text-[11px] text-gold">1 / {spec.beats}</span>
+            <span className="display-serif text-4xl text-paper">{spec.bols[0]}</span>
+            <span className="mono-label text-[10px] text-gold-bright" lang={locale}>
               {strings.samLabel}
             </span>
           </span>
         </div>
-        <p className="text-center text-sm text-[var(--color-paper)]/80" lang={locale}>
+        <p className="text-center text-sm text-paper/80" lang={locale}>
           {strings.talaStrikeHint}
         </p>
       </div>
 
       <div className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-line-stage)] pb-3">
-          <span className="mono-label text-xs text-[var(--color-gold)]" lang={locale}>
+        <div className="flex flex-wrap items-center gap-2 border-b border-line-stage pb-3">
+          <span className="mono-label text-xs text-gold" lang={locale}>
             {spec.systemLabel[locale]}
           </span>
-          <span className="mono-label text-xs text-[var(--color-paper)]/75">· {spec.angaNotation}</span>
+          <span className="mono-label text-xs text-paper/75">· {spec.angaNotation}</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -61,15 +61,15 @@ export function TalaResting({ locale, strings }: { locale: Locale; strings: UiSt
             <Ear className="h-4 w-4" aria-hidden="true" />
             {strings.synthMute}
           </span>
-          <span className="mono-label text-[var(--color-gold-bright)]">{spec.defaultBpm} BPM</span>
+          <span className="mono-label text-gold-bright">{spec.defaultBpm} BPM</span>
         </div>
 
-        <label className="flex flex-col gap-1 text-sm text-[var(--color-paper)]/85" lang={locale}>
+        <label className="flex flex-col gap-1 text-sm text-paper/85" lang={locale}>
           <span>{strings.bpmLabel}</span>
           <input type="range" disabled defaultValue={spec.defaultBpm} min={MIN_BPM} max={MAX_BPM} className="tala-slider" />
         </label>
 
-        <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
+        <p className="text-xs text-paper/75" lang={locale}>
           {strings.synthNote}
         </p>
       </div>
@@ -92,7 +92,7 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
             role="listitem"
             lang={locale}
             className={`hairline-btn flex-col gap-0.5 px-2 py-2 text-xs ${
-              idx === 0 ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""
+              idx === 0 ? "border-gold bg-gold/20 text-gold-bright" : ""
             }`}
           >
             <span className="mono-label text-[10px]">0{rasa.index}</span>
@@ -104,38 +104,38 @@ export function NavarasaResting({ locale, strings }: { locale: Locale; strings: 
       <article
         id="rasa-panel"
         style={auraStyle}
-        className="aura-panel rounded border border-[var(--color-line-stage)] p-6 sm:p-10"
+        className="aura-panel rounded border border-line-stage p-6 sm:p-10"
       >
         <span aria-hidden="true" className="aura-layer" />
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-7">
-            <span className="mono-label text-[var(--color-gold-bright)]">
+            <span className="mono-label text-gold-bright">
               0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
               <span lang="en">{active.sourceRef}</span>
             </span>
-            <h2 className="display-serif text-4xl sm:text-5xl text-[var(--color-paper)]" lang={locale}>
+            <h2 className="display-serif text-4xl sm:text-5xl text-paper" lang={locale}>
               {active.name[locale]}
             </h2>
-            <p className="text-base text-[var(--color-paper)]/90" lang={locale}>
+            <p className="text-base text-paper/90" lang={locale}>
               {active.abhinayaCue[locale]}
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-[var(--color-line-stage)] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="flex flex-col gap-4 border-t border-line-stage pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
-                <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
+                <dt className="mono-label text-gold-bright" lang={locale}>
                   {strings.sthayibhavaLabel}
                 </dt>
-                <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
+                <dd className="mt-1 text-sm text-paper" lang={locale}>
                   {active.sthayibhava[locale]}
                 </dd>
               </div>
               <div>
-                <dt className="mono-label text-[var(--color-gold-bright)]" lang={locale}>
+                <dt className="mono-label text-gold-bright" lang={locale}>
                   {strings.deityLabel}
                 </dt>
-                <dd className="mt-1 text-sm text-[var(--color-paper)]" lang={locale}>
+                <dd className="mt-1 text-sm text-paper" lang={locale}>
                   {active.deity[locale]}
                 </dd>
               </div>

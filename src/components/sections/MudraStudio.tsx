@@ -130,7 +130,7 @@ function MudraCard({ mudra, locale, index }: MudraCardProps) {
       <p lang="und-Latn" translate="no" className="theatre-iast mudra-iast">{mudra.iast}</p>
       <div className="mudra-claim">
         <p lang={meaning.lang}>{meaning.text}</p>
-        <ul className="flex flex-col gap-1 text-[0.8rem] text-[var(--color-indigo)]">
+        <ul className="flex flex-col gap-1 text-[0.8rem] text-indigo">
           {mudra.sources.map((ref, i) => {
             const entry = index.get(ref.sourceId);
             return (

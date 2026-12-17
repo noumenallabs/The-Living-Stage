@@ -22,12 +22,12 @@ export function MudraConstellationSection({
     <section
       id="act-3"
       data-moment="mudra-constellation"
-      className="constellation-root surface-paper border-t border-[var(--color-line-paper)] px-6 py-20 sm:px-12 lg:py-28"
+      className="constellation-root surface-paper border-t border-line-paper px-6 py-20 sm:px-12 lg:py-28"
     >
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-4 lg:col-span-7">
           {/* The drawn calligraphy glyphs stand in for a photo (spec v11 3.2): no picture of a hand is shown. */}
-          <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink)]">
+          <div className="constellation-field relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden bg-ink">
           <div className="absolute inset-0">
             {featured.map((m, idx) => {
               const glyph = MUDRA_CALLIGRAPHY[m.id]?.path;
@@ -77,7 +77,7 @@ export function MudraConstellationSection({
           </div>
 
           {/* Active Mudra Visual Preview Card — updates immediately when selecting any mudra */}
-          <div className="rounded border border-[var(--color-line-paper)] bg-[var(--color-paper-soft)] p-4">
+          <div className="rounded border border-line-paper bg-paper-soft p-4">
             {featured.map((m) => (
               <div
                 key={m.id}
@@ -88,7 +88,7 @@ export function MudraConstellationSection({
                   {/* Spec v11 9.4: selecting or focusing a mudra opens it large (300 ms, see constellation-open). */}
                   <svg
                     viewBox="0 0 100 100"
-                    className="constellation-open h-32 w-32 shrink-0 rounded border border-[var(--color-line-paper)] bg-[var(--color-paper)] p-1.5 text-[var(--color-ink)]"
+                    className="constellation-open h-32 w-32 shrink-0 rounded border border-line-paper bg-paper p-1.5 text-ink"
                     aria-hidden="true"
                   >
                     <path
@@ -101,11 +101,11 @@ export function MudraConstellationSection({
                     />
                   </svg>
                   <div>
-                    <p className="mono-label text-[10px] text-[var(--color-vermilion)]">{m.adRef}</p>
-                    <p className="display-serif text-2xl text-[var(--color-ink)]" lang={locale}>
+                    <p className="mono-label text-[10px] text-vermilion">{m.adRef}</p>
+                    <p className="display-serif text-2xl text-ink" lang={locale}>
                       {m.name[locale]}
                     </p>
-                    <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                    <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-indigo">{m.iast}</p>
                   </div>
                 </div>
                 <Link
@@ -122,15 +122,15 @@ export function MudraConstellationSection({
 
         <div className="flex flex-col gap-6 lg:col-span-5">
           <div className="flex flex-col gap-2">
-            <p className="mono-label text-[var(--color-vermilion)]" lang={locale}>
+            <p className="mono-label text-vermilion" lang={locale}>
               {strings.actThreeEyebrow}
             </p>
-            <h2 className="display-serif text-4xl sm:text-5xl text-[var(--color-ink)]" lang={locale}>
+            <h2 className="display-serif text-4xl sm:text-5xl text-ink" lang={locale}>
               {strings.actThreeTitle}
             </h2>
           </div>
 
-          <ul className="border-t border-[var(--color-line-paper)]">
+          <ul className="border-t border-line-paper">
             {featured.map((m, idx) => (
               <li key={m.id} className="specimen-row">
                 <label
@@ -145,7 +145,7 @@ export function MudraConstellationSection({
                     className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
                   />
                   <div className="flex items-center gap-3">
-                    <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-[var(--color-indigo)]" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0 text-indigo" aria-hidden="true">
                       <path
                         d={MUDRA_CALLIGRAPHY[m.id]?.path ?? ""}
                         fill="none"
@@ -156,13 +156,13 @@ export function MudraConstellationSection({
                       />
                     </svg>
                     <div>
-                      <p className="display-serif text-xl text-[var(--color-ink)]" lang={locale}>
+                      <p className="display-serif text-xl text-ink" lang={locale}>
                         {m.name[locale]}
                       </p>
-                      <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-[var(--color-indigo)]">{m.iast}</p>
+                      <p lang="und-Latn" translate="no" className="theatre-iast text-xs text-indigo">{m.iast}</p>
                     </div>
                   </div>
-                  <span className="mono-label text-[11px] text-[var(--color-vermilion)]">{m.adRef}</span>
+                  <span className="mono-label text-[11px] text-vermilion">{m.adRef}</span>
                 </label>
               </li>
             ))}
