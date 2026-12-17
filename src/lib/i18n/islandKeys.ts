@@ -1,0 +1,113 @@
+import type { UiStrings } from "@/lib/i18n/strings";
+
+export const NAVARASA_KEYS = ["navarasaTitle", "sthayibhavaLabel", "deityLabel"] as const;
+export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
+
+export const TOP_NAV_KEYS = [
+  "siteTitle",
+  "navHome",
+  "navAtlas",
+  "navMudras",
+  "navNavarasa",
+  "navStudy",
+  "navTala",
+  "navArchive",
+  "navSearch",
+] as const;
+export type TopNavStrings = Pick<UiStrings, (typeof TOP_NAV_KEYS)[number]>;
+
+export const SEARCH_EXPLORER_KEYS = [
+  "searchTitle",
+  "searchPlaceholder",
+  "searchAllTypes",
+  "searchTypeTradition",
+  "searchTypeMudra",
+  "searchTypeTala",
+  "searchTypeRasa",
+  "searchTypePerformance",
+  "searchTypeSource",
+  "searchAllTiers",
+  "searchAllTraditions",
+  "searchResultsLabel",
+  "searchNoResults",
+  "searchClear",
+] as const;
+export type SearchExplorerStrings = Pick<UiStrings, (typeof SEARCH_EXPLORER_KEYS)[number]>;
+
+export const EMBED_FACADE_KEYS = ["embedWatchFor", "embedOptInHint"] as const;
+export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
+
+export const LOCALE_SWITCH_KEYS = ["siteTitle", "localeToggleLabel", "motionReduced", "motionActive"] as const;
+export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_KEYS)[number]>;
+
+export const MUDRA_FILTER_KEYS = [
+  "mudraFilterPlaceholder",
+  "mudraShowingCount",
+  "searchResultsLabel",
+  "searchNoResults",
+  "searchClear",
+] as const;
+export type MudraFilterStrings = Pick<UiStrings, (typeof MUDRA_FILTER_KEYS)[number]>;
+
+export const ARCHIVE_FILTER_KEYS = [
+  "archiveFilterLabel",
+  "archiveFilterPlaceholder",
+  "searchAllTiers",
+  "searchAllTraditions",
+  "searchResultsLabel",
+  "searchNoResults",
+  "searchClear",
+] as const;
+export type ArchiveFilterStrings = Pick<UiStrings, (typeof ARCHIVE_FILTER_KEYS)[number]>;
+
+export const TALA_MANDALA_KEYS = [
+  "samLabel",
+  "khaliLabel",
+  "taliLabel",
+  "talaStrikeHint",
+  "actFiveTitle",
+  "talaPlay",
+  "talaPause",
+  "tanpuraLabel",
+  "synthMute",
+  "bpmLabel",
+  "bpmDecrease",
+  "bpmIncrease",
+  "synthNote",
+  "talaOptInHint",
+  "talaMutedHint",
+] as const;
+export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
+
+export const MOBILE_DOCK_KEYS = [
+  "siteTitle",
+  "siteTagline",
+  "navHome",
+  "navForms",
+  "navStudy",
+  "navTala",
+  "navMore",
+  "navKuchipudi",
+  "navMudras",
+  "navNavarasa",
+  "navAtlas",
+  "navArchive",
+  "navSearch",
+  "footerMakingOf",
+  "closeLabel",
+] as const;
+export type MobileDockStrings = Pick<UiStrings, (typeof MOBILE_DOCK_KEYS)[number]>;
+
+export const CORRECTION_FORM_KEYS = [
+  "correctionMissing",
+  "correctionRoomOther",
+  "correctionRoomLabel",
+  "correctionAddressLabel",
+  "correctionWhatLabel",
+  "correctionSourceLabel",
+  "correctionSubmit",
+  "correctionIssueHelp",
+  "correctionOpenIssue",
+  "correctionNoJs",
+] as const;
+export type CorrectionFormStrings = Pick<UiStrings, (typeof CORRECTION_FORM_KEYS)[number]>;

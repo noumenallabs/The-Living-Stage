@@ -39,10 +39,7 @@ const SPAN_LON = (LON_MAX - LON_MIN) * COS_22;
 const SPAN_LAT = LAT_MAX - LAT_MIN;
 const PAD_X = 24;
 const PAD_Y = 20;
-const SCALE = Math.min(
-  (INDIA_VIEWBOX.width - PAD_X * 2) / SPAN_LON,
-  (INDIA_VIEWBOX.height - PAD_Y * 2) / SPAN_LAT
-);
+const SCALE = Math.min((INDIA_VIEWBOX.width - PAD_X * 2) / SPAN_LON, (INDIA_VIEWBOX.height - PAD_Y * 2) / SPAN_LAT);
 const OFFSET_X = (INDIA_VIEWBOX.width - SPAN_LON * SCALE) / 2;
 const OFFSET_Y = (INDIA_VIEWBOX.height - SPAN_LAT * SCALE) / 2;
 

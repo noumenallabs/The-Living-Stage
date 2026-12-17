@@ -6,7 +6,9 @@ on:
   schedule: [{ cron: "17 21 * * *" }] # nightly source link and embed check
 
 permissions: { contents: read }
-concurrency: { group: "checks-${{ github.ref }}", cancel-in-progress: true }
+concurrency:
+  group: "checks-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}"
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   code:
@@ -19,13 +21,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
       - run: pnpm run typecheck
       - run: pnpm run lint
       - run: pnpm run lint:css
       - run: pnpm run check:content
 
-  pages:
-    name: Pages (budgets, English and Telugu, accessibility)
+  build:
+    name: Build static export
     if: github.event_name != 'schedule'
     needs: code
     runs-on: ubuntu-latest
@@ -35,21 +38,52 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build          # next build with output: "export" → out/
-      - run: pnpm run test:unit      # some unit tests read out/
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'content/**', 'next.config.ts') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            next-${{ runner.os }}-
+      - run: pnpm run build # next build with output: "export" -> out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: out
+          retention-days: 1
+
+  pages:
+    name: Pages (budgets, English and Telugu, accessibility)
+    if: github.event_name != 'schedule'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with: { name: site-out, path: out }
+      - run: pnpm run test:unit # some unit tests read out/
       - run: pnpm run check:pages
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run check:browser
       - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: playwright-report, path: playwright-report }
 
-  speed:
-    # Reports the §10.4 budgets on Lighthouse's mobile preset. Assertions warn until the section 10
-    # mobile work lands; then change "warn" to "error" in lighthouserc.json to make them blocking.
-    name: Speed report (mobile)
+  motion:
+    # Runs G11 frame-budget tests (tests/motion.spec.ts) against the shared build.
+    # Software-rendered Linux runners (no GPU) drop frames under 4x CPU throttle even on idle pages,
+    # so the step runs single-worker as an advisory report and uploads the Playwright report on failure.
+    name: Motion frame budget (G11)
     if: github.event_name != 'schedule'
-    needs: code
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +91,35 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
+      - uses: actions/download-artifact@v4
+        with: { name: site-out, path: out }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm exec playwright install --with-deps chromium
+      - id: g11
+        run: pnpm exec playwright test tests/motion.spec.ts --grep "G11" --workers=1
+        continue-on-error: true
+      - if: steps.g11.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-motion-report, path: playwright-report }
+
+  speed:
+    # Reports the §10.4 budgets on Lighthouse's mobile preset (see lighthouserc.json and scripts/check-speed.ts).
+    # CLS, script size, and font count are blocking errors; LCP and TBT report as warnings.
+    name: Speed report (mobile)
+    if: github.event_name != 'schedule'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with: { name: site-out, path: out }
       - run: pnpm run check:speed
       - if: always()
         uses: actions/upload-artifact@v4
@@ -78,5 +140,10 @@ jobs:
         run: pnpm run check:links 2>&1 | tee links.log
         continue-on-error: true
       - if: steps.links.outcome == 'failure'
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh issue create --title "Broken links or embeds $(date +%F)" --label content --body-file links.log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_LABEL: content
+        run: |
+          gh label create "$ISSUE_LABEL" --color 0e8a16 --description "Content and external link checks" || true
+          title="Broken links or embeds $(date +%F)"
+          gh issue create --title "$title" --label "$ISSUE_LABEL" --body-file links.log

@@ -15,13 +15,13 @@ The budgets themselves stay as they are (spec v11 §10.4 and §9.4): LCP 1.8 s, 
 
 All figures are from 16 Dec 2026, on Next.js 16.5.1 and React 19.3.1. The empty page is a new app router app with only `app/layout.js` and `app/page.js`, using the same static-export settings as the site.
 
-| Measure | Empty Next.js page | Museum pages |
-| --- | --- | --- |
-| TBT, simulated | 132–152 ms | 141–304 ms |
-| TBT, devtools | 149–163 ms (median 161) | medians 153–201 ms |
-| Longest task during load | 187–213 ms (hydration) | 165–430 ms |
-| LCP, simulated | 763–1513 ms | 3.1–3.9 s |
-| LCP, devtools | about 650 ms | medians 1.68–1.84 s |
+| Measure                  | Empty Next.js page      | Museum pages        |
+| ------------------------ | ----------------------- | ------------------- |
+| TBT, simulated           | 132–152 ms              | 141–304 ms          |
+| TBT, devtools            | 149–163 ms (median 161) | medians 153–201 ms  |
+| Longest task during load | 187–213 ms (hydration)  | 165–430 ms          |
+| LCP, simulated           | 763–1513 ms             | 3.1–3.9 s           |
+| LCP, devtools            | about 650 ms            | medians 1.68–1.84 s |
 
 - **Simulated LCP is an artifact of the setup.** Unthrottled, the LCP on /en/ and on the room pages is the first paint itself: about 100 ms, the same frame as FCP. Lighthouse's simulated mode rebuilds the page load from a trace taken on a local server, where every script has started before that paint. So it charges the whole framework's download and run time to LCP, and reports 3.1–3.4 s. On the same pages, applied throttling measures 1.65–1.8 s.
 - **TBT and long tasks start with the framework.** The empty page already blocks the main thread for 149–163 ms in a single hydration task of about 200 ms. The museum adds about 0–40 ms at the median. The "no task over 50 ms" bar can't hold while that task runs; it can hold after it, which is where the museum's own moments begin.

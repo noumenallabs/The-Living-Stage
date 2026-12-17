@@ -70,7 +70,10 @@ describe("Content Loader & Governance Contracts (spec v11 4.4)", () => {
     assert.ok(room);
     const entries = collectSourcesForRoom(room);
     assert.ok(entries.length >= 3);
-    assert.deepEqual(entries.map((e) => e.number), entries.map((_, i) => i + 1));
+    assert.deepEqual(
+      entries.map((e) => e.number),
+      entries.map((_, i) => i + 1),
+    );
     const first = room.sections[0]!.paragraphs[0]!.sources[0]!.sourceId;
     assert.equal(entries[0]!.source.id, first);
     for (const e of entries) {

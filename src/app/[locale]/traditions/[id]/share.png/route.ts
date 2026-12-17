@@ -9,10 +9,7 @@ export function generateStaticParams() {
   return LOCALES.flatMap((locale) => loadAllTraditions().map((t) => ({ locale, id: t.id })));
 }
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ locale: string; id: string }> },
-) {
+export async function GET(_request: Request, { params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale: raw, id } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);

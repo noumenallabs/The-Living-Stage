@@ -4,30 +4,22 @@ import { notFound } from "next/navigation";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllEmbeds, loadRoom, loadTraditionById } from "@/lib/content/loader";
 import { TraditionDossier } from "@/components/sections/TraditionDossier";
-import { roomAlternates } from "@/lib/seo/site";
+import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
-// Spec v11 §4.4: the canonical Kuchipudi room lives at /traditions/kuchipudi/. This bookmark route renders the full
-// dossier directly while keeping canonical metadata pointed at /traditions/kuchipudi/.
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+// Spec v11 §4.4: render the full Kuchipudi room directly while keeping /traditions/kuchipudi as canonical.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
+  const name = loadTraditionById("kuchipudi")?.name[locale];
   return {
-    title: pageTitle(loadTraditionById("kuchipudi")?.name[locale], strings),
-    // Preserve canonical address and language alternates pointing at /traditions/kuchipudi/.
+    title: pageTitle(name, strings),
     alternates: roomAlternates(locale, "/traditions/kuchipudi"),
+    ...(name ? roomSocial(locale, "/traditions/kuchipudi", name) : {}),
   };
 }
 
-export default async function KuchipudiPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function KuchipudiPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -36,7 +28,5 @@ export default async function KuchipudiPage({
   if (!tradition || !room) notFound();
 
   const embed = loadAllEmbeds().find((e) => e.tradition === "kuchipudi");
-  return (
-    <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />
-  );
+  return <TraditionDossier locale={locale} strings={strings} tradition={tradition} room={room} embed={embed} />;
 }
