@@ -4,7 +4,8 @@ import "../globals.css";
 import { fontClasses } from "../fonts";
 import { LOCALES, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
-import { MOBILE_DOCK_KEYS } from "@/lib/i18n/islandKeys";
+import { AudioMiniBar } from "@/components/islands/AudioMiniBar";
+import { AUDIO_MINI_BAR_KEYS, MOBILE_DOCK_KEYS } from "@/lib/i18n/islandKeys";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SITE_ORIGIN } from "@/lib/seo/site";
@@ -86,10 +87,11 @@ export default async function LocaleLayout({
             {strings.skipToContent}
           </a>
           <TopBar locale={locale} strings={strings} />
-          <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">
+          <main id="main-content" tabIndex={-1} className="mobile-main-enter relative z-10 flex-1">
             {children}
           </main>
           <SiteFooter locale={locale} strings={strings} />
+          <AudioMiniBar locale={locale} strings={pickStrings(strings, AUDIO_MINI_BAR_KEYS)} />
           <MobileDock locale={locale} strings={pickStrings(strings, MOBILE_DOCK_KEYS)} />
         </div>
       </body>

@@ -154,6 +154,12 @@ export interface UiStrings {
   themeSystem: string;
   themeLight: string;
   themeDark: string;
+  navBack: string;
+  displayAndLanguage: string;
+  filtersLabel: string;
+  filtersDone: string;
+  audioStop: string;
+  openTalaRoom: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -319,6 +325,12 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     themeSystem: "System",
     themeLight: "Light",
     themeDark: "Dark",
+    navBack: "Back",
+    displayAndLanguage: "Display & Language",
+    filtersLabel: "Filters",
+    filtersDone: "Done",
+    audioStop: "Stop",
+    openTalaRoom: "Open Tala",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -474,6 +486,12 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     themeSystem: "సిస్టమ్",
     themeLight: "వెలుగు",
     themeDark: "చీకటి",
+    navBack: "వెనుకకు",
+    displayAndLanguage: "ప్రదర్శన మరియు భాష",
+    filtersLabel: "ఫిల్టర్లు",
+    filtersDone: "పూర్తయింది",
+    audioStop: "ఆపండి",
+    openTalaRoom: "తాళం తెరవండి",
   },
 };
 

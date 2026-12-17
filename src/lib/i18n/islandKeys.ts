@@ -22,6 +22,9 @@ export const TOP_NAV_KEYS = [
   "navTala",
   "navArchive",
   "navSearch",
+  "navKuchipudi",
+  "footerMakingOf",
+  "navBack",
 ] as const;
 export type TopNavStrings = Pick<UiStrings, (typeof TOP_NAV_KEYS)[number]>;
 
@@ -40,6 +43,9 @@ export const SEARCH_EXPLORER_KEYS = [
   "searchResultsLabel",
   "searchNoResults",
   "searchClear",
+  "filtersLabel",
+  "filtersDone",
+  "closeLabel",
 ] as const;
 export type SearchExplorerStrings = Pick<UiStrings, (typeof SEARCH_EXPLORER_KEYS)[number]>;
 
@@ -61,9 +67,15 @@ export type ThemeSwitchStrings = Pick<UiStrings, (typeof THEME_SWITCH_KEYS)[numb
 export const MUDRA_FILTER_KEYS = [
   "mudraFilterPlaceholder",
   "mudraShowingCount",
+  "mudraAll",
+  "mudraAsamyuta",
+  "mudraSamyuta",
   "searchResultsLabel",
   "searchNoResults",
   "searchClear",
+  "filtersLabel",
+  "filtersDone",
+  "closeLabel",
 ] as const;
 export type MudraFilterStrings = Pick<UiStrings, (typeof MUDRA_FILTER_KEYS)[number]>;
 
@@ -75,6 +87,9 @@ export const ARCHIVE_FILTER_KEYS = [
   "searchResultsLabel",
   "searchNoResults",
   "searchClear",
+  "filtersLabel",
+  "filtersDone",
+  "closeLabel",
 ] as const;
 export type ArchiveFilterStrings = Pick<UiStrings, (typeof ARCHIVE_FILTER_KEYS)[number]>;
 
@@ -120,8 +135,22 @@ export const MOBILE_DOCK_KEYS = [
   "navSearch",
   "footerMakingOf",
   "closeLabel",
+  "displayAndLanguage",
+  "themeLabel",
+  "themeSystem",
+  "themeLight",
+  "themeDark",
+  "motionReduced",
+  "motionActive",
+  "localeToggleLabel",
+  "tanpuraLabel",
+  "audioStop",
+  "openTalaRoom",
 ] as const;
 export type MobileDockStrings = Pick<UiStrings, (typeof MOBILE_DOCK_KEYS)[number]>;
+
+export const AUDIO_MINI_BAR_KEYS = ["tanpuraLabel", "audioStop", "openTalaRoom"] as const;
+export type AudioMiniBarStrings = Pick<UiStrings, (typeof AUDIO_MINI_BAR_KEYS)[number]>;
 
 export const CORRECTION_FORM_KEYS = [
   "correctionMissing",
