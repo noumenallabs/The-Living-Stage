@@ -29,7 +29,9 @@ function used(re: RegExp): Set<string> {
 }
 
 function missing(need: Set<string>, have: Set<string>): string[] {
-  return [...need].filter((c) => !have.has(c)).map((c) => `${c} U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`);
+  return [...need]
+    .filter((c) => !have.has(c))
+    .map((c) => `${c} U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`);
 }
 
 describe("font subsets cover the site's text (spec v11 10.4)", () => {

@@ -26,7 +26,10 @@ const COPY = {
   inspectCta: { en: "Inspect Specimen", te: "నమూనా చూడండి" },
   typeEyebrow: { en: "02 · Bilingual Type System", te: "02 · ద్విభాషా అక్షర వ్యవస్థ" },
   typeHeading: { en: "Bilingual Typography Specimen", te: "ద్విభాషా అక్షరరూప నమూనా" },
-  typeMeta: { en: "Cormorant Garamond · Noto Serif Telugu · Inter", te: "Cormorant Garamond · Noto Serif Telugu · Inter" },
+  typeMeta: {
+    en: "Cormorant Garamond · Noto Serif Telugu · Inter",
+    te: "Cormorant Garamond · Noto Serif Telugu · Inter",
+  },
   latinLabel: { en: "Latin Display · Cormorant Garamond", te: "లాటిన్ శీర్షిక · Cormorant Garamond" },
   latinNote: {
     en: "Editorial serif calibrated for museum placards and exhibition titles.",
@@ -53,15 +56,33 @@ const COPY = {
 const PAPER_SWATCHES = [
   { id: "paper", label: "Paper", token: "--color-paper", contrast: "Base", swatchClass: "specimen-swatch-paper" },
   { id: "ink", label: "Ink", token: "--color-ink", contrast: "15.4:1", swatchClass: "specimen-swatch-ink" },
-  { id: "vermilion", label: "Vermilion", token: "--color-vermilion", contrast: "5.2:1", swatchClass: "specimen-swatch-vermilion" },
+  {
+    id: "vermilion",
+    label: "Vermilion",
+    token: "--color-vermilion",
+    contrast: "5.2:1",
+    swatchClass: "specimen-swatch-vermilion",
+  },
   { id: "indigo", label: "Indigo", token: "--color-indigo", contrast: "8.1:1", swatchClass: "specimen-swatch-indigo" },
 ] as const;
 
 const STAGE_SWATCHES = [
   { id: "stage", label: "Stage", token: "--color-stage", contrast: "16.8:1", swatchClass: "specimen-swatch-stage" },
-  { id: "elevated", label: "Elevated", token: "--color-stage-elevated", contrast: "14.9:1", swatchClass: "specimen-swatch-stage-elevated" },
+  {
+    id: "elevated",
+    label: "Elevated",
+    token: "--color-stage-elevated",
+    contrast: "14.9:1",
+    swatchClass: "specimen-swatch-stage-elevated",
+  },
   { id: "gold", label: "Gold", token: "--color-gold", contrast: "7.6:1", swatchClass: "specimen-swatch-gold" },
-  { id: "gold-bright", label: "Gold Bright", token: "--color-gold-bright", contrast: "11.8:1", swatchClass: "specimen-swatch-gold-bright" },
+  {
+    id: "gold-bright",
+    label: "Gold Bright",
+    token: "--color-gold-bright",
+    contrast: "11.8:1",
+    swatchClass: "specimen-swatch-gold-bright",
+  },
 ] as const;
 
 const MOMENT_LABELS: Record<string, { en: string; te: string; token: string; easing: string }> = {
@@ -277,7 +298,9 @@ export function DesignSpecimen({ locale }: { locale: Locale }) {
             <dl className="flex flex-col gap-2 border border-[var(--color-line-stage)] bg-[var(--color-stage)] p-4 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-[var(--color-paper)]/75">1 matra</dt>
-                <dd className="specimen-tabular whitespace-nowrap font-medium text-[var(--color-gold-bright)]">100 ms</dd>
+                <dd className="specimen-tabular whitespace-nowrap font-medium text-[var(--color-gold-bright)]">
+                  100 ms
+                </dd>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-[var(--color-line-stage)] pt-2">
                 <dt className="text-[var(--color-paper)]/75">JS budget</dt>

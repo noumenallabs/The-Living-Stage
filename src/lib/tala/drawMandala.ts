@@ -100,7 +100,13 @@ export function drawTalaMandala(canvas: HTMLCanvasElement, spec: TalaRuntimeSpec
     }
 
     ctx.beginPath();
-    ctx.arc(x, y, isCurrent ? 8.5 : beatRole === "sam" ? 6.5 : beatRole === "tali" || beatRole === "khali" ? 5.5 : 3.8, 0, Math.PI * 2);
+    ctx.arc(
+      x,
+      y,
+      isCurrent ? 8.5 : beatRole === "sam" ? 6.5 : beatRole === "tali" || beatRole === "khali" ? 5.5 : 3.8,
+      0,
+      Math.PI * 2,
+    );
     if (isCurrent) {
       ctx.fillStyle = "rgba(232, 199, 148, 1)";
     } else if (beatRole === "khali") {
