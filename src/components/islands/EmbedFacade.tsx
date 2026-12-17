@@ -5,7 +5,7 @@ import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
 
-export const EMBED_FACADE_KEYS = ["embedWatchFor"] as const;
+export const EMBED_FACADE_KEYS = ["embedWatchFor", "embedOptInHint"] as const;
 export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
 
 export interface WatchForNote {
@@ -84,9 +84,9 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                   src={posterUrl(videoId)}
                   width={480}
                   height={360}
-                  loading="eager"
-                  fetchPriority={priority ? "high" : "auto"}
-                  decoding="async"
+                  loading={priority ? "eager" : "lazy"}
+                  fetchPriority={priority ? "high" : "low"}
+                  decoding={priority ? "sync" : "async"}
                   alt=""
                   className="embed-frame-media"
                 />
@@ -100,6 +100,10 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
           </>
         )}
       </div>
+
+      <p className="text-xs leading-relaxed text-paper/75" lang={locale}>
+        {strings.embedOptInHint}
+      </p>
 
       {watchFor.length > 0 ? (
         <div className="flex flex-col gap-2">

@@ -306,14 +306,14 @@ Sources: Awwwards' evaluation page (awwwards.com/about-evaluation) and an award 
 
 Each is recorded under 4× CPU throttling and must show 5% or fewer dropped frames, no task over 50 ms and no layout shift. A moment that plays while its page loads (the opening curtain, the room morph) is measured from the point the framework finishes hydrating, and its animation must be compositor-only (amendment 0004).
 
-| Moment              | Bar                                                                                                                                                                                             |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Opening curtain     | The lamp lights, then the curtain lifts over 1.6 s on the abhinaya easing. The title paints before the lift, so the curtain never delays LCP. Any key or tap skips it; reduced motion skips it. |
-| Act change          | A vertical clip-path wipe in 600 ms between acts, with no flash of the old scene.                                                                                                               |
-| Into a form room    | The form's card on the entrance morphs into its room's heading in 800 ms (View Transitions). Back reverses it.                                                                                  |
-| Mudra constellation | The drawn mudras draw in on an Adi stagger (4+2+2). Labels never cover a hand. Tap or focus opens a mudra large in 300 ms.                                                                      |
-| Tala strike         | Sound within 15 ms of the strike; the ring starts on the same frame. Labelled synthesized, muted on request.                                                                                    |
-| Navarasa aura       | The colour temperature moves over 800 ms with no banding, text stays AA throughout, and each rasa opens its performance at the right moment.                                                    |
+| Moment              | Bar                                                                                                                                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening curtain     | A non-blocking, CSS-only tonal lamp reveal settles over 1.6 s on the abhinaya easing (`pointer-events: none`). The stage plate and title paint immediately at `t = 0`, so the entrance never blocks interaction or delays LCP; reduced motion skips it. |
+| Act change          | A vertical clip-path wipe in 600 ms between acts, with no flash of the old scene.                                                                                                                                                                       |
+| Into a form room    | The form's card on the entrance morphs into its room's heading in 800 ms (View Transitions). Back reverses it.                                                                                                                                          |
+| Mudra constellation | The drawn mudras draw in on an Adi stagger (4+2+2). Labels never cover a hand. Tap or focus opens a mudra large in 300 ms.                                                                                                                              |
+| Tala strike         | Sound within 15 ms of the strike; the ring starts on the same frame. Labelled synthesized, muted on request.                                                                                                                                            |
+| Navarasa aura       | The colour temperature moves over 800 ms with no banding, text stays AA throughout, and each rasa opens its performance at the right moment.                                                                                                            |
 
 ### 9.5 Submission kit
 

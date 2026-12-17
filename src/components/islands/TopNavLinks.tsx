@@ -63,10 +63,9 @@ export function TopNavLinks({ locale, strings }: TopNavLinksProps) {
               href={item.href}
               lang={locale}
               aria-current={active ? "page" : undefined}
-              className={`touch-target mono-label inline-flex items-center border-b-2 px-3 transition-colors ${
-                active
-                  ? "border-gold-bright text-gold-bright"
-                  : "border-transparent text-paper/80 hover:text-gold-bright"
+              data-active={active ? "true" : "false"}
+              className={`nav-link-craft touch-target mono-label inline-flex items-center px-3 ${
+                active ? "text-gold-bright" : "text-paper/80 hover:text-gold-bright"
               }`}
             >
               {item.label}

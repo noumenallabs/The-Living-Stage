@@ -60,55 +60,63 @@ export function AtmosphericShader() {
   // Read after hydration; the server renders no canvas, so there is nothing to mismatch.
   const canvasOn = useSyncExternalStore(subscribeNever, canvasAllowed, serverCanvasOff);
 
-  // Re-observe [data-reveal] on every client-side route transition so elements never stay hidden.
+  // Re-observe [data-reveal], [data-act-wipe], and Act I-V chapter rhythm links on every route transition.
   useEffect(() => {
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (revealEls.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => {
-        el.dataset.revealed = "true";
-      });
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.revealed = "true";
-            observer.unobserve(entry.target);
+    const cleanups: (() => void)[] = [];
+    const bindFlag = (selector: string, flag: "revealed" | "wiped", threshold: number) => {
+      const els = Array.from(document.querySelectorAll<HTMLElement>(selector));
+      if (els.length === 0) return;
+      if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+        els.forEach((el) => {
+          el.dataset[flag] = "true";
+        });
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              (entry.target as HTMLElement).dataset[flag] = "true";
+              io.unobserve(entry.target);
+            }
           }
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
-    );
-    revealEls.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
+        },
+        { threshold, rootMargin: "0px 0px -24px 0px" },
+      );
+      els.forEach((el) => io.observe(el));
+      cleanups.push(() => io.disconnect());
+    };
 
-  // Spec v11 9.4, act change: each act that opens with [data-act-wipe] is wiped in from its top edge as it arrives.
-  // Without JavaScript, or under reduced motion, the act is simply shown.
-  useEffect(() => {
-    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
-    if (wipes.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      wipes.forEach((el) => {
-        el.dataset.wiped = "true";
-      });
-      return undefined;
+    bindFlag("[data-reveal]", "revealed", 0.08);
+    bindFlag("[data-act-wipe]", "wiped", 0);
+
+    const actLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-act-link]"));
+    if (actLinks.length > 0 && typeof IntersectionObserver !== "undefined") {
+      const actSections = actLinks
+        .map((link) => document.getElementById(link.dataset.actLink ?? ""))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (actSections.length > 0) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible?.target.id) return;
+            for (const link of actLinks) {
+              const active = link.dataset.actLink === visible.target.id;
+              link.dataset.active = active ? "true" : "false";
+              if (active) link.setAttribute("aria-current", "location");
+              else link.removeAttribute("aria-current");
+            }
+          },
+          { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
+        );
+        actSections.forEach((sec) => io.observe(sec));
+        cleanups.push(() => io.disconnect());
+      }
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.wiped = "true";
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px -24px 0px" },
-    );
-    wipes.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    return () => cleanups.forEach((fn) => fn());
   }, [pathname]);
 
   useEffect(() => {

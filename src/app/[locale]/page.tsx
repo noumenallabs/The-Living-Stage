@@ -33,8 +33,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
       <LazyIsland island="atmosphere" />
 
-      <section className="hero-runway" data-hero-runway="">
+      <section id="act-1" className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
+          <div className="opening-tonal-reveal" data-moment="opening-curtain" aria-hidden="true" />
           {stagePlate ? (
             <figure className="hero-backdrop-figure">
               <ResponsiveImage
@@ -128,6 +129,31 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </div>
+
+      <nav aria-label={strings.actRhythmLabel} className="act-rhythm-bar">
+        <ol className="no-scrollbar mx-auto flex max-w-[1440px] items-center gap-1 overflow-x-auto px-4 sm:justify-center sm:gap-2 sm:px-6">
+          {[
+            { id: "act-1", label: strings.actOneShort },
+            { id: "act-2", label: strings.actTwoShort },
+            { id: "act-3", label: strings.actThreeShort },
+            { id: "act-4", label: strings.actFourShort },
+            { id: "act-5", label: strings.actFiveShort },
+          ].map((act, index) => (
+            <li key={act.id} className="shrink-0">
+              <a
+                href={`#${act.id}`}
+                data-act-link={act.id}
+                data-active={index === 0 ? "true" : "false"}
+                aria-current={index === 0 ? "location" : undefined}
+                lang={locale}
+                className="act-rhythm-link mono-label"
+              >
+                {act.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <EightWorldsSection locale={locale} strings={strings} traditions={traditions} />
 

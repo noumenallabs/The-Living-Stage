@@ -34,6 +34,8 @@ export const TALA_MANDALA_KEYS = [
   "bpmDecrease",
   "bpmIncrease",
   "synthNote",
+  "talaOptInHint",
+  "talaMutedHint",
 ] as const;
 
 export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
@@ -52,10 +54,23 @@ function markStrikeDone(): void {
   document.documentElement.dataset.momentDone = "tala-strike";
 }
 
+function readInitialTalaState(defaultId: TalaId): { talaId: TalaId; bpm: number } {
+  if (typeof window === "undefined") {
+    return { talaId: defaultId, bpm: TALA_CONFIGS[defaultId].defaultBpm };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const rawTala = params.get("tala");
+  const talaId: TalaId = rawTala && (TALA_IDS as readonly string[]).includes(rawTala) ? (rawTala as TalaId) : defaultId;
+  const rawBpm = params.get("bpm");
+  const parsedBpm = rawBpm !== null ? Number(rawBpm) : Number.NaN;
+  const bpm = Number.isFinite(parsedBpm) ? clampBpm(parsedBpm) : TALA_CONFIGS[talaId].defaultBpm;
+  return { talaId, bpm };
+}
+
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const defaultId = TALA_IDS[0]!;
-  const [talaId, setTalaId] = useState<TalaId>(defaultId);
-  const [bpm, setBpm] = useState<number>(TALA_CONFIGS[defaultId].defaultBpm);
+  const [talaId, setTalaId] = useState<TalaId>(() => readInitialTalaState(defaultId).talaId);
+  const [bpm, setBpm] = useState<number>(() => readInitialTalaState(defaultId).bpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
@@ -67,9 +82,18 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const cycleToken = useRef(0);
   const pulseRef = useRef(0);
   const pulseFrame = useRef(0);
-  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS[defaultId] });
+  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS[talaId] });
 
   const spec = TALA_CONFIGS[talaId];
+
+  const syncUrlParams = useCallback((nextTala: TalaId, nextBpm: number) => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    params.set("tala", nextTala);
+    params.set("bpm", String(nextBpm));
+    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  }, []);
 
   const roleText = (r: BeatRole) =>
     r === "sam" ? strings.samLabel : r === "khali" ? strings.khaliLabel : r === "tali" ? strings.taliLabel : "";
@@ -173,12 +197,14 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     setTalaId(nextId);
     setBpm(nextSpec.defaultBpm);
     setActiveBeat(0);
+    syncUrlParams(nextId, nextSpec.defaultBpm);
     if (playing) startCycle(nextSpec, nextSpec.defaultBpm);
   };
 
   const handleBpm = (next: number) => {
     const clamped = clampBpm(next);
     setBpm(clamped);
+    syncUrlParams(talaId, clamped);
     cycleRef.current?.setInterval(beatIntervalMs(clamped) / 1000);
   };
 

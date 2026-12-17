@@ -28,6 +28,8 @@ export type TalaViewStrings = Pick<
   | "bpmDecrease"
   | "bpmIncrease"
   | "synthNote"
+  | "talaOptInHint"
+  | "talaMutedHint"
 >;
 
 export interface TalaViewProps {
@@ -369,9 +371,18 @@ export function TalaView({
           </div>
         </div>
 
-        <p className="text-xs text-paper/75" lang={locale}>
-          {strings.synthNote}
-        </p>
+        <div className="flex flex-col gap-1.5 border-t border-line-stage pt-3">
+          <p
+            role={interactive && muted ? "status" : undefined}
+            className={`min-h-[2.25rem] text-xs leading-relaxed ${muted ? "text-gold-bright" : "text-paper/80"}`}
+            lang={locale}
+          >
+            {muted ? strings.talaMutedHint : strings.talaOptInHint}
+          </p>
+          <p className="text-xs text-paper/75" lang={locale}>
+            {strings.synthNote}
+          </p>
+        </div>
       </div>
     </div>
   );

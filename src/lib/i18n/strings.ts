@@ -78,6 +78,17 @@ export interface UiStrings {
   dossierOverview: string;
   dossierSources: string;
   footerColophon: string;
+  footerExploreHeading: string;
+  footerReferenceHeading: string;
+  actRhythmLabel: string;
+  actOneShort: string;
+  actTwoShort: string;
+  actThreeShort: string;
+  actFourShort: string;
+  actFiveShort: string;
+  talaOptInHint: string;
+  talaMutedHint: string;
+  embedOptInHint: string;
   navAtlas: string;
   navSearch: string;
   searchTitle: string;
@@ -216,6 +227,18 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     dossierOverview: "Overview",
     dossierSources: "Sources",
     footerColophon: "The Living Stage · A bilingual museum of India's classical dance · Sources listed on every page.",
+    footerExploreHeading: "Exhibition Rooms",
+    footerReferenceHeading: "Catalogue & Provenance",
+    actRhythmLabel: "Five acts of the exhibition",
+    actOneShort: "I · Stage",
+    actTwoShort: "II · Worlds",
+    actThreeShort: "III · Mudras",
+    actFourShort: "IV · Theatre",
+    actFiveShort: "V · Tala",
+    talaOptInHint: "Audio is opt-in: press Start Cycle, Tanpura, or tap any beat to listen.",
+    talaMutedHint: "Synthesized sound is muted. Press Mute synthesized sound again to restore audio.",
+    embedOptInHint:
+      "Privacy-enhanced YouTube player loads only when you press play and silences synthesized tala audio.",
     navAtlas: "Atlas",
     navSearch: "Search",
     searchTitle: "Search the Museum",
@@ -357,6 +380,17 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     dossierOverview: "పరిచయం",
     dossierSources: "ఆధారాలు",
     footerColophon: "ది లివింగ్ స్టేజ్ · భారత శాస్త్రీయ నృత్యాల ద్విభాషా ప్రదర్శనశాల · ప్రతి పేజీలో ఆధారాలు ఇవ్వబడ్డాయి.",
+    footerExploreHeading: "ప్రదర్శన గదులు",
+    footerReferenceHeading: "సూచిక & ఆధారాలు",
+    actRhythmLabel: "ప్రదర్శన ఐదు అంకాలు",
+    actOneShort: "I · వేదిక",
+    actTwoShort: "II · లోకాలు",
+    actThreeShort: "III · ముద్రలు",
+    actFourShort: "IV · నాట్య శాల",
+    actFiveShort: "V · తాళం",
+    talaOptInHint: "ధ్వని మీ అభీష్టానుసారం మాత్రమే: వినడానికి తాళం ప్రారంభించు, తంబురా లేదా ఏదైనా బీట్ నొక్కండి.",
+    talaMutedHint: "సింథసైజ్డ్ ధ్వని నిశ్శబ్దంగా ఉంది. ధ్వనిని మళ్ళీ వినడానికి ఆపు బటన్ నొక్కండి.",
+    embedOptInHint: "మీరు ప్లే నొక్కినప్పుడే యూట్యూబ్ ప్లేయర్ లోడ్ అవుతుంది మరియు సింథసైజ్డ్ తాళ ధ్వని ఆగిపోతుంది.",
     navAtlas: "పటం",
     navSearch: "శోధన",
     searchTitle: "మ్యూజియం శోధన",

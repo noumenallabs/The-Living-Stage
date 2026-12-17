@@ -54,8 +54,13 @@ export function EightWorldsSection({ locale, strings, traditions }: EightWorldsS
                     <span className="ew-name text-paper" lang={locale} data-vt={tr.id}>
                       {tr.name[locale]}
                     </span>
-                    <span className="mono-label text-[11px] text-gold" lang={locale}>
-                      {tr.region[locale]}
+                    <span className="inline-flex items-center gap-2">
+                      <span className="mono-label text-[11px] text-gold" lang={locale}>
+                        {tr.region[locale]}
+                      </span>
+                      <span className="ew-arrow hidden text-gold-bright lg:inline" aria-hidden="true">
+                        →
+                      </span>
                     </span>
                   </a>
                 </li>

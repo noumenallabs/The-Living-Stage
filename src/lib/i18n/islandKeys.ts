@@ -34,17 +34,10 @@ export const SEARCH_EXPLORER_KEYS = [
 ] as const;
 export type SearchExplorerStrings = Pick<UiStrings, (typeof SEARCH_EXPLORER_KEYS)[number]>;
 
-export const EMBED_FACADE_KEYS = ["embedWatchFor"] as const;
+export const EMBED_FACADE_KEYS = ["embedWatchFor", "embedOptInHint"] as const;
 export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
 
-export const LOCALE_SWITCH_KEYS = [
-  "siteTitle",
-  "localeToggleLabel",
-  "motionReduced",
-  "motionActive",
-  "curtainSkip",
-  "curtainTitle",
-] as const;
+export const LOCALE_SWITCH_KEYS = ["siteTitle", "localeToggleLabel", "motionReduced", "motionActive"] as const;
 export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_KEYS)[number]>;
 
 export const MUDRA_FILTER_KEYS = [
@@ -81,6 +74,8 @@ export const TALA_MANDALA_KEYS = [
   "bpmDecrease",
   "bpmIncrease",
   "synthNote",
+  "talaOptInHint",
+  "talaMutedHint",
 ] as const;
 export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
 

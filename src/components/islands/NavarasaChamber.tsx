@@ -15,13 +15,31 @@ interface NavarasaChamberProps {
   strings: NavarasaStrings;
 }
 
+function readInitialRasaIndex(): number {
+  if (typeof window === "undefined") return 0;
+  const rawRasa = new URLSearchParams(window.location.search).get("rasa");
+  if (!rawRasa) return 0;
+  const idx = NAVARASA_CATALOG.findIndex((r) => r.id === rawRasa);
+  return idx >= 0 ? idx : 0;
+}
+
 export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState<number>(readInitialRasaIndex);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
   // The last rasa's colour stays underneath while the new one fades in over dur-8 (spec v11 9.4).
   const shownRgb = useRef(active.rgb);
   const [outgoingRgb, setOutgoingRgb] = useState<readonly number[] | null>(null);
+
+  const selectRasaIndex = (nextIndex: number) => {
+    setActiveIndex(nextIndex);
+    const chosen = NAVARASA_CATALOG[nextIndex];
+    if (!chosen || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    params.set("rasa", chosen.id);
+    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  };
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ls:mood", { detail: [...active.rgb] }));
@@ -46,14 +64,14 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
     else if (ev.key === "End") nextIndex = NAVARASA_CATALOG.length - 1;
     if (nextIndex === null) return;
     ev.preventDefault();
-    setActiveIndex(nextIndex);
+    selectRasaIndex(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
   // Digits 1-9 select a rasa only while focus is inside the chamber.
   const handleChamberKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
     const byNum = getRasaByKey(ev.key);
-    if (byNum) setActiveIndex(byNum.index - 1);
+    if (byNum) selectRasaIndex(byNum.index - 1);
   };
 
   return (
@@ -64,7 +82,7 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
       interactive
       outgoingRgb={outgoingRgb}
       tabRefs={tabRefs}
-      onSelectIndex={setActiveIndex}
+      onSelectIndex={selectRasaIndex}
       onTablistKeyDown={handleTablistKeyDown}
       onChamberKeyDown={handleChamberKeyDown}
     />
