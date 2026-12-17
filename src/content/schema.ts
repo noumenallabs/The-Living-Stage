@@ -30,8 +30,14 @@ export const SourceRef = z.strictObject({
 });
 
 export const TraditionId = z.enum([
-  "kuchipudi", "bharatanatyam", "kathak", "odissi",
-  "kathakali", "mohiniyattam", "manipuri", "sattriya",
+  "kuchipudi",
+  "bharatanatyam",
+  "kathak",
+  "odissi",
+  "kathakali",
+  "mohiniyattam",
+  "manipuri",
+  "sattriya",
 ]);
 
 export const Tradition = z.strictObject({
@@ -89,17 +95,19 @@ export const RoomSection = z.strictObject({
   paragraphs: z.array(RoomParagraph).min(1),
 });
 
-export const Room = z.strictObject({
-  id: Id,
-  status: z.enum(["draft", "checked"]),
-  checked: Check.optional(),
-  teChecked: Check.optional(),
-  practitioner: Check.optional(),
-  sections: z.array(RoomSection).min(1),
-}).refine(
-  (r) => r.status !== "checked" || (r.checked !== undefined && r.teChecked !== undefined),
-  { message: "a checked room needs checked and teChecked (name and date)", path: ["status"] },
-);
+export const Room = z
+  .strictObject({
+    id: Id,
+    status: z.enum(["draft", "checked"]),
+    checked: Check.optional(),
+    teChecked: Check.optional(),
+    practitioner: Check.optional(),
+    sections: z.array(RoomSection).min(1),
+  })
+  .refine((r) => r.status !== "checked" || (r.checked !== undefined && r.teChecked !== undefined), {
+    message: "a checked room needs checked and teChecked (name and date)",
+    path: ["status"],
+  });
 
 export const Person = z.strictObject({
   id: Id,
@@ -132,7 +140,6 @@ export const Embed = z.strictObject({
 export type TSource = z.infer<typeof Source>;
 export type TRoom = z.infer<typeof Room>;
 export type TRoomSection = z.infer<typeof RoomSection>;
-export type TRoomParagraph = z.infer<typeof RoomParagraph>;
 export type TSourceRef = z.infer<typeof SourceRef>;
 
 // Spec v11 9.5: the making-of page, bilingual text in content/pages/making-of.json.

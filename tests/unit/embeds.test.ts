@@ -21,10 +21,7 @@ describe("YouTube embed helpers (spec v11 §4.2)", () => {
 
   it("builds the poster and the privacy-enhanced player address", () => {
     assert.equal(posterUrl("2qD-9IRjr8I"), "https://i.ytimg.com/vi/2qD-9IRjr8I/hqdefault.jpg");
-    assert.equal(
-      embedSrc("2qD-9IRjr8I"),
-      "https://www.youtube-nocookie.com/embed/2qD-9IRjr8I?autoplay=1&rel=0",
-    );
+    assert.equal(embedSrc("2qD-9IRjr8I"), "https://www.youtube-nocookie.com/embed/2qD-9IRjr8I?autoplay=1&rel=0");
     assert.equal(
       embedSrc("2qD-9IRjr8I", 83),
       "https://www.youtube-nocookie.com/embed/2qD-9IRjr8I?autoplay=1&rel=0&start=83",

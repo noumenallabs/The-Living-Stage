@@ -1,15 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Play, Pause, Volume2, VolumeX, Ear, EarOff } from "@/components/ui/icons";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import type { Locale } from "@/lib/i18n/strings";
+import { TALA_MANDALA_KEYS, type TalaMandalaStrings } from "@/lib/i18n/islandKeys";
 import {
   TALA_CONFIGS,
-  MIN_BPM,
-  MAX_BPM,
+  TALA_IDS,
   type BeatRole,
   type TalaId,
   type TalaRuntimeSpec,
+  clampBpm,
   beatIntervalMs,
   advanceBeat,
   classifyBeat,
@@ -19,13 +19,15 @@ import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
 import { prefersReducedMotion } from "@/styles/motion";
+import { TalaView } from "@/components/islands/TalaView";
+
+export { TALA_MANDALA_KEYS, type TalaMandalaStrings };
 
 interface TalaMandalaProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: TalaMandalaStrings;
 }
 
-const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
 const serverDroneFalse = () => false;
 
 type CycleEngine = typeof import("@/lib/tala/cycleEngine");
@@ -38,20 +40,42 @@ const loadCycleEngine = (): Promise<CycleEngine> =>
 
 function startVisualCycle(spec: TalaRuntimeSpec, bpm: number, land: (i: number, r: BeatRole) => void): CycleHandle {
   let beatNo = 0;
-  const tick = () => { const idx = beatNo++ % spec.beats; land(idx, classifyBeat(spec, idx)); };
+  const tick = () => {
+    const idx = beatNo++ % spec.beats;
+    land(idx, classifyBeat(spec, idx));
+  };
   tick();
   let timerId = window.setInterval(tick, beatIntervalMs(bpm));
   return {
     stop: () => window.clearInterval(timerId),
-    setInterval: (secs) => { window.clearInterval(timerId); timerId = window.setInterval(tick, Math.max(50, secs * 1000)); },
+    setInterval: (secs) => {
+      window.clearInterval(timerId);
+      timerId = window.setInterval(tick, Math.max(50, secs * 1000));
+    },
   };
 }
 
-function markStrikeDone(): void { document.documentElement.dataset.momentDone = "tala-strike"; }
+function markStrikeDone(): void {
+  document.documentElement.dataset.momentDone = "tala-strike";
+}
+
+function readInitialTalaState(defaultId: TalaId): { talaId: TalaId; bpm: number } {
+  if (typeof window === "undefined") {
+    return { talaId: defaultId, bpm: TALA_CONFIGS[defaultId].defaultBpm };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const rawTala = params.get("tala");
+  const talaId: TalaId = rawTala && (TALA_IDS as readonly string[]).includes(rawTala) ? (rawTala as TalaId) : defaultId;
+  const rawBpm = params.get("bpm");
+  const parsedBpm = rawBpm !== null ? Number(rawBpm) : Number.NaN;
+  const bpm = Number.isFinite(parsedBpm) ? clampBpm(parsedBpm) : TALA_CONFIGS[talaId].defaultBpm;
+  return { talaId, bpm };
+}
 
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
-  const [talaId, setTalaId] = useState<TalaId>("adi");
-  const [bpm, setBpm] = useState<number>(TALA_CONFIGS.adi.defaultBpm);
+  const defaultId = TALA_IDS[0]!;
+  const [talaId, setTalaId] = useState<TalaId>(() => readInitialTalaState(defaultId).talaId);
+  const [bpm, setBpm] = useState<number>(() => readInitialTalaState(defaultId).bpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
@@ -60,16 +84,26 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const [audioNotice, setAudioNotice] = useState<"unsupported" | "cycle-error" | null>(null);
   const [showMutedHint, setShowMutedHint] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const beatRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const cycleRef = useRef<CycleHandle | null>(null);
   const cycleToken = useRef(0);
-  // The ring is painted straight onto the canvas. The pulse decays in a frame loop that never re-renders React,
-  // and a strike paints in the same handler that schedules its sound (spec v11 9.4: the ring starts on the same frame).
   const pulseRef = useRef(0);
   const pulseFrame = useRef(0);
-  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS.adi });
+  const ringRef = useRef<{ idx: number; spec: TalaRuntimeSpec }>({ idx: 0, spec: TALA_CONFIGS[talaId] });
 
   const spec = TALA_CONFIGS[talaId];
-  const role = classifyBeat(spec, activeBeat);
+
+  const syncUrlParams = useCallback((nextTala: TalaId, nextBpm: number) => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    params.set("tala", nextTala);
+    params.set("bpm", String(nextBpm));
+    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  }, []);
+
+  const roleText = (r: BeatRole) =>
+    r === "sam" ? strings.samLabel : r === "khali" ? strings.khaliLabel : r === "tali" ? strings.taliLabel : "";
 
   const paintRing = useCallback(() => {
     const { idx, spec: s } = ringRef.current;
@@ -104,8 +138,6 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   useEffect(() => stopCycle, [stopCycle]);
 
-  // Spec v11 9.4: the first strike must sound within one short task. Once the visitor has interacted with the page,
-  // the audio graph is built in idle time, so the strike itself only schedules its stroke.
   useEffect(() => {
     const idle = (fn: () => void) =>
       typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(fn) : window.setTimeout(fn, 0);
@@ -123,7 +155,6 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     };
   }, []);
 
-  // A performance video takes over the sound, so the tala cycle stops (spec 3.4).
   useEffect(() => {
     const onVideoPlay = () => {
       stopCycle();
@@ -133,16 +164,14 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     return () => window.removeEventListener("ls:video-play", onVideoPlay);
   }, [stopCycle]);
 
-  // Visible beat, announcement and ls:beat. Called from audio-aligned timers or from clicks.
   const landBeat = (beatIdx: number, beatRole: BeatRole, cycleSpec: TalaRuntimeSpec, manual: boolean) => {
     setActiveBeat(beatIdx);
     kickPulse(beatIdx, cycleSpec);
-    // While the cycle plays, only Sam is announced, to avoid chatter.
     if (!manual && beatRole !== "sam") return;
     const detail = manual ? (beatRole === "sam" ? 1 : 0.45) : 0.9;
     window.dispatchEvent(new CustomEvent("ls:beat", { detail }));
     if (manual) markStrikeDone();
-    const label = beatRole === "sam" ? strings.samLabel : beatRole === "tali" ? strings.taliLabel : beatRole === "khali" ? strings.khaliLabel : "";
+    const label = roleText(beatRole);
     setAnnouncement(`${beatIdx + 1} / ${cycleSpec.beats}${label ? ` · ${label}` : ""}`);
   };
 
@@ -154,7 +183,9 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
       setAudioNotice("unsupported");
       setPlaying(true);
       markStrikeDone();
-      cycleRef.current = startVisualCycle(cycleSpec, cycleBpm, (idx, beatRole) => landBeat(idx, beatRole, cycleSpec, false));
+      cycleRef.current = startVisualCycle(cycleSpec, cycleBpm, (idx, beatRole) =>
+        landBeat(idx, beatRole, cycleSpec, false),
+      );
       return;
     }
     setAudioNotice(null);
@@ -164,7 +195,9 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     void loadCycleEngine()
       .then((engine) => {
         if (token !== cycleToken.current) return; // paused or re-targeted while the engine loaded
-        cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, beatRole) => landBeat(idx, beatRole, cycleSpec, false));
+        cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, beatRole) =>
+          landBeat(idx, beatRole, cycleSpec, false),
+        );
       })
       .catch(() => {
         if (token !== cycleToken.current) return;
@@ -187,13 +220,15 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     setTalaId(nextId);
     setBpm(nextSpec.defaultBpm);
     setActiveBeat(0);
+    syncUrlParams(nextId, nextSpec.defaultBpm);
     if (playing) startCycle(nextSpec, nextSpec.defaultBpm);
   };
 
-  // A tempo change keeps the cycle's phase; it does not restart from Sam.
   const handleBpm = (next: number) => {
-    setBpm(next);
-    cycleRef.current?.setInterval(beatIntervalMs(next) / 1000);
+    const clamped = clampBpm(next);
+    setBpm(clamped);
+    syncUrlParams(talaId, clamped);
+    cycleRef.current?.setInterval(beatIntervalMs(clamped) / 1000);
   };
 
   const strikeManual = (beatIndex: number) => {
@@ -210,29 +245,34 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
     landBeat(beatIndex, beatRole, spec, true);
   };
 
+  const handleBeatKeyDown = (ev: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx: number | null = null;
+    if (ev.key === "ArrowRight") nextIdx = (idx + 1) % spec.beats;
+    else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + spec.beats) % spec.beats;
+    else if (ev.key === "Home") nextIdx = 0;
+    else if (ev.key === "End") nextIdx = spec.beats - 1;
+    if (nextIdx === null) return;
+    ev.preventDefault();
+    beatRefs.current[nextIdx]?.focus();
+    strikeManual(nextIdx);
+  };
+
   const handleRingClick = (ev: React.MouseEvent<HTMLButtonElement>) => {
-    // Keyboard activation (Enter or Space) has detail 0 and no pointer position.
     if (ev.detail === 0) {
       strikeManual(advanceBeat(activeBeat, spec.beats));
       return;
     }
-
     const rect = ev.currentTarget.getBoundingClientRect();
     const clickX = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * CANVAS_SIZE;
     const clickY = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * CANVAS_SIZE;
     const cx = CANVAS_SIZE / 2;
     const cy = CANVAS_SIZE / 2;
-    const distFromCenter = Math.hypot(clickX - cx, clickY - cy);
-
-    // If user clicked near the perimeter ring, jump directly to the nearest beat node
-    if (distFromCenter >= BASE_R * 0.65) {
+    if (Math.hypot(clickX - cx, clickY - cy) >= BASE_R * 0.65) {
       let bestIdx = 0;
       let bestDist = Number.POSITIVE_INFINITY;
       for (let i = 0; i < spec.beats; i++) {
         const angle = (i / spec.beats) * Math.PI * 2 - Math.PI / 2;
-        const bx = cx + Math.cos(angle) * BASE_R;
-        const by = cy + Math.sin(angle) * BASE_R;
-        const d = Math.hypot(clickX - bx, clickY - by);
+        const d = Math.hypot(clickX - (cx + Math.cos(angle) * BASE_R), clickY - (cy + Math.sin(angle) * BASE_R));
         if (d < bestDist) {
           bestDist = d;
           bestIdx = i;
@@ -241,156 +281,48 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
       strikeManual(bestIdx);
       return;
     }
-
     strikeManual(advanceBeat(activeBeat, spec.beats));
   };
 
   return (
-    <div data-moment="tala-strike" className="grid gap-8 lg:grid-cols-2 lg:items-center">
-      <p className="sr-only" aria-live="polite">
-        {announcement}
-      </p>
-      <div className="flex flex-col items-center gap-4">
-        <button
-          type="button"
-          data-tala-ring=""
-          onClick={handleRingClick}
-          aria-label={strings.talaStrikeHint}
-          className="relative flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full border border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/65"
-        >
-          <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
-          <span className="pointer-events-none absolute flex flex-col items-center text-center">
-            <span className="mono-label text-[11px] text-[var(--color-gold)]">
-              {activeBeat + 1} / {spec.beats}
-            </span>
-            <span className="display-serif text-4xl text-[var(--color-paper)]">
-              {spec.bols[activeBeat]}
-            </span>
-            <span className="mono-label text-[10px] text-[var(--color-gold-bright)]" lang={locale}>
-              {role === "sam"
-                ? strings.samLabel
-                : role === "khali"
-                  ? strings.khaliLabel
-                  : role === "tali"
-                    ? strings.taliLabel
-                    : "\u00A0"}
-            </span>
-          </span>
-        </button>
-        <p className="text-center text-sm text-[var(--color-paper)]/80" lang={locale}>
-          {strings.talaStrikeHint}
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-line-stage)] pb-3">
-          <span className="mono-label text-xs text-[var(--color-gold)]" lang={locale}>
-            {spec.systemLabel[locale]}
-          </span>
-          <span className="mono-label text-xs text-[var(--color-paper)]/75">
-            · {spec.angaNotation}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="group" aria-label={strings.actFiveTitle}>
-          {TALA_IDS.map((id) => {
-            const item = TALA_CONFIGS[id];
-            const selected = id === talaId;
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => handleSelectTala(id)}
-                lang={locale}
-                className={`hairline-btn text-sm ${
-                  selected ? "border-[var(--color-gold)] bg-[var(--color-gold)]/15 text-[var(--color-gold-bright)]" : ""
-                }`}
-              >
-                {item.name[locale]}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="hairline-btn px-5 text-sm font-medium"
-            lang={locale}
-          >
-            {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-            {playing ? strings.talaPause : strings.talaPlay}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (!soundscape.isSupported() && !droneOn) {
-                setAudioNotice("unsupported");
-                return;
-              }
-              const started = soundscape.toggleTanpura();
-              if (started && soundscape.isMuted()) setShowMutedHint(true);
-            }}
-            aria-pressed={droneOn}
-            className={`hairline-btn text-sm ${droneOn ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""}`}
-            lang={locale}
-          >
-            {droneOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
-            {strings.tanpuraLabel}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              const nextMuted = !muted;
-              soundscape.setMuted(nextMuted);
-              if (!nextMuted) setShowMutedHint(false);
-            }}
-            aria-pressed={muted}
-            className="hairline-btn text-sm"
-            lang={locale}
-          >
-            {muted ? <EarOff className="h-4 w-4" aria-hidden="true" /> : <Ear className="h-4 w-4" aria-hidden="true" />}
-            {muted ? strings.synthUnmute : strings.synthMute}
-          </button>
-
-          <span className="mono-label text-[var(--color-gold-bright)]">{bpm} BPM</span>
-        </div>
-
-        <label className="flex flex-col gap-1 text-sm text-[var(--color-paper)]/85" lang={locale}>
-          <span>{strings.bpmLabel}</span>
-          <input
-            type="range"
-            min={MIN_BPM}
-            max={MAX_BPM}
-            value={bpm}
-            onChange={(e) => handleBpm(Number(e.target.value))}
-            className="tala-slider"
-          />
-        </label>
-
-        {audioNotice ? (
-          <p role="status" aria-live="polite" data-tala-notice={audioNotice} lang={locale} className="border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-4 py-3 text-sm text-[var(--color-paper)]">
-            {audioNotice === "unsupported" ? strings.talaAudioUnsupported : strings.talaCycleLoadError}
-          </p>
-        ) : null}
-
-        {muted && showMutedHint ? (
-          <div role="status" aria-live="polite" data-tala-muted-hint="" className="flex flex-wrap items-center justify-between gap-3 border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-4 py-3 text-sm text-[var(--color-paper)]">
-            <span lang={locale}>{strings.talaMutedHint}</span>
-            <button type="button" onClick={() => { soundscape.setMuted(false); setShowMutedHint(false); }} className="hairline-btn text-sm" lang={locale}>
-              {strings.synthUnmute}
-            </button>
-          </div>
-        ) : null}
-
-        <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
-          {strings.synthNote}
-        </p>
-      </div>
-    </div>
+    <TalaView
+      locale={locale}
+      strings={strings}
+      talaId={talaId}
+      bpm={bpm}
+      activeBeat={activeBeat}
+      playing={playing}
+      droneOn={droneOn}
+      muted={muted}
+      interactive
+      announcement={announcement}
+      audioNotice={audioNotice}
+      showMutedHint={showMutedHint}
+      canvasRef={canvasRef}
+      beatRefs={beatRefs}
+      onRingClick={handleRingClick}
+      onStrikeBeat={strikeManual}
+      onBeatKeyDown={handleBeatKeyDown}
+      onSelectTala={handleSelectTala}
+      onTogglePlay={togglePlay}
+      onToggleDrone={() => {
+        if (!soundscape.isSupported() && !droneOn) {
+          setAudioNotice("unsupported");
+          return;
+        }
+        const started = soundscape.toggleTanpura();
+        if (started && soundscape.isMuted()) setShowMutedHint(true);
+      }}
+      onToggleMute={() => {
+        const nextMuted = !muted;
+        soundscape.setMuted(nextMuted);
+        if (!nextMuted) setShowMutedHint(false);
+      }}
+      onUnmute={() => {
+        soundscape.setMuted(false);
+        setShowMutedHint(false);
+      }}
+      onChangeBpm={handleBpm}
+    />
   );
 }
