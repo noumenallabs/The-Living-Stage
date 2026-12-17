@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RoomLink } from "@/components/ui/RoomLink";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TTradition } from "@/lib/content/loader";
 import { IndiaOriginMap } from "./IndiaOriginMap";
@@ -48,9 +48,9 @@ export function EightWorldsSection({
                   data-active={isDefault ? "true" : "false"}
                   className="ew-row"
                 >
-                  {/* A plain link, so the browser's cross-document View Transition morphs this name into the room's
+                  {/* Native anchor so the browser's cross-document View Transition morphs this name into the room's
                       heading (spec v11 9.4); the Speculation Rules prerender keeps the load instant. */}
-                  <a
+                  <RoomLink
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="touch-target grid w-full grid-cols-[2.2rem_1fr_auto] items-baseline gap-3 py-4"
                   >
@@ -63,7 +63,7 @@ export function EightWorldsSection({
                     <span className="mono-label text-[11px] text-[var(--color-gold)]" lang={locale}>
                       {tr.region[locale]}
                     </span>
-                  </a>
+                  </RoomLink>
                 </li>
               );
             })}
@@ -72,9 +72,9 @@ export function EightWorldsSection({
 
         <div className="flex flex-col items-center gap-6">
           <IndiaOriginMap locale={locale} activeTraditionId={defaultId} fill />
-          <Link href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
+          <RoomLink href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
             {strings.navAtlas} <span aria-hidden="true">→</span>
-          </Link>
+          </RoomLink>
         </div>
       </div>
     </section>

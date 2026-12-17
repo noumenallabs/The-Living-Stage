@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { RoomLink } from "@/components/ui/RoomLink";
 import { Compass, Hand, Theater, Sparkles, Flame, Archive, Metronome } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 
@@ -40,7 +40,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
           const active = pathname === href || (href !== `/${locale}/` && pathname.startsWith(href));
           return (
             <li key={href}>
-              <Link
+              <RoomLink
                 href={href}
                 aria-current={active ? "page" : undefined}
                 lang={locale}
@@ -50,7 +50,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="truncate max-w-full">{label}</span>
-              </Link>
+              </RoomLink>
             </li>
           );
         })}

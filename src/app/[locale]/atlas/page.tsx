@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/i18n/pageTitle";
-import Link from "next/link";
+import { RoomLink } from "@/components/ui/RoomLink";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllRooms, loadAllTraditions, type TRoom } from "@/lib/content/loader";
 import { roomIsDraft } from "@/lib/content/draft";
@@ -81,7 +81,7 @@ export default async function AtlasPage({
                     <p className="mono-label text-xs text-[var(--color-vermilion)]" lang={locale}>
                       {tr.region[locale]}
                     </p>
-                    <h2 className="display-serif mt-1 text-2xl text-[var(--color-ink)]" lang={locale}>
+                    <h2 className="display-serif mt-1 text-2xl text-[var(--color-ink)]" lang={locale} data-vt={tr.id}>
                       {tr.name[locale]}
                     </h2>
                     {overview ? (
@@ -91,20 +91,20 @@ export default async function AtlasPage({
                     ) : null}
                   </div>
                   <div className="flex flex-wrap gap-2 border-t border-[var(--color-line-paper)] pt-3">
-                    <Link
+                    <RoomLink
                       href={`/${locale}/traditions/${tr.id}/`}
                       className="hairline-btn-paper text-xs"
                       lang={locale}
                     >
                       {strings.openTradition}
-                    </Link>
-                    <Link
+                    </RoomLink>
+                    <RoomLink
                       href={`/${locale}/theatre/#perf-${tr.id}`}
                       className="hairline-btn-paper text-xs text-[var(--color-vermilion)]"
                       lang={locale}
                     >
                       {strings.navStudy}
-                    </Link>
+                    </RoomLink>
                   </div>
                 </li>
               );
@@ -141,13 +141,13 @@ export default async function AtlasPage({
                         {overview?.text ?? ""}
                       </td>
                       <td className="py-4">
-                        <Link
+                        <RoomLink
                           href={`/${locale}/theatre/#perf-${tr.id}`}
                           className="hairline-btn-paper text-xs"
                           lang={locale}
                         >
                           {strings.navStudy}
-                        </Link>
+                        </RoomLink>
                       </td>
                     </tr>
                   );

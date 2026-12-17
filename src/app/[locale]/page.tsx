@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { RoomLink } from "@/components/ui/RoomLink";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
@@ -87,12 +87,12 @@ export default async function HomePage({
             </p>
 
             <div className="flex flex-wrap items-center gap-8 border-t border-[var(--color-line-stage)] pt-6 lg:max-w-xl">
-              <Link href={`/${locale}/kuchipudi/`} className="stage-trigger" lang={locale}>
+              <RoomLink href={`/${locale}/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
-              </Link>
-              <Link href={`/${locale}/theatre/`} className="stage-trigger" lang={locale}>
+              </RoomLink>
+              <RoomLink href={`/${locale}/theatre/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaSecondary} <span aria-hidden="true">→</span>
-              </Link>
+              </RoomLink>
             </div>
 
             {/* Spec v11 10.3: on a phone the entrance shows an index of the acts; each act's piece loads as it nears the screen. */}
@@ -184,9 +184,9 @@ export default async function HomePage({
           <h2 className="display-serif max-w-2xl text-4xl sm:text-6xl text-[var(--color-paper)]" lang={locale}>
             {strings.actFourTitle}
           </h2>
-          <Link href={`/${locale}/theatre/`} className="stage-trigger w-fit" lang={locale}>
+          <RoomLink href={`/${locale}/theatre/`} className="stage-trigger w-fit" lang={locale}>
             {strings.actFourCta} <span aria-hidden="true">→</span>
-          </Link>
+          </RoomLink>
         </div>
       </section>
 
@@ -207,9 +207,9 @@ export default async function HomePage({
           <LazyIsland island="tala" locale={locale} strings={strings}>
             <TalaResting locale={locale} strings={strings} />
           </LazyIsland>
-          <Link href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>
+          <RoomLink href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>
             {strings.talaRoomCta} <span aria-hidden="true">→</span>
-          </Link>
+          </RoomLink>
         </div>
       </section>
     </>

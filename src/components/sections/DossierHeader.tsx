@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RoomLink } from "@/components/ui/RoomLink";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TTradition } from "@/lib/content/loader";
 
@@ -29,12 +29,12 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
         {tradition.name[otherLocale]}
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href={`/${locale}/theatre/#perf-${tradition.id}`} className="hairline-btn-paper text-sm font-medium" lang={locale}>
+        <RoomLink href={`/${locale}/theatre/#perf-${tradition.id}`} className="hairline-btn-paper text-sm font-medium" lang={locale}>
           {strings.heroCtaSecondary}
-        </Link>
-        <Link href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>
+        </RoomLink>
+        <RoomLink href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>
           {strings.navMudras}
-        </Link>
+        </RoomLink>
       </div>
     </header>
   );

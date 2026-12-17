@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RoomLink } from "@/components/ui/RoomLink";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { LocaleSwitch } from "@/components/islands/LocaleSwitch";
 
@@ -21,7 +21,7 @@ export function TopBar({ locale, strings }: TopBarProps) {
   return (
     <header className="site-top-bar fixed inset-x-0 top-0 z-40 border-b border-[var(--color-line-stage)] bg-[var(--color-stage-deep)]/80 backdrop-blur-lg">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-1.5 sm:px-8">
-        <Link
+        <RoomLink
           href={`/${locale}/`}
           className="touch-target inline-flex min-w-0 items-center text-[var(--color-paper)] hover:text-[var(--color-gold-bright)]"
         >
@@ -31,18 +31,18 @@ export function TopBar({ locale, strings }: TopBarProps) {
           >
             {strings.siteTitle}
           </span>
-        </Link>
+        </RoomLink>
 
         <nav aria-label={strings.siteTitle} className="hidden items-center gap-2 lg:flex">
           {links.map((item) => (
-            <Link
+            <RoomLink
               key={item.href}
               href={item.href}
               lang={locale}
               className="touch-target mono-label inline-flex items-center px-3 text-[var(--color-paper)]/80 hover:text-[var(--color-gold-bright)]"
             >
               {item.label}
-            </Link>
+            </RoomLink>
           ))}
         </nav>
 

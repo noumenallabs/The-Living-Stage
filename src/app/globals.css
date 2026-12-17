@@ -197,29 +197,107 @@ h1.te,
   min-width: 44px;
 }
 
-/* Scroll-triggered museum reveal choreography */
-html[data-motion-ready="true"] [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, var(--travel-max), 0);
-  transition:
-    opacity var(--dur-6) var(--ease-abhinaya),
-    transform var(--dur-8) var(--ease-abhinaya);
+/* Scroll-driven museum reveal and act-wipe choreography.
+   Elements stay visible in their final resting state when animation-timeline is unsupported
+   or when reduced motion is active. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--travel-max), 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-html[data-motion-ready="true"] [data-reveal][data-revealed="true"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+/* Spec v11 9.4, act change: a vertical clip-path wipe from the top edge as the act enters the viewport. */
+@keyframes act-wipe-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-/* Spec v11 9.4, act change: a vertical clip-path wipe from the top edge over dur-6, with no flash of the act
-   before it. Only shown when JavaScript has set motion-ready, so the act is always readable without it. */
-html[data-motion-ready="true"] [data-act-wipe] {
-  clip-path: inset(0 0 100% 0);
+@keyframes hero-backdrop-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
 }
 
-html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path var(--dur-6) var(--ease-nritta);
+@keyframes hero-split-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-22px, 0, 0);
+  }
+}
+
+@keyframes hero-split-right {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(22px, 0, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .hero-runway {
+    view-timeline-name: --hero-runway;
+    view-timeline-axis: block;
+  }
+
+  .hero-backdrop-img {
+    animation-name: hero-backdrop-zoom;
+    animation-timing-function: var(--ease-sthayi);
+    animation-fill-mode: both;
+    animation-timeline: --hero-runway;
+    animation-range: contain 0% exit 99%;
+  }
+
+  .hero-split-1 {
+    animation-name: hero-split-left;
+    animation-timing-function: var(--ease-sthayi);
+    animation-fill-mode: both;
+    animation-timeline: --hero-runway;
+    animation-range: contain 0% exit 99%;
+  }
+
+  .hero-monumental-italic {
+    animation-name: hero-split-right;
+    animation-timing-function: var(--ease-sthayi);
+    animation-fill-mode: both;
+    animation-timeline: --hero-runway;
+    animation-range: contain 0% exit 99%;
+  }
+
+  [data-reveal] {
+    animation-name: reveal-up;
+    animation-timing-function: var(--ease-abhinaya);
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+
+  [data-act-wipe] {
+    animation-name: act-wipe-in;
+    animation-timing-function: var(--ease-nritta);
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
 }
 
 /* Museum Hairline Stage Triggers (zero boxy chrome) */
@@ -333,7 +411,6 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   height: 100%;
   object-fit: cover;
   object-position: 50% 18%;
-  transform: scale(calc(1 + var(--hero-p, 0) * 0.12));
   will-change: transform;
 }
 
@@ -357,14 +434,12 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 .hero-split-1 {
   display: block;
-  transform: translate3d(calc(var(--hero-p, 0) * -22px), 0, 0);
   will-change: transform;
 }
 
 .hero-monumental-italic {
   display: block;
   color: var(--color-gold-bright);
-  transform: translate3d(calc(var(--hero-p, 0) * 22px), 0, 0);
   will-change: transform;
 }
 
@@ -674,13 +749,15 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0));
 }
 
-/* Spec v11 10.3: fixed chrome clears the notch and the home indicator. */
+/* Spec v11 10.3: fixed chrome clears the notch and the home indicator, and stays pinned during view transitions. */
 .site-top-bar {
   padding-top: env(safe-area-inset-top, 0);
+  view-transition-name: site-top-bar;
 }
 
 .site-dock {
   padding-bottom: env(safe-area-inset-bottom, 0);
+  view-transition-name: site-dock;
 }
 
 /* Act anchors land below the fixed top bar. */
@@ -716,13 +793,29 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 @media (prefers-reduced-motion: reduce) {
   .jati-marquee-track,
-  .constellation-dot {
+  .constellation-dot,
+  .hero-backdrop-img,
+  .hero-split-1,
+  .hero-monumental-italic,
+  [data-reveal],
+  [data-act-wipe] {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none;
   }
 }
 
 html[data-reduced-motion="true"] .jati-marquee-track,
-html[data-reduced-motion="true"] .constellation-dot {
+html[data-reduced-motion="true"] .constellation-dot,
+html[data-reduced-motion="true"] .hero-backdrop-img,
+html[data-reduced-motion="true"] .hero-split-1,
+html[data-reduced-motion="true"] .hero-monumental-italic,
+html[data-reduced-motion="true"] [data-reveal],
+html[data-reduced-motion="true"] [data-act-wipe] {
   animation: none;
 }
 
@@ -1115,4 +1208,14 @@ picture img {
 }
 ::view-transition-group(root) {
   animation-duration: var(--dur-3);
+}
+::view-transition-old(site-top-bar),
+::view-transition-old(site-dock) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(site-top-bar),
+::view-transition-new(site-dock) {
+  animation: none;
+  opacity: 1;
 }

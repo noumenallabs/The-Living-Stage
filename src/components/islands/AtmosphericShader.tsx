@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import { prefersReducedMotion } from "@/styles/motion";
 
 declare global {
@@ -56,60 +55,8 @@ interface Ember {
 
 export function AtmosphericShader() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pathname = usePathname();
   // Read after hydration; the server renders no canvas, so there is nothing to mismatch.
   const canvasOn = useSyncExternalStore(subscribeNever, canvasAllowed, serverCanvasOff);
-
-  // Re-observe [data-reveal] on every client-side route transition so elements never stay hidden.
-  useEffect(() => {
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (revealEls.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => {
-        el.dataset.revealed = "true";
-      });
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.revealed = "true";
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  // Spec v11 9.4, act change: each act that opens with [data-act-wipe] is wiped in from its top edge as it arrives.
-  // Without JavaScript, or under reduced motion, the act is simply shown.
-  useEffect(() => {
-    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
-    if (wipes.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      wipes.forEach((el) => {
-        el.dataset.wiped = "true";
-      });
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.wiped = "true";
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
-    );
-    wipes.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
 
   useEffect(() => {
     const canvas = canvasOn ? canvasRef.current : null;
@@ -187,19 +134,6 @@ export function AtmosphericShader() {
       }
     };
 
-    // Passive scroll-linked Act I hero zoom & split-title choreography
-    const updateHeroScroll = () => {
-      if (prefersReducedMotion()) return;
-      const runway = document.querySelector<HTMLElement>("[data-hero-runway]");
-      if (!runway) return;
-      const rect = runway.getBoundingClientRect();
-      const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -rect.top / maxScroll));
-      runway.style.setProperty("--hero-p", progress.toFixed(4));
-    };
-
-    // Scroll reveals are managed per-route by the pathname effect above.
-
     // Delegated Act II Eight Worlds bidirectional shutter-wipe + map pin sync
     const setActiveTradition = (tradId: string) => {
       const root = document.getElementById("act-2");
@@ -251,7 +185,6 @@ export function AtmosphericShader() {
 
     resize();
     let frozen = applyMotionFlag();
-    updateHeroScroll();
     drawFrame(0);
 
     if (ctx) {
@@ -318,9 +251,6 @@ export function AtmosphericShader() {
     const onMotionChange = () => {
       frozen = applyMotionFlag();
       if (frozen) {
-        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-          el.dataset.revealed = "true";
-        });
         if (rafId) {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
@@ -335,7 +265,6 @@ export function AtmosphericShader() {
     }
 
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("scroll", updateHeroScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("ls:mood", onMood);
     window.addEventListener("ls:beat", onBeat);
@@ -349,7 +278,6 @@ export function AtmosphericShader() {
       if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", updateHeroScroll);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("ls:mood", onMood);
       window.removeEventListener("ls:beat", onBeat);

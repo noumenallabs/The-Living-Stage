@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import Link from "next/link";
+import { RoomLink } from "@/components/ui/RoomLink";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import {
   NAVARASA_CATALOG,
@@ -144,13 +144,13 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
               </div>
             </dl>
             <div className="flex flex-wrap gap-3">
-              <Link
+              <RoomLink
                 href={`/${locale}/traditions/${active.traditionId}/`}
                 className="hairline-btn text-sm"
                 lang={locale}
               >
                 {strings.openTradition}
-              </Link>
+              </RoomLink>
             </div>
           </div>
         </div>

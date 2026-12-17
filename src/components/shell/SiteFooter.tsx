@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RoomLink } from "@/components/ui/RoomLink";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 
 interface SiteFooterProps {
@@ -19,15 +19,15 @@ export function SiteFooter({ locale, strings }: SiteFooterProps) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/${locale}/atlas/`} className="hairline-btn text-xs" lang={locale}>
+          <RoomLink href={`/${locale}/atlas/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navAtlas}
-          </Link>
-          <Link href={`/${locale}/archive/`} className="hairline-btn text-xs" lang={locale}>
+          </RoomLink>
+          <RoomLink href={`/${locale}/archive/`} className="hairline-btn text-xs" lang={locale}>
             {strings.navArchive}
-          </Link>
-          <Link href={`/${locale}/making-of/`} className="hairline-btn text-xs" lang={locale}>
+          </RoomLink>
+          <RoomLink href={`/${locale}/making-of/`} className="hairline-btn text-xs" lang={locale}>
             {strings.footerMakingOf}
-          </Link>
+          </RoomLink>
         </div>
       </div>
     </footer>
