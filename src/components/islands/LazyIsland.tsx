@@ -31,6 +31,8 @@ export interface LazyIslandProps {
 export function LazyIsland({ island, locale, strings, children }: LazyIslandProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [Loaded, setLoaded] = useState<ComponentType<IslandProps> | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -39,12 +41,21 @@ export function LazyIsland({ island, locale, strings, children }: LazyIslandProp
     let observer: IntersectionObserver | null = null;
 
     const load = () => {
-      loaders[island]().then((component) => {
-        if (!cancelled) setLoaded(() => component);
-      });
+      loaders[island]()
+        .then((component) => {
+          if (!cancelled) {
+            setLoadError(false);
+            setLoaded(() => component);
+          }
+        })
+        .catch(() => {
+          if (!cancelled && island !== "atmosphere") {
+            setLoadError(true);
+          }
+        });
     };
 
-    if (typeof IntersectionObserver === "undefined") {
+    if (attempt > 0 || typeof IntersectionObserver === "undefined") {
       load();
     } else {
       observer = new IntersectionObserver(
@@ -63,8 +74,33 @@ export function LazyIsland({ island, locale, strings, children }: LazyIslandProp
       cancelled = true;
       observer?.disconnect();
     };
-  }, [island, Loaded]);
+  }, [island, Loaded, attempt]);
 
   if (Loaded) return <Loaded locale={locale} strings={strings} />;
-  return <div ref={hostRef}>{children}</div>;
+  return (
+    <div ref={hostRef}>
+      {children}
+      {loadError && island !== "atmosphere" ? (
+        <div
+          role="status"
+          aria-live="polite"
+          data-island-error={island}
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-4 py-3 text-sm text-[var(--color-paper)]"
+        >
+          <span lang={locale}>{strings.islandLoadError}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setLoadError(false);
+              setAttempt((n) => n + 1);
+            }}
+            className="hairline-btn text-sm"
+            lang={locale}
+          >
+            {strings.retryLabel}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
 }

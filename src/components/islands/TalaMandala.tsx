@@ -30,8 +30,22 @@ const serverDroneFalse = () => false;
 
 type CycleEngine = typeof import("@/lib/tala/cycleEngine");
 let cycleEngine: Promise<CycleEngine> | null = null;
-// Loaded on the first Start, so the home page does not carry the tala cycle engine.
-const loadCycleEngine = () => (cycleEngine ??= import("@/lib/tala/cycleEngine"));
+const loadCycleEngine = (): Promise<CycleEngine> =>
+  (cycleEngine ??= import("@/lib/tala/cycleEngine").catch((err: unknown) => {
+    cycleEngine = null;
+    throw err;
+  }));
+
+function startVisualCycle(spec: TalaRuntimeSpec, bpm: number, land: (i: number, r: BeatRole) => void): CycleHandle {
+  let beatNo = 0;
+  const tick = () => { const idx = beatNo++ % spec.beats; land(idx, classifyBeat(spec, idx)); };
+  tick();
+  let timerId = window.setInterval(tick, beatIntervalMs(bpm));
+  return {
+    stop: () => window.clearInterval(timerId),
+    setInterval: (secs) => { window.clearInterval(timerId); timerId = window.setInterval(tick, Math.max(50, secs * 1000)); },
+  };
+}
 
 function markStrikeDone(): void { document.documentElement.dataset.momentDone = "tala-strike"; }
 
@@ -43,6 +57,8 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
   const muted = useSyncExternalStore(soundscape.subscribeMute, soundscape.isMuted, serverDroneFalse);
   const [announcement, setAnnouncement] = useState("");
+  const [audioNotice, setAudioNotice] = useState<"unsupported" | "cycle-error" | null>(null);
+  const [showMutedHint, setShowMutedHint] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const cycleRef = useRef<CycleHandle | null>(null);
   const cycleToken = useRef(0);
@@ -132,15 +148,29 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   const startCycle = (cycleSpec: TalaRuntimeSpec, cycleBpm: number) => {
     const ctx = soundscape.getContext(); // created inside the click, so the browser allows audio
-    if (!ctx) return;
     stopCycle();
     const token = cycleToken.current;
+    if (!ctx) {
+      setAudioNotice("unsupported");
+      setPlaying(true);
+      markStrikeDone();
+      cycleRef.current = startVisualCycle(cycleSpec, cycleBpm, (idx, beatRole) => landBeat(idx, beatRole, cycleSpec, false));
+      return;
+    }
+    setAudioNotice(null);
+    if (soundscape.isMuted()) setShowMutedHint(true);
     setPlaying(true);
     markStrikeDone();
-    void loadCycleEngine().then((engine) => {
-      if (token !== cycleToken.current) return; // paused or re-targeted while the engine loaded
-      cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, role) => landBeat(idx, role, cycleSpec, false));
-    });
+    void loadCycleEngine()
+      .then((engine) => {
+        if (token !== cycleToken.current) return; // paused or re-targeted while the engine loaded
+        cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, beatRole) => landBeat(idx, beatRole, cycleSpec, false));
+      })
+      .catch(() => {
+        if (token !== cycleToken.current) return;
+        setPlaying(false);
+        setAudioNotice("cycle-error");
+      });
   };
 
   const togglePlay = () => {
@@ -168,8 +198,15 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   const strikeManual = (beatIndex: number) => {
     const beatRole = classifyBeat(spec, beatIndex);
-    // The stroke is scheduled here, in the click, so it does not wait for the engine import or a React render.
-    strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95);
+    const ctx = soundscape.getContext();
+    if (!ctx) {
+      setAudioNotice("unsupported");
+    } else {
+      if (audioNotice === "unsupported") setAudioNotice(null);
+      if (soundscape.isMuted()) setShowMutedHint(true);
+      // The stroke is scheduled here, in the click, so it does not wait for the engine import or a React render.
+      strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95);
+    }
     landBeat(beatIndex, beatRole, spec, true);
   };
 
@@ -289,7 +326,14 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
           <button
             type="button"
-            onClick={() => soundscape.toggleTanpura()}
+            onClick={() => {
+              if (!soundscape.isSupported() && !droneOn) {
+                setAudioNotice("unsupported");
+                return;
+              }
+              const started = soundscape.toggleTanpura();
+              if (started && soundscape.isMuted()) setShowMutedHint(true);
+            }}
             aria-pressed={droneOn}
             className={`hairline-btn text-sm ${droneOn ? "border-[var(--color-gold)] bg-[var(--color-gold)]/20 text-[var(--color-gold-bright)]" : ""}`}
             lang={locale}
@@ -300,7 +344,11 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
           <button
             type="button"
-            onClick={() => soundscape.setMuted(!muted)}
+            onClick={() => {
+              const nextMuted = !muted;
+              soundscape.setMuted(nextMuted);
+              if (!nextMuted) setShowMutedHint(false);
+            }}
             aria-pressed={muted}
             className="hairline-btn text-sm"
             lang={locale}
@@ -323,6 +371,21 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
             className="tala-slider"
           />
         </label>
+
+        {audioNotice ? (
+          <p role="status" aria-live="polite" data-tala-notice={audioNotice} lang={locale} className="border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-4 py-3 text-sm text-[var(--color-paper)]">
+            {audioNotice === "unsupported" ? strings.talaAudioUnsupported : strings.talaCycleLoadError}
+          </p>
+        ) : null}
+
+        {muted && showMutedHint ? (
+          <div role="status" aria-live="polite" data-tala-muted-hint="" className="flex flex-wrap items-center justify-between gap-3 border border-[var(--color-line-stage-strong)] bg-[var(--color-stage-elevated)] px-4 py-3 text-sm text-[var(--color-paper)]">
+            <span lang={locale}>{strings.talaMutedHint}</span>
+            <button type="button" onClick={() => { soundscape.setMuted(false); setShowMutedHint(false); }} className="hairline-btn text-sm" lang={locale}>
+              {strings.synthUnmute}
+            </button>
+          </div>
+        ) : null}
 
         <p className="text-xs text-[var(--color-paper)]/75" lang={locale}>
           {strings.synthNote}

@@ -108,6 +108,13 @@ export interface UiStrings {
   correctionLastLabel: string;
   correctionNone: string;
   correctionMissing: string;
+  islandLoadError: string;
+  retryLabel: string;
+  embedLoadError: string;
+  embedReturnPoster: string;
+  talaAudioUnsupported: string;
+  talaCycleLoadError: string;
+  talaMutedHint: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -218,6 +225,13 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     correctionLastLabel: "Last corrected",
     correctionNone: "No corrections yet",
     correctionMissing: "Please fill in the room and what is wrong.",
+    islandLoadError: "This interactive exhibit could not load.",
+    retryLabel: "Retry",
+    embedLoadError: "The embedded player could not load. Watch it on YouTube or return to the poster.",
+    embedReturnPoster: "Return to poster",
+    talaAudioUnsupported: "Synthesized audio is unavailable in this browser. Visual beat pulses remain active.",
+    talaCycleLoadError: "The rhythm cycle could not load. Please try again.",
+    talaMutedHint: "Synthesized sound is muted.",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -326,6 +340,13 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     correctionLastLabel: "చివరిగా సవరించిన తేదీ",
     correctionNone: "ఇంకా సవరణలు లేవు",
     correctionMissing: "దయచేసి గది, ఏది తప్పో నింపండి.",
+    islandLoadError: "ఈ ఇంటరాక్టివ్ ప్రదర్శన లోడ్ కాలేదు.",
+    retryLabel: "మళ్ళీ ప్రయత్నించండి",
+    embedLoadError: "ఎంబెడ్ ప్లేయర్ లోడ్ కాలేదు. యూట్యూబ్‌లో చూడండి లేదా పోస్టర్‌కు తిరిగి వెళ్ళండి.",
+    embedReturnPoster: "పోస్టర్‌కు తిరిగి వెళ్ళండి",
+    talaAudioUnsupported: "ఈ బ్రౌజర్‌లో సింథసైజ్డ్ ధ్వని అందుబాటులో లేదు. దృశ్య బీట్ స్పందనలు కొనసాగుతాయి.",
+    talaCycleLoadError: "తాళ చక్రం లోడ్ కాలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి.",
+    talaMutedHint: "సింథసైజ్డ్ ధ్వని నిశ్శబ్దంలో ఉంది.",
   },
 };
 

@@ -175,6 +175,15 @@ class SoundscapeEngine {
     this.ensureContext();
   };
 
+  /** Whether the Web Audio API is available in this browser, without creating an AudioContext. */
+  public isSupported = (): boolean => {
+    if (typeof window === "undefined") return false;
+    return Boolean(
+      window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    );
+  };
+
   /** The shared audio context, created on first use. Used by the audio-clock schedulers. */
   public getContext(): AudioContext | null {
     return this.ensureContext();
