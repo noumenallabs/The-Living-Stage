@@ -7,75 +7,73 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ locale, strings }: SiteFooterProps) {
-  const galleryLinks = [
+  const exploreLinks = [
     { href: `/${locale}/`, label: strings.navHome },
-    { href: `/${locale}/kuchipudi/`, label: strings.navKuchipudi },
+    { href: `/${locale}/atlas/`, label: strings.navAtlas },
+    { href: `/${locale}/traditions/kuchipudi/`, label: strings.navKuchipudi },
     { href: `/${locale}/mudras/`, label: strings.navMudras },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa },
     { href: `/${locale}/theatre/`, label: strings.navStudy },
     { href: `/${locale}/tala/`, label: strings.navTala },
   ];
 
-  const archivalLinks = [
-    { href: `/${locale}/atlas/`, label: strings.navAtlas },
+  const referenceLinks = [
+    { href: `/${locale}/search/`, label: strings.navSearch },
     { href: `/${locale}/archive/`, label: strings.navArchive },
     { href: `/${locale}/making-of/`, label: strings.footerMakingOf },
   ];
 
   return (
-    <footer className="surface-stage-deep border-t border-[var(--color-line-stage)] px-4 pt-12 pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] sm:px-8 lg:pb-12">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
-        <div className="flex flex-col justify-between gap-6">
-          <div className="flex flex-col gap-3">
-            <p className="mono-label text-[var(--color-gold)]" lang={locale}>
+    <footer className="surface-stage-deep border-t border-line-stage px-4 pt-12 pb-[calc(6rem_+_env(safe-area-inset-bottom))] sm:px-6 lg:py-14">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="flex flex-col gap-3 lg:col-span-5">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-gold-bright/70" aria-hidden="true" />
+            <p className="display-serif text-lg tracking-[0.16em] uppercase text-paper" lang={locale}>
               {strings.siteTitle}
             </p>
-            <p className="max-w-sm text-sm text-[var(--color-paper)]/80" lang={locale}>
-              {strings.footerColophon}
-            </p>
           </div>
-          <p className="max-w-sm text-xs text-[var(--color-paper)]/75" lang={locale} role="note">
+          <p className="max-w-md text-sm leading-relaxed text-paper/85" lang={locale}>
+            {strings.footerColophon}
+          </p>
+          <p
+            className="max-w-md border-l border-line-stage-strong pl-3 text-xs leading-relaxed text-paper/75"
+            lang={locale}
+            role="note"
+          >
             {strings.teMachineNotice}
           </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <p className="mono-label text-[var(--color-gold)]" lang={locale}>
-            {strings.siteTagline}
+        <nav aria-label={strings.footerExploreHeading} className="flex flex-col gap-3 lg:col-span-4">
+          <p className="mono-label text-xs text-gold-bright" lang={locale}>
+            {strings.footerExploreHeading}
           </p>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-1">
-            {galleryLinks.map((item) => (
+          <ul className="flex flex-wrap gap-x-2 gap-y-1">
+            {exploreLinks.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  lang={locale}
-                  className="touch-target inline-flex items-center text-sm text-[var(--color-paper)]/80 hover:text-[var(--color-gold-bright)]"
-                >
+                <Link href={item.href} className="footer-link touch-target text-xs" lang={locale}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div className="flex flex-col gap-3">
-          <p className="mono-label text-[var(--color-gold)]" lang={locale}>
-            {strings.navArchive}
+        <nav aria-label={strings.footerReferenceHeading} className="flex flex-col gap-3 lg:col-span-3">
+          <p className="mono-label text-xs text-gold-bright" lang={locale}>
+            {strings.footerReferenceHeading}
           </p>
-          <ul className="flex flex-col gap-1">
-            {archivalLinks.map((item) => (
+          <ul className="flex flex-wrap gap-x-2 gap-y-1 lg:flex-col lg:items-start">
+            {referenceLinks.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  lang={locale}
-                  className="touch-target inline-flex items-center text-sm text-[var(--color-paper)]/80 hover:text-[var(--color-gold-bright)]"
-                >
+                <Link href={item.href} className="footer-link touch-target text-xs" lang={locale}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       </div>
     </footer>
   );

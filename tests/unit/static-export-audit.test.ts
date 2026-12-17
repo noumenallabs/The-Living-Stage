@@ -53,7 +53,7 @@ describe("Static Export Output & Governance Verification (out/)", () => {
         const html = readRouteHtml(locale, route);
         assert.ok(
           !html.includes('data-origin="ai-concept"'),
-          `Restricted route /${locale}${route} must not contain ai-concept media`
+          `Restricted route /${locale}${route} must not contain ai-concept media`,
         );
       }
     }
@@ -62,13 +62,14 @@ describe("Static Export Output & Governance Verification (out/)", () => {
   it("labels concept images on home routes and exposes all required signature moments", () => {
     for (const locale of ["en", "te"] as const) {
       const home = readRouteHtml(locale, "");
-      assert.ok(home.includes('data-concept-label'), `/${locale}/ must visibly label concept images`);
+      assert.ok(home.includes("data-concept-label"), `/${locale}/ must visibly label concept images`);
+      assert.ok(home.includes('data-moment="shutter-wipe"'));
       assert.ok(home.includes('data-moment="room-morph"'));
       assert.ok(home.includes('data-tradition="kathakali"'));
       assert.ok(home.includes('id="act-3"'));
       assert.ok(home.includes('data-moment="mudra-constellation"'));
       assert.ok(home.includes('data-moment="tala-strike"'));
-      assert.ok(home.includes('data-tala-ring'));
+      assert.ok(home.includes("data-tala-ring"));
 
       const navarasa = readRouteHtml(locale, "/navarasa");
       assert.ok(navarasa.includes('data-moment="navarasa-aura"'));

@@ -5,9 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { CSSProperties } from "react";
 import { SHARE_IMAGE_SIZE, SHARE_TOKENS } from "./tokens";
-import type { Locale } from "@/lib/i18n/strings";
-
-export const SHARE_IMAGE_TYPE = "image/png";
+import { LOCALES, getStrings, normalizeLocale, type Locale, type UiStrings } from "@/lib/i18n/strings";
 
 const FONT_DIR = path.join(process.cwd(), "scripts", "share-images", "fonts");
 
@@ -41,46 +39,44 @@ export async function renderShareCard({ locale, title, subtitle, eyebrow }: Shar
     color: SHARE_TOKENS.paper,
   };
   return new ImageResponse(
-    (
-      <div style={frame} lang={locale}>
+    <div style={frame} lang={locale}>
+      <div
+        style={{
+          display: "flex",
+          fontFamily: isTelugu ? "Telugu" : "Serif",
+          fontSize: 26,
+          letterSpacing: 5,
+          textTransform: "uppercase",
+          color: SHARE_TOKENS.goldBright,
+        }}
+      >
+        {eyebrow}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
         <div
           style={{
             display: "flex",
             fontFamily: isTelugu ? "Telugu" : "Serif",
-            fontSize: 26,
-            letterSpacing: 5,
-            textTransform: "uppercase",
-            color: SHARE_TOKENS.goldBright,
+            fontSize: titleSize,
+            lineHeight: 1.12,
+            color: SHARE_TOKENS.paper,
           }}
         >
-          {eyebrow}
+          {title}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-          <div
-            style={{
-              display: "flex",
-              fontFamily: isTelugu ? "Telugu" : "Serif",
-              fontSize: titleSize,
-              lineHeight: 1.12,
-              color: SHARE_TOKENS.paper,
-            }}
-          >
-            {title}
-          </div>
-          <div style={{ display: "flex", width: 168, height: 2, background: SHARE_TOKENS.gold }} />
-          <div
-            style={{
-              display: "flex",
-              fontFamily: isTelugu ? "Telugu" : "Serif",
-              fontSize: 34,
-              color: SHARE_TOKENS.paper,
-            }}
-          >
-            {subtitle}
-          </div>
+        <div style={{ display: "flex", width: 168, height: 2, background: SHARE_TOKENS.gold }} />
+        <div
+          style={{
+            display: "flex",
+            fontFamily: isTelugu ? "Telugu" : "Serif",
+            fontSize: 34,
+            color: SHARE_TOKENS.paper,
+          }}
+        >
+          {subtitle}
         </div>
       </div>
-    ),
+    </div>,
     {
       ...SHARE_IMAGE_SIZE,
       fonts: [
@@ -89,4 +85,22 @@ export async function renderShareCard({ locale, title, subtitle, eyebrow }: Shar
       ],
     },
   );
+}
+
+export type ShareCardSelector = (strings: UiStrings) => Omit<ShareCardText, "locale">;
+
+/** Factory for static locale `share.png/route.ts` handlers. Keep `export const dynamic = "force-static"` literal in each route file. */
+export function createStaticShareCardHandler(select: ShareCardSelector) {
+  function generateStaticParams() {
+    return LOCALES.map((locale) => ({ locale }));
+  }
+
+  async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
+    const { locale: raw } = await params;
+    const locale = normalizeLocale(raw);
+    const strings = getStrings(locale);
+    return renderShareCard({ locale, ...select(strings) });
+  }
+
+  return { generateStaticParams, GET };
 }

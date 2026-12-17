@@ -7,7 +7,6 @@ export type TTradition = z.infer<typeof S.Tradition>;
 export type TMudra = z.infer<typeof S.Mudra>;
 export type TTala = z.infer<typeof S.Tala>;
 export type TMedia = z.infer<typeof S.Media>;
-export type TPerson = z.infer<typeof S.Person>;
 export type TCorrection = z.infer<typeof S.Correction>;
 export type TEmbed = z.infer<typeof S.Embed>;
 export type TMakingOf = S.TMakingOf;
@@ -55,7 +54,6 @@ let cache: {
   talas: TTala[];
   embeds: TEmbed[];
   media: Map<string, TMedia>;
-  people: TPerson[];
   corrections: TCorrection[];
 } | null = null;
 
@@ -69,7 +67,6 @@ function getStore() {
   const talas = loadArray(S.Tala, "talas.json");
   const embeds = loadArray(S.Embed, "embeds.json");
   const mediaArr = loadArray(S.Media, "media.json");
-  const people = loadArray(S.Person, "people.json");
   const corrections = loadArray(S.Correction, "corrections.json");
 
   const nextStore = {
@@ -80,7 +77,6 @@ function getStore() {
     talas,
     embeds,
     media: new Map(mediaArr.map((x) => [x.id, x])),
-    people,
     corrections,
   };
   if (!isDev) {
@@ -137,10 +133,6 @@ export function getMediaById(id: string): TMedia | undefined {
 /** The making-of page's text (spec v11 9.5), read from content/pages and checked by the schema. */
 export function loadMakingOf(): TMakingOf {
   return S.MakingOf.parse(readJsonFile(path.join(CONTENT_DIR, "pages", "making-of.json")));
-}
-
-export function loadAllPeople(): TPerson[] {
-  return getStore().people;
 }
 
 export function loadAllCorrections(): TCorrection[] {
