@@ -112,3 +112,33 @@ test("reduced motion freezes canvas and skips curtain", async ({ page }) => {
   const frozen = await page.evaluate(() => document.documentElement.dataset.motionFrozen === "true");
   expect(frozen).toBe(true);
 });
+
+test("hero CTA routes directly to Kuchipudi dossier and /kuchipudi/ renders full dossier", async ({ page }) => {
+  const loc = locale();
+  await visit(page, "");
+  const primaryCta = page.locator("section.hero-runway a.stage-trigger").first();
+  await expect(primaryCta).toHaveAttribute("href", `/${loc}/traditions/kuchipudi/`);
+
+  await visit(page, "/kuchipudi");
+  await expect(page.locator("#dossier-sources")).toBeVisible();
+  await expect(page.locator("article.surface-paper")).toBeVisible();
+});
+
+test("global nav promotes Atlas in slot two and highlights active routes", async ({ page }) => {
+  const loc = locale();
+  const navSelector = isMobile() ? "nav.site-dock" : "header.site-top-bar nav";
+  const expectedAtlasLabel = loc === "te" ? "పటం" : "Atlas";
+
+  await visit(page, "");
+  const navLinks = page.locator(`${navSelector} a`);
+  await expect(navLinks).toHaveCount(7);
+  await expect(navLinks.nth(0)).toHaveAttribute("aria-current", "page");
+  await expect(navLinks.nth(1)).toHaveAttribute("href", `/${loc}/atlas/`);
+  await expect(navLinks.nth(1)).toHaveText(expectedAtlasLabel);
+
+  for (const route of ["/atlas", "/traditions/kuchipudi", "/traditions/bharatanatyam", "/kuchipudi"]) {
+    await visit(page, route);
+    await expect(page.locator(`${navSelector} a`).nth(1), `${route} Atlas active`).toHaveAttribute("aria-current", "page");
+    await expect(page.locator(`${navSelector} a[aria-current="page"]`), `${route} single active link`).toHaveCount(1);
+  }
+});

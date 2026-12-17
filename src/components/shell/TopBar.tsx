@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { isNavLinkActive } from "@/lib/navigation";
 import { LocaleSwitch } from "@/components/islands/LocaleSwitch";
 
 interface TopBarProps {
@@ -8,9 +12,11 @@ interface TopBarProps {
 }
 
 export function TopBar({ locale, strings }: TopBarProps) {
+  const pathname = usePathname() || `/${locale}/`;
+
   const links = [
     { href: `/${locale}/`, label: strings.navHome },
-    { href: `/${locale}/kuchipudi/`, label: strings.navKuchipudi },
+    { href: `/${locale}/atlas/`, label: strings.navAtlas },
     { href: `/${locale}/mudras/`, label: strings.navMudras },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa },
     { href: `/${locale}/theatre/`, label: strings.navStudy },
@@ -34,16 +40,30 @@ export function TopBar({ locale, strings }: TopBarProps) {
         </Link>
 
         <nav aria-label={strings.siteTitle} className="hidden items-center gap-2 lg:flex">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              lang={locale}
-              className="touch-target mono-label inline-flex items-center px-3 text-[var(--color-paper)]/80 hover:text-[var(--color-gold-bright)]"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {links.map((item) => {
+            const active = isNavLinkActive(pathname, locale, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                lang={locale}
+                className={`touch-target mono-label relative inline-flex items-center px-3 ${
+                  active
+                    ? "text-[var(--color-gold-bright)]"
+                    : "text-[var(--color-paper)]/80 hover:text-[var(--color-gold-bright)]"
+                }`}
+              >
+                {item.label}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-3 bottom-0 h-[2px] bg-[var(--color-gold-bright)]"
+                  />
+                ) : null}
+              </Link>
+            );
+          })}
         </nav>
 
         <LocaleSwitch locale={locale} strings={strings} />

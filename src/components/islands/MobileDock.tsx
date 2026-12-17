@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Hand, Theater, Sparkles, Flame, Archive, Metronome } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { isNavLinkActive } from "@/lib/navigation";
 
 interface MobileDockProps {
   locale: Locale;
@@ -21,8 +22,8 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
   }, []);
 
   const items = [
-    { href: `/${locale}/`, label: strings.navHome, Icon: Compass },
-    { href: `/${locale}/kuchipudi/`, label: strings.navKuchipudi, Icon: Sparkles },
+    { href: `/${locale}/`, label: strings.navHome, Icon: Sparkles },
+    { href: `/${locale}/atlas/`, label: strings.navAtlas, Icon: Compass },
     { href: `/${locale}/mudras/`, label: strings.navMudras, Icon: Hand },
     { href: `/${locale}/navarasa/`, label: strings.navNavarasa, Icon: Flame },
     { href: `/${locale}/theatre/`, label: strings.navStudy, Icon: Theater },
@@ -37,7 +38,7 @@ export function MobileDock({ locale, strings }: MobileDockProps) {
     >
       <ul className="mx-auto grid max-w-lg grid-cols-7">
         {items.map(({ href, label, Icon }) => {
-          const active = pathname === href || (href !== `/${locale}/` && pathname.startsWith(href));
+          const active = isNavLinkActive(pathname, locale, href);
           return (
             <li key={href}>
               <Link

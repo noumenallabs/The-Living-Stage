@@ -87,7 +87,7 @@ export default async function HomePage({
             </p>
 
             <div className="flex flex-wrap items-center gap-8 border-t border-[var(--color-line-stage)] pt-6 lg:max-w-xl">
-              <Link href={`/${locale}/kuchipudi/`} className="stage-trigger" lang={locale}>
+              <Link href={`/${locale}/traditions/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
               </Link>
               <Link href={`/${locale}/theatre/`} className="stage-trigger" lang={locale}>
