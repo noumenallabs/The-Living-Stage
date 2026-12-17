@@ -726,7 +726,7 @@ test.describe("Phase 2 & 3 mobile shell, audio mini-bar, filter sheets, tablet s
     expect(swText).toMatch(/const CACHE_NAME = "tls-[0-9a-f]{12}";/);
     expect(swText).not.toContain("<style");
 
-    const loc = locale(test.info());
+    const loc = locale();
     await page.goto(`/${loc}/offline/`, { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("lang", loc);
     await expect(page.locator("h1")).toBeVisible();
@@ -739,4 +739,18 @@ test.describe("Phase 2 & 3 mobile shell, audio mini-bar, filter sheets, tablet s
     expect(Array.isArray(manifest.shortcuts)).toBe(true);
     expect(manifest.shortcuts?.length ?? 0).toBeGreaterThanOrEqual(4);
   });
+});
+
+test("making-of design specimen renders from content with draft and Telugu machine-draft notice", async ({ page }) => {
+  await visit(page, "/making-of");
+  const specimen = page.locator("#making-of-design-specimen");
+  await expect(specimen).toBeVisible();
+  const notice = specimen.locator('[role="note"]');
+  await expect(notice).toBeVisible();
+  if (locale() === "te") {
+    await expect(notice).toContainText("యంత్ర సహాయంతో");
+  }
+  await expect(specimen.locator("#specimen-tokens article")).toHaveCount(2);
+  await expect(specimen.locator("#specimen-typography")).toBeVisible();
+  await expect(specimen.locator("#specimen-motion li")).toHaveCount(6);
 });
