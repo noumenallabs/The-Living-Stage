@@ -17,6 +17,8 @@ export interface TalaRuntimeSpec {
 export const MIN_BPM = 36;
 export const MAX_BPM = 220;
 
+export const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];
+
 export const TALA_CONFIGS: Record<TalaId, TalaRuntimeSpec> = {
   adi: {
     id: "adi",
