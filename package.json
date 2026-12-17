@@ -6,7 +6,7 @@
   "scripts": {
     "prepare": "husky",
     "dev": "next dev --turbopack",
-    "build": "node scripts/build-images.ts && node scripts/build-search-index.ts && next build",
+    "build": "node scripts/build-images.ts && node scripts/build-search-index.ts && next build && node scripts/build-sw.ts",
     "start": "serve out -l 4173",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

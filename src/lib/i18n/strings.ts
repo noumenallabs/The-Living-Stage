@@ -160,6 +160,8 @@ export interface UiStrings {
   filtersDone: string;
   audioStop: string;
   openTalaRoom: string;
+  offlineTitle: string;
+  offlineBody: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -331,6 +333,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     filtersDone: "Done",
     audioStop: "Stop",
     openTalaRoom: "Open Tala",
+    offlineTitle: "You are offline",
+    offlineBody: "Cached exhibition rooms remain available. Reconnect to visit new rooms or play performance videos.",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -492,6 +496,8 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     filtersDone: "పూర్తయింది",
     audioStop: "ఆపండి",
     openTalaRoom: "తాళం తెరవండి",
+    offlineTitle: "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు",
+    offlineBody: "ఇప్పటికే చూసిన ప్రదర్శన గదులు అందుబాటులో ఉన్నాయి. కొత్త గదులు చూడటానికి లేదా ప్రదర్శన వీడియోలు ప్లే చేయడానికి మళ్ళీ కనెక్ట్ అవ్వండి.",
   },
 };
 

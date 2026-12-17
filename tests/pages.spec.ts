@@ -714,12 +714,23 @@ test.describe("Phase 2 & 3 mobile shell, audio mini-bar, filter sheets, tablet s
     }
   });
 
-  test("PWA service worker (/sw.js) and manifest.webmanifest are valid", async ({ request }) => {
+  test("PWA service worker (/sw.js), bilingual offline pages, and manifest.webmanifest are valid", async ({
+    page,
+    request,
+  }) => {
     test.skip(test.info().project.use.reducedMotion === "reduce");
     const swRes = await request.get("/sw.js");
     expect(swRes.status()).toBe(200);
     const swText = await swRes.text();
     expect(swText).toContain("caches.open");
+    expect(swText).toMatch(/const CACHE_NAME = "tls-[0-9a-f]{12}";/);
+    expect(swText).not.toContain("<style");
+
+    const loc = locale(test.info());
+    await page.goto(`/${loc}/offline/`, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("lang", loc);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(`main a[href="/${loc}/"]`)).toBeVisible();
 
     const manRes = await request.get("/manifest.webmanifest");
     expect(manRes.status()).toBe(200);

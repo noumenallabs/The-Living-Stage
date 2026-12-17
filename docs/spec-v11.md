@@ -146,7 +146,7 @@ The look from v9 stays, because it already fits a modern museum. What goes is th
 
 - **Stillness first:** every scene opens at rest; at most one moving idea per screen.
 - **Lamp, not screen:** light falls from a source; nothing glows without a reason, no drop shadows.
-- **Unified light (paper) and dark (stage) theme:** the two museum surfaces—Warm Paper (`#F3EFE7` canvas, `#FAF7F1` surface, `#E9E2D4` band, `#191713` ink, vermilion `#A14835`/`#873827` and indigo `#39435E` accents) and Lamp-Lit Stage (`#0D0C0A` canvas, `#171512` surface, `#1E1B17` band, `#F3EFE7` foreground, gold `#C49B63`/`#E8C794` accents)—operate as a unified site-wide Light & Dark theme rather than mixed dark/light polarity within the same page. The site follows the visitor's OS `prefers-color-scheme` by default (with zero-FOUC `<head>` initialization and synchronized `<meta name="theme-color">`) and offers an explicit `System / Light / Dark` switcher in the top bar persisted under `tls-theme`; only video player frames keep dark media framing. All §5.3 contrast invariants hold in both modes (gold `#C49B63` is never used as text on `#F3EFE7` paper).
+- **Paper and stage:** two surfaces, dark stage and light paper, with hard seams between acts.
 - **Typography as sculpture:** a sculptural Telugu display face tested against Noto Serif Telugu; Noto for body text.
 - **Real dancers are the hero:** the embedded performances carry the visuals; concept art is mood only.
 
