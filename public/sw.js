@@ -1,7 +1,9 @@
 const CACHE_NAME = "tls-v1";
 const PRECACHE_URLS = ["/en/", "/te/", "/manifest.webmanifest", "/icons/icon-192.png"];
 
-const OFFLINE_HTML = `<!doctype html>
+function buildOfflineHtml(pathname) {
+  const homeHref = pathname.startsWith("/te/") ? "/te/" : "/en/";
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -21,10 +23,11 @@ const OFFLINE_HTML = `<!doctype html>
   <main>
     <h1>The Living Stage</h1>
     <p>You appear to be offline. Cached exhibition rooms remain available; reconnect to visit new rooms or play performance videos.</p>
-    <a href="/en/">Return to Stage</a>
+    <a href="${homeHref}">Return to Stage</a>
   </main>
 </body>
 </html>`;
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -45,12 +48,11 @@ self.addEventListener("activate", (event) => {
 });
 
 function isImmutableAsset(pathname) {
-  return (
-    pathname.startsWith("/_next/static/") ||
-    pathname.startsWith("/icons/") ||
-    pathname.startsWith("/media/") ||
-    pathname.endsWith(".woff2")
-  );
+  return pathname.startsWith("/_next/static/") || pathname.endsWith(".woff2");
+}
+
+function isRevalidatedAsset(pathname) {
+  return pathname.startsWith("/icons/") || pathname.startsWith("/media/");
 }
 
 self.addEventListener("fetch", (event) => {
@@ -59,7 +61,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for immutable build assets, fonts, icons, and generated media.
+  // Cache-first for immutable hashed build assets and fonts.
   if (isImmutableAsset(url.pathname)) {
     event.respondWith(
       caches.match(request).then(
@@ -77,8 +79,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for HTML navigations and /search-index.json with offline fallback.
-  if (request.mode === "navigate" || url.pathname === "/search-index.json") {
+  // Stale-while-revalidate for HTML navigations, /search-index.json, and non-hashed /icons/ & /media/.
+  if (request.mode === "navigate" || url.pathname === "/search-index.json" || isRevalidatedAsset(url.pathname)) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const network = fetch(request)
@@ -98,16 +100,15 @@ self.addEventListener("fetch", (event) => {
         return network.then((res) => {
           if (res) return res;
           if (request.mode === "navigate") {
-            return caches.match("/en/").then(
-              (home) =>
-                home ||
-                new Response(OFFLINE_HTML, {
-                  status: 200,
-                  headers: { "Content-Type": "text/html; charset=utf-8" },
-                }),
-            );
+            return new Response(buildOfflineHtml(url.pathname), {
+              status: 200,
+              headers: { "Content-Type": "text/html; charset=utf-8" },
+            });
           }
-          return new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } });
+          if (url.pathname === "/search-index.json") {
+            return new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } });
+          }
+          return Response.error();
         });
       }),
     );

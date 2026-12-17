@@ -42,7 +42,7 @@ export function NavarasaView({
     <div
       data-moment="navarasa-aura"
       data-tablet-split="navarasa"
-      className="flex min-w-0 flex-col gap-6 md:grid md:grid-cols-12 md:items-start lg:flex lg:flex-col lg:gap-8"
+      className="flex min-w-0 flex-col gap-6 md:grid md:grid-cols-12 md:items-start lg:flex lg:flex-col lg:items-stretch lg:gap-8"
       onKeyDown={interactive ? onChamberKeyDown : undefined}
     >
       <div
