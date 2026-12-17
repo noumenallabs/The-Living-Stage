@@ -50,7 +50,9 @@ export function EightWorldsSection({ locale, strings, traditions }: EightWorldsS
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="native-press touch-target flex h-full w-full flex-col justify-between gap-4 p-5 lg:grid lg:grid-cols-[2.2rem_1fr_auto] lg:items-baseline lg:gap-3 lg:p-0 lg:py-4"
                   >
-                    <span className="mono-label text-xs text-paper/70">0{idx + 1}</span>
+                    <span className="mono-label tabular-nums text-xs text-paper/70" lang="en">
+                      0{idx + 1}
+                    </span>
                     <span className="ew-name text-paper" lang={locale} data-vt={tr.id}>
                       {tr.name[locale]}
                     </span>
