@@ -63,6 +63,8 @@ const themeInitScript = `(()=>{var d=document.documentElement,m=matchMedia("(pre
 
 const motionInitScript = `(()=>{var d=document.documentElement.dataset,s=null;try{s=localStorage.getItem("ls-reduced-motion")}catch{}var r=s==="true"||(s!=="false"&&matchMedia("(prefers-reduced-motion: reduce)").matches);d.reducedMotion=r?"true":"false";d.motionFrozen=r?"true":"false"})();`;
 
+const swRegisterScript = `if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));`;
+
 export default async function LocaleLayout({
   children,
   params,
@@ -79,6 +81,7 @@ export default async function LocaleLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: swRegisterScript }} />
       </head>
       <body className="mobile-dock-spacer">
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(speculationRules) }} />

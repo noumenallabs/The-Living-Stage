@@ -5,9 +5,9 @@
   "start_url": "/en/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#0D0C0A",
-  "background_color": "#0D0C0A",
+  "orientation": "any",
+  "theme_color": "#F3EFE7",
+  "background_color": "#F3EFE7",
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -20,6 +20,32 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tala Mandala",
+      "short_name": "Tala",
+      "url": "/en/tala/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Screening Theatre",
+      "short_name": "Theatre",
+      "url": "/en/theatre/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Kuchipudi Dossier",
+      "short_name": "Kuchipudi",
+      "url": "/en/kuchipudi/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Search Museum",
+      "short_name": "Search",
+      "url": "/en/search/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

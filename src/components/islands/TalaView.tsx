@@ -133,7 +133,11 @@ export function TalaView({
     }`;
 
   return (
-    <div data-moment="tala-strike" className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-8">
+    <div
+      data-moment="tala-strike"
+      data-tablet-split="tala"
+      className="grid gap-6 md:grid-cols-2 md:items-center lg:gap-8"
+    >
       {interactive ? (
         <p className="sr-only" aria-live="polite">
           {announcement}

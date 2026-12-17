@@ -41,25 +41,26 @@ export function NavarasaView({
   return (
     <div
       data-moment="navarasa-aura"
-      className="flex min-w-0 flex-col gap-6 lg:gap-8"
+      data-tablet-split="navarasa"
+      className="flex min-w-0 flex-col gap-6 md:grid md:grid-cols-12 md:items-start lg:flex lg:flex-col lg:gap-8"
       onKeyDown={interactive ? onChamberKeyDown : undefined}
     >
       <div
         tabIndex={interactive ? undefined : 0}
         role={interactive ? "tablist" : "list"}
         aria-label={strings.navarasaTitle}
-        className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-9 lg:overflow-visible lg:pb-0"
+        className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 md:col-span-5 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 lg:grid-cols-9"
         onKeyDown={interactive ? onTablistKeyDown : undefined}
       >
         {NAVARASA_CATALOG.map((rasa, idx) => {
           const selected = idx === activeIndex;
-          const itemClass = `hairline-btn shrink-0 snap-start flex-col gap-0.5 rounded-xl border px-3.5 py-2 text-xs lg:rounded-none lg:border-0 lg:border-b lg:px-2 ${
+          const itemClass = `hairline-btn shrink-0 snap-start flex-col gap-0.5 rounded-xl border px-3.5 py-2 text-xs md:min-w-0 md:px-2 lg:rounded-none lg:border-0 lg:border-b ${
             selected ? "border-accent bg-accent-soft text-accent-strong" : "border-line"
           }`;
           const label = (
             <>
               <span className="mono-label text-[10px]">0{rasa.index}</span>
-              <span className="whitespace-nowrap lg:max-w-full lg:truncate">{rasa.name[locale]}</span>
+              <span className="whitespace-nowrap md:max-w-full md:truncate">{rasa.name[locale]}</span>
             </>
           );
           return interactive ? (
@@ -93,7 +94,7 @@ export function NavarasaView({
         role={interactive ? "tabpanel" : undefined}
         aria-labelledby={interactive ? `rasa-tab-${active.id}` : undefined}
         style={auraStyle}
-        className="aura-panel rounded border border-line p-6 sm:p-10"
+        className="aura-panel min-w-0 rounded border border-line p-6 sm:p-8 md:col-span-7 lg:p-10"
       >
         {interactive && outgoingRgb ? (
           <span

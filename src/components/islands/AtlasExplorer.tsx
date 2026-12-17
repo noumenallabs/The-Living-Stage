@@ -54,7 +54,8 @@ export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children 
   return (
     <div
       ref={containerRef}
-      className="grid gap-10 lg:grid-cols-12 lg:items-start"
+      data-tablet-split="atlas"
+      className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-10"
       onMouseOver={(ev) => handleActivate(ev.target)}
       onMouseLeave={handleLeave}
       onFocus={(ev) => handleActivate(ev.target)}
@@ -64,7 +65,7 @@ export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children 
         }
       }}
     >
-      <div className="flex min-w-0 flex-col items-center gap-4 rounded border border-line bg-surface p-6 lg:sticky lg:top-28 lg:col-span-5">
+      <div className="flex min-w-0 flex-col items-center gap-4 rounded border border-line bg-surface p-5 md:sticky md:top-24 md:col-span-5 lg:top-28 lg:p-6">
         <div className="max-h-[520px] w-full max-w-[360px] text-accent-secondary">{mapSlot}</div>
         <p
           aria-live="polite"
@@ -83,7 +84,7 @@ export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children 
         </p>
       </div>
 
-      <div className="min-w-0 lg:col-span-7">{children}</div>
+      <div className="min-w-0 md:col-span-7">{children}</div>
     </div>
   );
 }

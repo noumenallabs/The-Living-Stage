@@ -57,15 +57,15 @@ export function TraditionDossier({ locale, strings, tradition, room, embed }: Tr
           </p>
         )}
 
-        <div className="mt-10 grid gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">
-          <aside className="dossier-aside order-last flex min-w-0 flex-col gap-6 rounded-2xl border border-line bg-band p-5 min-[960px]:order-none min-[960px]:col-span-4 min-[960px]:col-start-9 min-[960px]:row-start-1 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-            <div className="mx-auto w-full max-w-[240px] text-accent-secondary min-[960px]:max-w-[280px]">
+        <div data-tablet-split="dossier" className="mt-10 grid gap-8 md:grid-cols-12 md:gap-8 lg:gap-12">
+          <aside className="dossier-aside order-last flex min-w-0 flex-col gap-6 rounded-2xl border border-line bg-band p-5 md:order-none md:col-span-4 md:col-start-9 md:row-start-1 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+            <div className="mx-auto w-full max-w-[240px] text-accent-secondary md:max-w-[260px] lg:max-w-[280px]">
               <IndiaOriginMap locale={locale} activeTraditionId={tradition.id} />
             </div>
             <OriginList locale={locale} label={strings.indiaMapLabel} traditions={traditions} activeId={tradition.id} />
           </aside>
 
-          <div className="flex min-w-0 flex-col gap-10 lg:gap-12 min-[960px]:col-span-8 min-[960px]:col-start-1 min-[960px]:row-start-1">
+          <div className="flex min-w-0 flex-col gap-10 md:col-span-8 md:col-start-1 md:row-start-1 lg:gap-12">
             <DossierNav items={navItems} />
             {room.sections.map((section, i) => (
               <DossierSection

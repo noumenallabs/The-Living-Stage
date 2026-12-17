@@ -1100,6 +1100,12 @@ html[data-theme="dark"] .shader-backdrop {
   animation: aura-in var(--dur-2) var(--ease-abhinaya) both;
 }
 
+@media (max-width: 767px) {
+  .mudra-studio[data-mudra-sheet-ready="true"] .mudra-filter {
+    display: none;
+  }
+}
+
 @keyframes mobile-route-enter {
   from {
     opacity: 0.92;
