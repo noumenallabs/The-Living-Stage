@@ -29,7 +29,97 @@ export function talaDelay(i: number, groups: readonly number[], step = dur.d2 / 
   return (i + gaps) * step;
 }
 
-export const prefersReducedMotion = (): boolean =>
-  typeof window !== "undefined" &&
-  (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.dataset.reducedMotion === "true");
+export const MOTION_STORAGE_KEY = "ls-reduced-motion";
+export const MOTION_CHANGE_EVENT = "ls:motion-change";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+let memoryOverride: boolean | null = null;
+
+function readStoredPreference(): boolean | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(MOTION_STORAGE_KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+    return memoryOverride;
+  } catch {
+    return memoryOverride;
+  }
+}
+
+function getSystemReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(REDUCED_MOTION_QUERY).matches
+  );
+}
+
+export function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  const stored = readStoredPreference();
+  if (stored !== null) return stored;
+  if (document.documentElement.dataset.reducedMotion === "true") return true;
+  return getSystemReducedMotion();
+}
+
+export const getServerReducedMotion = (): boolean => false;
+
+export function syncMotionAttributes(reduced = prefersReducedMotion()): boolean {
+  if (typeof document === "undefined") return reduced;
+  const d = document.documentElement.dataset;
+  d.reducedMotion = reduced ? "true" : "false";
+  d.motionFrozen = reduced ? "true" : "false";
+  d.motionReady = reduced ? "false" : "true";
+  if (reduced) {
+    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+      el.dataset.revealed = "true";
+    });
+    document.querySelectorAll<HTMLElement>("[data-act-wipe]").forEach((el) => {
+      el.dataset.wiped = "true";
+    });
+  }
+  return reduced;
+}
+
+export function setReducedMotion(reduced: boolean): void {
+  if (typeof window === "undefined") return;
+  memoryOverride = reduced;
+  try {
+    window.localStorage.setItem(MOTION_STORAGE_KEY, String(reduced));
+  } catch {
+    // Ignore private-browsing / storage quota errors.
+  }
+  syncMotionAttributes(reduced);
+  window.dispatchEvent(new CustomEvent(MOTION_CHANGE_EVENT, { detail: { reduced } }));
+}
+
+export function subscribeReducedMotion(onChange: () => void): () => void {
+  if (typeof window === "undefined") return () => undefined;
+  const mq = typeof window.matchMedia === "function" ? window.matchMedia(REDUCED_MOTION_QUERY) : null;
+  const onMediaChange = () => {
+    const stored = readStoredPreference();
+    if (stored === null) {
+      const reduced = getSystemReducedMotion();
+      syncMotionAttributes(reduced);
+      window.dispatchEvent(new CustomEvent(MOTION_CHANGE_EVENT, { detail: { reduced } }));
+    } else {
+      onChange();
+    }
+  };
+  const onMotionChange = () => onChange();
+  const onStorage = (ev: StorageEvent) => {
+    if (ev.key !== MOTION_STORAGE_KEY) return;
+    memoryOverride = ev.newValue === "true" ? true : ev.newValue === "false" ? false : null;
+    syncMotionAttributes();
+    onChange();
+  };
+  mq?.addEventListener("change", onMediaChange);
+  window.addEventListener(MOTION_CHANGE_EVENT, onMotionChange);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    mq?.removeEventListener("change", onMediaChange);
+    window.removeEventListener(MOTION_CHANGE_EVENT, onMotionChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
