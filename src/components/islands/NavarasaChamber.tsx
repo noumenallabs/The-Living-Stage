@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale, NavarasaChamberStrings } from "@/lib/i18n/strings";
 import {
   NAVARASA_CATALOG,
   getRasaByKey,
@@ -12,7 +12,7 @@ import { dur } from "@/styles/motion";
 
 interface NavarasaChamberProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: NavarasaChamberStrings;
 }
 
 export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {

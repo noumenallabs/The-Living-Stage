@@ -4,11 +4,11 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Hand, Theater, Sparkles, Flame, Archive, Metronome } from "@/components/ui/icons";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale, MobileDockStrings } from "@/lib/i18n/strings";
 
 interface MobileDockProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: MobileDockStrings;
 }
 
 export function MobileDock({ locale, strings }: MobileDockProps) {

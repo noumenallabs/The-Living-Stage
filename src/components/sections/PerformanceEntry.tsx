@@ -35,7 +35,7 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
         </p>
       ) : null}
       {videoId ? (
-        <EmbedFacade locale={locale} strings={strings} videoId={videoId} label={label} watchFor={watchFor} priority={priority} />
+        <EmbedFacade locale={locale} watchForHeading={strings.embedWatchFor} videoId={videoId} label={label} watchFor={watchFor} priority={priority} />
       ) : null}
       <div className="flex flex-col gap-3 text-sm text-[var(--color-paper)]/90">
         <p className="display-serif text-xl text-[var(--color-paper)]" lang={item.lang}>

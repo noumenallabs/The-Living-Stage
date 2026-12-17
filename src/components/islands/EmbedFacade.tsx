@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play } from "@/components/ui/icons";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale } from "@/lib/i18n/strings";
 import { soundscape } from "@/lib/audio/soundscape";
 import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
 
@@ -15,7 +15,7 @@ export interface WatchForNote {
 
 interface EmbedFacadeProps {
   locale: Locale;
-  strings: UiStrings;
+  watchForHeading: string;
   videoId: string;
   /** Accessible name for the play button and the iframe title, e.g. "Play: Satyabhama — Vempati Lakshmi Kameswari". */
   label: string;
@@ -30,7 +30,7 @@ interface EmbedFacadeProps {
  * player is added to the page only when the visitor presses play, or a watch-for note.
  * Playing a performance silences the synthesized sound (spec 3.4).
  */
-export function EmbedFacade({ locale, strings, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
+export function EmbedFacade({ locale, watchForHeading, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
   // startSec: where to start, or null for the start. nonce remounts the iframe so a repeat press reloads it.
   const [request, setRequest] = useState<{ startSec: number | null; nonce: number } | null>(null);
   // A later poster is fetched only once its frame is within half a screen. The browser's own lazy margin is wider and
@@ -103,7 +103,7 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
       {watchFor.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h3 className="mono-label text-[var(--color-gold)]" lang={locale}>
-            {strings.embedWatchFor}
+            {watchForHeading}
           </h3>
           <ul className="flex flex-col gap-2">
             {watchFor.map((w) => (

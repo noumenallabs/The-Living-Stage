@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/i18n/pageTitle";
-import { getStrings, normalizeLocale, type Locale, type UiStrings } from "@/lib/i18n/strings";
+import { CORRECTION_FORM_STRING_KEYS, getStrings, normalizeLocale, pickStrings, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import {
   loadAllCorrections,
   loadAllEmbeds,
@@ -134,7 +134,7 @@ export default async function ArchivePage({
           <p className="mono-label text-xs text-[var(--color-vermilion)]" lang={locale}>
             {strings.correctionWeek}
           </p>
-          <CorrectionForm locale={locale} strings={strings} rooms={rooms} />
+          <CorrectionForm locale={locale} strings={pickStrings(strings, CORRECTION_FORM_STRING_KEYS)} rooms={rooms} />
         </section>
       </div>
     </section>

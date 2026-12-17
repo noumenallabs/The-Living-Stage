@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
+import { LOCALES, TALA_MANDALA_STRING_KEYS, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
@@ -44,7 +44,7 @@ export default async function HomePage({
   return (
     <>
       {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
-      <LazyIsland island="atmosphere" locale={locale} strings={strings} />
+      <LazyIsland island="atmosphere" />
 
       <section className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
@@ -204,7 +204,7 @@ export default async function HomePage({
               {strings.actFiveTitle}
             </h2>
           </div>
-          <LazyIsland island="tala" locale={locale} strings={strings}>
+          <LazyIsland island="tala" locale={locale} strings={pickStrings(strings, TALA_MANDALA_STRING_KEYS)}>
             <TalaResting locale={locale} strings={strings} />
           </LazyIsland>
           <Link href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { LOCALE_SWITCH_STRING_KEYS, pickStrings, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import { LocaleSwitch } from "@/components/islands/LocaleSwitch";
 
 interface TopBarProps {
@@ -46,7 +46,7 @@ export function TopBar({ locale, strings }: TopBarProps) {
           ))}
         </nav>
 
-        <LocaleSwitch locale={locale} strings={strings} />
+        <LocaleSwitch locale={locale} strings={pickStrings(strings, LOCALE_SWITCH_STRING_KEYS)} />
       </div>
     </header>
   );

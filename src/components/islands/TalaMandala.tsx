@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Play, Pause, Volume2, VolumeX, Ear, EarOff } from "@/components/ui/icons";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale, TalaMandalaStrings } from "@/lib/i18n/strings";
 import {
   TALA_CONFIGS,
   MIN_BPM,
@@ -22,7 +22,7 @@ import { prefersReducedMotion } from "@/styles/motion";
 
 interface TalaMandalaProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: TalaMandalaStrings;
 }
 
 const TALA_IDS: readonly TalaId[] = ["adi", "rupaka", "misra-chapu", "khanda-chapu", "teentaal"];

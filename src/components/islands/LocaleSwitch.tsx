@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Sparkles, PauseCircle } from "@/components/ui/icons";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale, LocaleSwitchStrings } from "@/lib/i18n/strings";
 import { dur, prefersReducedMotion } from "@/styles/motion";
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
@@ -21,7 +21,7 @@ type CurtainPhase = "dark" | "lit" | "lifting";
 
 interface LocaleSwitchProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: LocaleSwitchStrings;
 }
 
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {

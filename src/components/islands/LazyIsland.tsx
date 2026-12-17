@@ -4,44 +4,62 @@
 // the island's static resting state (children), so the page has its shape before any island code arrives. Once the
 // placeholder is within 400 px of the viewport, the real island is imported and replaces the resting state.
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { Locale, NavarasaChamberStrings, TalaMandalaStrings } from "@/lib/i18n/strings";
 
-export type IslandKind = "tala" | "navarasa" | "atmosphere";
+export type LazyIslandProps =
+  | {
+      island: "atmosphere";
+      /** The static resting state, rendered by the server. It must take the same space as the island. */
+      children?: ReactNode;
+    }
+  | {
+      island: "tala";
+      locale: Locale;
+      strings: TalaMandalaStrings;
+      /** The static resting state, rendered by the server. It must take the same space as the island. */
+      children?: ReactNode;
+    }
+  | {
+      island: "navarasa";
+      locale: Locale;
+      strings: NavarasaChamberStrings;
+      /** The static resting state, rendered by the server. It must take the same space as the island. */
+      children?: ReactNode;
+    };
 
-interface IslandProps {
-  locale: Locale;
-  strings: UiStrings;
-}
+export type IslandKind = LazyIslandProps["island"];
 
-// Each island is a separate import, so each one becomes its own chunk. Add a kind here, not in the page.
-const loaders: Record<IslandKind, () => Promise<ComponentType<IslandProps>>> = {
-  tala: () => import("@/components/islands/TalaMandala").then((m) => m.TalaMandala),
-  navarasa: () => import("@/components/islands/NavarasaChamber").then((m) => m.NavarasaChamber),
-  atmosphere: () => import("@/components/islands/AtmosphericShader").then((m) => m.AtmosphericShader),
-};
+type LoadedIsland =
+  | { kind: "atmosphere"; Component: ComponentType }
+  | { kind: "tala"; Component: ComponentType<{ locale: Locale; strings: TalaMandalaStrings }> }
+  | { kind: "navarasa"; Component: ComponentType<{ locale: Locale; strings: NavarasaChamberStrings }> };
 
-export interface LazyIslandProps {
-  island: IslandKind;
-  locale: Locale;
-  strings: UiStrings;
-  /** The static resting state, rendered by the server. It must take the same space as the island. */
-  children?: ReactNode;
-}
-
-export function LazyIsland({ island, locale, strings, children }: LazyIslandProps) {
+export function LazyIsland(props: LazyIslandProps) {
+  const { island } = props;
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const [Loaded, setLoaded] = useState<ComponentType<IslandProps> | null>(null);
+  const [loaded, setLoaded] = useState<LoadedIsland | null>(null);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || Loaded) return undefined;
+    if (!host || loaded) return undefined;
     let cancelled = false;
     let observer: IntersectionObserver | null = null;
 
+    // Each island is a separate import, so each one becomes its own chunk. Add a kind here, not in the page.
     const load = () => {
-      loaders[island]().then((component) => {
-        if (!cancelled) setLoaded(() => component);
-      });
+      if (island === "tala") {
+        import("@/components/islands/TalaMandala").then((m) => {
+          if (!cancelled) setLoaded({ kind: "tala", Component: m.TalaMandala });
+        });
+      } else if (island === "navarasa") {
+        import("@/components/islands/NavarasaChamber").then((m) => {
+          if (!cancelled) setLoaded({ kind: "navarasa", Component: m.NavarasaChamber });
+        });
+      } else {
+        import("@/components/islands/AtmosphericShader").then((m) => {
+          if (!cancelled) setLoaded({ kind: "atmosphere", Component: m.AtmosphericShader });
+        });
+      }
     };
 
     if (typeof IntersectionObserver === "undefined") {
@@ -63,8 +81,21 @@ export function LazyIsland({ island, locale, strings, children }: LazyIslandProp
       cancelled = true;
       observer?.disconnect();
     };
-  }, [island, Loaded]);
+  }, [island, loaded]);
 
-  if (Loaded) return <Loaded locale={locale} strings={strings} />;
-  return <div ref={hostRef}>{children}</div>;
+  if (loaded) {
+    if (props.island === "tala" && loaded.kind === "tala") {
+      const Component = loaded.Component;
+      return <Component locale={props.locale} strings={props.strings} />;
+    }
+    if (props.island === "navarasa" && loaded.kind === "navarasa") {
+      const Component = loaded.Component;
+      return <Component locale={props.locale} strings={props.strings} />;
+    }
+    if (props.island === "atmosphere" && loaded.kind === "atmosphere") {
+      const Component = loaded.Component;
+      return <Component />;
+    }
+  }
+  return <div ref={hostRef}>{props.children}</div>;
 }

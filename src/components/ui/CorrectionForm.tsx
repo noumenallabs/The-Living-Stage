@@ -3,7 +3,7 @@
 // Spec v11 2.4: a correction or removal form. Submitting builds a pre-filled GitHub issue and shows a real link to it.
 // Without JavaScript the form still submits to GitHub's new-issue page, and the plain link below it does the same.
 import { useState, type FormEvent } from "react";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import type { CorrectionFormStrings, Locale } from "@/lib/i18n/strings";
 import { CORRECTION_LABEL, correctionIssueUrl, ISSUE_NEW_URL } from "@/lib/corrections/issue";
 
 export interface CorrectionRoom {
@@ -16,7 +16,7 @@ export interface CorrectionRoom {
 
 const OTHER = "other";
 
-export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; strings: UiStrings; rooms: CorrectionRoom[] }) {
+export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; strings: CorrectionFormStrings; rooms: CorrectionRoom[] }) {
   const [link, setLink] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 

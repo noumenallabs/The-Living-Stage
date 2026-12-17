@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { fontClasses } from "../fonts";
-import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
+import { LOCALES, MOBILE_DOCK_STRING_KEYS, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
@@ -75,7 +75,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} strings={strings} />
-          <MobileDock locale={locale} strings={strings} />
+          <MobileDock locale={locale} strings={pickStrings(strings, MOBILE_DOCK_STRING_KEYS)} />
         </div>
       </body>
     </html>

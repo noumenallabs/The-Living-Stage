@@ -340,3 +340,44 @@ export function normalizeLocale(value: string | undefined): Locale {
 export function getStrings(locale: Locale): UiStrings {
   return DICTIONARIES[locale];
 }
+
+export function pickStrings<K extends keyof UiStrings>(
+  strings: UiStrings,
+  keys: readonly K[],
+): Pick<UiStrings, K> {
+  const result = {} as Pick<UiStrings, K>;
+  for (const key of keys) {
+    result[key] = strings[key];
+  }
+  return result;
+}
+
+export const LOCALE_SWITCH_STRING_KEYS = [
+  "motionLabel", "motionReduced", "motionActive", "localeToggleLabel",
+  "curtainTitle", "siteTitle", "curtainSkip",
+] as const satisfies readonly (keyof UiStrings)[];
+export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_STRING_KEYS)[number]>;
+
+export const MOBILE_DOCK_STRING_KEYS = [
+  "siteTagline", "navHome", "navKuchipudi", "navMudras",
+  "navNavarasa", "navStudy", "navTala", "navArchive",
+] as const satisfies readonly (keyof UiStrings)[];
+export type MobileDockStrings = Pick<UiStrings, (typeof MOBILE_DOCK_STRING_KEYS)[number]>;
+
+export const TALA_MANDALA_STRING_KEYS = [
+  "samLabel", "taliLabel", "khaliLabel", "talaStrikeHint", "actFiveTitle",
+  "talaPlay", "talaPause", "tanpuraLabel", "synthMute", "synthUnmute", "bpmLabel", "synthNote",
+] as const satisfies readonly (keyof UiStrings)[];
+export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_STRING_KEYS)[number]>;
+
+export const NAVARASA_CHAMBER_STRING_KEYS = [
+  "navarasaTitle", "sthayibhavaLabel", "deityLabel", "openTradition",
+] as const satisfies readonly (keyof UiStrings)[];
+export type NavarasaChamberStrings = Pick<UiStrings, (typeof NAVARASA_CHAMBER_STRING_KEYS)[number]>;
+
+export const CORRECTION_FORM_STRING_KEYS = [
+  "correctionMissing", "correctionRoomOther", "correctionRoomLabel", "correctionAddressLabel",
+  "correctionWhatLabel", "correctionSourceLabel", "correctionSubmit",
+  "correctionIssueHelp", "correctionOpenIssue", "correctionNoJs",
+] as const satisfies readonly (keyof UiStrings)[];
+export type CorrectionFormStrings = Pick<UiStrings, (typeof CORRECTION_FORM_STRING_KEYS)[number]>;
