@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type PointerEvent, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { X } from "@/components/ui/icons";
 import type { Locale } from "@/lib/i18n/strings";
 import { prefersReducedMotion } from "@/styles/motion";
@@ -121,8 +122,8 @@ export function BottomSheet({
 
   if (!open) return null;
 
-  return (
-    <div className="fixed inset-0 z-50">
+  return createPortal(
+    <div className="fixed inset-0 z-[60]">
       <div
         aria-hidden="true"
         data-sheet-backdrop=""
@@ -135,7 +136,7 @@ export function BottomSheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`mobile-sheet site-dock fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85svh] overflow-y-auto ${maxWidthClass} rounded-t-2xl border-t border-line-strong bg-surface px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl md:bottom-4 md:rounded-2xl md:border md:pb-6`}
+        className={`mobile-sheet site-dock fixed inset-x-0 bottom-0 z-[60] mx-auto max-h-[85svh] overflow-y-auto ${maxWidthClass} rounded-t-2xl border-t border-line-strong bg-surface px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl md:bottom-4 md:rounded-2xl md:border md:pb-6`}
       >
         <div
           data-sheet-handle=""
@@ -163,6 +164,7 @@ export function BottomSheet({
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

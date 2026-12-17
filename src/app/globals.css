@@ -1101,7 +1101,12 @@ html[data-theme="dark"] .shader-backdrop {
 }
 
 @media (max-width: 767px) {
-  .mudra-studio[data-mudra-sheet-ready="true"] .mudra-filter {
+  html[data-theme] .mudra-studio .mudra-filter,
+  html[data-theme] .filter-inline-fallback {
+    display: none;
+  }
+
+  html:not([data-theme]) .filter-mobile-trigger {
     display: none;
   }
 }

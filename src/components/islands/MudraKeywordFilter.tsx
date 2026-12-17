@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SlidersHorizontal, X } from "@/components/ui/icons";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import type { Locale } from "@/lib/i18n/strings";
@@ -42,10 +42,6 @@ function applyMudraFilter(nextQuery: string, nextClass: string): number {
   return count;
 }
 
-const emptySubscribe = () => () => {};
-const getClientHydrated = () => true;
-const getServerHydrated = () => false;
-
 export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeywordFilterProps) {
   "use no memo";
   const [query, setQuery] = useState("");
@@ -53,7 +49,6 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
   const queryRef = useRef("");
   const classRef = useRef("all");
   const [visibleCount, setVisibleCount] = useState(totalCount);
-  const hydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
   const [sheetOpen, setSheetOpen] = useState(false);
   const filterBtnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -75,8 +70,6 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
   }, []);
 
   useEffect(() => {
-    const studio = document.querySelector<HTMLElement>(".mudra-studio");
-    studio?.setAttribute("data-mudra-sheet-ready", "true");
     const onRadioChange = (ev: Event) => {
       const target = ev.target;
       if (target instanceof HTMLInputElement && target.name === "mudra-filter") {
@@ -87,7 +80,6 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
     };
     document.addEventListener("change", onRadioChange);
     return () => {
-      studio?.removeAttribute("data-mudra-sheet-ready");
       document.removeEventListener("change", onRadioChange);
     };
   }, []);
@@ -117,26 +109,24 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
               className="paper-field flex-1 text-sm"
               lang={locale}
             />
-            {hydrated ? (
-              <button
-                ref={filterBtnRef}
-                type="button"
-                data-filter-sheet-trigger=""
-                aria-expanded={sheetOpen}
-                aria-controls="mudra-filter-sheet"
-                onClick={() => setSheetOpen(true)}
-                lang={locale}
-                className={`native-press hairline-btn shrink-0 rounded-full border px-3.5 text-xs md:hidden ${
-                  activeFacetCount > 0 ? "border-accent bg-accent-soft text-accent-strong" : "border-control"
-                }`}
-              >
-                <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  {strings.filtersLabel}
-                  {activeFacetCount > 0 ? ` (${activeFacetCount})` : ""}
-                </span>
-              </button>
-            ) : null}
+            <button
+              ref={filterBtnRef}
+              type="button"
+              data-filter-sheet-trigger=""
+              aria-expanded={sheetOpen}
+              aria-controls="mudra-filter-sheet"
+              onClick={() => setSheetOpen(true)}
+              lang={locale}
+              className={`filter-mobile-trigger native-press hairline-btn shrink-0 rounded-full border px-3.5 text-xs md:hidden ${
+                activeFacetCount > 0 ? "border-accent bg-accent-soft text-accent-strong" : "border-control"
+              }`}
+            >
+              <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {strings.filtersLabel}
+                {activeFacetCount > 0 ? ` (${activeFacetCount})` : ""}
+              </span>
+            </button>
             {query ? (
               <button
                 type="button"
@@ -150,7 +140,7 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
           </div>
         </div>
 
-        {hydrated && activeFacetCount > 0 ? (
+        {activeFacetCount > 0 ? (
           <div className="flex flex-wrap gap-2 md:hidden" data-active-filter-chips="">
             <button
               type="button"

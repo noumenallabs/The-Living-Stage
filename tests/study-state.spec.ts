@@ -1,4 +1,13 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+async function clickLocaleSwitchToTe(page: Page) {
+  if (test.info().project.name.startsWith("mobile")) {
+    await page.locator('nav.site-dock button[aria-controls="mobile-more-sheet"]').click();
+    await page.locator('#mobile-more-sheet a[hrefLang="te"]').click();
+  } else {
+    await page.locator('header a[hrefLang="te"]').click();
+  }
+}
 
 test.describe("URL-state sync and bilingual Share button", () => {
   test("Navarasa deep link selects Karuna, updates URL via replaceState, and survives LocaleSwitch", async ({
@@ -13,7 +22,7 @@ test.describe("URL-state sync and bilingual Share button", () => {
     await expect(page.locator("#rasa-panel h2")).toHaveText("Karuna");
 
     // Switching locale via LocaleSwitch preserves ?rasa=karuna
-    await page.locator('header a[hrefLang="te"]').click();
+    await clickLocaleSwitchToTe(page);
     await page.waitForURL(/\/te\/navarasa\/?\?rasa=karuna/);
     await expect(page.locator("#rasa-tab-karuna")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#rasa-panel h2")).toHaveText("కరుణ");
@@ -77,7 +86,7 @@ test.describe("URL-state sync and bilingual Share button", () => {
     await expect(kathakali.locator(".embed-play")).not.toContainText("0:42");
 
     // Switch locale to Telugu: preserves ?perf=kuchipudi&t=42 without autoplay
-    await page.locator('header a[hrefLang="te"]').click();
+    await clickLocaleSwitchToTe(page);
     await page.waitForURL(/\/te\/theatre\/?\?perf=kuchipudi&t=42/);
     await expect(kuchipudi.locator("iframe")).toHaveCount(0);
     await expect(kuchipudi.locator(".embed-play")).toContainText("0:42");
@@ -98,7 +107,7 @@ test.describe("URL-state sync and bilingual Share button", () => {
     await expect(kuchipudi.locator(".embed-play")).toContainText("0:42");
 
     // Switch locale to Telugu: preserves ?t=42
-    await page.locator('header a[hrefLang="te"]').click();
+    await clickLocaleSwitchToTe(page);
     await page.waitForURL(/\/te\/traditions\/kuchipudi\/?\?t=42/);
     await expect(kuchipudi.locator("iframe")).toHaveCount(0);
     await expect(kuchipudi.locator(".embed-play")).toContainText("0:42");

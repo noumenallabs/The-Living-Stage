@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, SlidersHorizontal, X } from "@/components/ui/icons";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -41,10 +41,6 @@ function normalizeQuery(text: string): string {
     .trim();
 }
 
-const emptySubscribe = () => () => {};
-const getClientHydrated = () => true;
-const getServerHydrated = () => false;
-
 export function SearchExplorer({ locale, strings, traditions }: SearchExplorerProps) {
   "use no memo";
   const [entries, setEntries] = useState<SearchEntry[] | null>(null);
@@ -52,7 +48,6 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [tierFilter, setTierFilter] = useState<string>("all");
   const [traditionFilter, setTraditionFilter] = useState<string>("all");
-  const hydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
   const [sheetOpen, setSheetOpen] = useState(false);
   const filterBtnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -208,31 +203,29 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
               />
             </div>
 
-            {hydrated ? (
-              <button
-                ref={filterBtnRef}
-                type="button"
-                data-filter-sheet-trigger=""
-                aria-expanded={sheetOpen}
-                aria-controls="search-filter-sheet"
-                onClick={() => setSheetOpen(true)}
-                lang={locale}
-                className={`native-press hairline-btn shrink-0 rounded-full border px-3.5 text-xs md:hidden ${
-                  activeFacetCount > 0 ? "border-accent bg-accent-soft text-accent-strong" : "border-control"
-                }`}
-              >
-                <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  {strings.filtersLabel}
-                  {activeFacetCount > 0 ? ` (${activeFacetCount})` : ""}
-                </span>
-              </button>
-            ) : null}
+            <button
+              ref={filterBtnRef}
+              type="button"
+              data-filter-sheet-trigger=""
+              aria-expanded={sheetOpen}
+              aria-controls="search-filter-sheet"
+              onClick={() => setSheetOpen(true)}
+              lang={locale}
+              className={`filter-mobile-trigger native-press hairline-btn shrink-0 rounded-full border px-3.5 text-xs md:hidden ${
+                activeFacetCount > 0 ? "border-accent bg-accent-soft text-accent-strong" : "border-control"
+              }`}
+            >
+              <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {strings.filtersLabel}
+                {activeFacetCount > 0 ? ` (${activeFacetCount})` : ""}
+              </span>
+            </button>
           </div>
         </div>
 
         {/* Active filter chips on mobile (< 768px) when facets are applied */}
-        {hydrated && activeFacetCount > 0 ? (
+        {activeFacetCount > 0 ? (
           <div className="flex flex-wrap gap-2 md:hidden" data-active-filter-chips="">
             {typeFilter !== "all" ? (
               <button
@@ -269,10 +262,8 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
           </div>
         ) : null}
 
-        {/* Inline facets: always visible when JS is off (!hydrated) and on tablet/desktop (>= 768px) */}
-        <div className={hydrated ? "hidden flex-col gap-4 md:flex" : "flex flex-col gap-4"}>
-          {renderFacetControls("")}
-        </div>
+        {/* Inline facets: visible when JS is off (no html[data-theme]) and on tablet/desktop (>= 768px) */}
+        <div className="filter-inline-fallback flex flex-col gap-4">{renderFacetControls("")}</div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p role="status" aria-live="polite" className="mono-label text-xs text-accent-secondary" lang={locale}>

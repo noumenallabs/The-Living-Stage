@@ -359,7 +359,19 @@ test("manual reduced-motion toggle reveals acts, disables smooth scroll, persist
   test.skip(test.info().project.use.reducedMotion === "reduce");
   await visit(page, "");
 
-  const toggle = page.locator("header button[aria-pressed]").first();
+  const getToggle = async () => {
+    if (isMobile()) {
+      const sheet = page.locator("#mobile-more-sheet");
+      if (!(await sheet.isVisible())) {
+        await page.locator('nav.site-dock button[aria-controls="mobile-more-sheet"]').click();
+        await expect(sheet).toBeVisible();
+      }
+      return sheet.locator("button[data-mobile-motion-toggle]");
+    }
+    return page.locator("header button[aria-pressed]").first();
+  };
+
+  let toggle = await getToggle();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
 
   // Enable reduced motion live
@@ -398,6 +410,7 @@ test("manual reduced-motion toggle reveals acts, disables smooth scroll, persist
 
   // Reload and confirm persistence
   await page.reload({ waitUntil: "networkidle" });
+  toggle = await getToggle();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   const afterReload = await page.evaluate(() => ({
     reducedMotion: document.documentElement.dataset.reducedMotion,
@@ -520,4 +533,199 @@ test.describe("unified light & dark theme", () => {
       }
     });
   }
+});
+
+test.describe("Phase 2 & 3 mobile shell, audio mini-bar, filter sheets, tablet split-pane, and PWA", () => {
+  test("contextual mobile app bar shows Back button and localized route title on sub-routes", async ({ page }) => {
+    test.skip(!isMobile() || test.info().project.use.reducedMotion === "reduce");
+    await visit(page, "");
+    await expect(page.locator("header button[data-mobile-back]")).toHaveCount(0);
+
+    for (const sub of ["/kuchipudi", "/search"] as const) {
+      await visit(page, sub);
+      const backBtn = page.locator("header button[data-mobile-back]");
+      const title = page.locator("header [data-mobile-route-title]");
+      await expect(backBtn).toBeVisible();
+      await expect(title).toBeVisible();
+      const box = await backBtn.boundingBox();
+      expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      expect((await title.textContent())?.trim().length ?? 0).toBeGreaterThan(0);
+    }
+  });
+
+  test("BottomSheet locks body scroll, dismisses via swipe/close, and active tab scrolls to top", async ({ page }) => {
+    test.skip(!isMobile() || test.info().project.use.reducedMotion === "reduce");
+    await visit(page, "");
+
+    const moreBtn = page.locator('nav.site-dock button[aria-controls="mobile-more-sheet"]');
+    await moreBtn.click();
+    const sheet = page.locator("#mobile-more-sheet");
+    await expect(sheet).toBeVisible();
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+
+    // Swipe down > 80px on handle to dismiss
+    const handle = sheet.locator("[data-sheet-handle]");
+    const hBox = await handle.boundingBox();
+    expect(hBox).not.toBeNull();
+    if (hBox) {
+      await page.mouse.move(hBox.x + hBox.width / 2, hBox.y + 8);
+      await page.mouse.down();
+      await page.mouse.move(hBox.x + hBox.width / 2, hBox.y + 130, { steps: 6 });
+      await page.mouse.up();
+    }
+    await expect(sheet).toHaveCount(0);
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+
+    // Scroll down then tap active Home tab to scroll back to top
+    await page.evaluate(() => window.scrollTo(0, 600));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    await page.locator('nav.site-dock a[aria-current="page"]').click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10);
+  });
+
+  test("keyboard focus hides MobileDock on /search and restores it on blur", async ({ page }) => {
+    test.skip(!isMobile() || test.info().project.use.reducedMotion === "reduce");
+    await visit(page, "/search");
+    const dock = page.locator("nav.site-dock");
+    await expect(dock).toHaveAttribute("data-dock-hidden", "false");
+
+    const input = page.locator("#museum-search-input");
+    await input.focus();
+    await expect(dock).toHaveAttribute("data-dock-hidden", "true");
+
+    await input.blur();
+    await expect(dock).toHaveAttribute("data-dock-hidden", "false");
+  });
+
+  test("global AudioMiniBar appears when Tanpura is active off /tala and stops audio cleanly", async ({ page }) => {
+    test.skip(test.info().project.use.reducedMotion === "reduce");
+    await visit(page, "/tala");
+
+    // Start Tanpura drone
+    const tanpuraBtn = page.locator("main").getByRole("button", { name: /tanpura|తంబురా/i });
+    await tanpuraBtn.click();
+    await expect(tanpuraBtn).toHaveAttribute("aria-pressed", "true");
+
+    // On /tala itself, mini-bar should stay hidden
+    await expect(page.locator("[data-audio-minibar]")).toHaveCount(0);
+
+    // Client-side navigation away from /tala to /theatre
+    const theatreLink = isMobile()
+      ? page.locator(`nav.site-dock a[href="/${locale()}/theatre/"]`)
+      : page.locator(`header nav a[href="/${locale()}/theatre/"]`);
+    await theatreLink.click();
+    await page.waitForURL(`**/${locale()}/theatre/**`);
+
+    const miniBar = page.locator("[data-audio-minibar]");
+    await expect(miniBar).toBeVisible();
+    await expect(miniBar.locator(`a[href="/${locale()}/tala/"]`)).toBeVisible();
+
+    const stopBtn = miniBar.locator("[data-audio-minibar-stop]");
+    const box = await stopBtn.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+    await stopBtn.click();
+    await expect(miniBar).toHaveCount(0);
+  });
+
+  test("mobile filter BottomSheet works on /search and /archive with JS-off inline fallback", async ({
+    page,
+    browser,
+  }) => {
+    test.skip(!isMobile() || test.info().project.use.reducedMotion === "reduce");
+
+    // Search mobile filter sheet
+    await visit(page, "/search");
+    const searchTrigger = page.locator("[data-filter-sheet-trigger]");
+    await expect(searchTrigger).toBeVisible();
+    await searchTrigger.click();
+    const searchSheet = page.locator("#search-filter-sheet");
+    await expect(searchSheet).toBeVisible();
+    await searchSheet.locator("#search-tier-select-sheet").selectOption("T1");
+    await searchSheet.getByRole("button").last().click();
+    await expect(searchSheet).toHaveCount(0);
+    await expect(page.locator("[data-active-filter-chips]")).toContainText("T1");
+
+    // Archive mobile filter sheet
+    await visit(page, "/archive");
+    const archiveTrigger = page.locator("[data-filter-sheet-trigger]");
+    await expect(archiveTrigger).toBeVisible();
+    await archiveTrigger.click();
+    const archiveSheet = page.locator("#archive-filter-sheet");
+    await expect(archiveSheet).toBeVisible();
+    await archiveSheet.locator("#archive-filter-tier-sheet").selectOption("T1");
+    await archiveSheet.getByRole("button").last().click();
+    await expect(archiveSheet).toHaveCount(0);
+    await expect(page.locator("[data-active-filter-chips]")).toContainText("T1");
+
+    // JS-off inline fallback: selects stay visible inline when JS is disabled
+    const noJsCtx = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    });
+    const noJsPage = await noJsCtx.newPage();
+    try {
+      await noJsPage.goto(`/${locale()}/search/`, { waitUntil: "load" });
+      await expect(noJsPage.locator("#search-tier-select")).toBeVisible();
+      await noJsPage.goto(`/${locale()}/archive/`, { waitUntil: "load" });
+      await expect(noJsPage.locator("#archive-filter-tier")).toBeVisible();
+    } finally {
+      await noJsCtx.close();
+    }
+  });
+
+  test("tablet 768x1024 renders 2-column split-pane layouts without horizontal overflow", async ({ browser }) => {
+    test.skip(isMobile() || test.info().project.use.reducedMotion === "reduce");
+    const ctx = await browser.newContext({ viewport: { width: 768, height: 1024 } });
+    const page = await ctx.newPage();
+    try {
+      const checks = [
+        { route: "/atlas", sel: '[data-tablet-split="atlas"]' },
+        { route: "/tala", sel: '[data-tablet-split="tala"]' },
+        { route: "/navarasa", sel: '[data-tablet-split="navarasa"]' },
+        { route: "/kuchipudi", sel: '[data-tablet-split="dossier"]' },
+      ] as const;
+
+      for (const { route, sel } of checks) {
+        await page.goto(`/${locale()}${route}/`, { waitUntil: "networkidle" });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `tablet overflow on ${route}`).toBeLessThanOrEqual(0);
+
+        const cols = await page.locator(sel).evaluate((el) => {
+          const kids = Array.from(el.children).filter((c) => {
+            const r = c.getBoundingClientRect();
+            return r.width > 1 && r.height > 1;
+          });
+          if (kids.length < 2) return { sideBySide: false };
+          const a = kids[0]!.getBoundingClientRect();
+          const b = kids[1]!.getBoundingClientRect();
+          const horizontalSep = Math.abs(a.left - b.left) > 100;
+          const verticalOverlap = a.top < b.bottom && b.top < a.bottom;
+          return { sideBySide: horizontalSep && verticalOverlap };
+        });
+        expect(cols.sideBySide, `tablet 2-column split on ${route}`).toBe(true);
+      }
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  test("PWA service worker (/sw.js) and manifest.webmanifest are valid", async ({ request }) => {
+    test.skip(test.info().project.use.reducedMotion === "reduce");
+    const swRes = await request.get("/sw.js");
+    expect(swRes.status()).toBe(200);
+    const swText = await swRes.text();
+    expect(swText).toContain("caches.open");
+
+    const manRes = await request.get("/manifest.webmanifest");
+    expect(manRes.status()).toBe(200);
+    const manifest = (await manRes.json()) as { orientation?: string; shortcuts?: unknown[] };
+    expect(manifest.orientation).toBe("any");
+    expect(Array.isArray(manifest.shortcuts)).toBe(true);
+    expect(manifest.shortcuts?.length ?? 0).toBeGreaterThanOrEqual(4);
+  });
 });
