@@ -47,9 +47,9 @@ test.describe("URL-state sync and bilingual Share button", () => {
     await expect(page).toHaveURL(/bpm=132/);
     expect(await page.evaluate(() => window.history.length)).toBe(historyBefore);
 
-    await page.getByRole("button", { name: "Rupaka (3)" }).click();
+    await page.getByRole("button", { name: "Rupaka (6)" }).click();
     await expect(page).toHaveURL(/tala=rupaka/);
-    await expect(page).toHaveURL(/bpm=88/);
+    await expect(page).toHaveURL(/bpm=96/);
     expect(errors).toEqual([]);
   });
 
