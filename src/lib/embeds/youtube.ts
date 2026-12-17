@@ -55,3 +55,11 @@ export function formatTimecode(totalSec: number): string {
 export function embedPlayerUrl(videoId: string): string {
   return `https://www.youtube-nocookie.com/embed/${videoId}`;
 }
+
+/** The YouTube watch page address, with an optional start time in whole seconds. */
+export function watchUrl(videoId: string, startSec: number | null = null): string {
+  const base = `https://www.youtube.com/watch?v=${videoId}`;
+  if (startSec === null) return base;
+  const t = Math.max(0, Math.floor(startSec));
+  return t > 0 ? `${base}&t=${t}s` : base;
+}

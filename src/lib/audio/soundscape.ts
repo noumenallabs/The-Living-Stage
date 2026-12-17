@@ -44,7 +44,6 @@ function writeMuted(on: boolean): void {
   }
 }
 
-
 /**
  * Expressive Indian Classical Web Audio Soundscape:
  * - Synthesized temple-hall convolution reverb + dry bus
@@ -124,8 +123,7 @@ export class SoundscapeEngine {
     if (typeof window === "undefined") return null;
     if (!this.ctx) {
       const Ctor =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctor) return null;
       const ctx = new Ctor();
       this.ctx = ctx;
@@ -188,6 +186,14 @@ export class SoundscapeEngine {
   public prewarm = (): void => {
     if (!navigator.userActivation?.hasBeenActive) return;
     this.ensureContext();
+  };
+
+  /** Whether the Web Audio API is available in this browser, without creating an AudioContext. */
+  public isSupported = (): boolean => {
+    if (typeof window === "undefined") return false;
+    return Boolean(
+      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext,
+    );
   };
 
   /** The shared audio context, created on first use. Used by the audio-clock schedulers. */
@@ -257,8 +263,8 @@ export class SoundscapeEngine {
 
     const t = ctx.currentTime;
     const saLow = this.shrutiHz;
-    const pa = saLow * 1.498307; // G3 = 196.00 Hz
-    const saMid = saLow * 2.0;   // C4 = 261.63 Hz
+    const pa = saLow * 1.5; // Pure just-intonation fifth (3:2 ratio)
+    const saMid = saLow * 2.0; // C4 = 261.63 Hz
 
     const bus = ctx.createGain();
     bus.gain.setValueAtTime(0.0001, t);
@@ -346,7 +352,6 @@ export class SoundscapeEngine {
     }, 700);
   }
 
-
   private playNoise(
     t: number,
     dur: number,
@@ -354,7 +359,7 @@ export class SoundscapeEngine {
     q: number,
     vol: number,
     type: BiquadFilterType = "bandpass",
-    sendRev = 0.12
+    sendRev = 0.12,
   ): void {
     if (!this.ctx || !this.noiseBuf || !this.dryBus || !this.reverbSend) return;
     const src = this.ctx.createBufferSource();
@@ -397,6 +402,9 @@ export class SoundscapeEngine {
       { f: 7640, a: 0.015, d: 0.22 },
     ];
 
+    let longestOsc: OscillatorNode | null = null;
+    let longestDur = 0;
+
     for (const p of partials) {
       const o = this.ctx.createOscillator();
       const g = this.ctx.createGain();
@@ -407,29 +415,48 @@ export class SoundscapeEngine {
       g.gain.linearRampToValueAtTime(p.a * intensity, t + 0.004);
       g.gain.exponentialRampToValueAtTime(0.0001, t + d);
       o.connect(g).connect(hp);
+      o.onended = () => {
+        g.disconnect();
+      };
+      if (d >= longestDur) {
+        longestDur = d;
+        longestOsc = o;
+      }
       o.start(t);
       o.stop(t + d + 0.03);
     }
+
+    if (longestOsc) {
+      const prevOnEnded = longestOsc.onended;
+      longestOsc.onended = (ev) => {
+        if (prevOnEnded) prevOnEnded.call(longestOsc, ev);
+        hp.disconnect();
+        revTap.disconnect();
+      };
+    }
   }
 
-  public playBayan(
-    t: number,
-    vel = 0.85,
-    system: PercussionSystem = "carnatic",
-    tail = 0.44
-  ): void {
+  public playBayan(t: number, vel = 0.85, system: PercussionSystem = "carnatic", tail = 0.44): void {
     if (!this.ctx || !this.dryBus) return;
-    // Tabla Dagga has a deeper, more elastic pitch glide than Mridangam Thoppi
-    const baseHz = system === "hindustani" ? 73.42 : this.shrutiHz * 0.5;
-    const startMult = system === "hindustani" ? 2.45 : 2.15;
-    const pitchDrop = system === "hindustani" ? 0.085 : 0.06;
+    // Lock both Tabla Dagga and Mridangam Thoppi to C2 (shrutiHz * 0.5) so bass stays in tune with C3 tanpura.
+    const baseHz = this.shrutiHz * 0.5;
+    const pitchDrop = system === "hindustani" ? 0.055 : 0.06;
 
     const body = this.ctx.createOscillator();
     const bodyG = this.ctx.createGain();
     body.type = "sine";
-    body.frequency.setValueAtTime(baseHz * startMult, t);
-    body.frequency.exponentialRampToValueAtTime(baseHz * 1.08, t + pitchDrop);
-    body.frequency.exponentialRampToValueAtTime(baseHz, t + tail * 0.82);
+    if (system === "hindustani" && tail > 0.18) {
+      // Characteristic Tabla Dagga elastic wrist-pressure upward bloom before settling to C2.
+      const bloomAt = Math.min(pitchDrop + 0.09, tail * 0.55);
+      body.frequency.setValueAtTime(baseHz * 1.85, t);
+      body.frequency.exponentialRampToValueAtTime(baseHz * 0.96, t + pitchDrop);
+      body.frequency.exponentialRampToValueAtTime(baseHz * 1.24, t + bloomAt);
+      body.frequency.exponentialRampToValueAtTime(baseHz, t + tail * 0.85);
+    } else {
+      body.frequency.setValueAtTime(baseHz * 2.15, t);
+      body.frequency.exponentialRampToValueAtTime(baseHz * 1.08, t + Math.min(pitchDrop, tail * 0.5));
+      body.frequency.exponentialRampToValueAtTime(baseHz, t + tail * 0.82);
+    }
     bodyG.gain.setValueAtTime(0.0001, t);
     bodyG.gain.linearRampToValueAtTime(0.58 * vel, t + 0.006);
     bodyG.gain.exponentialRampToValueAtTime(0.0001, t + tail);
@@ -452,13 +479,7 @@ export class SoundscapeEngine {
     this.playNoise(t, 0.032, system === "hindustani" ? 680 : 840, 1.8, 0.17 * vel, "bandpass", 0.12);
   }
 
-  public playDayan(
-    t: number,
-    vel = 0.75,
-    open = true,
-    system: PercussionSystem = "carnatic",
-    resonant = false
-  ): void {
+  public playDayan(t: number, vel = 0.75, open = true, system: PercussionSystem = "carnatic", resonant = false): void {
     if (!this.ctx || !this.dryBus || !this.reverbSend) return;
     const sa = this.shrutiHz * 2.0; // C4 = 261.63 Hz
     const tail = open ? (resonant ? 0.62 : system === "hindustani" ? 0.42 : 0.3) : 0.11;
@@ -488,6 +509,10 @@ export class SoundscapeEngine {
       const rev = this.ctx.createGain();
       rev.gain.value = open ? 0.24 : 0.06;
       g.connect(rev).connect(this.reverbSend);
+      o.onended = () => {
+        g.disconnect();
+        rev.disconnect();
+      };
       o.start(t);
       o.stop(t + p.d + 0.03);
     }

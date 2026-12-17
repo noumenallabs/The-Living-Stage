@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { fontClasses } from "../fonts";
-import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
+import { LOCALES, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
 import { MobileDock } from "@/components/islands/MobileDock";
+import { MOBILE_DOCK_KEYS } from "@/lib/i18n/islandKeys";
 import { TopBar } from "@/components/shell/TopBar";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SITE_ORIGIN } from "@/lib/seo/site";
@@ -13,6 +14,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Spec v11 10.3: respect safe-area insets on the fixed top bar and bottom dock.
   viewportFit: "cover",
+  themeColor: "#0D0C0A",
 };
 
 // Spec v11 10.4: prerender the likely next room. Inert JSON, so it is not JavaScript. Same-origin room links only;
@@ -35,11 +37,7 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -48,8 +46,16 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_ORIGIN),
     title: `${strings.siteTitle} — ${strings.siteTagline}`,
     description: strings.heroSubtitle,
+    manifest: "/manifest.webmanifest",
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "black-translucent",
+      title: strings.siteTitle,
+    },
   };
 }
+
+const motionInitScript = `(()=>{var d=document.documentElement.dataset,s=null;try{s=localStorage.getItem("ls-reduced-motion")}catch{}var r=s==="true"||(s!=="false"&&matchMedia("(prefers-reduced-motion: reduce)").matches);d.reducedMotion=r?"true":"false";d.motionFrozen=r?"true":"false"})();`;
 
 export default async function LocaleLayout({
   children,
@@ -63,7 +69,10 @@ export default async function LocaleLayout({
   const strings = getStrings(locale);
 
   return (
-    <html lang={locale} className={fontClasses}>
+    <html lang={locale} className={fontClasses} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+      </head>
       <body className="mobile-dock-spacer">
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(speculationRules) }} />
         <div className="relative flex min-h-svh flex-col">
@@ -75,7 +84,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} strings={strings} />
-          <MobileDock locale={locale} strings={strings} />
+          <MobileDock locale={locale} strings={pickStrings(strings, MOBILE_DOCK_KEYS)} />
         </div>
       </body>
     </html>
