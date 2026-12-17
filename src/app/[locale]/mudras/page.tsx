@@ -1,32 +1,17 @@
-import type { Metadata } from "next";
-import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { collectSources, loadAllMudras } from "@/lib/content/loader";
 import { MudraStudio } from "@/components/sections/MudraStudio";
 import { SourceList } from "@/components/ui/SourceList";
 import { DraftNotice } from "@/components/ui/DraftNotice";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { createRoomMetadata } from "@/lib/seo/site";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    title: pageTitle(strings.navMudras, strings),
-    alternates: roomAlternates(locale, "/mudras"),
-    ...roomSocial(locale, "/mudras", strings.navMudras),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "/mudras",
+  title: (s) => s.navMudras,
+  socialAlt: (s) => s.navMudras,
+});
 
-export default async function MudrasPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function MudrasPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -49,12 +34,7 @@ export default async function MudrasPage({
 
         {mudras.some((m) => m.status === "draft") ? <DraftNotice locale={locale} /> : null}
 
-        <MudraStudio
-          locale={locale}
-          strings={strings}
-          mudras={mudras}
-          index={index}
-        />
+        <MudraStudio locale={locale} strings={strings} mudras={mudras} index={index} />
 
         <section id="mudra-sources" className="mt-16 border-t border-line-paper pt-8">
           <h2 lang={locale} className="mono-label mb-4 text-indigo">

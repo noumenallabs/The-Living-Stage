@@ -1,8 +1,9 @@
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { pickStrings, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import type { TEmbed } from "@/lib/content/loader";
 import { parseYouTubeId } from "@/lib/embeds/youtube";
 import { pickText } from "@/lib/content/pick";
 import { EmbedFacade, type WatchForNote } from "@/components/islands/EmbedFacade";
+import { EMBED_FACADE_KEYS } from "@/lib/i18n/islandKeys";
 
 interface PerformanceEntryProps {
   locale: Locale;
@@ -25,7 +26,10 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
   });
 
   return (
-    <article id={`perf-${embed.tradition}`} className="flex flex-col gap-6 border-t border-line-stage py-10">
+    <article
+      id={`perf-${embed.tradition}`}
+      className="mt-5 flex flex-col gap-5 rounded-2xl border border-line-stage bg-stage-elevated/65 p-4 sm:p-6 lg:mt-0 lg:gap-6 lg:rounded-none lg:border-0 lg:border-t lg:bg-transparent lg:p-0 lg:py-10"
+    >
       <h2 className="display-serif text-3xl text-paper sm:text-4xl" lang={locale}>
         {traditionName}
       </h2>
@@ -35,7 +39,14 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
         </p>
       ) : null}
       {videoId ? (
-        <EmbedFacade locale={locale} strings={strings} videoId={videoId} label={label} watchFor={watchFor} priority={priority} />
+        <EmbedFacade
+          locale={locale}
+          strings={pickStrings(strings, EMBED_FACADE_KEYS)}
+          videoId={videoId}
+          label={label}
+          watchFor={watchFor}
+          priority={priority}
+        />
       ) : null}
       <div className="flex flex-col gap-3 text-sm text-paper/90">
         <p className="display-serif text-xl text-paper" lang={item.lang}>
@@ -58,7 +69,12 @@ export function PerformanceEntry({ locale, strings, embed, traditionName, priori
             {strings.embedChannel}
           </dt>
           <dd>
-            <a href={embed.channelUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4">
+            <a
+              href={embed.channelUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4"
+            >
               {embed.channel}
             </a>
           </dd>

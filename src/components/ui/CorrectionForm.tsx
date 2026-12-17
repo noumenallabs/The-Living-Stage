@@ -6,6 +6,21 @@ import { useState, type FormEvent } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { CORRECTION_LABEL, correctionIssueUrl, ISSUE_NEW_URL } from "@/lib/corrections/issue";
 
+export const CORRECTION_FORM_KEYS = [
+  "correctionMissing",
+  "correctionRoomOther",
+  "correctionRoomLabel",
+  "correctionAddressLabel",
+  "correctionWhatLabel",
+  "correctionSourceLabel",
+  "correctionSubmit",
+  "correctionIssueHelp",
+  "correctionOpenIssue",
+  "correctionNoJs",
+] as const;
+
+export type CorrectionFormStrings = Pick<UiStrings, (typeof CORRECTION_FORM_KEYS)[number]>;
+
 export interface CorrectionRoom {
   /** The room's route key, or "other". */
   value: string;
@@ -16,7 +31,15 @@ export interface CorrectionRoom {
 
 const OTHER = "other";
 
-export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; strings: UiStrings; rooms: CorrectionRoom[] }) {
+export function CorrectionForm({
+  locale,
+  strings,
+  rooms,
+}: {
+  locale: Locale;
+  strings: CorrectionFormStrings;
+  rooms: CorrectionRoom[];
+}) {
   const [link, setLink] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -46,13 +69,7 @@ export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; str
 
   return (
     <div className="flex flex-col gap-6">
-      <form
-        onSubmit={onSubmit}
-        action={ISSUE_NEW_URL}
-        method="get"
-        className="flex flex-col gap-5"
-        lang={locale}
-      >
+      <form onSubmit={onSubmit} action={ISSUE_NEW_URL} method="get" className="flex flex-col gap-5" lang={locale}>
         <input type="hidden" name="labels" value={CORRECTION_LABEL} />
 
         <label className="flex flex-col gap-2 text-sm text-body">
@@ -105,7 +122,12 @@ export function CorrectionForm({ locale, strings, rooms }: { locale: Locale; str
       ) : null}
 
       <p className="text-sm text-body">
-        <a href={`${ISSUE_NEW_URL}?labels=${CORRECTION_LABEL}`} target="_blank" rel="noopener" className="stage-trigger-paper inline-flex min-h-[44px] items-center">
+        <a
+          href={`${ISSUE_NEW_URL}?labels=${CORRECTION_LABEL}`}
+          target="_blank"
+          rel="noopener"
+          className="stage-trigger-paper inline-flex min-h-[44px] items-center"
+        >
           {strings.correctionNoJs}
         </a>
       </p>

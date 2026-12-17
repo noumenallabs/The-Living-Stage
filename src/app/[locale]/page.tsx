@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { LOCALES, getStrings, normalizeLocale, pickStrings } from "@/lib/i18n/strings";
+import { TALA_MANDALA_KEYS } from "@/lib/i18n/islandKeys";
+import { createRoomMetadata } from "@/lib/seo/site";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
@@ -13,25 +13,12 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    alternates: roomAlternates(locale, ""),
-    ...roomSocial(locale, "", strings.siteTitle),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "",
+  socialAlt: (s) => s.siteTitle,
+});
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -44,10 +31,11 @@ export default async function HomePage({
   return (
     <>
       {/* Spec v11 10.3-10.4: the ember canvas lives on the entrance only; it renders nothing when the device or network asks for less. */}
-      <LazyIsland island="atmosphere" locale={locale} strings={strings} />
+      <LazyIsland island="atmosphere" />
 
-      <section className="hero-runway" data-hero-runway="">
+      <section id="act-1" className="hero-runway" data-hero-runway="">
         <div className="hero-proscenium">
+          <div className="opening-tonal-reveal" data-moment="opening-curtain" aria-hidden="true" />
           {stagePlate ? (
             <figure className="hero-backdrop-figure">
               <ResponsiveImage
@@ -60,11 +48,7 @@ export default async function HomePage({
                 eager
                 className="hero-backdrop-img"
               />
-              <figcaption
-                data-concept-label=""
-                className="concept-badge absolute bottom-5 right-5 z-10"
-                lang={locale}
-              >
+              <figcaption data-concept-label="" className="concept-badge absolute bottom-5 right-5 z-10" lang={locale}>
                 {strings.conceptPlateCaption}
               </figcaption>
             </figure>
@@ -87,7 +71,7 @@ export default async function HomePage({
             </p>
 
             <div className="flex flex-wrap items-center gap-8 border-t border-line-stage pt-6 lg:max-w-xl">
-              <Link href={`/${locale}/kuchipudi/`} className="stage-trigger" lang={locale}>
+              <Link href={`/${locale}/traditions/kuchipudi/`} className="stage-trigger" lang={locale}>
                 {strings.heroCtaPrimary} <span aria-hidden="true">→</span>
               </Link>
               <Link href={`/${locale}/theatre/`} className="stage-trigger" lang={locale}>
@@ -123,7 +107,9 @@ export default async function HomePage({
             <div key={dup} className="flex items-center gap-10">
               <span>Kuchipudi</span>
               <span className="jati-marquee-accent">·</span>
-              <span className="te" lang="te">కూచిపూడి</span>
+              <span className="te" lang="te">
+                కూచిపూడి
+              </span>
               <span className="jati-marquee-accent">·</span>
               <span>Bharatanatyam</span>
               <span className="jati-marquee-accent">·</span>
@@ -143,6 +129,31 @@ export default async function HomePage({
           ))}
         </div>
       </div>
+
+      <nav aria-label={strings.actRhythmLabel} className="act-rhythm-bar">
+        <ol className="no-scrollbar mx-auto flex max-w-[1440px] items-center gap-1 overflow-x-auto px-4 sm:justify-center sm:gap-2 sm:px-6">
+          {[
+            { id: "act-1", label: strings.actOneShort },
+            { id: "act-2", label: strings.actTwoShort },
+            { id: "act-3", label: strings.actThreeShort },
+            { id: "act-4", label: strings.actFourShort },
+            { id: "act-5", label: strings.actFiveShort },
+          ].map((act, index) => (
+            <li key={act.id} className="shrink-0">
+              <a
+                href={`#${act.id}`}
+                data-act-link={act.id}
+                data-active={index === 0 ? "true" : "false"}
+                aria-current={index === 0 ? "location" : undefined}
+                lang={locale}
+                className="act-rhythm-link mono-label"
+              >
+                {act.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <EightWorldsSection locale={locale} strings={strings} traditions={traditions} />
 
@@ -165,11 +176,7 @@ export default async function HomePage({
               sizes="100vw"
               className="h-full w-full object-cover object-top"
             />
-            <figcaption
-              data-concept-label=""
-              className="concept-badge absolute bottom-5 right-5 z-10"
-              lang={locale}
-            >
+            <figcaption data-concept-label="" className="concept-badge absolute bottom-5 right-5 z-10" lang={locale}>
               {strings.conceptPlateCaption}
             </figcaption>
           </figure>
@@ -177,7 +184,10 @@ export default async function HomePage({
 
         <div className="cinema-veil" />
 
-        <div data-reveal="" className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-6 pb-16 pt-28 sm:px-12 lg:px-16">
+        <div
+          data-reveal=""
+          className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-6 pb-16 pt-28 sm:px-12 lg:px-16"
+        >
           <p className="mono-label text-gold" lang={locale}>
             {strings.actFourEyebrow}
           </p>
@@ -204,7 +214,7 @@ export default async function HomePage({
               {strings.actFiveTitle}
             </h2>
           </div>
-          <LazyIsland island="tala" locale={locale} strings={strings}>
+          <LazyIsland island="tala" locale={locale} strings={pickStrings(strings, TALA_MANDALA_KEYS)}>
             <TalaResting locale={locale} strings={strings} />
           </LazyIsland>
           <Link href={`/${locale}/tala/`} className="stage-trigger mt-10 w-fit" lang={locale}>

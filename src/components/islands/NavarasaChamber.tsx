@@ -1,27 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import {
-  NAVARASA_CATALOG,
-  getRasaByKey,
-  stepRasaIndex,
-} from "@/lib/navarasa/catalog";
+import { NAVARASA_CATALOG, getRasaByKey, stepRasaIndex } from "@/lib/navarasa/catalog";
 import { dur } from "@/styles/motion";
+import { NavarasaView } from "@/components/islands/NavarasaView";
+
+export const NAVARASA_KEYS = ["navarasaTitle", "sthayibhavaLabel", "deityLabel"] as const;
+
+export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
 
 interface NavarasaChamberProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: NavarasaStrings;
+}
+
+function readInitialRasaIndex(): number {
+  if (typeof window === "undefined") return 0;
+  const rawRasa = new URLSearchParams(window.location.search).get("rasa");
+  if (!rawRasa) return 0;
+  const idx = NAVARASA_CATALOG.findIndex((r) => r.id === rawRasa);
+  return idx >= 0 ? idx : 0;
 }
 
 export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState<number>(readInitialRasaIndex);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
   // The last rasa's colour stays underneath while the new one fades in over dur-8 (spec v11 9.4).
   const shownRgb = useRef(active.rgb);
   const [outgoingRgb, setOutgoingRgb] = useState<readonly number[] | null>(null);
+
+  const selectRasaIndex = (nextIndex: number) => {
+    setActiveIndex(nextIndex);
+    const chosen = NAVARASA_CATALOG[nextIndex];
+    if (!chosen || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    params.set("rasa", chosen.id);
+    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  };
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ls:mood", { detail: [...active.rgb] }));
@@ -46,115 +64,27 @@ export function NavarasaChamber({ locale, strings }: NavarasaChamberProps) {
     else if (ev.key === "End") nextIndex = NAVARASA_CATALOG.length - 1;
     if (nextIndex === null) return;
     ev.preventDefault();
-    setActiveIndex(nextIndex);
+    selectRasaIndex(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
   // Digits 1-9 select a rasa only while focus is inside the chamber.
   const handleChamberKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
     const byNum = getRasaByKey(ev.key);
-    if (byNum) setActiveIndex(byNum.index - 1);
+    if (byNum) selectRasaIndex(byNum.index - 1);
   };
 
-  const auraStyle = {
-    "--rasa-rgb": `${active.rgb[0]} ${active.rgb[1]} ${active.rgb[2]}`,
-  } as CSSProperties;
-
   return (
-    <div data-moment="navarasa-aura" className="flex flex-col gap-8" onKeyDown={handleChamberKeyDown}>
-      <div
-        role="tablist"
-        aria-label={strings.navarasaTitle}
-        className="grid grid-cols-3 gap-2 sm:grid-cols-9"
-        onKeyDown={handleTablistKeyDown}
-      >
-        {NAVARASA_CATALOG.map((rasa, idx) => {
-          const selected = idx === activeIndex;
-          return (
-            <button
-              key={rasa.id}
-              id={`rasa-tab-${rasa.id}`}
-              ref={(el) => {
-                tabRefs.current[idx] = el;
-              }}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-controls="rasa-panel"
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActiveIndex(idx)}
-              lang={locale}
-              className={`hairline-btn flex-col gap-0.5 px-2 py-2 text-xs ${
-                selected ? "border-gold bg-gold/20 text-gold-bright" : ""
-              }`}
-            >
-              <span className="mono-label text-[10px]">0{rasa.index}</span>
-              <span className="truncate max-w-full">{rasa.name[locale]}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <article
-        id="rasa-panel"
-        role="tabpanel"
-        aria-labelledby={`rasa-tab-${active.id}`}
-        style={auraStyle}
-        className="aura-panel rounded border border-line-stage p-6 sm:p-10"
-      >
-        {outgoingRgb ? (
-          <span
-            aria-hidden="true"
-            className="aura-layer"
-            style={{ "--rasa-rgb": `${outgoingRgb[0]} ${outgoingRgb[1]} ${outgoingRgb[2]}` } as CSSProperties}
-          />
-        ) : null}
-        <span key={active.id} aria-hidden="true" className="aura-layer aura-layer-in" />
-        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
-          <div className="flex flex-col gap-3 lg:col-span-7">
-            <span className="mono-label text-gold-bright">
-              0{active.index} · <span lang="und-Latn" translate="no">{active.iast}</span> ·{" "}
-              <span lang="en">{active.sourceRef}</span>
-            </span>
-            <h2 className="display-serif text-4xl sm:text-5xl text-paper" lang={locale}>
-              {active.name[locale]}
-            </h2>
-            <p className="text-base text-paper/90" lang={locale}>
-              {active.abhinayaCue[locale]}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-4 border-t border-line-stage pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <dl className="grid grid-cols-2 gap-4">
-              <div>
-                <dt className="mono-label text-gold-bright" lang={locale}>
-                  {strings.sthayibhavaLabel}
-                </dt>
-                <dd className="mt-1 text-sm text-paper" lang={locale}>
-                  {active.sthayibhava[locale]}
-                </dd>
-              </div>
-              <div>
-                <dt className="mono-label text-gold-bright" lang={locale}>
-                  {strings.deityLabel}
-                </dt>
-                <dd className="mt-1 text-sm text-paper" lang={locale}>
-                  {active.deity[locale]}
-                </dd>
-              </div>
-            </dl>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={`/${locale}/traditions/${active.traditionId}/`}
-                className="hairline-btn text-sm"
-                lang={locale}
-              >
-                {strings.openTradition}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
+    <NavarasaView
+      locale={locale}
+      strings={strings}
+      activeIndex={activeIndex}
+      interactive
+      outgoingRgb={outgoingRgb}
+      tabRefs={tabRefs}
+      onSelectIndex={selectRasaIndex}
+      onTablistKeyDown={handleTablistKeyDown}
+      onChamberKeyDown={handleChamberKeyDown}
+    />
   );
 }

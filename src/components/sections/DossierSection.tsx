@@ -27,11 +27,7 @@ export function DossierSection({ section, numeral, locale, index, children }: Do
         {section.paragraphs.map((paragraph, i) => {
           const text = pickText(paragraph.text, locale);
           return (
-            <p
-              key={i}
-              lang={text.lang}
-              className="max-w-[68ch] text-[1.0625rem] leading-[1.7] text-body"
-            >
+            <p key={i} lang={text.lang} className="max-w-[68ch] text-[1.0625rem] leading-[1.7] text-body">
               {text.text}
               <CitationMarks refs={paragraph.sources} index={index} />
             </p>

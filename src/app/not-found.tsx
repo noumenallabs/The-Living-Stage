@@ -17,22 +17,63 @@ export default function NotFound() {
   return (
     <html lang="en" className={fontClasses}>
       <body>
-        <main id="main-content" className="surface-stage flex min-h-svh flex-col justify-center px-6 py-24 sm:px-12">
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-10">
-            <p className="mono-label text-gold">404</p>
-            {[en, te].map((s) => (
-              <section key={s === en ? "en" : "te"} lang={s === en ? "en" : "te"} className="flex flex-col gap-5">
-                <h1 className="hero-title display-serif text-4xl text-paper sm:text-6xl">{s.notFoundTitle}</h1>
-                <p className="text-base text-paper/85">{s.notFoundBody}</p>
-                <Link
-                  href={s === en ? "/en/" : "/te/"}
-                  className="stage-trigger w-fit"
-                  lang={s === en ? "en" : "te"}
-                >
-                  {s.notFoundHome} <span aria-hidden="true">→</span>
-                </Link>
+        <main id="main-content" className="surface-stage flex min-h-svh flex-col justify-center px-6 py-20 sm:px-12">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-10">
+            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line-stage pb-5">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-gold-bright/70" aria-hidden="true" />
+                <p className="display-serif text-sm tracking-[0.18em] uppercase text-paper/90">
+                  {en.siteTitle} <span aria-hidden="true">·</span>{" "}
+                  <span lang="te" className="tracking-normal normal-case">
+                    {te.siteTitle}
+                  </span>
+                </p>
+              </div>
+              <p className="mono-label text-gold-bright">404 · STAGE ARCHIVE</p>
+            </header>
+
+            <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+              <section lang="en" className="flex flex-col gap-5">
+                <h1 className="hero-title display-serif text-4xl text-paper sm:text-5xl">{en.notFoundTitle}</h1>
+                <p className="text-base leading-relaxed text-paper/85">{en.notFoundBody}</p>
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Link href="/en/" className="stage-trigger w-fit" lang="en">
+                    {en.notFoundHome} <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link href="/en/atlas/" className="footer-link touch-target text-xs" lang="en">
+                    {en.navAtlas}
+                  </Link>
+                  <Link href="/en/theatre/" className="footer-link touch-target text-xs" lang="en">
+                    {en.navStudy}
+                  </Link>
+                  <Link href="/en/tala/" className="footer-link touch-target text-xs" lang="en">
+                    {en.navTala}
+                  </Link>
+                </div>
               </section>
-            ))}
+
+              <section
+                lang="te"
+                className="flex flex-col gap-5 border-t border-line-stage pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"
+              >
+                <h2 className="hero-title display-serif text-3xl text-paper sm:text-4xl">{te.notFoundTitle}</h2>
+                <p className="text-base text-paper/85">{te.notFoundBody}</p>
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Link href="/te/" className="stage-trigger w-fit" lang="te">
+                    {te.notFoundHome} <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link href="/te/atlas/" className="footer-link touch-target text-xs" lang="te">
+                    {te.navAtlas}
+                  </Link>
+                  <Link href="/te/theatre/" className="footer-link touch-target text-xs" lang="te">
+                    {te.navStudy}
+                  </Link>
+                  <Link href="/te/tala/" className="footer-link touch-target text-xs" lang="te">
+                    {te.navTala}
+                  </Link>
+                </div>
+              </section>
+            </div>
           </div>
         </main>
       </body>

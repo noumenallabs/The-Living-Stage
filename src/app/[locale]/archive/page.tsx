@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
-import { pageTitle } from "@/lib/i18n/pageTitle";
-import { getStrings, normalizeLocale, type Locale, type UiStrings } from "@/lib/i18n/strings";
+import { getStrings, normalizeLocale, pickStrings, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import {
   loadAllCorrections,
   loadAllEmbeds,
+  loadAllRooms,
   loadAllSources,
   loadAllTraditions,
   loadTraditionById,
@@ -11,30 +10,18 @@ import {
   type TSource,
 } from "@/lib/content/loader";
 import { pickText } from "@/lib/content/pick";
-import { pageUrl } from "@/lib/seo/site";
+import { createRoomMetadata, pageUrl } from "@/lib/seo/site";
 import { CorrectionForm, type CorrectionRoom } from "@/components/ui/CorrectionForm";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { ArchiveFilter } from "@/components/islands/ArchiveFilter";
+import { ARCHIVE_FILTER_KEYS, CORRECTION_FORM_KEYS } from "@/lib/i18n/islandKeys";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    title: pageTitle(strings.archiveTitle, strings),
-    alternates: roomAlternates(locale, "/archive"),
-    ...roomSocial(locale, "/archive", strings.navArchive),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "/archive",
+  title: (s) => s.archiveTitle,
+  socialAlt: (s) => s.navArchive,
+});
 
-export default async function ArchivePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function ArchivePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const strings = getStrings(locale);
@@ -42,9 +29,29 @@ export default async function ArchivePage({
   const sources = loadAllSources();
   const embeds = loadAllEmbeds();
   const corrections = loadAllCorrections();
+  const allTraditions = loadAllTraditions();
+  const allRooms = loadAllRooms();
+  const sourceTraditions = new Map<string, Set<string>>();
+  for (const room of allRooms) {
+    for (const section of room.sections) {
+      for (const p of section.paragraphs) {
+        for (const ref of p.sources) {
+          let set = sourceTraditions.get(ref.sourceId);
+          if (!set) {
+            set = new Set<string>();
+            sourceTraditions.set(ref.sourceId, set);
+          }
+          set.add(room.id);
+        }
+      }
+    }
+  }
   const tiers = ["T1", "T2", "T3", "T4"] as const;
   // Spec v11 2.4: the newest correction's date; ISO dates sort as text.
-  const lastCorrected = corrections.map((c) => c.date).sort().at(-1);
+  const lastCorrected = corrections
+    .map((c) => c.date)
+    .sort()
+    .at(-1);
   // The form's room list: each room's route key and its name in the visitor's language.
   const roomList: { value: string; route: string; label: string }[] = [
     { value: "entrance", route: "", label: strings.siteTitle },
@@ -54,9 +61,18 @@ export default async function ArchivePage({
     { value: "/navarasa", route: "/navarasa", label: strings.navNavarasa },
     { value: "/atlas", route: "/atlas", label: strings.navAtlas },
     { value: "/archive", route: "/archive", label: strings.navArchive },
-    ...loadAllTraditions().map((t) => ({ value: `/traditions/${t.id}`, route: `/traditions/${t.id}`, label: t.name[locale] })),
+    ...allTraditions.map((t) => ({
+      value: `/traditions/${t.id}`,
+      route: `/traditions/${t.id}`,
+      label: t.name[locale],
+    })),
   ];
-  const rooms: CorrectionRoom[] = roomList.map((r) => ({ value: r.value, label: r.label, url: pageUrl(locale, r.route) }));
+  const rooms: CorrectionRoom[] = roomList.map((r) => ({
+    value: r.value,
+    label: r.label,
+    url: pageUrl(locale, r.route),
+  }));
+  const traditionOptions = allTraditions.map((t) => ({ id: t.id, label: t.name[locale] }));
 
   return (
     <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
@@ -71,15 +87,25 @@ export default async function ArchivePage({
           <h2 className="mono-label text-indigo" lang={locale}>
             {strings.archiveSources}
           </h2>
+          <ArchiveFilter
+            locale={locale}
+            strings={pickStrings(strings, ARCHIVE_FILTER_KEYS)}
+            traditions={traditionOptions}
+            totalCount={sources.length}
+          />
           {tiers.map((tier) => {
             const group = sources.filter((s) => s.tier === tier);
             if (group.length === 0) return null;
             return (
-              <div key={tier} className="flex flex-col gap-3">
+              <div key={tier} data-archive-tier-group={tier} className="flex flex-col gap-3">
                 <h3 className="mono-label text-xs text-vermilion">{tier}</h3>
                 <ul className="flex flex-col gap-3">
                   {group.map((src) => (
-                    <SourceItem key={src.id} source={src} />
+                    <SourceItem
+                      key={src.id}
+                      source={src}
+                      citingTraditions={[...(sourceTraditions.get(src.id) ?? [])]}
+                    />
                   ))}
                 </ul>
               </div>
@@ -103,9 +129,7 @@ export default async function ArchivePage({
             {strings.archiveCorrections}
           </h2>
           <p className="text-sm text-body" lang={locale}>
-            {lastCorrected
-              ? `${strings.correctionLastLabel}: ${lastCorrected}`
-              : strings.correctionNone}
+            {lastCorrected ? `${strings.correctionLastLabel}: ${lastCorrected}` : strings.correctionNone}
           </p>
           <ul className="flex flex-col gap-3">
             {corrections.map((c, idx) => (
@@ -134,20 +158,37 @@ export default async function ArchivePage({
           <p className="mono-label text-xs text-vermilion" lang={locale}>
             {strings.correctionWeek}
           </p>
-          <CorrectionForm locale={locale} strings={strings} rooms={rooms} />
+          <CorrectionForm locale={locale} strings={pickStrings(strings, CORRECTION_FORM_KEYS)} rooms={rooms} />
         </section>
       </div>
     </section>
   );
 }
 
-function SourceItem({ source }: { source: TSource }) {
+function SourceItem({ source, citingTraditions }: { source: TSource; citingTraditions: readonly string[] }) {
   const meta = [source.author, source.publisher, source.year ? String(source.year) : undefined]
     .filter(Boolean)
     .join(" · ");
+  const searchBlob = [
+    source.title,
+    source.author,
+    source.publisher,
+    source.year ? String(source.year) : "",
+    source.tier,
+    ...citingTraditions,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
   return (
     <li
       lang="en"
+      data-archive-source=""
+      data-source-tier={source.tier}
+      data-source-traditions={citingTraditions.join(",")}
+      data-source-search={searchBlob}
       className="rounded border border-line-paper bg-paper-soft p-4 text-sm text-body"
     >
       <p className="mono-label text-xs text-indigo">{meta}</p>
@@ -170,15 +211,7 @@ function SourceItem({ source }: { source: TSource }) {
   );
 }
 
-function PerformanceCredit({
-  embed,
-  locale,
-  strings,
-}: {
-  embed: TEmbed;
-  locale: Locale;
-  strings: UiStrings;
-}) {
+function PerformanceCredit({ embed, locale, strings }: { embed: TEmbed; locale: Locale; strings: UiStrings }) {
   const item = pickText(embed.item, locale);
   const tradition = loadTraditionById(embed.tradition);
   return (
@@ -206,7 +239,12 @@ function PerformanceCredit({
           {strings.embedChannel}
         </dt>
         <dd>
-          <a href={embed.channelUrl} target="_blank" rel="noopener" className="inline-flex min-h-[44px] min-w-[44px] items-center underline underline-offset-4">
+          <a
+            href={embed.channelUrl}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center underline underline-offset-4"
+          >
             {embed.channel}
           </a>
         </dd>

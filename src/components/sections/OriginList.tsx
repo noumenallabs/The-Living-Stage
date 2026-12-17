@@ -26,9 +26,7 @@ export function OriginList({ locale, label, traditions, activeId }: OriginListPr
                 <span lang={locale} className="flex items-center gap-2 text-[1.0625rem] text-ink">
                   <span
                     aria-hidden="true"
-                    className={`inline-block size-2 shrink-0 rounded-full ${
-                      current ? "bg-vermilion" : "bg-indigo/40"
-                    }`}
+                    className={`inline-block size-2 shrink-0 rounded-full ${current ? "bg-vermilion" : "bg-indigo/65"}`}
                   />
                   {t.name[locale]}
                 </span>

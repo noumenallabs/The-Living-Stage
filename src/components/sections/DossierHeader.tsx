@@ -22,14 +22,15 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
       >
         {tradition.name[locale]}
       </h1>
-      <p
-        lang={otherLocale}
-        className="display-serif text-[clamp(1.25rem,2.6vw,2rem)] text-indigo"
-      >
+      <p lang={otherLocale} className="display-serif text-[clamp(1.25rem,2.6vw,2rem)] text-indigo">
         {tradition.name[otherLocale]}
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href={`/${locale}/theatre/#perf-${tradition.id}`} className="hairline-btn-paper text-sm font-medium" lang={locale}>
+        <Link
+          href={`/${locale}/theatre/#perf-${tradition.id}`}
+          className="hairline-btn-paper text-sm font-medium"
+          lang={locale}
+        >
           {strings.heroCtaSecondary}
         </Link>
         <Link href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>

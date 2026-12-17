@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { soundscape } from "@/lib/audio/soundscape";
 import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
+
+export const EMBED_FACADE_KEYS = ["embedWatchFor", "embedOptInHint"] as const;
+export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
 
 export interface WatchForNote {
   atSec: number;
@@ -15,7 +17,7 @@ export interface WatchForNote {
 
 interface EmbedFacadeProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: EmbedFacadeStrings;
   videoId: string;
   /** Accessible name for the play button and the iframe title, e.g. "Play: Satyabhama — Vempati Lakshmi Kameswari". */
   label: string;
@@ -28,7 +30,7 @@ interface EmbedFacadeProps {
 /**
  * A light facade (spec 4.2): the poster and a real button load first. The privacy-enhanced
  * player is added to the page only when the visitor presses play, or a watch-for note.
- * Playing a performance silences the synthesized sound (spec 3.4).
+ * Playing a performance dispatches ls:video-play so SoundscapeEngine silences active audio (spec 3.4).
  */
 export function EmbedFacade({ locale, strings, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
   // startSec: where to start, or null for the start. nonce remounts the iframe so a repeat press reloads it.
@@ -41,18 +43,20 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
   useEffect(() => {
     const frame = frameRef.current;
     if (near || !frame) return undefined;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        setNear(true);
-        io.disconnect();
-      }
-    }, { rootMargin: "50% 0px" });
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "50% 0px" },
+    );
     io.observe(frame);
     return () => io.disconnect();
   }, [near]);
 
   const begin = (startSec: number | null) => {
-    if (soundscape.isDroneActive()) soundscape.stopTanpura();
     window.dispatchEvent(new CustomEvent("ls:video-play"));
     setRequest((prev) => ({ startSec, nonce: (prev?.nonce ?? 0) + 1 }));
   };
@@ -80,25 +84,26 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                   src={posterUrl(videoId)}
                   width={480}
                   height={360}
-                  loading="eager"
-                  fetchPriority={priority ? "high" : "auto"}
-                  decoding="async"
+                  loading={priority ? "eager" : "lazy"}
+                  fetchPriority={priority ? "high" : "low"}
+                  decoding={priority ? "sync" : "async"}
                   alt=""
                   className="embed-frame-media"
                 />
               </picture>
             ) : null}
-            <button
-              type="button"
-              aria-label={label}
-              onClick={() => begin(null)}
-              className="embed-play"
-            >
-              <Play className="h-8 w-8" aria-hidden="true" />
+            <button type="button" aria-label={label} onClick={() => begin(null)} className="embed-play native-press">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold-bright/60 bg-stage-deep/75 backdrop-blur-md">
+                <Play className="h-7 w-7 translate-x-0.5" aria-hidden="true" />
+              </span>
             </button>
           </>
         )}
       </div>
+
+      <p className="text-xs leading-relaxed text-paper/75" lang={locale}>
+        {strings.embedOptInHint}
+      </p>
 
       {watchFor.length > 0 ? (
         <div className="flex flex-col gap-2">
@@ -111,9 +116,11 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
                 <button
                   type="button"
                   onClick={() => begin(w.atSec)}
-                  className="hairline-btn w-full justify-start gap-3 text-left text-sm"
+                  className="native-press hairline-btn w-full justify-start gap-3 rounded-xl border border-line-stage bg-stage-deep/55 px-3 py-2 text-left text-sm lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-3.5"
                 >
-                  <span className="mono-label text-gold-bright">{formatTimecode(w.atSec)}</span>
+                  <span className="mono-label shrink-0 rounded-full bg-gold/15 px-2.5 py-0.5 text-gold-bright lg:bg-transparent lg:px-0 lg:py-0">
+                    {formatTimecode(w.atSec)}
+                  </span>
                   <span lang={w.lang}>{w.note}</span>
                 </button>
               </li>

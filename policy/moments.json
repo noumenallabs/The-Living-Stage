@@ -1,8 +1,8 @@
 [
-  { "id": "opening-curtain",     "route": "",          "trigger": "load",                                  "ms": 1600 },
-  { "id": "act-change",          "route": "",          "trigger": "scroll:#act-4",                         "ms": 600 },
-  { "id": "room-morph",          "route": "",          "trigger": "nav:[data-tradition='kathakali'] a",    "ms": 800 },
-  { "id": "mudra-constellation", "route": "",          "trigger": "scroll:#act-3",                         "ms": 800 },
-  { "id": "tala-strike",         "route": "",          "trigger": "click:[data-tala-ring]",                "ms": 600 },
-  { "id": "navarasa-aura",       "route": "/navarasa", "trigger": "click:#rasa-tab-karuna",                "ms": 800 }
+  { "id": "opening-curtain", "route": "", "trigger": "load", "ms": 1600 },
+  { "id": "act-change", "route": "", "trigger": "scroll:#act-4", "ms": 600 },
+  { "id": "room-morph", "route": "", "trigger": "nav:[data-tradition='kathakali'] a", "ms": 800 },
+  { "id": "mudra-constellation", "route": "", "trigger": "scroll:#act-3", "ms": 800 },
+  { "id": "tala-strike", "route": "", "trigger": "click:[data-tala-ring]", "ms": 600 },
+  { "id": "navarasa-aura", "route": "/navarasa", "trigger": "click:#rasa-tab-karuna", "ms": 800 }
 ]
