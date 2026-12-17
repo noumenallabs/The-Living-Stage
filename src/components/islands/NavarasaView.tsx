@@ -1,7 +1,7 @@
 // Server-safe presentational layout for the Navarasa Chamber.
 // Shared between the static NavarasaResting fallback and the hydrated NavarasaChamber island so layout geometry is identical (CLS = 0).
 import { RoomLink } from "@/components/ui/RoomLink";
-import type { CSSProperties, KeyboardEvent, RefObject } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from "react";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
 
@@ -17,6 +17,8 @@ export interface NavarasaViewProps {
   onSelectIndex?: (idx: number) => void;
   onTablistKeyDown?: (ev: KeyboardEvent<HTMLDivElement>) => void;
   onChamberKeyDown?: (ev: KeyboardEvent<HTMLDivElement>) => void;
+  /** The share control: a live button in the island, a still placeholder in the resting state. */
+  share?: ReactNode;
 }
 
 export function NavarasaView({
@@ -29,6 +31,7 @@ export function NavarasaView({
   onSelectIndex,
   onTablistKeyDown,
   onChamberKeyDown,
+  share,
 }: NavarasaViewProps) {
   const active = NAVARASA_CATALOG[activeIndex] ?? NAVARASA_CATALOG[0]!;
   const auraStyle = {
@@ -150,6 +153,7 @@ export function NavarasaView({
                   ? `${active.traditionName.te} సంప్రదాయ వివరాలు`
                   : `Open ${active.traditionName.en} Dossier`}
               </RoomLink>
+              {share}
             </div>
           </div>
         </div>

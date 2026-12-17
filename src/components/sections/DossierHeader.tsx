@@ -1,6 +1,7 @@
 import { RoomLink } from "@/components/ui/RoomLink";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
 import type { TTradition } from "@/lib/content/loader";
+import { ShareButton } from "@/components/islands/ShareButton";
 
 interface DossierHeaderProps {
   locale: Locale;
@@ -36,6 +37,14 @@ export function DossierHeader({ locale, otherLocale, strings, tradition }: Dossi
         <RoomLink href={`/${locale}/mudras/`} className="hairline-btn-paper text-sm" lang={locale}>
           {strings.navMudras}
         </RoomLink>
+        <ShareButton
+          locale={locale}
+          shareLabel={strings.shareLabel}
+          shareCopied={strings.shareCopied}
+          shareFailed={strings.shareFailed}
+          title={tradition.name[locale]}
+          tone="paper"
+        />
       </div>
     </header>
   );

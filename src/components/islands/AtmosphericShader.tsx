@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { prefersReducedMotion } from "@/styles/motion";
+import { prefersReducedMotion, subscribeReducedMotion, syncMotionAttributes } from "@/styles/motion";
 
 declare global {
   interface Window {
@@ -41,7 +41,6 @@ export function canvasAllowed(): boolean {
   return true;
 }
 
-const subscribeNever = () => () => undefined;
 const serverCanvasOff = () => false;
 
 interface Ember {
@@ -56,7 +55,7 @@ interface Ember {
 export function AtmosphericShader() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   // Read after hydration; the server renders no canvas, so there is nothing to mismatch.
-  const canvasOn = useSyncExternalStore(subscribeNever, canvasAllowed, serverCanvasOff);
+  const canvasOn = useSyncExternalStore(subscribeReducedMotion, canvasAllowed, serverCanvasOff);
 
   // Track active Act I-V chapter rhythm links as sections scroll into view.
   useEffect(() => {
@@ -108,15 +107,7 @@ export function AtmosphericShader() {
       a: 0.22 + (i % 4) * 0.12,
     }));
 
-    const applyMotionFlag = () => {
-      const reduced = prefersReducedMotion();
-      const frozenStr = reduced ? "true" : "false";
-      const readyStr = reduced ? "false" : "true";
-      const ds = document.documentElement.dataset;
-      if (ds.motionFrozen !== frozenStr) ds.motionFrozen = frozenStr;
-      if (ds.motionReady !== readyStr) ds.motionReady = readyStr;
-      return reduced;
-    };
+    const applyMotionFlag = () => syncMotionAttributes();
 
     const resize = () => {
       if (!canvas) return;
@@ -277,8 +268,7 @@ export function AtmosphericShader() {
         : null;
     if (canvas) observer?.observe(canvas);
 
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onMotionChange = () => {
+    const unsubscribeMotion = subscribeReducedMotion(() => {
       frozen = applyMotionFlag();
       if (frozen) {
         if (rafId) {
@@ -288,7 +278,7 @@ export function AtmosphericShader() {
       } else {
         resumeLoop();
       }
-    };
+    });
 
     if (ctx && !frozen) {
       rafId = window.requestAnimationFrame(tick);
@@ -298,26 +288,23 @@ export function AtmosphericShader() {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("ls:mood", onMood);
     window.addEventListener("ls:beat", onBeat);
-    window.addEventListener("ls:motion-change", onMotionChange);
     document.addEventListener("pointerover", onPointerOver);
     document.addEventListener("pointerout", onPointerOut);
     document.addEventListener("focusin", onPointerOver);
     document.addEventListener("visibilitychange", onVisibility);
-    mediaQuery.addEventListener("change", onMotionChange);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
+      unsubscribeMotion();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("ls:mood", onMood);
       window.removeEventListener("ls:beat", onBeat);
-      window.removeEventListener("ls:motion-change", onMotionChange);
       document.removeEventListener("pointerover", onPointerOver);
       document.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("focusin", onPointerOver);
       document.removeEventListener("visibilitychange", onVisibility);
-      mediaQuery.removeEventListener("change", onMotionChange);
     };
   }, [canvasOn]);
 

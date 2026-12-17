@@ -1018,6 +1018,10 @@ nav.site-dock {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .jati-marquee-track,
   .constellation-dot,
   .opening-tonal-reveal,
@@ -1039,6 +1043,19 @@ nav.site-dock {
     opacity: 0;
     display: none;
   }
+
+  html[data-motion-ready="true"] [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html[data-motion-ready="true"] [data-act-wipe] {
+    clip-path: none;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
 }
 
 html[data-reduced-motion="true"] .jati-marquee-track,
@@ -1055,6 +1072,15 @@ html[data-reduced-motion="true"] [data-act-wipe] {
 html[data-reduced-motion="true"] .opening-tonal-reveal {
   opacity: 0;
   display: none;
+}
+
+html[data-reduced-motion="true"][data-motion-ready="true"] [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-reduced-motion="true"][data-motion-ready="true"] [data-act-wipe] {
+  clip-path: none;
 }
 
 /* Telugu overrides for Latin typographic classes (E1 WP-A, F5/F6).
