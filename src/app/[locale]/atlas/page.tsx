@@ -56,7 +56,7 @@ export default async function AtlasPage({ params }: { params: Promise<{ locale: 
           locale={locale}
           idleHint={strings.atlasIdleHint}
           traditions={traditionMeta}
-          mapSlot={<IndiaOriginMap locale={locale} tone="paper" />}
+          mapSlot={<IndiaOriginMap locale={locale} tone="paper" mapLabel={strings.indiaMapLabel} />}
         >
           <ul className="grid min-w-0 gap-4 sm:grid-cols-2">
             {traditions.map((tr) => {
@@ -65,7 +65,7 @@ export default async function AtlasPage({ params }: { params: Promise<{ locale: 
                 <li
                   key={tr.id}
                   data-atlas-tradition={tr.id}
-                  className="flex flex-col justify-between gap-3 rounded border border-line-paper bg-paper-soft p-5 transition-colors hover:border-vermilion"
+                  className="atlas-card flex flex-col justify-between gap-3 rounded border border-line-paper bg-paper-soft p-5 hover:border-vermilion focus-within:border-vermilion"
                 >
                   <div>
                     <p className="mono-label text-xs text-vermilion" lang={locale}>

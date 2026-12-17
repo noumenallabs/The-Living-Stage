@@ -176,6 +176,49 @@ test("reduced motion freezes canvas and skips curtain", async ({ page }) => {
   expect(frozen).toBe(true);
 });
 
+test("desktop TopBar marks active route with aria-current", async ({ page }) => {
+  test.skip(isMobile());
+  for (const r of ["", "/mudras", "/navarasa", "/archive"]) {
+    await visit(page, r);
+    const activeLinks = page.locator('header nav a[aria-current="page"]');
+    await expect(activeLinks).toHaveCount(1);
+    const expectedHref = `/${locale()}${r}/`;
+    await expect(activeLinks.first()).toHaveAttribute("href", expectedHref);
+  }
+});
+
+test("mudra grid aligns subgrid rows on desktop and keeps zero overflow", async ({ page }) => {
+  await visit(page, "/mudras");
+  const gridOverflow = await page.$eval(".mudra-grid", (el) => el.scrollWidth - el.clientWidth);
+  expect(gridOverflow, ".mudra-grid horizontal overflow").toBeLessThanOrEqual(0);
+
+  const footerOverflow = await page.$eval("footer", (el) => el.scrollWidth - el.clientWidth);
+  expect(footerOverflow, "footer horizontal overflow").toBeLessThanOrEqual(0);
+
+  if (!isMobile()) {
+    const firstRowClaimTops = await page.$$eval(".mudra-grid .mudra-claim", (els) =>
+      els.slice(0, 4).map((e) => Math.round(e.getBoundingClientRect().top)),
+    );
+    expect(firstRowClaimTops.length).toBe(4);
+    const maxDelta = Math.max(...firstRowClaimTops) - Math.min(...firstRowClaimTops);
+    expect(maxDelta, "subgrid claim top alignment delta px").toBeLessThanOrEqual(1);
+  }
+});
+
+test("Telugu pages keep tabular-nums and tracking on lang=en numeric readouts", async ({ page }) => {
+  test.skip(locale() !== "te");
+  await visit(page, "/mudras");
+  const styles = await page.$eval('.mudra-group-count[lang="en"]', (el) => {
+    const cs = getComputedStyle(el);
+    return {
+      variant: cs.fontVariantNumeric,
+      tracking: parseFloat(cs.letterSpacing) || 0,
+    };
+  });
+  expect(styles.variant).toContain("tabular-nums");
+  expect(styles.tracking).toBeGreaterThan(0);
+});
+
 test("keyboard focus is never obscured by fixed header or mobile dock", async ({ page }) => {
   for (const route of ["", "/atlas", "/archive"]) {
     await visit(page, route);

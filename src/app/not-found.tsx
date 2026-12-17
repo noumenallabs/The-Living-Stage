@@ -12,67 +12,99 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  const en = getStrings("en");
-  const te = getStrings("te");
+  const sections = [
+    { locale: "en" as const, strings: getStrings("en") },
+    { locale: "te" as const, strings: getStrings("te") },
+  ];
+
   return (
     <html lang="en" className={fontClasses}>
       <body>
-        <main id="main-content" className="surface-stage flex min-h-svh flex-col justify-center px-6 py-20 sm:px-12">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-10">
-            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line-stage pb-5">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-gold-bright/70" aria-hidden="true" />
-                <p className="display-serif text-sm tracking-[0.18em] uppercase text-paper/90">
-                  {en.siteTitle} <span aria-hidden="true">·</span>{" "}
-                  <span lang="te" className="tracking-normal normal-case">
-                    {te.siteTitle}
-                  </span>
-                </p>
-              </div>
-              <p className="mono-label text-gold-bright">404 · STAGE ARCHIVE</p>
-            </header>
-
-            <div className="grid gap-10 md:grid-cols-2 md:gap-12">
-              <section lang="en" className="flex flex-col gap-5">
-                <h1 className="hero-title display-serif text-4xl text-paper sm:text-5xl">{en.notFoundTitle}</h1>
-                <p className="text-base leading-relaxed text-paper/85">{en.notFoundBody}</p>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link href="/en/" className="stage-trigger w-fit" lang="en">
-                    {en.notFoundHome} <span aria-hidden="true">→</span>
-                  </Link>
-                  <Link href="/en/atlas/" className="footer-link touch-target text-xs" lang="en">
-                    {en.navAtlas}
-                  </Link>
-                  <Link href="/en/theatre/" className="footer-link touch-target text-xs" lang="en">
-                    {en.navStudy}
-                  </Link>
-                  <Link href="/en/tala/" className="footer-link touch-target text-xs" lang="en">
-                    {en.navTala}
-                  </Link>
-                </div>
-              </section>
-
-              <section
-                lang="te"
-                className="flex flex-col gap-5 border-t border-line-stage pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"
+        <main
+          id="main-content"
+          className="surface-stage flex min-h-svh flex-col items-center justify-center px-6 py-20 sm:px-12"
+        >
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-10">
+            <div className="flex flex-col items-center gap-5 text-center">
+              <svg
+                aria-hidden="true"
+                className="h-16 w-16 text-gold-bright"
+                fill="none"
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
               >
-                <h2 className="hero-title display-serif text-3xl text-paper sm:text-4xl">{te.notFoundTitle}</h2>
-                <p className="text-base text-paper/85">{te.notFoundBody}</p>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link href="/te/" className="stage-trigger w-fit" lang="te">
-                    {te.notFoundHome} <span aria-hidden="true">→</span>
-                  </Link>
-                  <Link href="/te/atlas/" className="footer-link touch-target text-xs" lang="te">
-                    {te.navAtlas}
-                  </Link>
-                  <Link href="/te/theatre/" className="footer-link touch-target text-xs" lang="te">
-                    {te.navStudy}
-                  </Link>
-                  <Link href="/te/tala/" className="footer-link touch-target text-xs" lang="te">
-                    {te.navTala}
-                  </Link>
-                </div>
-              </section>
+                <path
+                  d="M8 56V26C8 12.7452 18.7452 2 32 2C45.2548 2 56 12.7452 56 26V56"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M14 56V26C14 16.0589 22.0589 8 32 8C41.9411 8 50 16.0589 50 26V56"
+                  stroke="currentColor"
+                  strokeOpacity="0.55"
+                  strokeWidth="1.2"
+                />
+                <line stroke="currentColor" strokeWidth="1.2" x1="4" x2="60" y1="56" y2="56" />
+                <line stroke="currentColor" strokeWidth="1.2" x1="32" x2="32" y1="2" y2="8" />
+                <circle cx="32" cy="18" r="2.2" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+              <p
+                className="display-serif tabular-nums text-5xl tracking-[0.16em] text-gold-bright sm:text-6xl"
+                lang="en"
+              >
+                404
+              </p>
+            </div>
+
+            <div className="grid w-full grid-cols-1 gap-10 border-t border-line-stage pt-10 md:grid-cols-[1fr_1px_1fr] md:gap-12">
+              {sections.map(({ locale, strings }, index) => {
+                const quickLinks = [
+                  { href: `/${locale}/mudras/`, label: strings.navMudras },
+                  { href: `/${locale}/navarasa/`, label: strings.navNavarasa },
+                  { href: `/${locale}/atlas/`, label: strings.navAtlas },
+                ];
+
+                return (
+                  <div key={locale} className="contents">
+                    {index === 1 ? (
+                      <div aria-hidden="true" className="hidden self-stretch bg-line-stage md:block" />
+                    ) : null}
+                    <section
+                      lang={locale}
+                      className={`flex flex-col items-start gap-5 ${
+                        index === 1 ? "border-t border-line-stage pt-10 md:border-t-0 md:pt-0" : ""
+                      }`}
+                    >
+                      {index === 0 ? (
+                        <h1 className="hero-title display-serif text-3xl text-paper sm:text-5xl">
+                          {strings.notFoundTitle}
+                        </h1>
+                      ) : (
+                        <h2 className="hero-title display-serif text-2xl text-paper sm:text-4xl">
+                          {strings.notFoundTitle}
+                        </h2>
+                      )}
+                      <p className="max-w-md text-base text-paper/80">{strings.notFoundBody}</p>
+                      <div className="flex flex-col items-start gap-4 pt-2">
+                        <Link
+                          href={`/${locale}/`}
+                          className="touch-target mono-label inline-flex items-center gap-3 border border-line-stage-strong px-5 py-2.5 text-gold-bright hover:bg-gold/15"
+                          lang={locale}
+                        >
+                          {strings.notFoundHome} <span aria-hidden="true">→</span>
+                        </Link>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                          {quickLinks.map((item) => (
+                            <Link key={item.href} href={item.href} lang={locale} className="stage-trigger">
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </main>

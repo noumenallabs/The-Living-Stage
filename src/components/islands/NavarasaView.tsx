@@ -2,7 +2,7 @@
 // Shared between the static NavarasaResting fallback and the hydrated NavarasaChamber island so layout geometry is identical (CLS = 0).
 import { RoomLink } from "@/components/ui/RoomLink";
 import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from "react";
-import type { Locale, UiStrings } from "@/lib/i18n/strings";
+import { formatOpenTradition, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import { NAVARASA_CATALOG } from "@/lib/navarasa/catalog";
 
 export type NavarasaViewStrings = Pick<UiStrings, "navarasaTitle" | "sthayibhavaLabel" | "deityLabel">;
@@ -149,9 +149,7 @@ export function NavarasaView({
                 className="hairline-btn text-sm"
                 lang={locale}
               >
-                {locale === "te"
-                  ? `${active.traditionName.te} సంప్రదాయ వివరాలు`
-                  : `Open ${active.traditionName.en} Dossier`}
+                {formatOpenTradition(locale, active.traditionName[locale])} <span aria-hidden="true">→</span>
               </RoomLink>
               {share}
             </div>

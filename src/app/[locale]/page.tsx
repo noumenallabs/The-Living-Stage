@@ -63,7 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
             <h1 className="hero-title hero-monumental max-w-4xl text-paper" lang={locale}>
               <span className="hero-split-1">{strings.siteTitle}</span>
-              <span className="hero-monumental-italic">{strings.heroTitle}</span>
+              <span className="hero-monumental-accent">{strings.heroTitle}</span>
             </h1>
 
             <p className="display-serif max-w-xl text-xl text-paper/80 sm:text-2xl" lang={locale}>

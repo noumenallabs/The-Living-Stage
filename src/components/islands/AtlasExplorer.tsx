@@ -29,6 +29,11 @@ export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children 
       const isActive = nextId !== null && el.dataset.mapPin === nextId;
       el.setAttribute("class", isActive ? "pin-paper-active" : "pin-paper-idle");
       el.setAttribute("r", isActive ? "7" : "4.5");
+      const halo = el.nextElementSibling;
+      if (halo) {
+        halo.setAttribute("r", isActive ? "13" : "8");
+        halo.setAttribute("stroke-opacity", isActive ? "0.7" : "0.24");
+      }
     });
   };
 
