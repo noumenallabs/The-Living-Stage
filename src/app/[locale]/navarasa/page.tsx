@@ -1,28 +1,17 @@
-import type { Metadata } from "next";
 import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getSourceById } from "@/lib/content/loader";
 import { LazyIsland } from "@/components/islands/LazyIsland";
 import { NavarasaResting } from "@/components/islands/RestingStates";
 import { DraftNotice } from "@/components/ui/DraftNotice";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { createRoomMetadata } from "@/lib/seo/site";
 
 const NAVARASA_SOURCE_IDS = ["natya-shastra-ghosh", "abhinavabharati"] as const;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    title: pageTitle(strings.navarasaTitle, strings),
-    alternates: roomAlternates(locale, "/navarasa"),
-    ...roomSocial(locale, "/navarasa", strings.navNavarasa),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "/navarasa",
+  titleKey: "navarasaTitle",
+  socialTitleKey: "navNavarasa",
+});
 
 export default async function NavarasaPage({
   params,

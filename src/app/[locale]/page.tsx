@@ -1,7 +1,6 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { createRoomMetadata } from "@/lib/seo/site";
 import { getMediaById, loadAllMudras, loadAllTraditions } from "@/lib/content/loader";
 import { EightWorldsSection } from "@/components/sections/EightWorldsSection";
 import { MudraConstellationSection } from "@/components/sections/MudraConstellationSection";
@@ -13,19 +12,10 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    alternates: roomAlternates(locale, ""),
-    ...roomSocial(locale, "", strings.siteTitle),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "",
+  socialTitleKey: "siteTitle",
+});
 
 export default async function HomePage({
   params,

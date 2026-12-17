@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { pageTitle } from "@/lib/i18n/pageTitle";
 import { getStrings, normalizeLocale, type Locale, type UiStrings } from "@/lib/i18n/strings";
 import {
   loadAllCorrections,
@@ -11,24 +9,14 @@ import {
   type TSource,
 } from "@/lib/content/loader";
 import { pickText } from "@/lib/content/pick";
-import { pageUrl } from "@/lib/seo/site";
+import { createRoomMetadata, pageUrl } from "@/lib/seo/site";
 import { CorrectionForm, type CorrectionRoom } from "@/components/ui/CorrectionForm";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    title: pageTitle(strings.archiveTitle, strings),
-    alternates: roomAlternates(locale, "/archive"),
-    ...roomSocial(locale, "/archive", strings.navArchive),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "/archive",
+  titleKey: "archiveTitle",
+  socialTitleKey: "navArchive",
+});
 
 export default async function ArchivePage({
   params,

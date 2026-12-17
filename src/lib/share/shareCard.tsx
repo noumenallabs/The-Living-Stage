@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { CSSProperties } from "react";
 import { SHARE_IMAGE_SIZE, SHARE_TOKENS } from "./tokens";
-import type { Locale } from "@/lib/i18n/strings";
+import { getStrings, normalizeLocale, type Locale, type UiStrings } from "@/lib/i18n/strings";
 
 export const SHARE_IMAGE_TYPE = "image/png";
 
@@ -89,4 +89,29 @@ export async function renderShareCard({ locale, title, subtitle, eyebrow }: Shar
       ],
     },
   );
+}
+
+export interface StaticShareCardOptions {
+  titleKey: keyof UiStrings;
+  eyebrowKey?: keyof UiStrings;
+  subtitleKey?: keyof UiStrings;
+}
+
+/** Builds the Next.js GET handler for a static room's build-time share.png route. */
+export function createStaticShareCardHandler({
+  titleKey,
+  eyebrowKey = "siteTitle",
+  subtitleKey = "siteTagline",
+}: StaticShareCardOptions) {
+  return async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
+    const { locale: raw } = await params;
+    const locale = normalizeLocale(raw);
+    const strings = getStrings(locale);
+    return renderShareCard({
+      locale,
+      eyebrow: strings[eyebrowKey],
+      title: strings[titleKey],
+      subtitle: strings[subtitleKey],
+    });
+  };
 }

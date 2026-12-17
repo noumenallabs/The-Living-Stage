@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { pageTitle } from "@/lib/i18n/pageTitle";
 import Link from "next/link";
 import { LOCALES, getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { loadAllRooms, loadAllTraditions, type TRoom } from "@/lib/content/loader";
@@ -7,26 +5,17 @@ import { roomIsDraft } from "@/lib/content/draft";
 import { pickText } from "@/lib/content/pick";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { IndiaOriginMap } from "@/components/sections/IndiaOriginMap";
-import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { createRoomMetadata } from "@/lib/seo/site";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
-  const strings = getStrings(locale);
-  return {
-    title: pageTitle(strings.atlasTitle, strings),
-    alternates: roomAlternates(locale, "/atlas"),
-    ...roomSocial(locale, "/atlas", strings.navAtlas),
-  };
-}
+export const generateMetadata = createRoomMetadata({
+  route: "/atlas",
+  titleKey: "atlasTitle",
+  socialTitleKey: "navAtlas",
+});
 
 export default async function AtlasPage({
   params,
