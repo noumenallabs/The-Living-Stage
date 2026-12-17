@@ -48,7 +48,16 @@ export interface ResponsiveImageProps {
   origin?: string;
 }
 
-export function ResponsiveImage({ path: src, alt, width, height, sizes, eager = false, className, origin }: ResponsiveImageProps) {
+export function ResponsiveImage({
+  path: src,
+  alt,
+  width,
+  height,
+  sizes,
+  eager = false,
+  className,
+  origin,
+}: ResponsiveImageProps) {
   const entry = readManifest()[src];
   const style = entry ? ({ "--media-placeholder": entry.placeholder } as CSSProperties) : undefined;
   const avifSrcSet = entry?.variants.map((v) => `/${v.avif} ${v.width}w`).join(", ");

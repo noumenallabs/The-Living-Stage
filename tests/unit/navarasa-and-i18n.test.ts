@@ -2,11 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  NAVARASA_CATALOG,
-  getRasaByKey,
-  stepRasaIndex,
-} from "../../src/lib/navarasa/catalog.ts";
+import { NAVARASA_CATALOG, getRasaByKey, stepRasaIndex } from "../../src/lib/navarasa/catalog.ts";
 import {
   LOCALES,
   isValidLocale,
