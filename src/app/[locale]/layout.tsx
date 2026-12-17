@@ -55,6 +55,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+const motionInitScript = `(()=>{var d=document.documentElement.dataset,s=null;try{s=localStorage.getItem("ls-reduced-motion")}catch{}var r=s==="true"||(s!=="false"&&matchMedia("(prefers-reduced-motion: reduce)").matches);d.reducedMotion=r?"true":"false";d.motionFrozen=r?"true":"false"})();`;
+
 export default async function LocaleLayout({
   children,
   params,
@@ -67,7 +69,10 @@ export default async function LocaleLayout({
   const strings = getStrings(locale);
 
   return (
-    <html lang={locale} className={fontClasses}>
+    <html lang={locale} className={fontClasses} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+      </head>
       <body className="mobile-dock-spacer">
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(speculationRules) }} />
         <div className="relative flex min-h-svh flex-col">

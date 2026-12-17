@@ -242,48 +242,43 @@ test("reduced-motion toggle freezes and resumes AtmosphericShader cleanly", asyn
   expect(frozenState.motionReady).toBe("false");
   expect(frozenState.unrevealed).toBe(0);
 
-  // Confirm canvas clearRect is not called while frozen, then resumes when toggled back on.
-  const drawCounts = await page.evaluate(async () => {
+  // Canvas unmounts under reduced motion; toggling back on restores canvas and active animation.
+  await toggle.click();
+  await page.waitForFunction(() => document.documentElement.dataset.motionReady === "true");
+
+  const resumedState = await page.evaluate(async () => {
     const canvas = document.querySelector<HTMLCanvasElement>("canvas.shader-backdrop");
     const ctx = canvas?.getContext("2d");
-    if (!ctx) return { hasCanvas: false, whileFrozen: 0, afterResume: 0 };
-    let draws = 0;
-    const origClear = ctx.clearRect.bind(ctx);
-    ctx.clearRect = (...args) => {
-      draws += 1;
-      return origClear(...args);
-    };
-    const waitFrames = (n: number) =>
-      new Promise<void>((res) => {
+    let afterResume = 0;
+    if (ctx) {
+      const origClear = ctx.clearRect.bind(ctx);
+      ctx.clearRect = (...args) => {
+        afterResume += 1;
+        return origClear(...args);
+      };
+      await new Promise<void>((res) => {
         let i = 0;
         const next = () => {
           i += 1;
-          if (i < n) requestAnimationFrame(next);
+          if (i < 8) requestAnimationFrame(next);
           else res();
         };
         requestAnimationFrame(next);
       });
-    await waitFrames(6);
-    const whileFrozen = draws;
-    draws = 0;
-    const btn = document.querySelector<HTMLButtonElement>("header button[aria-pressed]");
-    btn?.click();
-    await waitFrames(8);
-    const afterResume = draws;
-    ctx.clearRect = origClear;
-    return { hasCanvas: true, whileFrozen, afterResume };
+      ctx.clearRect = origClear;
+    }
+    return {
+      hasCanvas: Boolean(ctx),
+      afterResume,
+      motionFrozen: document.documentElement.dataset.motionFrozen,
+      motionReady: document.documentElement.dataset.motionReady,
+    };
   });
-
-  if (drawCounts.hasCanvas) {
-    expect(drawCounts.whileFrozen, "canvas draws while frozen").toBe(0);
-    expect(drawCounts.afterResume, "canvas draws after resuming").toBeGreaterThan(0);
-  }
-  const resumedState = await page.evaluate(() => ({
-    motionFrozen: document.documentElement.dataset.motionFrozen,
-    motionReady: document.documentElement.dataset.motionReady,
-  }));
   expect(resumedState.motionFrozen).toBe("false");
   expect(resumedState.motionReady).toBe("true");
+  if (resumedState.hasCanvas) {
+    expect(resumedState.afterResume, "canvas draws after resuming").toBeGreaterThan(0);
+  }
 });
 
 test("hero scroll coalesces into rAF with zero querySelector or offsetHeight reads", async ({ page }) => {
@@ -404,4 +399,155 @@ test("keyboard focus is never obscured by fixed header or mobile dock", async ({
     }
     expect(obscured, "focused elements obscured by fixed chrome").toEqual([]);
   }
+});
+
+test("LazyIsland recovers from chunk load failure via Retry", async ({ page }) => {
+  let allowChunk = false;
+  await page.route("**/_next/static/chunks/*.js*", async (route) => {
+    if (allowChunk) {
+      await route.continue();
+      return;
+    }
+    const response = await route.fetch();
+    const body = await response.text();
+    if (body.includes("talaAudioUnsupported")) {
+      await route.abort("failed");
+      return;
+    }
+    await route.fulfill({ response });
+  });
+
+  await page.goto(`/${locale()}/tala`, { waitUntil: "networkidle" });
+  const errorBox = page.locator('[data-island-error="tala"]');
+  await expect(errorBox).toBeVisible();
+  await expect(errorBox).toHaveAttribute("aria-live", "polite");
+  await expect(page.locator("[data-tala-ring]")).toBeVisible();
+
+  allowChunk = true;
+  await errorBox.getByRole("button").click();
+  await expect(page.locator("button[data-tala-ring]")).toBeVisible();
+  await expect(errorBox).toHaveCount(0);
+});
+
+test("EmbedFacade exposes external YouTube link, poster reset, and error fallback", async ({ page }) => {
+  await page.route("https://www.youtube-nocookie.com/**", (route) =>
+    route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>stub</title>" }),
+  );
+  await visit(page, "/theatre");
+
+  const firstArticle = page.locator("article[id^='perf-']").first();
+  const playBtn = firstArticle.locator("button.embed-play");
+  await expect(playBtn).toBeVisible();
+  await playBtn.click();
+
+  const iframe = firstArticle.locator("iframe");
+  await expect(iframe).toBeVisible();
+  const actionBar = firstArticle.locator("[data-embed-actions]");
+  await expect(actionBar).toBeVisible();
+  await expect(actionBar.locator('a[href^="https://www.youtube.com/watch?v="]')).toBeVisible();
+
+  await actionBar.getByRole("button").click();
+  await expect(iframe).toHaveCount(0);
+  await expect(playBtn).toBeVisible();
+
+  await playBtn.click();
+  await expect(iframe).toBeVisible();
+  await iframe.dispatchEvent("error");
+
+  const fallback = firstArticle.locator("[data-embed-fallback]");
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toHaveAttribute("aria-live", "polite");
+  await expect(fallback.locator('a[href^="https://www.youtube.com/watch?v="]')).toBeVisible();
+  await fallback.getByRole("button").click();
+  await expect(playBtn).toBeVisible();
+});
+
+test("TalaMandala shows unsupported-audio notice while keeping visual beats active", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "AudioContext", { value: undefined, configurable: true });
+    Object.defineProperty(window, "webkitAudioContext", { value: undefined, configurable: true });
+  });
+  await visit(page, "/tala");
+
+  const ringBtn = page.locator("button[data-tala-ring]");
+  await expect(ringBtn).toBeVisible();
+  await expect(ringBtn).toContainText("1 / 8");
+  await ringBtn.click();
+
+  const notice = page.locator("[data-tala-notice]");
+  await expect(notice).toBeVisible();
+  await expect(notice).toHaveAttribute("aria-live", "polite");
+  await expect(ringBtn).toContainText("2 / 8");
+});
+
+test("manual reduced-motion toggle reveals acts, disables smooth scroll, persists on reload, and restores live", async ({
+  page,
+}) => {
+  test.skip(test.info().project.use.reducedMotion === "reduce");
+  await visit(page, "");
+
+  const toggle = page.locator("header button[aria-pressed]").first();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+  // Enable reduced motion live
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+  const reducedState = await page.evaluate(() => {
+    const html = document.documentElement;
+    const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
+    return {
+      stored: localStorage.getItem("ls-reduced-motion"),
+      reducedMotion: html.dataset.reducedMotion,
+      motionFrozen: html.dataset.motionFrozen,
+      motionReady: html.dataset.motionReady,
+      scrollBehavior: getComputedStyle(html).scrollBehavior,
+      canvasCount: document.querySelectorAll("canvas.shader-backdrop").length,
+      allRevealed: reveals.length > 0 && reveals.every((el) => el.dataset.revealed === "true"),
+      allUnclipped:
+        wipes.length > 0 &&
+        wipes.every((el) => {
+          const clip = getComputedStyle(el).clipPath;
+          return el.dataset.wiped === "true" && (clip === "none" || clip === "inset(0px)");
+        }),
+    };
+  });
+
+  expect(reducedState.stored).toBe("true");
+  expect(reducedState.reducedMotion).toBe("true");
+  expect(reducedState.motionFrozen).toBe("true");
+  expect(reducedState.motionReady).toBe("false");
+  expect(reducedState.scrollBehavior).toBe("auto");
+  expect(reducedState.canvasCount).toBe(0);
+  expect(reducedState.allRevealed).toBe(true);
+  expect(reducedState.allUnclipped).toBe(true);
+
+  // Reload and confirm persistence
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const afterReload = await page.evaluate(() => ({
+    reducedMotion: document.documentElement.dataset.reducedMotion,
+    motionFrozen: document.documentElement.dataset.motionFrozen,
+    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+  }));
+  expect(afterReload.reducedMotion).toBe("true");
+  expect(afterReload.motionFrozen).toBe("true");
+  expect(afterReload.scrollBehavior).toBe("auto");
+
+  // Re-enable motion without reload
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  const restored = await page.evaluate(() => ({
+    stored: localStorage.getItem("ls-reduced-motion"),
+    reducedMotion: document.documentElement.dataset.reducedMotion,
+    motionFrozen: document.documentElement.dataset.motionFrozen,
+    motionReady: document.documentElement.dataset.motionReady,
+    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+  }));
+  expect(restored.stored).toBe("false");
+  expect(restored.reducedMotion).toBe("false");
+  expect(restored.motionFrozen).toBe("false");
+  expect(restored.motionReady).toBe("true");
+  expect(restored.scrollBehavior).toBe("smooth");
 });
