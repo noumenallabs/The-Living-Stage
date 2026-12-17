@@ -13,9 +13,13 @@ import {
   syncMotionAttributes,
 } from "@/styles/motion";
 
+export const LOCALE_SWITCH_KEYS = ["siteTitle", "localeToggleLabel", "motionReduced", "motionActive"] as const;
+
+export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_KEYS)[number]>;
+
 interface LocaleSwitchProps {
   locale: Locale;
-  strings: UiStrings;
+  strings: LocaleSwitchStrings;
 }
 
 export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
@@ -31,7 +35,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   }, []);
 
   // The href stays pathname-only for the server render and crawlers. On click, keep the query and hash
-  // (study, time, anchor) so the other locale opens the same place. Not useSearchParams: that forces a Suspense boundary.
+  // (study, time, anchor, tala/rasa state) so the other locale opens the same place.
   const handleLocaleClick = (ev: MouseEvent<HTMLAnchorElement>) => {
     if (ev.metaKey || ev.ctrlKey) return;
     ev.preventDefault();
@@ -44,15 +48,13 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
 
   return (
     <div className="flex items-center gap-1.5 sm:gap-2">
-      <button
-        type="button"
-        onClick={handleToggleMotion}
-        aria-pressed={reduced}
-        aria-label={strings.motionLabel}
-        className="hairline-btn px-2.5 text-xs"
-      >
-        {reduced ? <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />}
-        <span className="hidden md:inline" lang={locale}>
+      <button type="button" onClick={handleToggleMotion} aria-pressed={reduced} className="hairline-btn px-2.5 text-xs">
+        {reduced ? (
+          <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        ) : (
+          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+        )}
+        <span className="sr-only md:not-sr-only" lang={locale}>
           {reduced ? strings.motionReduced : strings.motionActive}
         </span>
       </button>
@@ -60,6 +62,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
       <Link
         href={targetPath}
         hrefLang={otherLocale}
+        prefetch={false}
         onClick={handleLocaleClick}
         className="hairline-btn px-3 text-xs font-medium"
         lang={otherLocale}

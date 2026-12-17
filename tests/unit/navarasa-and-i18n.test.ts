@@ -1,16 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  NAVARASA_CATALOG,
-  getRasaByKey,
-  stepRasaIndex,
-} from "../../src/lib/navarasa/catalog.ts";
-import {
-  LOCALES,
-  isValidLocale,
-  normalizeLocale,
-  getStrings,
-} from "../../src/lib/i18n/strings.ts";
+import { NAVARASA_CATALOG, getRasaByKey, stepRasaIndex } from "../../src/lib/navarasa/catalog.ts";
+import { LOCALES, isValidLocale, normalizeLocale, getStrings } from "../../src/lib/i18n/strings.ts";
 
 describe("Navarasa Catalog & Bilingual i18n Parity", () => {
   it("contains all 9 canonical Natya Shastra rasas with valid keyboard 1–9 mapping", () => {
