@@ -53,6 +53,8 @@ export interface TalaViewProps {
   onToggleDrone?: () => void;
   onToggleMute?: () => void;
   onChangeBpm?: (next: number) => void;
+  /** A recovery message (no Web Audio, or the rhythm engine failed to load), shown as a live status. */
+  notice?: string;
 }
 
 export function TalaView({
@@ -75,6 +77,7 @@ export function TalaView({
   onTogglePlay,
   onToggleDrone,
   onToggleMute,
+  notice,
   onChangeBpm,
 }: TalaViewProps) {
   const spec = TALA_CONFIGS[talaId];
@@ -372,6 +375,17 @@ export function TalaView({
         </div>
 
         <div className="flex flex-col gap-1.5 border-t border-line-stage pt-3">
+          {notice ? (
+            <p
+              role="status"
+              aria-live="polite"
+              data-tala-notice=""
+              className="border border-line-stage-strong bg-stage-elevated px-4 py-3 text-sm text-paper"
+              lang={locale}
+            >
+              {notice}
+            </p>
+          ) : null}
           <p
             role={interactive && muted ? "status" : undefined}
             className={`min-h-[2.25rem] text-xs leading-relaxed ${muted ? "text-gold-bright" : "text-paper/80"}`}

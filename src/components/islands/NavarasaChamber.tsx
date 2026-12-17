@@ -6,7 +6,13 @@ import { NAVARASA_CATALOG, getRasaByKey, stepRasaIndex } from "@/lib/navarasa/ca
 import { dur } from "@/styles/motion";
 import { NavarasaView } from "@/components/islands/NavarasaView";
 
-export const NAVARASA_KEYS = ["navarasaTitle", "sthayibhavaLabel", "deityLabel"] as const;
+export const NAVARASA_KEYS = [
+  "navarasaTitle",
+  "sthayibhavaLabel",
+  "deityLabel",
+  "islandLoadError",
+  "retryLabel",
+] as const;
 
 export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
 

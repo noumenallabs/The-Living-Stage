@@ -1,6 +1,12 @@
 import type { UiStrings } from "@/lib/i18n/strings";
 
-export const NAVARASA_KEYS = ["navarasaTitle", "sthayibhavaLabel", "deityLabel"] as const;
+export const NAVARASA_KEYS = [
+  "navarasaTitle",
+  "sthayibhavaLabel",
+  "deityLabel",
+  "islandLoadError",
+  "retryLabel",
+] as const;
 export type NavarasaStrings = Pick<UiStrings, (typeof NAVARASA_KEYS)[number]>;
 
 export const TOP_NAV_KEYS = [
@@ -34,7 +40,13 @@ export const SEARCH_EXPLORER_KEYS = [
 ] as const;
 export type SearchExplorerStrings = Pick<UiStrings, (typeof SEARCH_EXPLORER_KEYS)[number]>;
 
-export const EMBED_FACADE_KEYS = ["embedWatchFor", "embedOptInHint"] as const;
+export const EMBED_FACADE_KEYS = [
+  "embedWatchFor",
+  "embedOptInHint",
+  "embedWatchOnYouTube",
+  "embedReturnPoster",
+  "embedLoadError",
+] as const;
 export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
 
 export const LOCALE_SWITCH_KEYS = ["siteTitle", "localeToggleLabel", "motionReduced", "motionActive"] as const;
@@ -76,6 +88,10 @@ export const TALA_MANDALA_KEYS = [
   "synthNote",
   "talaOptInHint",
   "talaMutedHint",
+  "islandLoadError",
+  "retryLabel",
+  "talaAudioUnsupported",
+  "talaCycleLoadError",
 ] as const;
 export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
 

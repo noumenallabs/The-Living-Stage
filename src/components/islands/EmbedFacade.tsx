@@ -3,9 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "@/components/ui/icons";
 import type { Locale, UiStrings } from "@/lib/i18n/strings";
-import { embedSrc, formatTimecode, posterUrl, posterUrlSmall } from "@/lib/embeds/youtube";
+import { embedSrc, formatTimecode, posterUrl, posterUrlSmall, watchUrl } from "@/lib/embeds/youtube";
 
-export const EMBED_FACADE_KEYS = ["embedWatchFor", "embedOptInHint"] as const;
+export const EMBED_FACADE_KEYS = [
+  "embedWatchFor",
+  "embedOptInHint",
+  "embedWatchOnYouTube",
+  "embedReturnPoster",
+  "embedLoadError",
+] as const;
 export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[number]>;
 
 export interface WatchForNote {
@@ -35,10 +41,20 @@ interface EmbedFacadeProps {
 export function EmbedFacade({ locale, strings, videoId, label, watchFor, priority = false }: EmbedFacadeProps) {
   // startSec: where to start, or null for the start. nonce remounts the iframe so a repeat press reloads it.
   const [request, setRequest] = useState<{ startSec: number | null; nonce: number } | null>(null);
+  const [embedError, setEmbedError] = useState(false);
   // A later poster is fetched only once its frame is within half a screen. The browser's own lazy margin is wider and
   // started every poster on the theatre page during load, taking bandwidth from the first one (spec v11 10.4 LCP).
   const frameRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const [near, setNear] = useState(priority);
+
+  useEffect(() => {
+    const el = iframeRef.current;
+    if (!el || !request || embedError) return undefined;
+    const onErr = () => setEmbedError(true);
+    el.addEventListener("error", onErr);
+    return () => el.removeEventListener("error", onErr);
+  }, [request, embedError]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -58,23 +74,60 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
 
   const begin = (startSec: number | null) => {
     window.dispatchEvent(new CustomEvent("ls:video-play"));
+    setEmbedError(false);
     setRequest((prev) => ({ startSec, nonce: (prev?.nonce ?? 0) + 1 }));
   };
+
+  const resetToPoster = () => {
+    setEmbedError(false);
+    setRequest(null);
+  };
+
+  const externalWatchHref = watchUrl(videoId, request?.startSec ?? null);
 
   return (
     <div className="flex flex-col gap-4">
       <div ref={frameRef} className="embed-frame">
         {request ? (
-          <iframe
-            key={request.nonce}
-            src={embedSrc(videoId, request.startSec)}
-            title={label}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="embed-frame-media"
-          />
+          embedError ? (
+            <div
+              role="status"
+              aria-live="polite"
+              data-embed-fallback=""
+              className="embed-frame-media flex flex-col items-center justify-center gap-4 bg-[var(--color-stage-elevated)] p-6 text-center text-sm text-[var(--color-paper)]"
+            >
+              <p className="max-w-md" lang={locale}>
+                {strings.embedLoadError}
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={externalWatchHref}
+                  target="_blank"
+                  rel="noopener"
+                  className="hairline-btn text-sm"
+                  lang={locale}
+                >
+                  {strings.embedWatchOnYouTube}
+                </a>
+                <button type="button" onClick={resetToPoster} className="hairline-btn text-sm" lang={locale}>
+                  {strings.embedReturnPoster}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <iframe
+              ref={iframeRef}
+              key={request.nonce}
+              src={embedSrc(videoId, request.startSec)}
+              title={label}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              onError={() => setEmbedError(true)}
+              className="embed-frame-media"
+            />
+          )
         ) : (
           <>
             {near ? (
@@ -101,6 +154,16 @@ export function EmbedFacade({ locale, strings, videoId, label, watchFor, priorit
         )}
       </div>
 
+      {request && !embedError ? (
+        <div data-embed-actions="" className="flex flex-wrap items-center gap-3">
+          <a href={externalWatchHref} target="_blank" rel="noopener" className="hairline-btn text-sm" lang={locale}>
+            {strings.embedWatchOnYouTube}
+          </a>
+          <button type="button" onClick={resetToPoster} className="hairline-btn text-sm" lang={locale}>
+            {strings.embedReturnPoster}
+          </button>
+        </div>
+      ) : null}
       <p className="text-xs leading-relaxed text-paper/75" lang={locale}>
         {strings.embedOptInHint}
       </p>
