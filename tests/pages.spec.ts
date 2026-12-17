@@ -112,3 +112,167 @@ test("reduced motion freezes canvas and skips curtain", async ({ page }) => {
   const frozen = await page.evaluate(() => document.documentElement.dataset.motionFrozen === "true");
   expect(frozen).toBe(true);
 });
+
+test("steady-state home playback mutates no root motion attributes or matchMedia", async ({ page }) => {
+  test.skip(test.info().project.use.reducedMotion === "reduce");
+  await page.addInitScript(() => sessionStorage.setItem("ls-curtain-seen", "1"));
+  await visit(page, "");
+  await page.waitForFunction(() => document.documentElement.dataset.motionReady === "true");
+
+  const result = await page.evaluate(() => new Promise<{ attrMutations: number; matchMediaCalls: number }>((resolve) => {
+    let attrMutations = 0;
+    const obs = new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === "attributes") attrMutations += 1;
+      }
+    });
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-motion-ready", "data-motion-frozen"],
+    });
+
+    let matchMediaCalls = 0;
+    const origMatchMedia = window.matchMedia.bind(window);
+    window.matchMedia = (q) => {
+      matchMediaCalls += 1;
+      return origMatchMedia(q);
+    };
+
+    let frames = 0;
+    const step = () => {
+      frames += 1;
+      if (frames < 30) {
+        requestAnimationFrame(step);
+      } else {
+        obs.disconnect();
+        window.matchMedia = origMatchMedia;
+        resolve({ attrMutations, matchMediaCalls });
+      }
+    };
+    requestAnimationFrame(step);
+  }));
+
+  expect(result.attrMutations, "steady-state root motion attribute mutations").toBe(0);
+  expect(result.matchMediaCalls, "steady-state matchMedia calls").toBe(0);
+});
+
+test("reduced-motion toggle freezes and resumes AtmosphericShader cleanly", async ({ page }) => {
+  test.skip(test.info().project.use.reducedMotion === "reduce");
+  await page.addInitScript(() => sessionStorage.setItem("ls-curtain-seen", "1"));
+  await visit(page, "");
+  await page.waitForFunction(() => document.documentElement.dataset.motionReady === "true");
+
+  const toggle = page.locator("header button[aria-pressed]").first();
+  await toggle.click();
+
+  const frozenState = await page.evaluate(() => ({
+    motionFrozen: document.documentElement.dataset.motionFrozen,
+    motionReady: document.documentElement.dataset.motionReady,
+    unrevealed: Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]")).filter(
+      (el) => el.dataset.revealed !== "true"
+    ).length,
+  }));
+  expect(frozenState.motionFrozen).toBe("true");
+  expect(frozenState.motionReady).toBe("false");
+  expect(frozenState.unrevealed).toBe(0);
+
+  // Confirm canvas clearRect is not called while frozen, then resumes when toggled back on.
+  const drawCounts = await page.evaluate(async () => {
+    const canvas = document.querySelector<HTMLCanvasElement>("canvas.shader-backdrop");
+    const ctx = canvas?.getContext("2d");
+    if (!ctx) return { hasCanvas: false, whileFrozen: 0, afterResume: 0 };
+    let draws = 0;
+    const origClear = ctx.clearRect.bind(ctx);
+    ctx.clearRect = (...args) => {
+      draws += 1;
+      return origClear(...args);
+    };
+    const waitFrames = (n: number) => new Promise<void>((res) => {
+      let i = 0;
+      const next = () => { i += 1; if (i < n) requestAnimationFrame(next); else res(); };
+      requestAnimationFrame(next);
+    });
+    await waitFrames(6);
+    const whileFrozen = draws;
+    draws = 0;
+    const btn = document.querySelector<HTMLButtonElement>("header button[aria-pressed]");
+    btn?.click();
+    await waitFrames(8);
+    const afterResume = draws;
+    ctx.clearRect = origClear;
+    return { hasCanvas: true, whileFrozen, afterResume };
+  });
+
+  if (drawCounts.hasCanvas) {
+    expect(drawCounts.whileFrozen, "canvas draws while frozen").toBe(0);
+    expect(drawCounts.afterResume, "canvas draws after resuming").toBeGreaterThan(0);
+  }
+  const resumedState = await page.evaluate(() => ({
+    motionFrozen: document.documentElement.dataset.motionFrozen,
+    motionReady: document.documentElement.dataset.motionReady,
+  }));
+  expect(resumedState.motionFrozen).toBe("false");
+  expect(resumedState.motionReady).toBe("true");
+});
+
+test("hero scroll coalesces into rAF with zero querySelector or offsetHeight reads", async ({ page }) => {
+  test.skip(test.info().project.use.reducedMotion === "reduce");
+  await page.addInitScript(() => sessionStorage.setItem("ls-curtain-seen", "1"));
+  await visit(page, "");
+  await page.waitForFunction(() => document.documentElement.dataset.motionReady === "true");
+
+  const scrollResult = await page.evaluate(() => new Promise<{
+    querySelectorCalls: number;
+    rectCalls: number;
+    offsetHeightReads: number;
+  }>((resolve) => {
+    const runway = document.querySelector<HTMLElement>("[data-hero-runway]");
+    if (!runway) {
+      resolve({ querySelectorCalls: 0, rectCalls: 0, offsetHeightReads: 0 });
+      return;
+    }
+    let querySelectorCalls = 0;
+    let rectCalls = 0;
+    let offsetHeightReads = 0;
+
+    const origQS = document.querySelector.bind(document);
+    document.querySelector = ((...args: Parameters<typeof document.querySelector>) => {
+      if (typeof args[0] === "string" && args[0].includes("data-hero-runway")) {
+        querySelectorCalls += 1;
+      }
+      return origQS(...args);
+    }) as typeof document.querySelector;
+
+    const origRect = runway.getBoundingClientRect.bind(runway);
+    runway.getBoundingClientRect = () => {
+      rectCalls += 1;
+      return origRect();
+    };
+
+    const origDesc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight");
+    Object.defineProperty(runway, "offsetHeight", {
+      configurable: true,
+      get() {
+        offsetHeightReads += 1;
+        return origDesc?.get?.call(this) ?? 0;
+      },
+    });
+
+    for (let i = 0; i < 20; i += 1) {
+      window.dispatchEvent(new Event("scroll"));
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.querySelector = origQS;
+        runway.getBoundingClientRect = origRect;
+        delete (runway as unknown as { offsetHeight?: number }).offsetHeight;
+        resolve({ querySelectorCalls, rectCalls, offsetHeightReads });
+      });
+    });
+  }));
+
+  expect(scrollResult.querySelectorCalls, "querySelector calls during scroll").toBe(0);
+  expect(scrollResult.offsetHeightReads, "offsetHeight reads during scroll").toBe(0);
+  expect(scrollResult.rectCalls, "getBoundingClientRect calls per frame").toBeLessThanOrEqual(1);
+});

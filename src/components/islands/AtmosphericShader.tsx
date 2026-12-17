@@ -54,61 +54,54 @@ interface Ember {
   a: number;
 }
 
+function observeOnce(selector: string, dataKey: "revealed" | "wiped", threshold: number): (() => void) | undefined {
+  const els = Array.from(document.querySelectorAll<HTMLElement>(selector));
+  if (els.length === 0) return undefined;
+  if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    els.forEach((el) => { el.dataset[dataKey] = "true"; });
+    return undefined;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).dataset[dataKey] = "true";
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold, rootMargin: "0px 0px -24px 0px" }
+  );
+  els.forEach((el) => observer.observe(el));
+  return () => observer.disconnect();
+}
+
 export function AtmosphericShader() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const heroRunwayRef = useRef<HTMLElement | null>(null);
+  const heroMaxScrollRef = useRef(1);
+  const lastHeroProgressRef = useRef<string | null>(null);
   const pathname = usePathname();
   // Read after hydration; the server renders no canvas, so there is nothing to mismatch.
   const canvasOn = useSyncExternalStore(subscribeNever, canvasAllowed, serverCanvasOff);
 
-  // Re-observe [data-reveal] on every client-side route transition so elements never stay hidden.
+  // Re-observe [data-reveal] and [data-act-wipe], and refresh cached hero runway on route transitions.
   useEffect(() => {
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (revealEls.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => {
-        el.dataset.revealed = "true";
-      });
-      return undefined;
+    const runway = document.querySelector<HTMLElement>("[data-hero-runway]");
+    heroRunwayRef.current = runway;
+    heroMaxScrollRef.current = runway ? Math.max(1, runway.offsetHeight - window.innerHeight) : 1;
+    lastHeroProgressRef.current = null;
+    if (runway && !prefersReducedMotion()) {
+      const formatted = Math.max(0, Math.min(1, -runway.getBoundingClientRect().top / heroMaxScrollRef.current)).toFixed(4);
+      lastHeroProgressRef.current = formatted;
+      runway.style.setProperty("--hero-p", formatted);
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.revealed = "true";
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  // Spec v11 9.4, act change: each act that opens with [data-act-wipe] is wiped in from its top edge as it arrives.
-  // Without JavaScript, or under reduced motion, the act is simply shown.
-  useEffect(() => {
-    const wipes = Array.from(document.querySelectorAll<HTMLElement>("[data-act-wipe]"));
-    if (wipes.length === 0) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      wipes.forEach((el) => {
-        el.dataset.wiped = "true";
-      });
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.wiped = "true";
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
-    );
-    wipes.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const stopReveal = observeOnce("[data-reveal]", "revealed", 0.08);
+    const stopWipe = observeOnce("[data-act-wipe]", "wiped", 0);
+    return () => {
+      stopReveal?.();
+      stopWipe?.();
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -123,6 +116,7 @@ export function AtmosphericShader() {
     let phase = 0;
     let frameNo = 0;
     let rafId = 0;
+    let scrollRafId = 0;
     let activeTraditionId = "bharatanatyam";
 
     const embers: Ember[] = Array.from({ length: 40 }, (_, i) => ({
@@ -136,9 +130,19 @@ export function AtmosphericShader() {
 
     const applyMotionFlag = () => {
       const reduced = prefersReducedMotion();
-      document.documentElement.dataset.motionFrozen = reduced ? "true" : "false";
-      document.documentElement.dataset.motionReady = reduced ? "false" : "true";
+      const nextFrozen = reduced ? "true" : "false";
+      const nextReady = reduced ? "false" : "true";
+      const ds = document.documentElement.dataset;
+      if (ds.motionFrozen !== nextFrozen) ds.motionFrozen = nextFrozen;
+      if (ds.motionReady !== nextReady) ds.motionReady = nextReady;
       return reduced;
+    };
+
+    const measureHeroRunway = () => {
+      const runway = document.querySelector<HTMLElement>("[data-hero-runway]");
+      heroRunwayRef.current = runway;
+      heroMaxScrollRef.current = runway ? Math.max(1, runway.offsetHeight - window.innerHeight) : 1;
+      lastHeroProgressRef.current = null;
     };
 
     const resize = () => {
@@ -187,15 +191,33 @@ export function AtmosphericShader() {
       }
     };
 
-    // Passive scroll-linked Act I hero zoom & split-title choreography
+    // Passive scroll-linked Act I hero zoom & split-title choreography (coalesced in rAF)
+    let frozen = false;
     const updateHeroScroll = () => {
-      if (prefersReducedMotion()) return;
-      const runway = document.querySelector<HTMLElement>("[data-hero-runway]");
+      if (frozen) return;
+      const runway = heroRunwayRef.current;
       if (!runway) return;
       const rect = runway.getBoundingClientRect();
-      const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -rect.top / maxScroll));
-      runway.style.setProperty("--hero-p", progress.toFixed(4));
+      const progress = Math.max(0, Math.min(1, -rect.top / heroMaxScrollRef.current));
+      const formatted = progress.toFixed(4);
+      if (formatted !== lastHeroProgressRef.current) {
+        lastHeroProgressRef.current = formatted;
+        runway.style.setProperty("--hero-p", formatted);
+      }
+    };
+
+    const onScroll = () => {
+      if (frozen || !heroRunwayRef.current || scrollRafId !== 0) return;
+      scrollRafId = window.requestAnimationFrame(() => {
+        scrollRafId = 0;
+        updateHeroScroll();
+      });
+    };
+
+    const onResize = () => {
+      resize();
+      measureHeroRunway();
+      updateHeroScroll();
     };
 
     // Scroll reveals are managed per-route by the pathname effect above.
@@ -250,7 +272,8 @@ export function AtmosphericShader() {
     };
 
     resize();
-    let frozen = applyMotionFlag();
+    measureHeroRunway();
+    frozen = applyMotionFlag();
     updateHeroScroll();
     drawFrame(0);
 
@@ -277,7 +300,7 @@ export function AtmosphericShader() {
     // The loop runs only while the tab is visible and the canvas is on screen (spec 10.4).
     let onScreen = true;
     const tick = () => {
-      if (!ctx || document.hidden || !onScreen || applyMotionFlag()) {
+      if (!ctx || document.hidden || !onScreen || frozen) {
         rafId = 0;
         return;
       }
@@ -298,7 +321,7 @@ export function AtmosphericShader() {
     };
 
     const resumeLoop = () => {
-      if (ctx && rafId === 0 && onScreen && !document.hidden && !applyMotionFlag()) {
+      if (ctx && rafId === 0 && onScreen && !document.hidden && !frozen) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
@@ -325,7 +348,12 @@ export function AtmosphericShader() {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
         }
+        if (scrollRafId) {
+          window.cancelAnimationFrame(scrollRafId);
+          scrollRafId = 0;
+        }
       } else {
+        updateHeroScroll();
         resumeLoop();
       }
     };
@@ -334,11 +362,12 @@ export function AtmosphericShader() {
       rafId = window.requestAnimationFrame(tick);
     }
 
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("scroll", updateHeroScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("ls:mood", onMood);
     window.addEventListener("ls:beat", onBeat);
+    window.addEventListener("ls:motion-change", onMotionChange);
     document.addEventListener("pointerover", onPointerOver);
     document.addEventListener("pointerout", onPointerOut);
     document.addEventListener("focusin", onPointerOver);
@@ -347,12 +376,14 @@ export function AtmosphericShader() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
       observer?.disconnect();
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", updateHeroScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("ls:mood", onMood);
       window.removeEventListener("ls:beat", onBeat);
+      window.removeEventListener("ls:motion-change", onMotionChange);
       document.removeEventListener("pointerover", onPointerOver);
       document.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("focusin", onPointerOver);

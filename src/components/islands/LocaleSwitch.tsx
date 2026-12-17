@@ -48,7 +48,10 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
   const isClient = useSyncExternalStore(subscribeNever, () => true, () => false);
 
   useEffect(() => {
-    document.documentElement.dataset.motionFrozen = prefersReducedMotion() ? "true" : "false";
+    const nextFrozen = prefersReducedMotion() ? "true" : "false";
+    if (document.documentElement.dataset.motionFrozen !== nextFrozen) {
+      document.documentElement.dataset.motionFrozen = nextFrozen;
+    }
   }, []);
 
   const endCurtain = useCallback(() => {
@@ -103,6 +106,7 @@ export function LocaleSwitch({ locale, strings }: LocaleSwitchProps) {
     if (next) {
       setCurtainDone(true);
     }
+    window.dispatchEvent(new CustomEvent("ls:motion-change", { detail: { reduced: next } }));
   };
 
   return (
