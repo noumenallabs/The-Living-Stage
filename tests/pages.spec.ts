@@ -10,7 +10,9 @@ const isMobile = () => (test.info().project.use.viewport?.width ?? 1440) < 960;
 async function visit(page: Page, route: string) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
-  page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(`console: ${m.text()}`);
+  });
   await page.goto(`/${locale()}${route}`, { waitUntil: "networkidle" });
   return errors;
 }
@@ -34,11 +36,42 @@ for (const route of routes as string[]) {
         scrollTo(0, 0);
       });
       expect(errors, "runtime errors").toEqual([]);
-      const broken =await page.$$eval("img", (imgs) => imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.src));
+      const broken = await page.$$eval("img", (imgs) =>
+        imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.src),
+      );
       expect(broken, "broken images").toEqual([]);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
       expect(overflow, "horizontal overflow px").toBeLessThanOrEqual(0);
-      const dupes = await page.$$eval("[id]", (els) => { const s = new Set<string>(), d: string[] = []; els.forEach((e) => s.has(e.id) ? d.push(e.id) : s.add(e.id)); return d; });
+      // Guard against CSS Grid blowouts hidden by `overflow-x: clip` on html/body.
+      const clippedBlowouts = await page.evaluate(() => {
+        const limit = window.innerWidth + 4;
+        const nodes = document.querySelectorAll("section, article, .grid > *");
+        const bad: string[] = [];
+        for (const el of nodes) {
+          if (el.closest(".jati-marquee, .jati-marquee-track")) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") continue;
+          if (cs.overflowX === "auto" || cs.overflowX === "scroll") continue;
+          const r = el.getBoundingClientRect();
+          if (r.width <= 1 && r.height <= 1) continue; // sr-only / collapsed
+          if (r.right > limit) {
+            const cls = typeof el.className === "string" ? el.className.split(/\s+/).slice(0, 3).join(".") : "";
+            bad.push(
+              `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${cls ? "." + cls : ""} right=${Math.round(r.right)}px > ${window.innerWidth}px`,
+            );
+          }
+        }
+        return bad;
+      });
+      expect(clippedBlowouts, "clipped structural grid/section blowouts").toEqual([]);
+      const dupes = await page.$$eval("[id]", (els) => {
+        const s = new Set<string>(),
+          d: string[] = [];
+        els.forEach((e) => (s.has(e.id) ? d.push(e.id) : s.add(e.id)));
+        return d;
+      });
       expect(dupes, "duplicate ids").toEqual([]);
       expect(await page.content(), "[object Object] leak").not.toContain("[object Object]");
     });
@@ -46,32 +79,57 @@ for (const route of routes as string[]) {
     test("touch targets ≥ 44px on mobile", async ({ page }) => {
       test.skip(!isMobile());
       await visit(page, route);
-      const small = await page.$$eval("a, button, input, [role=button], [tabindex='0']", (els) => els
-        .filter((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 1 && r.height > 1 /* sr-only inputs: their label is the target */ && cs.visibility !== "hidden" && (r.width < 44 || r.height < 44); })
-        .map((e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""} "${(e.textContent ?? "").trim().slice(0, 24)}"`));
+      const small = await page.$$eval("a, button, input, [role=button], [tabindex='0']", (els) =>
+        els
+          .filter((e) => {
+            const r = e.getBoundingClientRect(),
+              cs = getComputedStyle(e);
+            return (
+              r.width > 1 &&
+              r.height > 1 /* sr-only inputs: their label is the target */ &&
+              cs.visibility !== "hidden" &&
+              (r.width < 44 || r.height < 44)
+            );
+          })
+          .map(
+            (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""} "${(e.textContent ?? "").trim().slice(0, 24)}"`,
+          ),
+      );
       expect(small, "targets under 44×44").toEqual([]);
     });
 
     test("Telugu legibility floor", async ({ page }) => {
       test.skip(locale() !== "te");
       await visit(page, route);
-      const bad = await page.$$eval('[lang="te"], .te', (els) => els.flatMap((e) => {
-        const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight);
-        const display = /^H1$/.test(e.tagName) || e.classList.contains("hero-title");
-        const floor = display ? 1.35 : 1.75;
-        const out: string[] = [];
-        if (!Number.isNaN(lh) && lh / fs < floor) out.push(`${e.tagName} lh ${(lh / fs).toFixed(2)} < ${floor}`);
-        if (cs.letterSpacing !== "normal" && cs.letterSpacing !== "0px") out.push(`${e.tagName} letter-spacing ${cs.letterSpacing}`);
-        if (cs.textTransform !== "none") out.push(`${e.tagName} text-transform ${cs.textTransform}`);
-        return out;
-      }));
+      const bad = await page.$$eval('[lang="te"], .te', (els) =>
+        els.flatMap((e) => {
+          const cs = getComputedStyle(e),
+            fs = parseFloat(cs.fontSize),
+            lh = parseFloat(cs.lineHeight);
+          const display = /^H1$/.test(e.tagName) || e.classList.contains("hero-title");
+          const floor = display ? 1.35 : 1.75;
+          const out: string[] = [];
+          if (!Number.isNaN(lh) && lh / fs < floor) out.push(`${e.tagName} lh ${(lh / fs).toFixed(2)} < ${floor}`);
+          if (cs.letterSpacing !== "normal" && cs.letterSpacing !== "0px")
+            out.push(`${e.tagName} letter-spacing ${cs.letterSpacing}`);
+          if (cs.textTransform !== "none") out.push(`${e.tagName} text-transform ${cs.textTransform}`);
+          return out;
+        }),
+      );
       expect(bad).toEqual([]);
     });
 
     test("text and links show with JavaScript off (spec 9.3)", async ({ browser }) => {
       // A fresh context with scripting disabled. The page's own heading and a paragraph must still be visible.
       const { viewport, deviceScaleFactor, isMobile, hasTouch, reducedMotion } = test.info().project.use;
-      const context = await browser.newContext({ javaScriptEnabled: false, viewport, deviceScaleFactor, isMobile, hasTouch, reducedMotion });
+      const context = await browser.newContext({
+        javaScriptEnabled: false,
+        viewport,
+        deviceScaleFactor,
+        isMobile,
+        hasTouch,
+        reducedMotion,
+      });
       const page = await context.newPage();
       try {
         await page.goto(`/${locale()}${route}`, { waitUntil: "load" });
@@ -86,7 +144,9 @@ for (const route of routes as string[]) {
     test("axe WCAG 2.2 AA: 0 serious/critical", async ({ page }) => {
       await visit(page, route);
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-      const blocking = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id} (${v.nodes.length})`);
+      const blocking = r.violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} (${v.nodes.length})`);
       expect(blocking).toEqual([]);
     });
   });
@@ -94,7 +154,10 @@ for (const route of routes as string[]) {
 
 test("concept images are visibly labelled", async ({ page }) => {
   await visit(page, "");
-  const unlabeled = await page.$$eval('[data-origin="ai-concept"]', (els) => els.filter((e) => !e.closest("figure")?.querySelector("[data-concept-label]")).length);
+  const unlabeled = await page.$$eval(
+    '[data-origin="ai-concept"]',
+    (els) => els.filter((e) => !e.closest("figure")?.querySelector("[data-concept-label]")).length,
+  );
   expect(unlabeled).toBe(0);
 });
 
@@ -111,4 +174,59 @@ test("reduced motion freezes canvas and skips curtain", async ({ page }) => {
   await expect(page.locator("[data-opening-curtain]")).toHaveCount(0);
   const frozen = await page.evaluate(() => document.documentElement.dataset.motionFrozen === "true");
   expect(frozen).toBe(true);
+});
+
+test("keyboard focus is never obscured by fixed header or mobile dock", async ({ page }) => {
+  for (const route of ["", "/atlas", "/archive"]) {
+    await visit(page, route);
+    await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (main instanceof HTMLElement) {
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
+    });
+    const obscured: string[] = [];
+    for (let step = 0; step < 18; step++) {
+      await page.keyboard.press("Tab");
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) => {
+            let lastY = window.scrollY;
+            let stable = 0;
+            const start = performance.now();
+            const check = () => {
+              const y = window.scrollY;
+              if (Math.abs(y - lastY) < 0.5) stable += 1;
+              else {
+                stable = 0;
+                lastY = y;
+              }
+              if (stable >= 4 || performance.now() - start > 1000) resolve();
+              else requestAnimationFrame(check);
+            };
+            requestAnimationFrame(check);
+          }),
+      );
+      const issue = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLElement) || !el.closest("main")) return null;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1) return null;
+        const header = document.querySelector(".site-top-bar");
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        const dock = document.querySelector(".site-dock");
+        const dockRect = dock && getComputedStyle(dock).display !== "none" ? dock.getBoundingClientRect() : null;
+        if (r.top < headerBottom - 1) {
+          return `top ${Math.round(r.top)} < headerBottom ${Math.round(headerBottom)} on ${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 24)}"`;
+        }
+        if (dockRect && dockRect.height > 0 && r.bottom > dockRect.top + 1) {
+          return `bottom ${Math.round(r.bottom)} > dockTop ${Math.round(dockRect.top)} on ${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 24)}"`;
+        }
+        return null;
+      });
+      if (issue) obscured.push(`${route || "/"}: ${issue}`);
+    }
+    expect(obscured, "focused elements obscured by fixed chrome").toEqual([]);
+  }
 });
