@@ -38,13 +38,13 @@ export function PerformanceEntry({
   return (
     <article
       id={`perf-${embed.tradition}`}
-      className="mt-5 flex flex-col gap-5 rounded-2xl border border-line-stage bg-stage-elevated/65 p-4 sm:p-6 lg:mt-0 lg:gap-6 lg:rounded-none lg:border-0 lg:border-t lg:bg-transparent lg:p-0 lg:py-10"
+      className="mt-5 flex flex-col gap-5 rounded-2xl border border-line bg-surface p-4 sm:p-6 lg:mt-0 lg:gap-6 lg:rounded-none lg:border-0 lg:border-t lg:bg-transparent lg:p-0 lg:py-10"
     >
-      <h2 className="display-serif text-3xl text-paper sm:text-4xl" lang={locale}>
+      <h2 className="display-serif text-3xl text-fg sm:text-4xl" lang={locale}>
         {traditionName}
       </h2>
       {summary ? (
-        <p className="text-base text-paper/90" lang={summary.lang}>
+        <p className="text-base text-fg-muted" lang={summary.lang}>
           {summary.text}
         </p>
       ) : null}
@@ -59,32 +59,32 @@ export function PerformanceEntry({
           urlPerfId={multiPerformance ? embed.tradition : undefined}
         />
       ) : null}
-      <div className="flex flex-col gap-3 text-sm text-paper/90">
-        <p className="display-serif text-xl text-paper" lang={item.lang}>
+      <div className="flex flex-col gap-3 text-sm text-fg-muted">
+        <p className="display-serif text-xl text-fg" lang={item.lang}>
           {item.text}
         </p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-          <dt className="mono-label text-gold" lang={locale}>
+          <dt className="mono-label text-accent" lang={locale}>
             {strings.embedPerformedBy}
           </dt>
-          <dd>{embed.dancer}</dd>
+          <dd className="text-fg">{embed.dancer}</dd>
           {embed.accompanists && embed.accompanists.length > 0 ? (
             <>
-              <dt className="mono-label text-gold" lang={locale}>
+              <dt className="mono-label text-accent" lang={locale}>
                 {strings.embedAccompanists}
               </dt>
-              <dd>{embed.accompanists.join(", ")}</dd>
+              <dd className="text-fg">{embed.accompanists.join(", ")}</dd>
             </>
           ) : null}
-          <dt className="mono-label text-gold" lang={locale}>
+          <dt className="mono-label text-accent" lang={locale}>
             {strings.embedChannel}
           </dt>
-          <dd>
+          <dd className="text-fg">
             <a
               href={embed.channelUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4"
+              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:text-accent"
             >
               {embed.channel}
             </a>

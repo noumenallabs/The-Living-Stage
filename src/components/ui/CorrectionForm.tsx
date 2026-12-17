@@ -72,8 +72,8 @@ export function CorrectionForm({
       <form onSubmit={onSubmit} action={ISSUE_NEW_URL} method="get" className="flex flex-col gap-5" lang={locale}>
         <input type="hidden" name="labels" value={CORRECTION_LABEL} />
 
-        <label className="flex flex-col gap-2 text-sm text-body">
-          <span className="mono-label text-xs text-indigo">{strings.correctionRoomLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-fg">
+          <span className="mono-label text-xs text-accent-secondary">{strings.correctionRoomLabel}</span>
           <select name="room" required defaultValue={rooms[0]?.value} className="paper-field">
             {rooms.map((r) => (
               <option key={r.value} value={r.value}>
@@ -84,49 +84,49 @@ export function CorrectionForm({
           </select>
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-body">
-          <span className="mono-label text-xs text-indigo">{strings.correctionAddressLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-fg">
+          <span className="mono-label text-xs text-accent-secondary">{strings.correctionAddressLabel}</span>
           <input type="url" name="address" inputMode="url" className="paper-field" />
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-body">
-          <span className="mono-label text-xs text-indigo">{strings.correctionWhatLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-fg">
+          <span className="mono-label text-xs text-accent-secondary">{strings.correctionWhatLabel}</span>
           <textarea name="what" required rows={5} className="paper-field" />
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-body">
-          <span className="mono-label text-xs text-indigo">{strings.correctionSourceLabel}</span>
+        <label className="flex flex-col gap-2 text-sm text-fg">
+          <span className="mono-label text-xs text-accent-secondary">{strings.correctionSourceLabel}</span>
           <input type="text" name="source" className="paper-field" />
         </label>
 
         <div>
-          <button type="submit" className="hairline-btn-paper px-5 text-sm font-medium">
+          <button type="submit" className="hairline-btn px-5 text-sm font-medium">
             {strings.correctionSubmit}
           </button>
         </div>
       </form>
 
       {error ? (
-        <p role="alert" className="text-sm text-vermilion">
+        <p role="alert" className="text-sm text-accent">
           {error}
         </p>
       ) : null}
 
       {link ? (
-        <div role="status" className="flex flex-col gap-3 border-l-2 border-gold pl-4 text-sm text-body">
+        <div role="status" className="flex flex-col gap-3 border-l-2 border-accent pl-4 text-sm text-fg">
           <p>{strings.correctionIssueHelp}</p>
-          <a href={link} target="_blank" rel="noopener" className="stage-trigger-paper w-fit">
+          <a href={link} target="_blank" rel="noopener" className="stage-trigger w-fit">
             {strings.correctionOpenIssue} <span aria-hidden="true">↗</span>
           </a>
         </div>
       ) : null}
 
-      <p className="text-sm text-body">
+      <p className="text-sm text-fg-muted">
         <a
           href={`${ISSUE_NEW_URL}?labels=${CORRECTION_LABEL}`}
           target="_blank"
           rel="noopener"
-          className="stage-trigger-paper inline-flex min-h-[44px] items-center"
+          className="stage-trigger inline-flex min-h-[44px] items-center"
         >
           {strings.correctionNoJs}
         </a>

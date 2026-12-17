@@ -73,10 +73,10 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
   const hasFilter = query.trim().length > 0 || tier !== "all" || tradition !== "all";
 
   return (
-    <div className="flex flex-col gap-3 rounded border border-line-paper bg-paper-soft p-4">
+    <div className="flex flex-col gap-3 rounded border border-line bg-surface p-4">
       <div className="grid gap-3 sm:grid-cols-12">
         <div className="flex flex-col gap-1 sm:col-span-6">
-          <label htmlFor="archive-filter-q" className="mono-label text-xs text-indigo" lang={locale}>
+          <label htmlFor="archive-filter-q" className="mono-label text-xs text-accent-secondary" lang={locale}>
             {strings.archiveFilterLabel}
           </label>
           <input
@@ -91,7 +91,7 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
         </div>
 
         <div className="flex flex-col gap-1 sm:col-span-3">
-          <label htmlFor="archive-filter-tier" className="mono-label text-xs text-indigo" lang={locale}>
+          <label htmlFor="archive-filter-tier" className="mono-label text-xs text-accent-secondary" lang={locale}>
             {strings.searchAllTiers}
           </label>
           <select
@@ -109,7 +109,7 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
         </div>
 
         <div className="flex flex-col gap-1 sm:col-span-3">
-          <label htmlFor="archive-filter-trad" className="mono-label text-xs text-indigo" lang={locale}>
+          <label htmlFor="archive-filter-trad" className="mono-label text-xs text-accent-secondary" lang={locale}>
             {strings.searchAllTraditions}
           </label>
           <select
@@ -130,18 +130,13 @@ export function ArchiveFilter({ locale, strings, traditions, totalCount }: Archi
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p role="status" aria-live="polite" className="mono-label text-xs text-indigo" lang={locale}>
+        <p role="status" aria-live="polite" className="mono-label text-xs text-accent-secondary" lang={locale}>
           {visibleCount === 0
             ? strings.searchNoResults
             : `${visibleCount} / ${totalCount} ${strings.searchResultsLabel}`}
         </p>
         {hasFilter ? (
-          <button
-            type="button"
-            onClick={() => update("", "all", "all")}
-            className="hairline-btn-paper text-xs"
-            lang={locale}
-          >
+          <button type="button" onClick={() => update("", "all", "all")} className="hairline-btn text-xs" lang={locale}>
             {strings.searchClear}
           </button>
         ) : null}

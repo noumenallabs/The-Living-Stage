@@ -424,3 +424,100 @@ test("manual reduced-motion toggle reveals acts, disables smooth scroll, persist
   expect(restored.motionReady).toBe("true");
   expect(restored.scrollBehavior).toBe("smooth");
 });
+
+const THEME_ROUTES = ["", "/traditions/kuchipudi", "/theatre", "/mudras", "/tala", "/search"] as const;
+
+test.describe("unified light & dark theme", () => {
+  test("cycles system -> light -> dark, syncs theme-color meta, and persists across reload", async ({ page }) => {
+    await visit(page, "");
+
+    const toggle = page.locator("header button[data-theme-toggle]");
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("data-theme-pref", "system");
+
+    // System -> Light
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("data-theme-pref", "light");
+    const lightState = await page.evaluate(() => ({
+      stored: localStorage.getItem("tls-theme"),
+      dataTheme: document.documentElement.dataset.theme,
+      themeColor:
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')?.content ??
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(lightState.stored).toBe("light");
+    expect(lightState.dataTheme).toBe("light");
+    expect(lightState.themeColor).toBe("#F3EFE7");
+    expect(lightState.bodyBg).toBe("rgb(243, 239, 231)");
+
+    // Reload and confirm light theme persists with zero-FOUC bootstrap
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(toggle).toHaveAttribute("data-theme-pref", "light");
+    const lightAfterReload = await page.evaluate(() => ({
+      dataTheme: document.documentElement.dataset.theme,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(lightAfterReload.dataTheme).toBe("light");
+    expect(lightAfterReload.bodyBg).toBe("rgb(243, 239, 231)");
+
+    // Light -> Dark
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("data-theme-pref", "dark");
+    const darkState = await page.evaluate(() => ({
+      stored: localStorage.getItem("tls-theme"),
+      dataTheme: document.documentElement.dataset.theme,
+      themeColor:
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')?.content ??
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(darkState.stored).toBe("dark");
+    expect(darkState.dataTheme).toBe("dark");
+    expect(darkState.themeColor).toBe("#0D0C0A");
+    expect(darkState.bodyBg).toBe("rgb(13, 12, 10)");
+
+    // Reload and confirm dark theme persists
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(toggle).toHaveAttribute("data-theme-pref", "dark");
+    const darkAfterReload = await page.evaluate(() => ({
+      dataTheme: document.documentElement.dataset.theme,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(darkAfterReload.dataTheme).toBe("dark");
+    expect(darkAfterReload.bodyBg).toBe("rgb(13, 12, 10)");
+  });
+
+  for (const mode of ["light", "dark"] as const) {
+    test(`axe WCAG 2.2 AA has zero serious/critical violations in ${mode} mode across key routes`, async ({ page }) => {
+      test.skip(test.info().project.use.reducedMotion === "reduce");
+      await page.addInitScript((m: string) => {
+        localStorage.setItem("tls-theme", m);
+      }, mode);
+
+      const expectedBg = mode === "light" ? "rgb(243, 239, 231)" : "rgb(13, 12, 10)";
+      const expectedMeta = mode === "light" ? "#F3EFE7" : "#0D0C0A";
+
+      for (const route of THEME_ROUTES) {
+        await visit(page, route);
+        const state = await page.evaluate(() => ({
+          dataTheme: document.documentElement.dataset.theme,
+          bodyBg: getComputedStyle(document.body).backgroundColor,
+          themeColor:
+            document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')?.content ??
+            document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content,
+        }));
+        expect(state.dataTheme, `${route} data-theme`).toBe(mode);
+        expect(state.bodyBg, `${route} body background`).toBe(expectedBg);
+        expect(state.themeColor, `${route} theme-color`).toBe(expectedMeta);
+
+        const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+        const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+        expect(
+          serious.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 3).map((n) => n.html) })),
+          `axe violations on /${locale()}${route} in ${mode} mode`,
+        ).toEqual([]);
+      }
+    });
+  }
+});

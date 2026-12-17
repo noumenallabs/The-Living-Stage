@@ -6,15 +6,15 @@ export default function RootRedirectPage() {
   return (
     <main
       id="main-content"
-      className="surface-stage flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-24 text-center"
+      className="bg-canvas text-fg flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-24 text-center"
     >
       <script
         dangerouslySetInnerHTML={{
           __html: 'window.location.replace("/en/");',
         }}
       />
-      <h1 className="display-serif text-3xl text-paper sm:text-5xl">The Living Stage</h1>
-      <p className="text-sm text-paper/80">Redirecting to the English stage…</p>
+      <h1 className="display-serif text-3xl text-fg sm:text-5xl">The Living Stage</h1>
+      <p className="text-sm text-fg-muted">Redirecting to the English stage…</p>
       <nav aria-label="Choose language" className="flex flex-wrap justify-center gap-4">
         <Link href="/en/" className="stage-trigger" lang="en">
           Enter in English <span aria-hidden="true">→</span>

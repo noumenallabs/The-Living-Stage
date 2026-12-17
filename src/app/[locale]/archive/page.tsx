@@ -75,16 +75,16 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
   const traditionOptions = allTraditions.map((t) => ({ id: t.id, label: t.name[locale] }));
 
   return (
-    <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
+    <section className="bg-canvas px-4 pb-16 pt-28 text-fg sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto flex max-w-5xl flex-col gap-12">
-        <header className="border-b border-line-paper pb-6">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-ink" lang={locale}>
+        <header className="border-b border-line pb-6">
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.archiveTitle}
           </h1>
         </header>
 
         <section className="flex flex-col gap-8">
-          <h2 className="mono-label text-indigo" lang={locale}>
+          <h2 className="mono-label text-accent-secondary" lang={locale}>
             {strings.archiveSources}
           </h2>
           <ArchiveFilter
@@ -98,7 +98,7 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
             if (group.length === 0) return null;
             return (
               <div key={tier} data-archive-tier-group={tier} className="flex flex-col gap-3">
-                <h3 className="mono-label text-xs text-vermilion">{tier}</h3>
+                <h3 className="mono-label text-xs text-accent">{tier}</h3>
                 <ul className="flex flex-col gap-3">
                   {group.map((src) => (
                     <SourceItem
@@ -114,7 +114,7 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
         </section>
 
         <section className="flex flex-col gap-4">
-          <h2 className="mono-label text-indigo" lang={locale}>
+          <h2 className="mono-label text-accent-secondary" lang={locale}>
             {strings.archivePerformances}
           </h2>
           <ul className="flex flex-col gap-3">
@@ -125,10 +125,10 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
         </section>
 
         <section className="flex flex-col gap-4">
-          <h2 className="mono-label text-indigo" lang={locale}>
+          <h2 className="mono-label text-accent-secondary" lang={locale}>
             {strings.archiveCorrections}
           </h2>
-          <p className="text-sm text-body" lang={locale}>
+          <p className="text-sm text-fg-muted" lang={locale}>
             {lastCorrected ? `${strings.correctionLastLabel}: ${lastCorrected}` : strings.correctionNone}
           </p>
           <ul className="flex flex-col gap-3">
@@ -136,26 +136,26 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
               <li
                 key={`${c.date}-${idx}`}
                 lang="en"
-                className="rounded border border-line-paper bg-paper-soft p-4 text-sm text-body"
+                className="rounded border border-line bg-surface p-4 text-sm text-fg-muted"
               >
-                <p className="mono-label text-xs text-vermilion">
+                <p className="mono-label text-xs text-accent">
                   {c.date} · {c.target}
                 </p>
-                <p className="mt-1 font-medium text-ink">{c.change}</p>
+                <p className="mt-1 font-medium text-fg">{c.change}</p>
                 <p className="mt-1">{c.reason}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="flex flex-col gap-4 border-t border-line-paper pt-10">
-          <h2 className="display-serif text-3xl text-ink" lang={locale}>
+        <section className="flex flex-col gap-4 border-t border-line pt-10">
+          <h2 className="display-serif text-3xl text-fg" lang={locale}>
             {strings.correctionTitle}
           </h2>
-          <p className="max-w-2xl text-sm text-body" lang={locale}>
+          <p className="max-w-2xl text-sm text-fg-muted" lang={locale}>
             {strings.correctionIntro}
           </p>
-          <p className="mono-label text-xs text-vermilion" lang={locale}>
+          <p className="mono-label text-xs text-accent" lang={locale}>
             {strings.correctionWeek}
           </p>
           <CorrectionForm locale={locale} strings={pickStrings(strings, CORRECTION_FORM_KEYS)} rooms={rooms} />
@@ -189,21 +189,21 @@ function SourceItem({ source, citingTraditions }: { source: TSource; citingTradi
       data-source-tier={source.tier}
       data-source-traditions={citingTraditions.join(",")}
       data-source-search={searchBlob}
-      className="rounded border border-line-paper bg-paper-soft p-4 text-sm text-body"
+      className="rounded border border-line bg-surface p-4 text-sm text-fg-muted"
     >
-      <p className="mono-label text-xs text-indigo">{meta}</p>
+      <p className="mono-label text-xs text-accent-secondary">{meta}</p>
       {source.url ? (
         <a
           href={source.url}
           target="_blank"
           rel="noopener"
           data-source-link=""
-          className="mt-1 inline-flex min-h-[44px] min-w-[44px] items-center font-medium text-indigo underline underline-offset-4"
+          className="mt-1 inline-flex min-h-[44px] min-w-[44px] items-center font-medium text-accent-secondary underline underline-offset-4 hover:text-accent"
         >
           {source.title}
         </a>
       ) : (
-        <p className="mt-1 font-medium text-ink" data-source-link="">
+        <p className="mt-1 font-medium text-fg" data-source-link="">
           {source.title}
         </p>
       )}
@@ -215,35 +215,35 @@ function PerformanceCredit({ embed, locale, strings }: { embed: TEmbed; locale: 
   const item = pickText(embed.item, locale);
   const tradition = loadTraditionById(embed.tradition);
   return (
-    <li className="rounded border border-line-paper bg-paper-soft p-4 text-sm text-body">
-      <p className="mono-label text-xs text-vermilion" lang={locale}>
+    <li className="rounded border border-line bg-surface p-4 text-sm text-fg-muted">
+      <p className="mono-label text-xs text-accent" lang={locale}>
         {tradition?.name[locale]}
       </p>
-      <p className="mt-1 font-medium text-ink" lang={item.lang}>
+      <p className="mt-1 font-medium text-fg" lang={item.lang}>
         {item.text}
       </p>
       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-        <dt className="mono-label text-xs text-indigo" lang={locale}>
+        <dt className="mono-label text-xs text-accent-secondary" lang={locale}>
           {strings.embedPerformedBy}
         </dt>
-        <dd>{embed.dancer}</dd>
+        <dd className="text-fg">{embed.dancer}</dd>
         {embed.accompanists && embed.accompanists.length > 0 ? (
           <>
-            <dt className="mono-label text-xs text-indigo" lang={locale}>
+            <dt className="mono-label text-xs text-accent-secondary" lang={locale}>
               {strings.embedAccompanists}
             </dt>
-            <dd>{embed.accompanists.join(", ")}</dd>
+            <dd className="text-fg">{embed.accompanists.join(", ")}</dd>
           </>
         ) : null}
-        <dt className="mono-label text-xs text-indigo" lang={locale}>
+        <dt className="mono-label text-xs text-accent-secondary" lang={locale}>
           {strings.embedChannel}
         </dt>
-        <dd>
+        <dd className="text-fg">
           <a
             href={embed.channelUrl}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center underline underline-offset-4"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center underline underline-offset-4 hover:text-accent"
           >
             {embed.channel}
           </a>

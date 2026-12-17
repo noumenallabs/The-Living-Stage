@@ -55,6 +55,9 @@ export type EmbedFacadeStrings = Pick<UiStrings, (typeof EMBED_FACADE_KEYS)[numb
 export const LOCALE_SWITCH_KEYS = ["siteTitle", "localeToggleLabel", "motionReduced", "motionActive"] as const;
 export type LocaleSwitchStrings = Pick<UiStrings, (typeof LOCALE_SWITCH_KEYS)[number]>;
 
+export const THEME_SWITCH_KEYS = ["themeLabel", "themeSystem", "themeLight", "themeDark"] as const;
+export type ThemeSwitchStrings = Pick<UiStrings, (typeof THEME_SWITCH_KEYS)[number]>;
+
 export const MUDRA_FILTER_KEYS = [
   "mudraFilterPlaceholder",
   "mudraShowingCount",

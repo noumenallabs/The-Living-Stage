@@ -21,13 +21,13 @@ export default async function MudrasPage({ params }: { params: Promise<{ locale:
   const index = new Map(sources.map((entry) => [entry.source.id, entry]));
 
   return (
-    <section className="surface-paper px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
+    <section className="bg-canvas px-4 pb-16 pt-28 text-fg sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-10 border-b border-line-paper pb-6">
-          <p className="mono-label text-vermilion" lang={locale}>
+        <header className="mb-10 border-b border-line pb-6">
+          <p className="mono-label text-accent" lang={locale}>
             {strings.actThreeEyebrow}
           </p>
-          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-ink" lang={locale}>
+          <h1 className="hero-title display-serif mt-2 text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.navMudras}
           </h1>
         </header>
@@ -36,8 +36,8 @@ export default async function MudrasPage({ params }: { params: Promise<{ locale:
 
         <MudraStudio locale={locale} strings={strings} mudras={mudras} index={index} />
 
-        <section id="mudra-sources" className="mt-16 border-t border-line-paper pt-8">
-          <h2 lang={locale} className="mono-label mb-4 text-indigo">
+        <section id="mudra-sources" className="mt-16 border-t border-line pt-8">
+          <h2 lang={locale} className="mono-label mb-4 text-accent-secondary">
             {strings.dossierSources}
           </h2>
           <SourceList entries={sources} locale={locale} />

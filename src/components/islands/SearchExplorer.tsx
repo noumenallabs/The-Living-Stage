@@ -111,13 +111,13 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 rounded border border-line-paper bg-paper-soft p-4 sm:p-6">
+      <div className="flex flex-col gap-4 rounded border border-line bg-surface p-4 sm:p-6">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="museum-search-input" className="mono-label text-xs text-indigo" lang={locale}>
+          <label htmlFor="museum-search-input" className="mono-label text-xs text-accent-secondary" lang={locale}>
             {strings.searchTitle}
           </label>
           <div className="relative flex items-center">
-            <Search className="pointer-events-none absolute left-3 h-4 w-4 text-indigo" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-3 h-4 w-4 text-accent-secondary" aria-hidden="true" />
             <input
               id="museum-search-input"
               type="search"
@@ -140,8 +140,8 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
                 aria-pressed={active}
                 onClick={() => setTypeFilter(opt.value)}
                 lang={locale}
-                className={`native-press hairline-btn-paper rounded-full border px-3.5 text-xs ${
-                  active ? "border-ink bg-ink text-paper" : "border-control-border-paper"
+                className={`native-press hairline-btn rounded-full border px-3.5 text-xs ${
+                  active ? "border-fg bg-fg text-canvas" : "border-control"
                 }`}
               >
                 {opt.label}
@@ -152,7 +152,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
-            <label htmlFor="search-tier-select" className="mono-label text-xs text-indigo" lang={locale}>
+            <label htmlFor="search-tier-select" className="mono-label text-xs text-accent-secondary" lang={locale}>
               {strings.searchAllTiers}
             </label>
             <select
@@ -170,7 +170,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="search-tradition-select" className="mono-label text-xs text-indigo" lang={locale}>
+            <label htmlFor="search-tradition-select" className="mono-label text-xs text-accent-secondary" lang={locale}>
               {strings.searchAllTraditions}
             </label>
             <select
@@ -191,7 +191,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p role="status" aria-live="polite" className="mono-label text-xs text-indigo" lang={locale}>
+          <p role="status" aria-live="polite" className="mono-label text-xs text-accent-secondary" lang={locale}>
             {entries === null
               ? ""
               : filtered.length === 0
@@ -207,7 +207,7 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
                 setTierFilter("all");
                 setTraditionFilter("all");
               }}
-              className="hairline-btn-paper text-xs"
+              className="hairline-btn text-xs"
               lang={locale}
             >
               {strings.searchClear}
@@ -219,25 +219,24 @@ export function SearchExplorer({ locale, strings, traditions }: SearchExplorerPr
       {entries !== null && filtered.length > 0 ? (
         <ul className="grid gap-3 sm:grid-cols-2">
           {filtered.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-col justify-between gap-2 rounded border border-line-paper bg-paper-soft p-4"
-            >
+            <li key={item.id} className="flex flex-col justify-between gap-2 rounded border border-line bg-surface p-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mono-label text-[11px] text-vermilion" lang={locale}>
+                  <span className="mono-label text-[11px] text-accent" lang={locale}>
                     {typeLabels[item.type]}
                   </span>
-                  {item.tier ? <span className="mono-label text-[11px] text-indigo">· {item.tier}</span> : null}
+                  {item.tier ? (
+                    <span className="mono-label text-[11px] text-accent-secondary">· {item.tier}</span>
+                  ) : null}
                 </div>
                 <Link
                   href={`/${locale}${item.href}`}
-                  className="display-serif mt-1 inline-flex min-h-[44px] min-w-[44px] items-center text-2xl text-ink hover:text-vermilion"
+                  className="display-serif mt-1 inline-flex min-h-[44px] min-w-[44px] items-center text-2xl text-fg hover:text-accent"
                   lang={item.type === "source" ? "en" : locale}
                 >
                   {item.title[locale]}
                 </Link>
-                <p className="text-xs text-body" lang={item.type === "source" ? "en" : locale}>
+                <p className="text-xs text-fg-muted" lang={item.type === "source" ? "en" : locale}>
                   {item.subtitle[locale]}
                 </p>
               </div>

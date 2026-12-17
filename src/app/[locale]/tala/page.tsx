@@ -25,13 +25,13 @@ export default async function TalaPage({ params }: { params: Promise<{ locale: s
   ];
 
   return (
-    <section className="surface-stage px-4 pb-16 pt-28 sm:px-6 lg:pb-20 lg:pt-32">
+    <section className="bg-canvas px-4 pb-16 pt-28 text-fg sm:px-6 lg:pb-20 lg:pt-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-12">
-        <header className="flex flex-col gap-4 border-b border-line-stage pb-6">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
+        <header className="flex flex-col gap-4 border-b border-line pb-6">
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.talaRoomTitle}
           </h1>
-          <p className="max-w-2xl text-base text-paper/85" lang={locale}>
+          <p className="max-w-2xl text-base text-fg-muted" lang={locale}>
             {strings.talaRoomIntro}
           </p>
         </header>
@@ -40,17 +40,17 @@ export default async function TalaPage({ params }: { params: Promise<{ locale: s
           <TalaResting locale={locale} strings={strings} />
         </LazyIsland>
 
-        <section aria-labelledby="tala-terms" className="flex flex-col gap-6 border-t border-line-stage pt-8">
-          <h2 id="tala-terms" className="mono-label text-gold" lang={locale}>
+        <section aria-labelledby="tala-terms" className="flex flex-col gap-6 border-t border-line pt-8">
+          <h2 id="tala-terms" className="mono-label text-accent" lang={locale}>
             {strings.talaExplainTitle}
           </h2>
           <dl className="grid gap-6 sm:grid-cols-3">
             {terms.map((item) => (
               <div key={item.term} className="flex flex-col gap-2">
-                <dt className="display-serif text-2xl text-paper" lang={locale}>
+                <dt className="display-serif text-2xl text-fg" lang={locale}>
                   {item.term}
                 </dt>
-                <dd className="text-sm text-paper/85" lang={locale}>
+                <dd className="text-sm text-fg-muted" lang={locale}>
                   {item.text}
                 </dd>
               </div>

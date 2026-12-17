@@ -74,7 +74,7 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
   return (
     <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex flex-1 flex-col gap-1.5 sm:max-w-md">
-        <label htmlFor="mudra-keyword-input" className="mono-label text-xs text-indigo" lang={locale}>
+        <label htmlFor="mudra-keyword-input" className="mono-label text-xs text-accent-secondary" lang={locale}>
           {strings.mudraFilterPlaceholder}
         </label>
         <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
             <button
               type="button"
               onClick={() => handleQueryChange("")}
-              className="hairline-btn-paper shrink-0 text-xs"
+              className="hairline-btn shrink-0 text-xs"
               lang={locale}
             >
               {strings.searchClear}
@@ -100,7 +100,7 @@ export function MudraKeywordFilter({ locale, strings, totalCount }: MudraKeyword
         </div>
       </div>
 
-      <p role="status" aria-live="polite" className="mono-label text-xs text-indigo" lang={locale}>
+      <p role="status" aria-live="polite" className="mono-label text-xs text-accent-secondary" lang={locale}>
         {visibleCount === 0 ? strings.searchNoResults : `${strings.mudraShowingCount}: ${visibleCount} / ${totalCount}`}
       </p>
     </div>

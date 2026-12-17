@@ -29,22 +29,215 @@
   --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", "Kohinoor Telugu", "Telugu Sangam MN", serif;
 }
 
+@theme inline {
+  --color-canvas: var(--tls-canvas);
+  --color-surface: var(--tls-surface);
+  --color-band: var(--tls-band);
+  --color-fg: var(--tls-fg);
+  --color-fg-muted: var(--tls-fg-muted);
+  --color-accent: var(--tls-accent);
+  --color-accent-strong: var(--tls-accent-strong);
+  --color-accent-secondary: var(--tls-accent-secondary);
+  --color-on-accent: var(--tls-on-accent);
+  --color-line: var(--tls-line);
+  --color-line-strong: var(--tls-line-strong);
+  --color-control: var(--tls-control-border);
+  --color-control-accent: var(--tls-control-border-accent);
+  --color-accent-wash: var(--tls-accent-wash);
+  --color-accent-soft: var(--tls-accent-soft);
+  --color-backdrop: var(--tls-backdrop);
+}
+
 @layer base {
-  :root {
+  /* Unified Semantic Light ("Warm Paper") & Dark ("Lamp-Lit Stage") Theme System.
+     Light mode preserves Spec v11 §5.3: gold #C49B63 is NEVER used as text on #F3EFE7 paper. */
+  :root,
+  html[data-theme="light"] {
+    color-scheme: light;
+
     --top-h: calc(4.25rem + env(safe-area-inset-top, 0px));
     --dock-h: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    --tls-canvas: #f3efe7;
+    --tls-surface: #faf7f1;
+    --tls-band: #e9e2d4;
+    --tls-fg: #191713;
+    --tls-fg-muted: #5a554c;
+    --tls-accent: #a14835;
+    --tls-accent-strong: #873827;
+    --tls-accent-secondary: #39435e;
+    --tls-on-accent: #faf7f1;
+    --tls-line: rgb(37 34 29 / 0.16);
+    --tls-line-strong: rgb(161 72 53 / 0.42);
+    --tls-control-border: rgb(37 34 29 / 0.5);
+    --tls-control-border-accent: rgb(161 72 53 / 0.78);
+    --tls-accent-wash: rgb(161 72 53 / 0.08);
+    --tls-accent-soft: rgb(161 72 53 / 0.14);
+    --tls-backdrop: rgb(25 23 19 / 0.48);
+    --tls-focus-ring: #191713;
+    --tls-selection-bg: #191713;
+    --tls-selection-fg: #f3efe7;
+    --tls-slider-track: rgb(57 67 94 / 0.45);
+    --tls-slider-thumb: #a14835;
+    --tls-pin-active: #a14835;
+    --tls-pin-idle: #39435e;
+    --tls-rhythm-bg: rgb(243 239 231 / 0.92);
+    --tls-surface-grad:
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgb(255 253 249 / 0.55), transparent 70%),
+      linear-gradient(180deg, #f3efe7 0%, #f7f3ec 50%, #f3efe7 100%);
+    --tls-hero-scrim-mobile:
+      radial-gradient(ellipse 75% 50% at 52% 28%, rgb(243 239 231 / 0.25), transparent 64%),
+      linear-gradient(
+        to top,
+        #f3efe7 0%,
+        rgb(243 239 231 / 0.96) 36%,
+        rgb(243 239 231 / 0.76) 68%,
+        rgb(243 239 231 / 0.84) 100%
+      );
+    --tls-hero-scrim-desktop:
+      linear-gradient(
+        90deg,
+        #f3efe7 0%,
+        rgb(243 239 231 / 0.96) 42%,
+        rgb(243 239 231 / 0.72) 70%,
+        rgb(243 239 231 / 0.52) 100%
+      ),
+      linear-gradient(180deg, rgb(243 239 231 / 0.7) 0%, transparent 24%, transparent 74%, #f3efe7 100%);
+    --tls-cinema-veil: linear-gradient(180deg, rgb(243 239 231 / 0.58) 0%, rgb(243 239 231 / 0.84) 52%, #f3efe7 94%);
+    --tls-reveal-grad: radial-gradient(
+      ellipse 75% 55% at 50% 20%,
+      rgb(250 247 241 / 0.35) 0%,
+      rgb(233 226 212 / 0.72) 78%
+    );
+    --tls-aura-bg: #faf7f1;
+    --tls-aura-fade: rgb(250 247 241 / 0.96);
+    --tls-aura-alpha: 0.16;
+    --tls-constellation-shadow: none;
+    --tls-constellation-ring: rgb(161 72 53 / 0.28);
+    --tls-constellation-ring-active: rgb(161 72 53 / 0.45);
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --tls-canvas: #0d0c0a;
+    --tls-surface: #171512;
+    --tls-band: #1e1b17;
+    --tls-fg: #f3efe7;
+    --tls-fg-muted: #b8b0a2;
+    --tls-accent: #c49b63;
+    --tls-accent-strong: #e8c794;
+    --tls-accent-secondary: #e8c794;
+    --tls-on-accent: #0d0c0a;
+    --tls-line: rgb(243 239 231 / 0.14);
+    --tls-line-strong: rgb(196 155 99 / 0.42);
+    --tls-control-border: rgb(196 155 99 / 0.6);
+    --tls-control-border-accent: rgb(232 199 148 / 0.78);
+    --tls-accent-wash: rgb(196 155 99 / 0.12);
+    --tls-accent-soft: rgb(196 155 99 / 0.2);
+    --tls-backdrop: rgb(13 12 10 / 0.75);
+    --tls-focus-ring: #e8c794;
+    --tls-selection-bg: #c49b63;
+    --tls-selection-fg: #0d0c0a;
+    --tls-slider-track: rgb(196 155 99 / 0.58);
+    --tls-slider-thumb: #e8c794;
+    --tls-pin-active: #e8c794;
+    --tls-pin-idle: #c49b63;
+    --tls-rhythm-bg: rgb(13 12 10 / 0.92);
+    --tls-surface-grad: none;
+    --tls-hero-scrim-mobile:
+      radial-gradient(ellipse 75% 50% at 52% 28%, rgb(196 155 99 / 0.1), transparent 64%),
+      linear-gradient(to top, #0d0c0a 0%, rgb(13 12 10 / 0.88) 25%, rgb(13 12 10 / 0.2) 58%, rgb(13 12 10 / 0.42) 100%);
+    --tls-hero-scrim-desktop:
+      linear-gradient(90deg, #0d0c0a 0%, rgb(13 12 10 / 0.86) 35%, rgb(13 12 10 / 0.18) 65%, rgb(13 12 10 / 0.3) 100%),
+      linear-gradient(180deg, rgb(13 12 10 / 0.45) 0%, transparent 22%, transparent 74%, #0d0c0a 100%);
+    --tls-cinema-veil: linear-gradient(180deg, rgb(13 12 10 / 0.2) 0%, rgb(13 12 10 / 0.55) 52%, #0d0c0a 96%);
+    --tls-reveal-grad: radial-gradient(
+      ellipse 75% 55% at 50% 20%,
+      rgb(232 199 148 / 0.22) 0%,
+      rgb(13 12 10 / 0.72) 78%
+    );
+    --tls-aura-bg: rgb(13 12 10 / 0.96);
+    --tls-aura-fade: rgb(13 12 10 / 0.96);
+    --tls-aura-alpha: 0.34;
+    --tls-constellation-shadow: 0 1px 6px rgb(13 12 10 / 0.95);
+    --tls-constellation-ring: rgb(196 155 99 / 0.34);
+    --tls-constellation-ring-active: rgb(232 199 148 / 0.55);
+  }
+
+  /* Honor OS dark preference automatically when JS is off or before data-theme is explicitly set. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --tls-canvas: #0d0c0a;
+      --tls-surface: #171512;
+      --tls-band: #1e1b17;
+      --tls-fg: #f3efe7;
+      --tls-fg-muted: #b8b0a2;
+      --tls-accent: #c49b63;
+      --tls-accent-strong: #e8c794;
+      --tls-accent-secondary: #e8c794;
+      --tls-on-accent: #0d0c0a;
+      --tls-line: rgb(243 239 231 / 0.14);
+      --tls-line-strong: rgb(196 155 99 / 0.42);
+      --tls-control-border: rgb(196 155 99 / 0.6);
+      --tls-control-border-accent: rgb(232 199 148 / 0.78);
+      --tls-accent-wash: rgb(196 155 99 / 0.12);
+      --tls-accent-soft: rgb(196 155 99 / 0.2);
+      --tls-backdrop: rgb(13 12 10 / 0.75);
+      --tls-focus-ring: #e8c794;
+      --tls-selection-bg: #c49b63;
+      --tls-selection-fg: #0d0c0a;
+      --tls-slider-track: rgb(196 155 99 / 0.58);
+      --tls-slider-thumb: #e8c794;
+      --tls-pin-active: #e8c794;
+      --tls-pin-idle: #c49b63;
+      --tls-rhythm-bg: rgb(13 12 10 / 0.92);
+      --tls-surface-grad: none;
+      --tls-hero-scrim-mobile:
+        radial-gradient(ellipse 75% 50% at 52% 28%, rgb(196 155 99 / 0.1), transparent 64%),
+        linear-gradient(
+          to top,
+          #0d0c0a 0%,
+          rgb(13 12 10 / 0.88) 25%,
+          rgb(13 12 10 / 0.2) 58%,
+          rgb(13 12 10 / 0.42) 100%
+        );
+      --tls-hero-scrim-desktop:
+        linear-gradient(
+          90deg,
+          #0d0c0a 0%,
+          rgb(13 12 10 / 0.86) 35%,
+          rgb(13 12 10 / 0.18) 65%,
+          rgb(13 12 10 / 0.3) 100%
+        ),
+        linear-gradient(180deg, rgb(13 12 10 / 0.45) 0%, transparent 22%, transparent 74%, #0d0c0a 100%);
+      --tls-cinema-veil: linear-gradient(180deg, rgb(13 12 10 / 0.2) 0%, rgb(13 12 10 / 0.55) 52%, #0d0c0a 96%);
+      --tls-reveal-grad: radial-gradient(
+        ellipse 75% 55% at 50% 20%,
+        rgb(232 199 148 / 0.22) 0%,
+        rgb(13 12 10 / 0.72) 78%
+      );
+      --tls-aura-bg: rgb(13 12 10 / 0.96);
+      --tls-aura-fade: rgb(13 12 10 / 0.96);
+      --tls-aura-alpha: 0.34;
+      --tls-constellation-shadow: 0 1px 6px rgb(13 12 10 / 0.95);
+      --tls-constellation-ring: rgb(196 155 99 / 0.34);
+      --tls-constellation-ring-active: rgb(232 199 148 / 0.55);
+    }
   }
 
   @media (min-width: 1024px) {
-    :root {
+    :root,
+    html[data-theme="light"] {
       --top-h: calc(4.5rem + env(safe-area-inset-top, 0px));
       --dock-h: 0px;
     }
   }
 
   html {
-    background-color: var(--color-stage-deep);
-    color: var(--color-paper);
+    background-color: var(--tls-canvas);
+    color: var(--tls-fg);
     overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--top-h) + 0.75rem);
@@ -54,8 +247,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-stage-deep);
-    color: var(--color-paper);
+    background-color: var(--tls-canvas);
+    color: var(--tls-fg);
     min-height: 100svh;
     overflow-x: clip;
     overscroll-behavior-y: contain;
@@ -81,7 +274,8 @@
     text-wrap: pretty;
   }
 
-  body:not(:has(main > .surface-paper:first-child))::after {
+  /* Lamp-lit stage vignette applies strictly in Dark mode, never bleeding onto Light Warm Paper. */
+  html[data-theme="dark"] body::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -92,15 +286,28 @@
       radial-gradient(ellipse 110% 98% at 50% 50%, transparent 58%, rgb(8 7 6 / 0.56) 100%);
   }
 
-  /* Spec v11 9.6: a designed focus ring. Gold on the stage; the ring sits 3 px off the control so it never sits on a seam. */
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 76% 60% at 50% 30%, rgb(196 155 99 / 0.06), transparent 72%),
+        radial-gradient(ellipse 110% 98% at 50% 50%, transparent 58%, rgb(8 7 6 / 0.56) 100%);
+    }
+  }
+
+  /* Spec v11 9.6: a designed focus ring sitting 3 px off the control so it never sits on a seam. */
   :focus-visible {
-    outline: 2px solid var(--color-gold-bright);
+    outline: 2px solid var(--tls-focus-ring);
     outline-offset: 3px;
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-stage-deep);
+    background-color: var(--tls-selection-bg);
+    color: var(--tls-selection-fg);
   }
 }
 
@@ -127,70 +334,21 @@
   }
 }
 
-.surface-stage {
-  background-color: var(--color-stage);
-  color: var(--color-paper);
-}
-
-.surface-stage-deep {
-  background-color: var(--color-stage-deep);
-  color: var(--color-paper);
-}
-
+.surface-canvas,
+.surface-stage,
+.surface-stage-deep,
 .surface-paper {
-  background-color: var(--color-paper);
-  background-image:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(255 253 249 / 0.55), transparent 70%),
-    linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-warm) 50%, var(--color-paper) 100%);
-  color: var(--color-ink);
+  background-color: var(--tls-canvas);
+  background-image: var(--tls-surface-grad);
+  color: var(--tls-fg);
 }
 
-/* Spec v11 8.4: draft notice adapts automatically to stage vs paper surfaces, with explicit overrides. */
+/* Spec v11 8.4: draft notice adapts automatically to the active Light/Dark theme. */
 .draft-notice {
-  border: 1px solid var(--color-line-paper);
-  border-left: 4px solid var(--color-vermilion);
-  background-color: var(--color-paper-warm);
-  color: var(--color-ink);
-}
-
-.surface-stage .draft-notice,
-.surface-stage-deep .draft-notice {
-  border-color: var(--color-line-stage);
-  border-left-color: var(--color-vermilion);
-  background-color: var(--color-stage-elevated);
-  color: var(--color-paper);
-}
-
-.surface-paper .draft-notice {
-  border-color: var(--color-line-paper);
-  border-left-color: var(--color-vermilion);
-  background-color: var(--color-paper-warm);
-  color: var(--color-ink);
-}
-
-.draft-notice[data-surface="stage"] {
-  border-color: var(--color-line-stage);
-  border-left-color: var(--color-vermilion);
-  background-color: var(--color-stage-elevated);
-  color: var(--color-paper);
-}
-
-.draft-notice[data-surface="paper"] {
-  border-color: var(--color-line-paper);
-  border-left-color: var(--color-vermilion);
-  background-color: var(--color-paper-warm);
-  color: var(--color-ink);
-}
-
-/* Spec v11 9.6: on paper the ring is ink, and the selection is ink with paper text. */
-.surface-paper :focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-}
-
-.surface-paper ::selection {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  border: 1px solid var(--tls-line);
+  border-left: 4px solid var(--tls-accent);
+  background-color: var(--tls-surface);
+  color: var(--tls-fg);
 }
 
 .display-serif {
@@ -241,8 +399,8 @@ h1.te,
   z-index: 60;
   padding: 0.75rem 1.25rem;
   min-height: 44px;
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--tls-fg);
+  color: var(--tls-canvas);
   font-weight: 600;
 }
 
@@ -282,7 +440,8 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 }
 
 /* Museum Hairline Stage Triggers (zero boxy chrome) */
-.stage-trigger {
+.stage-trigger,
+.stage-trigger-paper {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -293,47 +452,38 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-paper);
-  border-bottom: 1px solid var(--color-control-border-stage);
+  color: var(--tls-fg);
+  border-bottom: 1px solid var(--tls-control-border-accent);
   transition:
     color var(--dur-2) var(--ease-abhinaya),
     transform var(--dur-2) var(--ease-abhinaya),
     border-color var(--dur-2) var(--ease-abhinaya);
 }
 
-.stage-trigger:hover {
-  color: var(--color-gold-bright);
-  border-bottom-color: var(--color-gold-bright);
+.stage-trigger:hover,
+.stage-trigger-paper:hover {
+  color: var(--tls-accent-strong);
+  border-bottom-color: var(--tls-accent-strong);
   transform: translateX(4px);
 }
 
-.stage-trigger-paper {
-  color: var(--color-ink);
-  border-bottom-color: var(--color-control-border-paper-accent);
-}
-
-.stage-trigger-paper:hover {
-  color: var(--color-vermilion);
-  border-bottom-color: var(--color-vermilion);
-}
-
 @layer components {
-  /* Spec v11 2.4: form fields on paper. Ink text, accessible border contrast, 44 px touch height. */
+  /* Spec v11 2.4: form fields with theme-aware surface, ink text, accessible border contrast, 44 px touch height. */
   .paper-field {
     display: block;
     width: 100%;
     min-height: 44px;
     padding: 0.55rem 0.75rem;
-    border: 1px solid var(--color-control-border-paper);
+    border: 1px solid var(--tls-control-border);
     border-radius: 2px;
-    background-color: var(--color-paper-warm);
-    color: var(--color-ink);
+    background-color: var(--tls-surface);
+    color: var(--tls-fg);
     font: inherit;
     line-height: 1.6;
   }
 
   .paper-field:focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--tls-focus-ring);
     outline-offset: 2px;
   }
 
@@ -345,30 +495,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
     transform: scale(0.98);
   }
 
-  .hairline-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0.45rem 0.9rem;
-    border-bottom: 1px solid var(--color-control-border-stage);
-    background-color: transparent;
-    color: var(--color-paper);
-    transition:
-      opacity var(--dur-2) var(--ease-abhinaya),
-      transform var(--dur-2) var(--ease-abhinaya),
-      border-color var(--dur-2) var(--ease-abhinaya),
-      background-color var(--dur-2) var(--ease-abhinaya);
-  }
-
-  .hairline-btn:hover {
-    border-bottom-color: var(--color-gold-bright);
-    color: var(--color-gold-bright);
-    background-color: rgb(196 155 99 / 0.1);
-  }
-
+  .hairline-btn,
   .hairline-btn-paper {
     display: inline-flex;
     align-items: center;
@@ -377,9 +504,9 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
     min-height: 44px;
     min-width: 44px;
     padding: 0.45rem 0.9rem;
-    border-bottom: 1px solid var(--color-control-border-paper);
+    border-bottom: 1px solid var(--tls-control-border);
     background-color: transparent;
-    color: var(--color-ink);
+    color: var(--tls-fg);
     transition:
       opacity var(--dur-2) var(--ease-abhinaya),
       transform var(--dur-2) var(--ease-abhinaya),
@@ -387,10 +514,11 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
       background-color var(--dur-2) var(--ease-abhinaya);
   }
 
+  .hairline-btn:hover,
   .hairline-btn-paper:hover {
-    border-bottom-color: var(--color-vermilion);
-    color: var(--color-vermilion);
-    background-color: rgb(161 72 53 / 0.06);
+    border-bottom-color: var(--tls-accent-strong);
+    color: var(--tls-accent-strong);
+    background-color: var(--tls-accent-wash);
   }
 
   .site-dock {
@@ -401,7 +529,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 /* Act I — Full-Bleed Scroll-Choreographed Proscenium */
 .hero-runway {
   position: relative;
-  background-color: var(--color-stage-deep);
+  background-color: var(--tls-canvas);
 }
 
 .hero-proscenium {
@@ -411,13 +539,12 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  background-color: var(--color-stage-deep);
+  background-color: var(--tls-canvas);
 }
 
 .hero-backdrop-figure {
   position: absolute;
   inset: 0;
-  z-index: 0;
 }
 
 .hero-backdrop-img {
@@ -434,9 +561,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 75% 50% at 52% 28%, rgb(196 155 99 / 0.1), transparent 64%),
-    linear-gradient(to top, #11100e 0%, rgb(17 16 14 / 0.88) 25%, rgb(17 16 14 / 0.2) 58%, rgb(17 16 14 / 0.42) 100%);
+  background: var(--tls-hero-scrim-mobile);
 }
 
 .hero-monumental {
@@ -453,11 +578,11 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   will-change: transform;
 }
 
-/* Intentionally upright gold display line (keeps the 3-font-file budget in src/app/fonts.ts). */
+/* Intentionally upright accent display line (keeps the 3-font-file budget in src/app/fonts.ts). */
 .hero-monumental-accent {
   display: block;
   font-style: normal;
-  color: var(--color-gold-bright);
+  color: var(--tls-accent-strong);
   transform: translate3d(calc(var(--hero-p, 0) * 22px), 0, 0);
   will-change: transform;
 }
@@ -478,9 +603,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   }
 
   .hero-scrim {
-    background:
-      linear-gradient(90deg, #11100e 0%, rgb(17 16 14 / 0.86) 35%, rgb(17 16 14 / 0.18) 65%, rgb(17 16 14 / 0.3) 100%),
-      linear-gradient(180deg, rgb(17 16 14 / 0.45) 0%, transparent 22%, transparent 74%, #11100e 100%);
+    background: var(--tls-hero-scrim-desktop);
   }
 
   .hero-monumental-accent {
@@ -491,9 +614,9 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 /* Kinetic Bilingual Frieze (Marquee) */
 .jati-marquee {
   overflow: hidden;
-  border-top: 1px solid var(--color-line-stage);
-  border-bottom: 1px solid var(--color-line-stage);
-  background-color: var(--color-ink);
+  border-top: 1px solid var(--tls-line);
+  border-bottom: 1px solid var(--tls-line);
+  background-color: var(--tls-band);
   padding-block: 1rem;
 }
 
@@ -505,7 +628,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   white-space: nowrap;
   font-family: var(--font-serif);
   font-size: clamp(1.25rem, 3vw, 2.2rem);
-  color: rgb(243 239 231 / 0.72);
+  color: var(--tls-fg-muted);
   animation: marquee-glide calc(var(--dur-16) * 20) var(--ease-sthayi) infinite;
   will-change: transform;
 }
@@ -515,13 +638,13 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 }
 
 .jati-marquee-accent {
-  color: var(--color-gold-bright);
+  color: var(--tls-accent);
 }
 
 /* Act II — 100svh Split-Stage Eight Worlds Exhibition */
 .ew-row {
   position: relative;
-  border-bottom: 1px solid var(--color-line-stage);
+  border-bottom: 1px solid var(--tls-line);
   transition: opacity var(--dur-4) var(--ease-abhinaya);
 }
 
@@ -533,7 +656,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   bottom: 0.75rem;
   left: -0.75rem;
   width: 2px;
-  background-color: var(--color-gold-bright);
+  background-color: var(--tls-accent-strong);
   opacity: 0;
   transform: scaleY(0.25);
   transition:
@@ -579,7 +702,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 .ew-row:hover .ew-name,
 .ew-row:focus-within .ew-name {
   transform: translateX(0.65rem);
-  color: var(--color-gold-bright);
+  color: var(--tls-accent-strong);
 }
 
 .ew-arrow {
@@ -610,7 +733,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--color-paper);
+  color: var(--tls-fg);
   transition: transform var(--dur-2) var(--ease-abhinaya);
 }
 
@@ -624,7 +747,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  text-shadow: 0 1px 6px rgb(13 12 10 / 0.95);
+  text-shadow: var(--tls-constellation-shadow);
 }
 
 .constellation-node:hover {
@@ -635,8 +758,8 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background-color: var(--color-gold-bright);
-  box-shadow: 0 0 0 5px rgb(196 155 99 / 0.34);
+  background-color: var(--tls-accent-strong);
+  box-shadow: 0 0 0 5px var(--tls-constellation-ring);
   animation: constellation-pulse var(--dur-16) var(--ease-abhinaya) infinite;
 }
 
@@ -653,26 +776,26 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   overflow: visible;
-  stroke: var(--color-gold-bright);
+  stroke: var(--tls-accent-strong);
   stroke-width: 3.2;
-  opacity: 0.55;
+  opacity: 0.62;
 }
 
 .specimen-row {
-  border-bottom: 1px solid var(--color-line-paper);
+  border-bottom: 1px solid var(--tls-line);
   transition:
     transform var(--dur-2) var(--ease-abhinaya),
     border-color var(--dur-2) var(--ease-abhinaya);
 }
 
 .specimen-row:hover {
-  border-bottom-color: var(--color-vermilion);
+  border-bottom-color: var(--tls-accent);
   transform: translateX(6px);
 }
 
 /* Act III: the radio sits over its label, so the label shows keyboard focus */
 .act3-option:has(> input:focus-visible) {
-  outline: 2px solid var(--color-indigo);
+  outline: 2px solid var(--tls-focus-ring);
   outline-offset: 2px;
 }
 
@@ -683,7 +806,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background-color: var(--color-stage-deep);
+  background-color: var(--tls-canvas);
 }
 
 .cinema-veil {
@@ -691,7 +814,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(17 16 14 / 0.2) 0%, rgb(17 16 14 / 0.55) 52%, #11100e 96%);
+  background: var(--tls-cinema-veil);
 }
 
 /* Non-blocking editorial tonal reveal (spec v11 9.4).
@@ -711,7 +834,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(ellipse 75% 55% at 50% 20%, rgb(232 199 148 / 0.22) 0%, rgb(13 12 10 / 0.72) 78%);
+  background: var(--tls-reveal-grad);
   animation: tonal-reveal var(--dur-16) var(--ease-abhinaya) both;
 }
 
@@ -720,8 +843,8 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   position: sticky;
   top: calc(52px + env(safe-area-inset-top, 0px));
   z-index: 30;
-  border-bottom: 1px solid var(--color-line-stage);
-  background-color: rgb(13 12 10 / 0.92);
+  border-bottom: 1px solid var(--tls-line);
+  background-color: var(--tls-rhythm-bg);
   backdrop-filter: blur(12px);
 }
 
@@ -738,7 +861,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   min-height: 44px;
   padding: 0 0.75rem;
   font-size: 0.68rem;
-  color: rgb(243 239 231 / 0.78);
+  color: var(--tls-fg-muted);
   transition: color var(--dur-2) var(--ease-abhinaya);
 }
 
@@ -749,7 +872,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   bottom: 0;
   left: 0.75rem;
   height: 2px;
-  background-color: var(--color-gold-bright);
+  background-color: var(--tls-accent-strong);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform var(--dur-3) var(--ease-abhinaya);
@@ -758,7 +881,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 .act-rhythm-link:hover,
 .act-rhythm-link:focus-visible,
 .act-rhythm-link[data-active="true"] {
-  color: var(--color-gold-bright);
+  color: var(--tls-accent-strong);
 }
 
 .act-rhythm-link[data-active="true"]::after {
@@ -778,7 +901,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   bottom: 0;
   left: 0.75rem;
   height: 2px;
-  background-color: var(--color-gold-bright);
+  background-color: var(--tls-accent-strong);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur-2) var(--ease-abhinaya);
@@ -795,7 +918,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   display: inline-flex;
   align-items: center;
   padding: 0.35rem 0.6rem;
-  color: rgb(243 239 231 / 0.84);
+  color: var(--tls-fg-muted);
   transition: color var(--dur-2) var(--ease-abhinaya);
 }
 
@@ -806,7 +929,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   bottom: 0.35rem;
   left: 0.6rem;
   height: 1px;
-  background-color: var(--color-gold-bright);
+  background-color: var(--tls-accent-strong);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur-2) var(--ease-abhinaya);
@@ -814,7 +937,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: var(--color-gold-bright);
+  color: var(--tls-accent-strong);
 }
 
 .footer-link:hover::after,
@@ -832,7 +955,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
 
 .tala-slider::-webkit-slider-runnable-track {
   height: 2px;
-  background-color: rgb(196 155 99 / 0.58);
+  background-color: var(--tls-slider-track);
 }
 
 .tala-slider::-webkit-slider-thumb {
@@ -841,30 +964,29 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   height: 18px;
   margin-top: -8px;
   border-radius: 9999px;
-  background-color: var(--color-gold-bright);
-  border: 2px solid var(--color-stage-deep);
+  background-color: var(--tls-slider-thumb);
+  border: 2px solid var(--tls-canvas);
 }
 
 .tala-slider::-moz-range-track {
   height: 2px;
-  background-color: rgb(196 155 99 / 0.58);
+  background-color: var(--tls-slider-track);
 }
 
 .tala-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background-color: var(--color-gold-bright);
-  border: 2px solid var(--color-stage-deep);
+  background-color: var(--tls-slider-thumb);
+  border: 2px solid var(--tls-canvas);
 }
 
 /* Spec v11 9.4, navarasa aura. The colour lives in layers behind the text. A new rasa fades its layer in over dur-8
-   on top of the last one, so the colour moves with no jump and no banding (only opacity animates). The panel's own
-   labels use gold-bright, which keeps AA on every rasa's paler centre (see catalog contrast check in the PR). */
+   on top of the last one, so the colour moves with no jump and no banding (only opacity animates). */
 .aura-panel {
   position: relative;
   isolation: isolate;
-  background-color: rgb(13 12 10 / 0.96);
+  background-color: var(--tls-aura-bg);
 }
 
 .aura-layer {
@@ -874,8 +996,8 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   pointer-events: none;
   background-image: radial-gradient(
     circle at 50% 28%,
-    rgb(var(--rasa-rgb, 196 155 99) / 0.34),
-    rgb(13 12 10 / 0.96) 72%
+    rgb(var(--rasa-rgb, 196 155 99) / var(--tls-aura-alpha)),
+    var(--tls-aura-fade) 72%
   );
 }
 
@@ -893,7 +1015,7 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   animation: aura-in var(--dur-8) var(--ease-abhinaya) both;
 }
 
-/* Volumetric temple-lamp canvas ABOVE stage content (z-30, pointer-events: none, screen blend) */
+/* Volumetric temple-lamp canvas ABOVE dark stage content (hidden in Light mode so warm paper stays crisp). */
 .shader-backdrop {
   position: fixed;
   inset: 0;
@@ -901,8 +1023,18 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.44;
+  opacity: 0;
   mix-blend-mode: screen;
+}
+
+html[data-theme="dark"] .shader-backdrop {
+  opacity: 0.44;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .shader-backdrop {
+    opacity: 0.44;
+  }
 }
 
 .mobile-dock-spacer {
@@ -959,17 +1091,19 @@ html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.25rem 0.6rem;
-  background-color: rgb(13 12 10 / 0.78);
-  color: var(--color-gold-bright);
-  border-bottom: 1px solid var(--color-line-stage-strong);
+  background-color: var(--tls-surface);
+  color: var(--tls-accent-strong);
+  border-bottom: 1px solid var(--tls-line-strong);
 }
 
-.pin-active {
-  fill: var(--color-gold-bright);
+.pin-active,
+.pin-paper-active {
+  fill: var(--tls-pin-active);
 }
 
-.pin-idle {
-  fill: var(--color-gold);
+.pin-idle,
+.pin-paper-idle {
+  fill: var(--tls-pin-idle);
   opacity: 0.65;
 }
 
@@ -1083,7 +1217,7 @@ h1:lang(te).hero-title {
   margin: -14px;
   font-family: var(--font-sans);
   font-size: 0.7rem;
-  color: var(--color-indigo);
+  color: var(--tls-accent-secondary);
   text-decoration: none;
   transition: color var(--dur-2) var(--ease-abhinaya);
 }
@@ -1093,17 +1227,7 @@ h1:lang(te).hero-title {
 }
 
 .cite-mark:hover {
-  color: var(--color-vermilion);
-}
-
-/* Origin map pins on paper (tone="paper"). Same roles as the stage pins, tuned for a light surface. */
-.pin-paper-active {
-  fill: var(--color-vermilion);
-}
-
-.pin-paper-idle {
-  fill: var(--color-indigo);
-  opacity: 0.65;
+  color: var(--tls-accent-strong);
 }
 
 .atlas-card {
@@ -1129,7 +1253,7 @@ h1:lang(te).hero-title {
 .mudra-filter-legend {
   margin-bottom: 0.75rem;
   padding: 0;
-  color: var(--color-indigo);
+  color: var(--tls-accent-secondary);
 }
 
 .mudra-filter-options {
@@ -1137,9 +1261,9 @@ h1:lang(te).hero-title {
   flex-wrap: wrap;
   gap: 0.25rem;
   padding: 0.25rem;
-  border: 1px solid var(--color-line-paper);
+  border: 1px solid var(--tls-line);
   border-radius: 9999px;
-  background-color: var(--color-paper-soft);
+  background-color: var(--tls-band);
 }
 
 /* The label is the touch target (44 px minimum). The radio fills the label, stays focusable and is invisible. */
@@ -1152,7 +1276,7 @@ h1:lang(te).hero-title {
   min-height: 44px;
   padding: 0 1.15rem;
   border-radius: 9999px;
-  color: var(--color-indigo);
+  color: var(--tls-accent-secondary);
   cursor: pointer;
   transition:
     background-color var(--dur-2) var(--ease-abhinaya),
@@ -1160,8 +1284,8 @@ h1:lang(te).hero-title {
 }
 
 .mudra-filter-option:has(.mudra-filter-input:checked) {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--tls-fg);
+  color: var(--tls-canvas);
 }
 
 @media (min-width: 64rem) {
@@ -1181,18 +1305,18 @@ h1:lang(te).hero-title {
   }
 
   .mudra-filter-option + .mudra-filter-option {
-    border-left: 1px solid var(--color-line-paper);
+    border-left: 1px solid var(--tls-line);
   }
 
   .mudra-filter-option:has(.mudra-filter-input:checked) {
     background-color: transparent;
-    color: var(--color-ink);
-    box-shadow: inset 0 -3px 0 var(--color-vermilion);
+    color: var(--tls-fg);
+    box-shadow: inset 0 -3px 0 var(--tls-accent);
   }
 }
 
 .mudra-filter-option:has(.mudra-filter-input:focus-visible) {
-  outline: 2px solid var(--color-indigo);
+  outline: 2px solid var(--tls-focus-ring);
   outline-offset: -2px;
 }
 
@@ -1216,17 +1340,17 @@ h1:lang(te).hero-title {
   align-items: baseline;
   gap: 0.5rem 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--tls-fg);
   font-size: clamp(2rem, 4.5vw, 3rem);
   line-height: 1.1;
-  color: var(--color-ink);
+  color: var(--tls-fg);
 }
 
 .mudra-group-count {
-  color: var(--color-vermilion);
+  color: var(--tls-accent);
 }
 
-/* Catalogue grid: native compact gallery cards on mobile/tablet; hairlines on paper at desktop lg:.
+/* Catalogue grid: native compact gallery cards on mobile/tablet; hairlines at desktop lg:.
    Below 40rem cards stack in one column; from 40rem up each card spans five subgrid tracks
    (meta, glyph, name, IAST, claim) so headings, IAST labels, and claim hairlines align across rows. */
 .mudra-grid {
@@ -1243,9 +1367,9 @@ h1:lang(te).hero-title {
   min-width: 0;
   container-type: inline-size;
   padding: 1.25rem 1.25rem 1.5rem;
-  border: 1px solid var(--color-line-paper);
+  border: 1px solid var(--tls-line);
   border-radius: 1rem;
-  background-color: var(--color-paper-warm);
+  background-color: var(--tls-surface);
 }
 
 .mudra-card {
@@ -1284,8 +1408,8 @@ h1:lang(te).hero-title {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     margin-top: 0;
-    border-top: 1px solid var(--color-line-paper);
-    border-left: 1px solid var(--color-line-paper);
+    border-top: 1px solid var(--tls-line);
+    border-left: 1px solid var(--tls-line);
   }
 
   .mudra-cell {
@@ -1317,25 +1441,25 @@ h1:lang(te).hero-title {
 }
 
 .mudra-card-ref {
-  color: var(--color-vermilion);
+  color: var(--tls-accent);
 }
 
 .mudra-glyph {
   width: 6.5rem;
   height: 6.5rem;
   margin: 0.5rem 0 0.25rem;
-  color: var(--color-ink);
+  color: var(--tls-fg);
 }
 
 .mudra-name {
   font-size: 1.75rem;
   line-height: 1.1;
-  color: var(--color-ink);
+  color: var(--tls-fg);
 }
 
 .mudra-iast {
   font-size: 0.72rem;
-  color: var(--color-indigo);
+  color: var(--tls-accent-secondary);
 }
 
 .mudra-claim {
@@ -1346,7 +1470,7 @@ h1:lang(te).hero-title {
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 0.875rem;
-  border-top: 1px solid var(--color-line-paper);
+  border-top: 1px solid var(--tls-line);
 }
 
 @media (min-width: 40rem) {
@@ -1360,7 +1484,7 @@ h1:lang(te).hero-title {
   max-width: 40ch;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--color-body);
+  color: var(--tls-fg-muted);
 }
 
 /* Telugu needs the taller leading floor (E1 WP-A, F6). */
@@ -1467,7 +1591,7 @@ html[data-motion-ready="true"] .constellation-glyph {
 .constellation-root:has(#act3-m-alapadma:checked) [data-constellation-node="alapadma"] .constellation-dot,
 .constellation-root:has(#act3-m-anjali:checked) [data-constellation-node="anjali"] .constellation-dot {
   transform: scale(1.45);
-  box-shadow: 0 0 0 8px rgb(232 199 148 / 0.55);
+  box-shadow: 0 0 0 8px var(--tls-constellation-ring-active);
 }
 
 /* Spec v11 10.4: each picture shows its average colour until the file arrives (ResponsiveImage sets --media-placeholder). */

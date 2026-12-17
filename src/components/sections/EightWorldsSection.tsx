@@ -15,23 +15,23 @@ export function EightWorldsSection({ locale, strings, traditions }: EightWorldsS
   const defaultId = traditions[0]?.id ?? "kuchipudi";
 
   return (
-    <section id="act-2" data-moment="shutter-wipe" className="surface-stage border-t border-line-stage">
+    <section id="act-2" data-moment="shutter-wipe" className="surface-canvas border-t border-line">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-12 sm:px-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
         <div className="flex min-w-0 flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <p className="mono-label text-gold" lang={locale}>
+            <p className="mono-label text-accent" lang={locale}>
               {strings.actTwoEyebrow}
             </p>
-            <h2 className="display-serif text-3xl sm:text-5xl text-paper" lang={locale}>
+            <h2 className="display-serif text-3xl sm:text-5xl text-fg" lang={locale}>
               {strings.actTwoTitle}
             </h2>
-            <p className="max-w-lg text-sm text-paper/75" lang={locale}>
+            <p className="max-w-lg text-sm text-fg-muted" lang={locale}>
               {strings.actTwoHint}
             </p>
           </div>
 
           <ol
-            className="ew-list no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 lg:block lg:overflow-visible lg:border-t lg:border-line-stage lg:pb-0"
+            className="ew-list no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 lg:block lg:overflow-visible lg:border-t lg:border-line lg:pb-0"
             data-has-hover="false"
             data-moment="room-morph"
           >
@@ -42,7 +42,7 @@ export function EightWorldsSection({ locale, strings, traditions }: EightWorldsS
                   key={tr.id}
                   data-tradition={tr.id}
                   data-active={isDefault ? "true" : "false"}
-                  className="ew-row w-[78vw] max-w-[300px] shrink-0 snap-start rounded-2xl border border-line-stage bg-stage-elevated/85 sm:w-[44vw] sm:max-w-[320px] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
+                  className="ew-row w-[78vw] max-w-[300px] shrink-0 snap-start rounded-2xl border border-line bg-surface/85 sm:w-[44vw] sm:max-w-[320px] lg:w-auto lg:max-w-none lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent"
                 >
                   {/* A plain link, so the browser's cross-document View Transition morphs this name into the room's
                       heading (spec v11 9.4); the Speculation Rules prerender keeps the load instant. */}
@@ -50,17 +50,17 @@ export function EightWorldsSection({ locale, strings, traditions }: EightWorldsS
                     href={`/${locale}/traditions/${tr.id}/`}
                     className="native-press touch-target flex h-full w-full flex-col justify-between gap-4 p-5 lg:grid lg:grid-cols-[2.2rem_1fr_auto] lg:items-baseline lg:gap-3 lg:p-0 lg:py-4"
                   >
-                    <span className="mono-label tabular-nums text-xs text-paper/70" lang="en">
+                    <span className="mono-label tabular-nums text-xs text-fg-muted" lang="en">
                       0{idx + 1}
                     </span>
-                    <span className="ew-name text-paper" lang={locale} data-vt={tr.id}>
+                    <span className="ew-name text-fg" lang={locale} data-vt={tr.id}>
                       {tr.name[locale]}
                     </span>
                     <span className="inline-flex items-center gap-2">
-                      <span className="mono-label text-[11px] text-gold" lang={locale}>
+                      <span className="mono-label text-[11px] text-accent" lang={locale}>
                         {tr.region[locale]}
                       </span>
-                      <span className="ew-arrow hidden text-gold-bright lg:inline" aria-hidden="true">
+                      <span className="ew-arrow hidden text-accent-strong lg:inline" aria-hidden="true">
                         →
                       </span>
                     </span>
@@ -71,7 +71,7 @@ export function EightWorldsSection({ locale, strings, traditions }: EightWorldsS
           </ol>
         </div>
 
-        <div className="flex min-w-0 flex-col items-center gap-6">
+        <div className="flex min-w-0 flex-col items-center gap-6 text-accent-secondary">
           <IndiaOriginMap locale={locale} activeTraditionId={defaultId} fill />
           <Link href={`/${locale}/atlas/`} className="stage-trigger text-xs" lang={locale}>
             {strings.navAtlas} <span aria-hidden="true">→</span>

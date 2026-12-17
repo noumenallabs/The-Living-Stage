@@ -54,7 +54,7 @@ export function NavarasaView({
         {NAVARASA_CATALOG.map((rasa, idx) => {
           const selected = idx === activeIndex;
           const itemClass = `hairline-btn shrink-0 snap-start flex-col gap-0.5 rounded-xl border px-3.5 py-2 text-xs lg:rounded-none lg:border-0 lg:border-b lg:px-2 ${
-            selected ? "border-gold bg-gold/20 text-gold-bright" : "border-line-stage"
+            selected ? "border-accent bg-accent-soft text-accent-strong" : "border-line"
           }`;
           const label = (
             <>
@@ -93,7 +93,7 @@ export function NavarasaView({
         role={interactive ? "tabpanel" : undefined}
         aria-labelledby={interactive ? `rasa-tab-${active.id}` : undefined}
         style={auraStyle}
-        className="aura-panel rounded border border-line-stage p-6 sm:p-10"
+        className="aura-panel rounded border border-line p-6 sm:p-10"
       >
         {interactive && outgoingRgb ? (
           <span
@@ -109,36 +109,36 @@ export function NavarasaView({
         />
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="flex min-w-0 flex-col gap-3 lg:col-span-7">
-            <span className="mono-label text-gold-bright">
+            <span className="mono-label text-accent-strong">
               0{active.index} ·{" "}
               <span lang="und-Latn" translate="no">
                 {active.iast}
               </span>{" "}
               · <span lang="en">{active.sourceRef}</span>
             </span>
-            <h2 className="display-serif text-4xl sm:text-5xl text-paper" lang={locale}>
+            <h2 className="display-serif text-4xl sm:text-5xl text-fg" lang={locale}>
               {active.name[locale]}
             </h2>
-            <p className="text-base text-paper/90" lang={locale}>
+            <p className="text-base text-fg-muted" lang={locale}>
               {active.abhinayaCue[locale]}
             </p>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-4 border-t border-line-stage pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="flex min-w-0 flex-col gap-4 border-t border-line pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <dl className="grid grid-cols-2 gap-4">
               <div>
-                <dt className="mono-label text-gold-bright" lang={locale}>
+                <dt className="mono-label text-accent-strong" lang={locale}>
                   {strings.sthayibhavaLabel}
                 </dt>
-                <dd className="mt-1 text-sm text-paper" lang={locale}>
+                <dd className="mt-1 text-sm text-fg" lang={locale}>
                   {active.sthayibhava[locale]}
                 </dd>
               </div>
               <div>
-                <dt className="mono-label text-gold-bright" lang={locale}>
+                <dt className="mono-label text-accent-strong" lang={locale}>
                   {strings.deityLabel}
                 </dt>
-                <dd className="mt-1 text-sm text-paper" lang={locale}>
+                <dd className="mt-1 text-sm text-fg" lang={locale}>
                   {active.deity[locale]}
                 </dd>
               </div>

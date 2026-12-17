@@ -150,6 +150,10 @@ export interface UiStrings {
   shareLabel: string;
   shareCopied: string;
   shareFailed: string;
+  themeLabel: string;
+  themeSystem: string;
+  themeLight: string;
+  themeDark: string;
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = {
@@ -311,6 +315,10 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     shareLabel: "Share",
     shareCopied: "Link copied",
     shareFailed: "Could not copy link",
+    themeLabel: "Theme",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
   },
   te: {
     siteTitle: "ది లివింగ్ స్టేజ్",
@@ -462,6 +470,10 @@ const DICTIONARIES: Record<Locale, UiStrings> = {
     shareLabel: "పంచుకోండి",
     shareCopied: "లింక్ కాపీ అయింది",
     shareFailed: "లింక్ కాపీ కాలేదు",
+    themeLabel: "థీమ్",
+    themeSystem: "సిస్టమ్",
+    themeLight: "వెలుగు",
+    themeDark: "చీకటి",
   },
 };
 

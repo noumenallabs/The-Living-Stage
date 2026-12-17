@@ -123,7 +123,7 @@ export function EmbedFacade({
               role="status"
               aria-live="polite"
               data-embed-fallback=""
-              className="embed-frame-media flex flex-col items-center justify-center gap-4 bg-[var(--color-stage-elevated)] p-6 text-center text-sm text-[var(--color-paper)]"
+              className="embed-frame-media flex flex-col items-center justify-center gap-4 bg-surface p-6 text-center text-sm text-fg"
             >
               <p className="max-w-md" lang={locale}>
                 {strings.embedLoadError}
@@ -203,13 +203,13 @@ export function EmbedFacade({
           </button>
         </div>
       ) : null}
-      <p className="text-xs leading-relaxed text-paper/75" lang={locale}>
+      <p className="text-xs leading-relaxed text-fg-muted" lang={locale}>
         {strings.embedOptInHint}
       </p>
 
       {watchFor.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <h3 className="mono-label text-gold" lang={locale}>
+          <h3 className="mono-label text-accent" lang={locale}>
             {strings.embedWatchFor}
           </h3>
           <ul className="flex flex-col gap-2">
@@ -224,11 +224,11 @@ export function EmbedFacade({
                     data-active-timecode={active ? "true" : undefined}
                     className={`native-press hairline-btn w-full justify-start gap-3 rounded-xl border px-3 py-2 text-left text-sm lg:rounded-none lg:border-0 lg:border-b lg:px-3.5 ${
                       active
-                        ? "border-gold bg-gold/20 text-gold-bright"
-                        : "border-line-stage bg-stage-deep/55 lg:bg-transparent"
+                        ? "border-accent bg-accent-wash text-accent-strong"
+                        : "border-line bg-surface lg:bg-transparent"
                     }`}
                   >
-                    <span className="mono-label shrink-0 rounded-full bg-gold/15 px-2.5 py-0.5 text-gold-bright lg:bg-transparent lg:px-0 lg:py-0">
+                    <span className="mono-label shrink-0 rounded-full bg-accent-wash px-2.5 py-0.5 text-accent-strong lg:bg-transparent lg:px-0 lg:py-0">
                       {formatTimecode(w.atSec)}
                     </span>
                     <span lang={w.lang}>{w.note}</span>

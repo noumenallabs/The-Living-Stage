@@ -65,7 +65,7 @@ export function TopNavLinks({ locale, strings }: TopNavLinksProps) {
               aria-current={active ? "page" : undefined}
               data-active={active ? "true" : "false"}
               className={`nav-link-craft touch-target mono-label inline-flex items-center px-3 ${
-                active ? "text-gold-bright" : "text-paper/80 hover:text-gold-bright"
+                active ? "text-accent-strong" : "text-fg-muted hover:text-accent-strong"
               }`}
             >
               {item.label}
@@ -79,8 +79,8 @@ export function TopNavLinks({ locale, strings }: TopNavLinksProps) {
         aria-current={searchActive ? "page" : undefined}
         className={`native-press touch-target inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 text-xs lg:rounded-none lg:border-b-2 ${
           searchActive
-            ? "text-gold-bright lg:border-gold-bright"
-            : "text-paper/85 hover:text-gold-bright lg:border-transparent"
+            ? "text-accent-strong lg:border-accent-strong"
+            : "text-fg-muted hover:text-accent-strong lg:border-transparent"
         }`}
       >
         <Search className="h-4 w-4 shrink-0" aria-hidden="true" />

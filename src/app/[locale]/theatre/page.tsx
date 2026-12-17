@@ -40,13 +40,13 @@ export default async function TheatrePage({ params }: { params: Promise<{ locale
   }
 
   return (
-    <section className="surface-stage px-4 pb-12 pt-24 sm:px-6 lg:pb-16 lg:pt-28">
+    <section className="bg-canvas px-4 pb-12 pt-24 text-fg sm:px-6 lg:pb-16 lg:pt-28">
       <div className="mx-auto flex max-w-4xl flex-col">
         <header className="flex flex-col gap-3 pb-4">
-          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-paper" lang={locale}>
+          <h1 className="hero-title display-serif text-4xl sm:text-6xl text-fg" lang={locale}>
             {strings.navStudy}
           </h1>
-          <p className="text-base text-paper/85" lang={locale}>
+          <p className="text-base text-fg-muted" lang={locale}>
             {strings.theatreIntro}
           </p>
         </header>

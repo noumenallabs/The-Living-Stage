@@ -27,7 +27,7 @@ export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children 
     if (!root) return;
     root.querySelectorAll<SVGElement>("[data-map-pin]").forEach((el) => {
       const isActive = nextId !== null && el.dataset.mapPin === nextId;
-      el.setAttribute("class", isActive ? "pin-paper-active" : "pin-paper-idle");
+      el.setAttribute("class", isActive ? "pin-active" : "pin-idle");
       el.setAttribute("r", isActive ? "7" : "4.5");
       const halo = el.nextElementSibling;
       if (halo) {
@@ -64,18 +64,18 @@ export function AtlasExplorer({ locale, idleHint, traditions, mapSlot, children 
         }
       }}
     >
-      <div className="flex min-w-0 flex-col items-center gap-4 rounded border border-line-paper bg-paper-soft p-6 lg:sticky lg:top-28 lg:col-span-5">
-        <div className="max-h-[520px] w-full max-w-[360px] text-indigo">{mapSlot}</div>
+      <div className="flex min-w-0 flex-col items-center gap-4 rounded border border-line bg-surface p-6 lg:sticky lg:top-28 lg:col-span-5">
+        <div className="max-h-[520px] w-full max-w-[360px] text-accent-secondary">{mapSlot}</div>
         <p
           aria-live="polite"
           lang={locale}
-          className="min-h-[1.5rem] border-t border-line-paper pt-3 text-center text-xs text-body"
+          className="min-h-[1.5rem] border-t border-line pt-3 text-center text-xs text-fg-muted"
         >
           {active ? (
             <>
-              <span className="font-medium text-ink">{active.name}</span>
+              <span className="font-medium text-fg">{active.name}</span>
               {" · "}
-              <span className="text-vermilion">{active.region}</span>
+              <span className="text-accent">{active.region}</span>
             </>
           ) : (
             idleHint
