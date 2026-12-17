@@ -134,6 +134,43 @@
   color: var(--color-ink);
 }
 
+/* Spec v11 8.4: draft notice adapts automatically to stage vs paper surfaces, with explicit overrides. */
+.draft-notice {
+  border: 1px solid var(--color-line-paper);
+  border-left: 4px solid var(--color-vermilion);
+  background-color: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+
+.surface-stage .draft-notice,
+.surface-stage-deep .draft-notice {
+  border-color: var(--color-line-stage);
+  border-left-color: var(--color-vermilion);
+  background-color: var(--color-stage-elevated);
+  color: var(--color-paper);
+}
+
+.surface-paper .draft-notice {
+  border-color: var(--color-line-paper);
+  border-left-color: var(--color-vermilion);
+  background-color: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+
+.draft-notice[data-surface="stage"] {
+  border-color: var(--color-line-stage);
+  border-left-color: var(--color-vermilion);
+  background-color: var(--color-stage-elevated);
+  color: var(--color-paper);
+}
+
+.draft-notice[data-surface="paper"] {
+  border-color: var(--color-line-paper);
+  border-left-color: var(--color-vermilion);
+  background-color: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+
 /* Spec v11 9.6: on paper the ring is ink, and the selection is ink with paper text. */
 .surface-paper :focus-visible {
   outline: 2px solid var(--color-ink);
@@ -229,22 +266,6 @@ html[data-motion-ready="true"] [data-act-wipe] {
 html[data-motion-ready="true"] [data-act-wipe][data-wiped="true"] {
   clip-path: inset(0 0 0 0);
   transition: clip-path var(--dur-6) var(--ease-nritta);
-}
-
-/* Surface-aware draft notice (spec v11 8.4) */
-.draft-notice,
-.draft-notice-paper {
-  border-left-color: var(--color-vermilion);
-  background-color: var(--color-paper-warm);
-  color: var(--color-ink);
-}
-
-.surface-stage .draft-notice:not(.draft-notice-paper),
-.surface-stage-deep .draft-notice:not(.draft-notice-paper),
-.draft-notice-stage {
-  border-left-color: var(--color-gold);
-  background-color: var(--color-stage-elevated);
-  color: var(--color-paper);
 }
 
 /* Museum Hairline Stage Triggers (zero boxy chrome) */

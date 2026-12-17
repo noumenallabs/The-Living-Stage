@@ -477,6 +477,10 @@ export function getStrings(locale: Locale): UiStrings {
   return DICTIONARIES[locale];
 }
 
+export function formatOpenTradition(locale: Locale, traditionName: string): string {
+  return locale === "te" ? `${traditionName} సంప్రదాయ వివరాలు` : `Open ${traditionName} Dossier`;
+}
+
 export function pickStrings<K extends keyof UiStrings>(strings: UiStrings, keys: readonly K[]): Pick<UiStrings, K> {
   const out = {} as Pick<UiStrings, K>;
   for (const key of keys) {
