@@ -1,0 +1,11 @@
+.next/
+out/
+node_modules/
+pnpm-lock.yaml
+public/search-index.json
+public/media/
+playwright-report/
+test-results/
+.lighthouseci/
+next-env.d.ts
+tsconfig.tsbuildinfo

@@ -9,6 +9,7 @@ Spec v11 §4.3 and the §10.4 table said first-load JavaScript is at most 100 KB
 Now: first-load JavaScript per page, compressed, is at most the Next.js framework baseline plus 20 KB of the museum's own code. An embed's player, after the visitor presses play, doesn't count.
 
 Every other §10.4 budget is unchanged:
+
 - LCP 1.8 s or less
 - INP 150 ms or less
 - CLS 0.05 or less

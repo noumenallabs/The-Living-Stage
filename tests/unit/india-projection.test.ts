@@ -53,7 +53,7 @@ describe("India Projection & Survey-of-India Cartography", () => {
     const expectedCos22 = Math.cos((22 * Math.PI) / 180);
     assert.ok(
       Math.abs(ratio - expectedCos22) < 0.08,
-      `Expected dx/dy ≈ cos(22°) (${expectedCos22.toFixed(3)}), got ${ratio.toFixed(3)}`
+      `Expected dx/dy ≈ cos(22°) (${expectedCos22.toFixed(3)}), got ${ratio.toFixed(3)}`,
     );
   });
 
