@@ -148,9 +148,75 @@ export const MakingOfSection = z.strictObject({
   heading: Bi,
   paragraphs: z.array(Bi).min(1),
 });
+
+export const SpecimenSwatch = z.strictObject({
+  id: z.enum(["paper", "ink", "vermilion", "indigo", "stage", "elevated", "gold", "gold-bright"]),
+  label: Bi,
+  token: z.string().regex(/^--color-[a-z0-9-]+$/),
+});
+
+export const SpecimenPolarityCard = z.strictObject({
+  title: Bi,
+  description: Bi,
+  badge: Bi,
+  focusLabel: Bi,
+  ctaLabel: Bi,
+  swatches: z.array(SpecimenSwatch).min(1),
+});
+
+export const SpecimenMetric = z.strictObject({
+  id: Id,
+  label: Bi,
+  value: z.string().min(1),
+});
+
+export const SpecimenMomentMeta = z.strictObject({
+  id: Id,
+  label: Bi,
+  durationToken: z.string().regex(/^--dur-[0-9]+$/),
+  easingToken: z.string().regex(/^--ease-[a-z0-9-]+$/),
+});
+
+export const MakingOfSpecimen = z.strictObject({
+  status: Status,
+  eyebrow: Bi,
+  heading: Bi,
+  subtitle: Bi,
+  polarityHeading: Bi,
+  paperCard: SpecimenPolarityCard,
+  stageCard: SpecimenPolarityCard,
+  typography: z.strictObject({
+    eyebrow: Bi,
+    heading: Bi,
+    meta: Bi,
+    latinLabel: Bi,
+    latinSample: z.string().min(1),
+    latinNote: Bi,
+    teluguLabel: Bi,
+    teluguSample: z.string().min(1),
+    teluguNote: Bi,
+    scaleLabel: Bi,
+    metrics: z.array(SpecimenMetric).min(1),
+  }),
+  motion: z.strictObject({
+    eyebrow: Bi,
+    heading: Bi,
+    note: Bi,
+    matraUnit: Bi,
+    moments: z.array(SpecimenMomentMeta).min(1),
+  }),
+  footer: z.strictObject({
+    note: Bi,
+    jsBadge: Bi,
+  }),
+});
+
 export const MakingOf = z.strictObject({
   title: Bi,
   intro: Bi,
   sections: z.array(MakingOfSection).min(1),
+  specimen: MakingOfSpecimen,
 });
 export type TMakingOf = z.infer<typeof MakingOf>;
+export type TMakingOfSpecimen = z.infer<typeof MakingOfSpecimen>;
+export type TSpecimenSwatch = z.infer<typeof SpecimenSwatch>;

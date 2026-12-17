@@ -424,3 +424,17 @@ test("manual reduced-motion toggle reveals acts, disables smooth scroll, persist
   expect(restored.motionReady).toBe("true");
   expect(restored.scrollBehavior).toBe("smooth");
 });
+
+test("making-of design specimen renders from content with draft and Telugu machine-draft notice", async ({ page }) => {
+  await visit(page, "/making-of");
+  const specimen = page.locator("#making-of-design-specimen");
+  await expect(specimen).toBeVisible();
+  const notice = specimen.locator('[role="note"]');
+  await expect(notice).toBeVisible();
+  if (locale() === "te") {
+    await expect(notice).toContainText("యంత్ర సహాయంతో");
+  }
+  await expect(specimen.locator("#specimen-tokens article")).toHaveCount(2);
+  await expect(specimen.locator("#specimen-typography")).toBeVisible();
+  await expect(specimen.locator("#specimen-motion li")).toHaveCount(6);
+});

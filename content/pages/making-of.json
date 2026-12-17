@@ -96,5 +96,187 @@
         }
       ]
     }
-  ]
+  ],
+  "specimen": {
+    "status": "draft",
+    "eyebrow": {
+      "en": "01 · Design specimen",
+      "te": "01 · రూపకల్పన నమూనా"
+    },
+    "heading": {
+      "en": "Live design system specimen",
+      "te": "సజీవ రూపకల్పన వ్యవస్థ నమూనా"
+    },
+    "subtitle": {
+      "en": "Server-rendered surface polarity, bilingual typography, and matra motion tokens with zero client JavaScript.",
+      "te": "జావాస్క్రిప్ట్ లేకుండా సర్వర్‌లో రూపొందించబడిన రంగు ధ్రువణాలు, ద్విభాషా అక్షరరూపాలు, మాత్ర చలన కొలమానం."
+    },
+    "polarityHeading": {
+      "en": "Palette & surface polarity",
+      "te": "రంగుల పలక · ఉపరితల ధ్రువణాలు"
+    },
+    "paperCard": {
+      "title": {
+        "en": "Archival paper surface",
+        "te": "అభిలేఖ కాగిత ఉపరితలం"
+      },
+      "description": {
+        "en": "Primary scholarly reading plane",
+        "te": "ప్రధాన పఠన, పరిశోధన ఉపరితలం"
+      },
+      "badge": {
+        "en": "Paper polarity",
+        "te": "కాగిత ధ్రువణం"
+      },
+      "focusLabel": {
+        "en": "Focus ring preview",
+        "te": "ఫోకస్ వలయ పరిశీలన"
+      },
+      "ctaLabel": {
+        "en": "Inspect typography",
+        "te": "నమూనా చూడండి"
+      },
+      "swatches": [
+        { "id": "paper", "label": { "en": "Paper", "te": "కాగితం" }, "token": "--color-paper" },
+        { "id": "ink", "label": { "en": "Ink", "te": "సిరా" }, "token": "--color-ink" },
+        { "id": "vermilion", "label": { "en": "Vermilion", "te": "సిందూరం" }, "token": "--color-vermilion" },
+        { "id": "indigo", "label": { "en": "Indigo", "te": "నీలం" }, "token": "--color-indigo" }
+      ]
+    },
+    "stageCard": {
+      "title": {
+        "en": "Obsidian dark stage",
+        "te": "చీకటి రంగస్థల ఉపరితలం"
+      },
+      "description": {
+        "en": "Evening exhibition and performance plane",
+        "te": "సాయంత్ర ప్రదర్శన, వేదిక ఉపరితలం"
+      },
+      "badge": {
+        "en": "Stage polarity",
+        "te": "వేదిక ధ్రువణం"
+      },
+      "focusLabel": {
+        "en": "Focus ring preview",
+        "te": "ఫోకస్ వలయ పరిశీలన"
+      },
+      "ctaLabel": {
+        "en": "Inspect motion",
+        "te": "చలనం చూడండి"
+      },
+      "swatches": [
+        { "id": "stage", "label": { "en": "Stage", "te": "వేదిక" }, "token": "--color-stage" },
+        { "id": "elevated", "label": { "en": "Elevated", "te": "పై ఉపరితలం" }, "token": "--color-stage-elevated" },
+        { "id": "gold", "label": { "en": "Gold", "te": "బంగారం" }, "token": "--color-gold" },
+        { "id": "gold-bright", "label": { "en": "Gold bright", "te": "ప్రకాశ బంగారం" }, "token": "--color-gold-bright" }
+      ]
+    },
+    "typography": {
+      "eyebrow": {
+        "en": "02 · Bilingual type system",
+        "te": "02 · ద్విభాషా అక్షర వ్యవస్థ"
+      },
+      "heading": {
+        "en": "Bilingual typography specimen",
+        "te": "ద్విభాషా అక్షరరూప నమూనా"
+      },
+      "meta": {
+        "en": "Cormorant Garamond · Noto Serif Telugu · Inter",
+        "te": "Cormorant Garamond · Noto Serif Telugu · Inter"
+      },
+      "latinLabel": {
+        "en": "Latin display · Cormorant Garamond",
+        "te": "లాటిన్ శీర్షిక · Cormorant Garamond"
+      },
+      "latinSample": "The Living Stage",
+      "latinNote": {
+        "en": "Editorial serif calibrated for museum placards and exhibition titles.",
+        "te": "మ్యూజియం శీర్షికలు, ప్రదర్శన ఫలకాల కోసం రూపొందించిన సెరిఫ్ అక్షరాలు."
+      },
+      "teluguLabel": {
+        "en": "Telugu script · Noto Serif Telugu",
+        "te": "తెలుగు లిపి · Noto Serif Telugu"
+      },
+      "teluguSample": "ది లివింగ్ స్టేజ్ · శాస్త్రీయ నృత్యం",
+      "teluguNote": {
+        "en": "Open line height and zero letter-spacing protect Telugu ottulu conjuncts.",
+        "te": "ఒత్తులు, గుణింతాలు స్పష్టంగా కనిపించేలా విశాలమైన పంక్తి ఎత్తు రక్షణ."
+      },
+      "scaleLabel": {
+        "en": "Matra & scale budgets",
+        "te": "మాత్ర · కొలమాన సంఖ్యలు"
+      },
+      "metrics": [
+        { "id": "matra", "label": { "en": "1 matra", "te": "1 మాత్ర" }, "value": "100 ms" },
+        { "id": "js-budget", "label": { "en": "Own JS budget", "te": "JS పరిమితి" }, "value": "20 KB" },
+        { "id": "touch-min", "label": { "en": "Touch target min", "te": "కనిష్ట స్పర్శ పరిమాణం" }, "value": "44 × 44 px" }
+      ]
+    },
+    "motion": {
+      "eyebrow": {
+        "en": "03 · Choreography",
+        "te": "03 · చలన విన్యాసం"
+      },
+      "heading": {
+        "en": "Registered motion moments",
+        "te": "నమోదైన చలన క్షణాలు"
+      },
+      "note": {
+        "en": "1 matra = 100 ms. Hover a row to preview the CSS-only transition; reduced motion holds still.",
+        "te": "1 మాత్ర = 100 మి.సె. వరుసపై ఉంచితే CSS చలనం కనిపిస్తుంది; తగ్గిన చలనంలో నిశ్చలంగా ఉంటుంది."
+      },
+      "matraUnit": {
+        "en": "matra",
+        "te": "మాత్ర"
+      },
+      "moments": [
+        {
+          "id": "opening-curtain",
+          "label": { "en": "Opening curtain", "te": "తెర ఎత్తడం" },
+          "durationToken": "--dur-16",
+          "easingToken": "--ease-abhinaya"
+        },
+        {
+          "id": "act-change",
+          "label": { "en": "Act change", "te": "అంక మార్పు" },
+          "durationToken": "--dur-6",
+          "easingToken": "--ease-nritta"
+        },
+        {
+          "id": "room-morph",
+          "label": { "en": "Room morph", "te": "గది ప్రవేశం" },
+          "durationToken": "--dur-8",
+          "easingToken": "--ease-abhinaya"
+        },
+        {
+          "id": "mudra-constellation",
+          "label": { "en": "Mudra constellation", "te": "ముద్ర నక్షత్రమండలం" },
+          "durationToken": "--dur-8",
+          "easingToken": "--ease-abhinaya"
+        },
+        {
+          "id": "tala-strike",
+          "label": { "en": "Tala strike", "te": "తాళ ఘాతం" },
+          "durationToken": "--dur-6",
+          "easingToken": "--ease-nritta"
+        },
+        {
+          "id": "navarasa-aura",
+          "label": { "en": "Navarasa aura", "te": "నవరస కాంతి" },
+          "durationToken": "--dur-8",
+          "easingToken": "--ease-abhinaya"
+        }
+      ]
+    },
+    "footer": {
+      "note": {
+        "en": "Rendered from content/pages/making-of.json and policy/moments.json.",
+        "te": "content/pages/making-of.json, policy/moments.json నుండి రూపొందించబడింది."
+      },
+      "jsBadge": {
+        "en": "0 KB client JS",
+        "te": "0 KB క్లయింట్ JS"
+      }
+    }
+  }
 }

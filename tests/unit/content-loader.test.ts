@@ -9,6 +9,7 @@ import {
   loadAllTalas,
   loadAllSources,
   loadAllMedia,
+  loadMakingOf,
   getMediaById,
   getSourceById,
   collectSourcesForRoom,
@@ -148,5 +149,13 @@ describe("Content Loader & Governance Contracts (spec v11 4.4)", () => {
     assert.ok(media.some((m) => m.id === "stage-plate"));
     assert.ok(media.filter((m) => m.origin === "ai-concept").every((m) => m.id === "stage-plate"));
     assert.ok(sources.length >= 5);
+  });
+
+  it("loads making-of page with draft design specimen covering all policy moments", () => {
+    const makingOf = loadMakingOf();
+    assert.equal(makingOf.specimen.status, "draft");
+    assert.equal(makingOf.specimen.paperCard.swatches.length, 4);
+    assert.equal(makingOf.specimen.stageCard.swatches.length, 4);
+    assert.equal(makingOf.specimen.motion.moments.length, 6);
   });
 });
