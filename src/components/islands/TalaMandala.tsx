@@ -17,7 +17,9 @@ import { soundscape } from "@/lib/audio/soundscape";
 import { strikeBol } from "@/lib/audio/strike";
 import { BASE_R, CANVAS_SIZE, drawTalaMandala } from "@/lib/tala/drawMandala";
 import type { CycleHandle } from "@/lib/tala/cycleEngine";
-import { prefersReducedMotion } from "@/styles/motion";
+import { prefersReducedMotion, subscribeReducedMotion } from "@/styles/motion";
+import { ShareButton } from "@/components/islands/ShareButton";
+import { parseTalaParams, updateStudyParams } from "@/lib/url/studyState";
 import { TalaView } from "@/components/islands/TalaView";
 
 export const TALA_MANDALA_KEYS = [
@@ -36,6 +38,13 @@ export const TALA_MANDALA_KEYS = [
   "synthNote",
   "talaOptInHint",
   "talaMutedHint",
+  "islandLoadError",
+  "retryLabel",
+  "talaAudioUnsupported",
+  "talaCycleLoadError",
+  "shareLabel",
+  "shareCopied",
+  "shareFailed",
 ] as const;
 
 export type TalaMandalaStrings = Pick<UiStrings, (typeof TALA_MANDALA_KEYS)[number]>;
@@ -49,33 +58,54 @@ const serverDroneFalse = () => false;
 
 type CycleEngine = typeof import("@/lib/tala/cycleEngine");
 let cycleEngine: Promise<CycleEngine> | null = null;
-const loadCycleEngine = () => (cycleEngine ??= import("@/lib/tala/cycleEngine"));
+const loadCycleEngine = (): Promise<CycleEngine> =>
+  (cycleEngine ??= import("@/lib/tala/cycleEngine").catch((err: unknown) => {
+    cycleEngine = null;
+    throw err;
+  }));
+
+// Used only when the browser has no Web Audio: the beats still land on the ring, on a timer, without sound.
+function startVisualCycle(spec: TalaRuntimeSpec, bpm: number, land: (i: number, r: BeatRole) => void): CycleHandle {
+  let beatNo = 0;
+  const tick = () => {
+    const idx = beatNo++ % spec.beats;
+    land(idx, classifyBeat(spec, idx));
+  };
+  tick();
+  let timerId = window.setInterval(tick, beatIntervalMs(bpm));
+  return {
+    stop: () => window.clearInterval(timerId),
+    setInterval: (secs) => {
+      window.clearInterval(timerId);
+      timerId = window.setInterval(tick, Math.max(50, secs * 1000));
+    },
+  };
+}
+
 function markStrikeDone(): void {
   document.documentElement.dataset.momentDone = "tala-strike";
 }
 
-function readInitialTalaState(defaultId: TalaId): { talaId: TalaId; bpm: number } {
+function readInitialTalaState(defaultId: TalaId): { talaId: TalaId; bpm: number; fromUrl: boolean } {
   if (typeof window === "undefined") {
-    return { talaId: defaultId, bpm: TALA_CONFIGS[defaultId].defaultBpm };
+    return { talaId: defaultId, bpm: TALA_CONFIGS[defaultId].defaultBpm, fromUrl: false };
   }
-  const params = new URLSearchParams(window.location.search);
-  const rawTala = params.get("tala");
-  const talaId: TalaId = rawTala && (TALA_IDS as readonly string[]).includes(rawTala) ? (rawTala as TalaId) : defaultId;
-  const rawBpm = params.get("bpm");
-  const parsedBpm = rawBpm !== null ? Number(rawBpm) : Number.NaN;
-  const bpm = Number.isFinite(parsedBpm) ? clampBpm(parsedBpm) : TALA_CONFIGS[talaId].defaultBpm;
-  return { talaId, bpm };
+  const parsed = parseTalaParams(window.location.search);
+  const talaId = parsed.talaId ?? defaultId;
+  return { talaId, bpm: parsed.bpm ?? TALA_CONFIGS[talaId].defaultBpm, fromUrl: parsed.hasAny };
 }
 
 export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const defaultId = TALA_IDS[0]!;
-  const [talaId, setTalaId] = useState<TalaId>(() => readInitialTalaState(defaultId).talaId);
-  const [bpm, setBpm] = useState<number>(() => readInitialTalaState(defaultId).bpm);
+  const [initial] = useState(() => readInitialTalaState(defaultId));
+  const [talaId, setTalaId] = useState<TalaId>(initial.talaId);
+  const [bpm, setBpm] = useState<number>(initial.bpm);
   const [playing, setPlaying] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const droneOn = useSyncExternalStore(soundscape.subscribeDrone, soundscape.isDroneActive, serverDroneFalse);
   const muted = useSyncExternalStore(soundscape.subscribeMute, soundscape.isMuted, serverDroneFalse);
   const [announcement, setAnnouncement] = useState("");
+  const [audioNotice, setAudioNotice] = useState<"unsupported" | "cycle-error" | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const beatRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const cycleRef = useRef<CycleHandle | null>(null);
@@ -87,13 +117,13 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   const spec = TALA_CONFIGS[talaId];
 
   const syncUrlParams = useCallback((nextTala: TalaId, nextBpm: number) => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    params.set("tala", nextTala);
-    params.set("bpm", String(nextBpm));
-    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-    window.history.replaceState(null, "", nextUrl);
+    updateStudyParams({ tala: nextTala, bpm: String(nextBpm) });
   }, []);
+
+  // A shared link opens in canonical form: an unknown tala falls back and an out-of-range tempo is clamped.
+  useEffect(() => {
+    if (initial.fromUrl) syncUrlParams(initial.talaId, initial.bpm);
+  }, [initial, syncUrlParams]);
 
   const roleText = (r: BeatRole) =>
     r === "sam" ? strings.samLabel : r === "khali" ? strings.khaliLabel : r === "tali" ? strings.taliLabel : "";
@@ -122,6 +152,19 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   }, [activeBeat, spec, paintRing]);
 
   useEffect(() => () => window.cancelAnimationFrame(pulseFrame.current), []);
+
+  useEffect(() => {
+    return subscribeReducedMotion(() => {
+      if (prefersReducedMotion()) {
+        if (pulseFrame.current !== 0) {
+          window.cancelAnimationFrame(pulseFrame.current);
+          pulseFrame.current = 0;
+        }
+        pulseRef.current = 0;
+        paintRing();
+      }
+    });
+  }, [paintRing]);
 
   const stopCycle = useCallback(() => {
     cycleToken.current += 1;
@@ -169,18 +212,33 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
   };
 
   const startCycle = (cycleSpec: TalaRuntimeSpec, cycleBpm: number) => {
-    const ctx = soundscape.getContext();
-    if (!ctx) return;
+    const ctx = soundscape.getContext(); // created inside the click, so the browser allows audio
     stopCycle();
     const token = cycleToken.current;
+    if (!ctx) {
+      setAudioNotice("unsupported");
+      setPlaying(true);
+      markStrikeDone();
+      cycleRef.current = startVisualCycle(cycleSpec, cycleBpm, (idx, beatRole) =>
+        landBeat(idx, beatRole, cycleSpec, false),
+      );
+      return;
+    }
+    setAudioNotice(null);
     setPlaying(true);
     markStrikeDone();
-    void loadCycleEngine().then((engine) => {
-      if (token !== cycleToken.current) return;
-      cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, r) =>
-        landBeat(idx, r, cycleSpec, false),
-      );
-    });
+    void loadCycleEngine()
+      .then((engine) => {
+        if (token !== cycleToken.current) return; // paused or re-targeted while the engine loaded
+        cycleRef.current = engine.startTalaCycle(ctx, cycleSpec, cycleBpm, (idx, r) =>
+          landBeat(idx, r, cycleSpec, false),
+        );
+      })
+      .catch(() => {
+        if (token !== cycleToken.current) return;
+        setPlaying(false);
+        setAudioNotice("cycle-error");
+      });
   };
 
   const togglePlay = () => {
@@ -210,7 +268,13 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
 
   const strikeManual = (beatIndex: number) => {
     const beatRole = classifyBeat(spec, beatIndex);
-    strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95);
+    if (soundscape.getContext()) {
+      if (audioNotice === "unsupported") setAudioNotice(null);
+      // The stroke is scheduled here, in the click, so it does not wait for the engine import or a React render.
+      strikeBol(spec.bols[beatIndex] ?? "", beatRole, spec.system, undefined, 0.95);
+    } else {
+      setAudioNotice("unsupported");
+    }
     landBeat(beatIndex, beatRole, spec, true);
   };
 
@@ -272,9 +336,32 @@ export function TalaMandala({ locale, strings }: TalaMandalaProps) {
       onBeatKeyDown={handleBeatKeyDown}
       onSelectTala={handleSelectTala}
       onTogglePlay={togglePlay}
-      onToggleDrone={() => soundscape.toggleTanpura()}
+      onToggleDrone={() => {
+        if (!soundscape.isSupported() && !droneOn) {
+          setAudioNotice("unsupported");
+          return;
+        }
+        soundscape.toggleTanpura();
+      }}
       onToggleMute={() => soundscape.setMuted(!muted)}
       onChangeBpm={handleBpm}
+      share={
+        <ShareButton
+          locale={locale}
+          shareLabel={strings.shareLabel}
+          shareCopied={strings.shareCopied}
+          shareFailed={strings.shareFailed}
+          title={spec.name[locale]}
+          params={{ tala: talaId, bpm: String(bpm) }}
+        />
+      }
+      notice={
+        audioNotice === "unsupported"
+          ? strings.talaAudioUnsupported
+          : audioNotice === "cycle-error"
+            ? strings.talaCycleLoadError
+            : undefined
+      }
     />
   );
 }
