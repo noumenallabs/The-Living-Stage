@@ -3,6 +3,7 @@ import { getStrings, normalizeLocale } from "@/lib/i18n/strings";
 import { pageTitle } from "@/lib/i18n/pageTitle";
 import { loadMakingOf } from "@/lib/content/loader";
 import { roomAlternates, roomSocial } from "@/lib/seo/site";
+import { DesignSpecimen } from "@/components/making-of/DesignSpecimen";
 
 // Spec v11 9.5: the making-of page: the idea, the research, the design, who made it, and which images and sounds are
 // machine-made. The text comes from content/pages/making-of.json.
@@ -59,6 +60,8 @@ export default async function MakingOfPage({
             ))}
           </section>
         ))}
+
+        <DesignSpecimen locale={locale} />
       </div>
     </section>
   );

@@ -1116,3 +1116,73 @@ picture img {
 ::view-transition-group(root) {
   animation-duration: var(--dur-3);
 }
+
+/* Zero-JS Design Specimen on /[locale]/making-of (token swatches and CSS-only motion bars). */
+.specimen-swatch-stage {
+  background-color: var(--color-stage);
+}
+.specimen-swatch-stage-elevated {
+  background-color: var(--color-stage-elevated);
+}
+.specimen-swatch-gold {
+  background-color: var(--color-gold);
+}
+.specimen-swatch-gold-bright {
+  background-color: var(--color-gold-bright);
+}
+.specimen-swatch-paper {
+  background-color: var(--color-paper);
+}
+.specimen-swatch-ink {
+  background-color: var(--color-ink);
+}
+.specimen-swatch-vermilion {
+  background-color: var(--color-vermilion);
+}
+.specimen-swatch-indigo {
+  background-color: var(--color-indigo);
+}
+.specimen-tabular {
+  font-variant-numeric: tabular-nums;
+}
+.specimen-motion-track {
+  height: 0.625rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--color-stage-elevated);
+  border: 1px solid var(--color-line-stage);
+}
+.specimen-motion-bar {
+  height: 100%;
+  border-radius: 9999px;
+  transform-origin: left center;
+}
+.specimen-motion-bar-1600 {
+  transform: scaleX(0.88);
+  background-color: var(--color-vermilion);
+  transition: transform var(--dur-16) var(--ease-abhinaya);
+}
+.specimen-motion-bar-800 {
+  transform: scaleX(0.58);
+  background-color: var(--color-gold);
+  transition: transform var(--dur-8) var(--ease-abhinaya);
+}
+.specimen-motion-bar-600 {
+  transform: scaleX(0.42);
+  background-color: var(--color-gold-bright);
+  transition: transform var(--dur-6) var(--ease-nritta);
+}
+.specimen-motion-row:hover .specimen-motion-bar {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen-motion-row:hover .specimen-motion-bar {
+    transform: none;
+  }
+}
+html[data-reduced-motion="true"] .specimen-motion-row:hover .specimen-motion-bar {
+  transform: none;
+}
+
