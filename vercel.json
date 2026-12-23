@@ -5,5 +5,8 @@
       "destination": "/en/",
       "permanent": false
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
